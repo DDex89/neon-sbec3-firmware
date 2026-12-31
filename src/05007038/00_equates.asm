@@ -15,12 +15,21 @@ CoolantRaw       equ $000E        ; $F800E
 StartCoolantTemp2 equ $000F        ; $F800F
 Count3s          equ $0010        ; $F8010
 MainLoopCounter  equ $0011        ; $F8011
+;                 bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
+;                 bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes
+;                 bit 5: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 4: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 3: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 2: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 1: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 0: counter bit; tested with bits 6-0 (see bit 6)
 EngineRpm        equ $0012        ; $F8012
 IdleTarget       equ $0014        ; $F8014
 BatteryTemp      equ $0016        ; $F8016
 BatteryVolts2    equ $0017        ; $F8017
 VehicleSpeed     equ $0018        ; $F8018
 CylinderIndex    equ $0019        ; $F8019
+;                 bit 0: odd cylinder: the byte is the cylinder counter, 0 to CylinderCount - 1, stepped at each reference by Isr_GPT_IC1 and set at the cam edge by Isr_GPT_PAI; with bit 0 set O2SparkTrimCalc takes the bank 2 trim (ShortTermTrim2) when Options0324 bit 7 and Options0329 bit 6 or 4 are set; FuelEventSchedule copies the count (or the next one) into InjectorIndex
 AcFlags          equ $001A        ; $F801A
 ;                 bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 ;                 bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
@@ -1775,6 +1784,7 @@ DecelRampValue   equ $042E        ; $F842E
 DecelFuelFactor  equ $042F        ; $F842F
 FuelEventHoldCount equ $0430        ; $F8430
 InjectorIndex    equ $0431        ; $F8431
+;                 bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte
 EventCellIndex   equ $0432        ; $F8432
 FuelPulseBank1   equ $0435        ; $F8435
 FuelPulseBank2   equ $0437        ; $F8437
@@ -2581,6 +2591,7 @@ IoInputs1        equ $0801        ; $F8801
 ;                 bit 2: read only as part of the byte by FanPwmOutputCheck here (05293190AC: PWM C18 driver feedback, PwmC18CircuitCheck)
 ;                 bit 1: leak detection pump solenoid driver feedback (LdpSolenoidCheck)
 IoStatus2        equ $0802        ; $F8802
+;                 bit 3: read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block); FanPwmOutputCheck reads the whole byte
 ;                 bit 2: only whole-byte or word accesses reach it here (FanPwmOutputCheck, Isr_GPT_IC1) (05293190AC: tested by KnockChipConfig)
 IoStatus3        equ $0803        ; $F8803
 ;                 bit 7: read only as part of the byte here (InjectorFuelAccount, EventCorrections, OutputDriverCheck) (05293190AC: PWM C18 driver status, PwmC18CircuitCheck)
@@ -2595,13 +2606,20 @@ IoIrqEnable      equ $080C        ; $F880C
 ;                 bit 3: only word accesses reach it here (Reset, GptRegisterCheck, O2HeaterMonitor) (05293190AC: bus timer interrupt enable, word bit 11; PciTimeoutRestart sets it)
 IoIrqStatus      equ $080E        ; $F880E
 ;                 bit 1: timer event: Isr_IRQ2 counts it in Irq2Counter for the misfire segment times
+;                 bit 0: expected set: HardwareCheck sets it again (BSETW #$0100 on the word) when it finds it clear and records HwCheckCode $5A
 IoIrqStatusL     equ $080F        ; $F880F
 ;                 bit 3: bus event: Isr_IRQ2 tests it
 ;                 bit 1: tested by OutputDriverCheck
 IoTimer10        equ $0810        ; $F8810
 IoCtl12          equ $0812        ; $F8812
+;                 bit 6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
+;                 bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
+;                 bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
+;                 bit 0: speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 6) when it reads set at the probe; SpeedCtlCancelMonitor and SpeedCtlSwitchCheck read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)
 IoCtl13          equ $0813        ; $F8813
+;                 bit 7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
 ;                 bit 6: read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here
+;                 bit 5: generator field command read back: ChargeControl compares it with the field driver read-back (IoDriver6E bit 5) and sets HwErrorFlags bit 3 when they differ; no instruction writes it here
 IoCfg14          equ $0814        ; $F8814
 IoBusData        equ $0816        ; $F8816
 IoCfg18          equ $0818        ; $F8818
@@ -2642,6 +2660,10 @@ IoDriver6E       equ $086E        ; $F886E
 ;                 bit 7: driver status, checked by HardwareCheck
 ;                 bit 6: driver status, checked by HardwareCheck
 ;                 bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
+;                 bit 4: driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set
+;                 bit 3: driver status, expected clear (see bit 4)
+;                 bit 2: driver status, expected clear (see bit 4)
+;                 bit 1: driver status, expected clear (see bit 4)
 IoEvent70        equ $0870        ; $F8870
 IoEvent72        equ $0872        ; $F8872
 IoEvent74        equ $0874        ; $F8874

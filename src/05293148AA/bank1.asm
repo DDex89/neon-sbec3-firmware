@@ -2989,7 +2989,7 @@ CcdA4StatusBytes:
         LDX     #$461B
         JSR     CollectBits
         BRCLR   >EquipmentFlags,Z,#$40,L11FF0            ; bit 6: speed control fitted (EquipmentDetect, EquipmentProbe)
-        BRCLR   >IoCtl13,Z,#$80,L11FF0
+        BRCLR   >IoCtl13,Z,#$80,L11FF0                   ; bit 7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BRSET   >SpeedCtlState,Z,#$80,L11FF0             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         LDAB    >SpeedCtlSetSpeed,Z
         BEQ     L11FF0
@@ -4332,7 +4332,7 @@ SpeedCtlCancelMonitor:
         BRSET   >FaultSet00,Z,#$80,L12DDC                ; bit 7: fault row $0F, no P-code
         BRSET   >IoInputs0,Z,#$01,L12D5E                 ; bit 0: speed control switch input (SpeedCtlSwitchCheck, SpeedCtlCancelMonitor)
         BRSET   >SwitchInputs,Z,#$01,L12D5E              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
-        BRSET   >IoCtl12,Z,#$01,L12D5E
+        BRSET   >IoCtl12,Z,#$01,L12D5E                   ; bit 0: speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 6) when it reads set at the probe; SpeedCtlCancelMonitor and SpeedCtlSwitchCheck read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)
         BRCLR   >MainLoopPhaseMask,Z,#$04,L12DE2         ; bit 2: one pass in 8 (about 100 ms)
         LDY     #$3B93
         JSR     ReportFault
@@ -4381,14 +4381,14 @@ L12DC8:
         CBA
         BLS     L12DD4
 L12DCC:
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BRA     L12DE2
 L12DD4:
         BSET    >SpeedCtlFlags2,Z,#$40                   ; bit 6: speed control cancel output driven (SpeedCtlCancelMonitor, IoCtl12 bit 7)
 L12DD8:
         CLR     >SpeedCtlCancelTimer,Z
 L12DDC:
-        BCLRW   >IoCtl12,Z,#$0080
+        BCLRW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
 L12DE2:
         RTS
 
@@ -4657,8 +4657,8 @@ SpeedCtlSwitchCheck:
         BRSET   >FaultSet00,Z,#$80,L130A0                ; bit 7: fault row $0F, no P-code
         BRSET   >Options0332,#$10,L1305C                 ; bit 4: speed control variant (SpeedCtlControl, SpeedCtlSwitchCheck)
         BRSET   >FaultSet0B,Z,#$04,L130A0                ; bit 2: fault row $52, no P-code
-        BRCLR   >IoCtl13,Z,#$80,L130A0
-        BRCLR   >IoCtl12,Z,#$01,L130A0
+        BRCLR   >IoCtl13,Z,#$80,L130A0                   ; bit 7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
+        BRCLR   >IoCtl12,Z,#$01,L130A0                   ; bit 0: speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 6) when it reads set at the probe; SpeedCtlCancelMonitor and SpeedCtlSwitchCheck read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)
 L1305C:
         LDAA    >AsdRelay940,Z
         ANDA    #$C0
@@ -4804,7 +4804,7 @@ L131D4:
 ProcessCoolantTemp:
         LDAA    <CoolantRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$08,L13212
+        BRCLR   >IoCtl12,Z,#$08,L13212                   ; bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         LDX     #ThermistorCold
         CMPA    #$40
         BCC     L13216
@@ -4873,7 +4873,7 @@ L13298:
         BRSET   >Options0329,#$04,L1335A                 ; bit 2: catalyst temperature sensor fitted (CatTempMonitor, ProcessCoolantTemp); copied to EquipmentFlags bit 0 at reset
         LDAA    >AirTempRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$10,L132DA
+        BRCLR   >IoCtl12,Z,#$10,L132DA                   ; bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         LDX     #ThermistorCold
         CMPA    #$40
         BCC     L132DE
@@ -5810,7 +5810,7 @@ L13C0C:
 L13C20:
         CLR     >ThrottleOpenDelay,Z
 L13C24:
-        BRCLR   >IoCtl13,Z,#$80,L13C4C
+        BRCLR   >IoCtl13,Z,#$80,L13C4C                   ; bit 7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BRSET   >SpeedCtlState,Z,#$80,L13C4C             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         TST     >SpeedCtlSetSpeed,Z
         BEQ     L13C4C
@@ -6634,14 +6634,14 @@ EquipmentProbe:
         LDX     #$FF0C
         JSR     PowerInputHold
         BCS     L144A0
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         LDX     #$7F86
         JSR     PowerInputHold
         BCS     L1449A
-        BRCLR   >IoCtl12,Z,#$01,L1449A
+        BRCLR   >IoCtl12,Z,#$01,L1449A                   ; bit 0: speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 6) when it reads set at the probe; SpeedCtlCancelMonitor and SpeedCtlSwitchCheck read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)
         BSET    <EquipmentFlags,Z,#$40                   ; bit 6: speed control fitted (EquipmentDetect, EquipmentProbe)
 L1449A:
-        BCLRW   >IoCtl12,Z,#$0080
+        BCLRW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
 L144A0:
         RTS
 
@@ -7628,14 +7628,14 @@ L14EE4:
         BEQ     L14F02
         BRSET   >LdpFlags3,Z,#$04,L14F02                 ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
         BRSET   >LdpFlags3,Z,#$08,L14F02                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
-        BCLRW   >IoCtl12,Z,#$6000
+        BCLRW   >IoCtl12,Z,#$6000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
 L14F02:
         LDAA    >O2InactiveTimer,Z
         LBEQ    L14FF0
         DEC     >O2InactiveTimer,Z
         LBRA    L14FF0
 L14F12:
-        BSETW   >IoCtl12,Z,#$4000
+        BSETW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
         CLR     >O2InactiveTimer,Z
         LBRA    L14FF0
 L14F20:
@@ -7710,7 +7710,7 @@ L14FD4:
         BRCLR   >FaultSet09,Z,#$02,L14FDE                ; bit 1: P0154
         JSR     O2MemClearLeanBank2
 L14FDE:
-        BCLRW   >IoCtl12,Z,#$6000
+        BCLRW   >IoCtl12,Z,#$6000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
         LDAA    >O2InactiveTimer,Z
         BEQ     L14FF0
         DECA
@@ -8188,7 +8188,7 @@ PurgeCircuitCheck:
         LDAB    <BatteryVolts2,Z
         CMPB    #$A1
         BCS     L15562
-        BRSET   >IoStatus2,Z,#$08,L1553E
+        BRSET   >IoStatus2,Z,#$08,L1553E                 ; bit 3: read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block); FanPwmOutputCheck reads the whole byte
         BRSET   >IoCtl13,Z,#$40,L1555E                   ; bit 6: read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here
         BRA     L15544
 L1553E:
@@ -11821,7 +11821,7 @@ L17DE8:
         BRSET   >FaultSet17,Z,#$40,L17E06                ; bit 6: P0157
         BSET    <O2HeaterFlags,Z,#$10                    ; bit 4: sensor 4 (descriptor at $17C76) in the key-off heater test: as bit 7
 L17E06:
-        BSETW   >IoCtl12,Z,#$4000
+        BSETW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
         BCLRW   >IoCtl12,Z,#$2000
         LDX     #$BF53
         JSR     PowerInputHold
@@ -15467,7 +15467,7 @@ TccLockupControl:
         CMPA    #$14
         BNE     L1A22C
 L1A222:
-        BRSET   >MainLoopCounter,Z,#$80,L1A32E
+        BRSET   >MainLoopCounter,Z,#$80,L1A32E           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         LBRA    L1A334
 L1A22C:
         BRCLR   >ThrottleState,Z,#$80,L1A334             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
@@ -17462,14 +17462,14 @@ L1B546:
         BRSET   >LdpFlags3,Z,#$08,L1B55E                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         BRSET   >LdpFlags3,Z,#$04,L1B55E                 ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
         BRSET   >O2TestFlags,Z,#$10,L1B55E               ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
-        BCLRW   >IoCtl12,Z,#$4000
+        BCLRW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
 L1B55E:
         RTS
 L1B560:
         RTS
 L1B562:
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         LDAB    <MainLoopCounter,Z
         CMPB    #$3B
         BCS     L1B55E
@@ -17485,13 +17485,13 @@ L1B580:
 L1B58A:
         JSR     OcOutputsReset
         BSET    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BRSET   >MainLoopCounter,Z,#$80,L1B59C
+        BRSET   >MainLoopCounter,Z,#$80,L1B59C           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 L1B59C:
         RTS
 L1B59E:
         BSET    >ControlFlags943,Z,#$02
-        BRSET   >MainLoopCounter,Z,#$80,L1B5AC
+        BRSET   >MainLoopCounter,Z,#$80,L1B5AC           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$02
 L1B5AC:
         RTS
@@ -17500,14 +17500,14 @@ L1B5AE:
         BRCLR   >Options032C,#$08,L1B5BC                 ; bit 3: output driver variant (QspiOutputStatus)
         ANDE    #$EFFB
 L1B5BC:
-        BRSET   <MainLoopCounter,Z,#$80,L1B5C4
+        BRSET   <MainLoopCounter,Z,#$80,L1B5C4           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         ORE     #$0004
 L1B5C4:
         STE     >ControlFlags943,Z
         RTS
 L1B5CA:
         BSET    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
-        BRSET   >MainLoopCounter,Z,#$80,L1B5D8
+        BRSET   >MainLoopCounter,Z,#$80,L1B5D8           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L1B5D8:
         RTS
@@ -17622,7 +17622,7 @@ L1B6D2:
         ORE     #$0008
 L1B6D6:
         ORE     #$0010
-        BRSET   >MainLoopCounter,Z,#$80,L1B702
+        BRSET   >MainLoopCounter,Z,#$80,L1B702           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         LDAB    >Options032D
         BITB    #$08
         BNE     L1B6F2
@@ -17698,7 +17698,7 @@ L1B78A:
         BRA     L1B7C8
 L1B790:
         BRSET   >Options032C,#$02,L1B7B0                 ; bit 1: ignition output variant (Isr_GPT_IC1, OutputTestOcFire)
-        BRCLR   <MainLoopCounter,Z,#$80,L1B7A2
+        BRCLR   <MainLoopCounter,Z,#$80,L1B7A2           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         BCLRW   >IoCfg1E,Z,#$E000
         BRA     L1B7C8
 L1B7A2:
@@ -17706,7 +17706,7 @@ L1B7A2:
         BSETW   >IoCfg1E,Z,#$2000
         BRA     L1B7C8
 L1B7B0:
-        BRCLR   <MainLoopCounter,Z,#$80,L1B7BC
+        BRCLR   <MainLoopCounter,Z,#$80,L1B7BC           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         BCLRW   >IoDriver68,Z,#$E000                     ; IoDriver68.5: fan output on (word bit 13; output test)
         BRA     L1B7C8
 L1B7BC:
@@ -17715,9 +17715,9 @@ L1B7BC:
 L1B7C8:
         RTS
 L1B7CA:
-        BCLRW   >IoCtl12,Z,#$0080
-        BRSET   >MainLoopCounter,Z,#$80,L1B7DC
-        BSETW   >IoCtl12,Z,#$0080
+        BCLRW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
+        BRSET   >MainLoopCounter,Z,#$80,L1B7DC           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
 L1B7DC:
         RTS
 L1B7DE:
@@ -17729,7 +17729,7 @@ L1B7DE:
 ;---------------------------------------------------------------------------------------------------
 IacTestToggle:
         LDAA    #$10
-        BRSET   >MainLoopCounter,Z,#$80,L1B7EA
+        BRSET   >MainLoopCounter,Z,#$80,L1B7EA           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         LDAA    #$70
 L1B7EA:
         STAA    >IacTargetCmd,Z
@@ -17740,7 +17740,7 @@ L1B7EA:
 ; Called from: MonData643Update
 ;---------------------------------------------------------------------------------------------------
 OutputTestDispatch:
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         LDAA    >TCTL1,Z
         ANDA    #$AB
         ORAA    #$A8
@@ -17752,7 +17752,7 @@ OutputTestDispatch:
         BRSET   >OutputTestFlags,Z,#$04,L1B81A           ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         ORE     #$1800
 L1B81A:
-        BRSET   >MainLoopCounter,Z,#$80,L1B82E
+        BRSET   >MainLoopCounter,Z,#$80,L1B82E           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         ANDE    #$347B
         BRSET   >OutputTestFlags,Z,#$04,L1B82E           ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         ANDE    #$E7FF
@@ -17781,7 +17781,7 @@ OutputTestOff:
 OutputTestOcFire:
         BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         CLRB
-        BRSET   >MainLoopCounter,Z,#$80,L1B85C
+        BRSET   >MainLoopCounter,Z,#$80,L1B85C           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         LDAB    #$32
 L1B85C:
         STAB    >PurgeDuty,Z
@@ -17812,7 +17812,7 @@ L1B89E:
         LDE     #$2E20
 L1B8A8:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BRCLR   >MainLoopCounter,Z,#$7F,L1B8B4
+        BRCLR   >MainLoopCounter,Z,#$7F,L1B8B4           ; bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes; bit 5: counter bit; tested with bits 6-0 (see bit 6); bit 4: counter bit; tested with bits 6-0 (see bit 6); bit 3: counter bit; tested with bits 6-0 (see bit 6); bit 2: counter bit; tested with bits 6-0 (see bit 6); bit 1: counter bit; tested with bits 6-0 (see bit 6); bit 0: counter bit; tested with bits 6-0 (see bit 6)
         BRA     L1B8D6
 L1B8B4:
         LDD     >TCNT,Z
@@ -17859,7 +17859,7 @@ L1B90A:
         LDAA    #$80
 L1B912:
         BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip; bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
-        BRCLR   >MainLoopCounter,Z,#$7F,L1B91E
+        BRCLR   >MainLoopCounter,Z,#$7F,L1B91E           ; bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes; bit 5: counter bit; tested with bits 6-0 (see bit 6); bit 4: counter bit; tested with bits 6-0 (see bit 6); bit 3: counter bit; tested with bits 6-0 (see bit 6); bit 2: counter bit; tested with bits 6-0 (see bit 6); bit 1: counter bit; tested with bits 6-0 (see bit 6); bit 0: counter bit; tested with bits 6-0 (see bit 6)
         BRA     L1B92E
 L1B91E:
         ORAA    >OutputDriverFaults,Z
@@ -17875,16 +17875,16 @@ L1B930:
 L1B93E:
         RTS
 L1B940:
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
-        BRSET   >MainLoopCounter,Z,#$80,L1B954
+        BRSET   >MainLoopCounter,Z,#$80,L1B954           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
 L1B954:
         RTS
 L1B956:
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
-        BRSET   >MainLoopCounter,Z,#$80,L1B96A
+        BRSET   >MainLoopCounter,Z,#$80,L1B96A           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$80                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C
 L1B96A:
         RTS
@@ -17893,12 +17893,12 @@ L1B96C:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         RTS
 L1B976:
-        BSETW   >IoCtl12,Z,#$4000
+        BSETW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
         RTS
 L1B97E:
         JSR     OcOutputsReset
         LDD     #$FFFF
-        BRCLR   <MainLoopCounter,Z,#$80,L1B98C
+        BRCLR   <MainLoopCounter,Z,#$80,L1B98C           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         EORA    #$08
 L1B98C:
         STD     >ControlFlags943,Z
@@ -18750,7 +18750,7 @@ L1C2FC:
 L1C304:
         LDAA    <CoolantRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$08,L1C314
+        BRCLR   >IoCtl12,Z,#$08,L1C314                   ; bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         LDX     #ThermistorCold
 L1C314:
         JSR     Lookup2D
@@ -18808,7 +18808,7 @@ L1C394:
         BRCLR   >ObdPidSupport2,#$02,L1CDA4
         LDAA    >AirTempRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$10,L1C3AC
+        BRCLR   >IoCtl12,Z,#$10,L1C3AC                   ; bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         LDX     #ThermistorCold
 L1C3AC:
         JSR     Lookup2D
@@ -20064,7 +20064,7 @@ L1D1AE:
 L1D1B6:
         CLR     >MonData643,Z
         BCLR    >MonData645,Z,#$03                       ; bit 1: working copy of MonFlags64D bit 1: cleared with bit 0 by MonTaskC when the first step of the plant O2 test starts; the MIL request of the plant test follows the stored bits 1-0; bit 0: working copy of MonFlags64D bit 0: as bit 1
-        BSETW   >IoCtl12,Z,#$4000
+        BSETW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
         BSET    >LdpFlags3,Z,#$04                        ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
 L1D1C8:
         LDAA    >MonTask5F0,Z
@@ -20158,7 +20158,7 @@ L1D2A8:
         CLR     >MonTask654,Z
         CLR     >MonTask655,Z
         BRSET   >O2TestFlags,Z,#$10,L1D2CC               ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
-        BCLRW   >IoCtl12,Z,#$4000
+        BCLRW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
 L1D2CC:
         RTS
 
@@ -20746,7 +20746,7 @@ L1D88A:
 L1D890:
         BRCLR   >Options0324,#$80,L1D8AC                 ; bit 7: event layout variant: segment times, fuel accounting, spark events (CamCrankMeasure, CylinderBit, InjectorFuelAccount, Isr_GPT_IC2, KnockSample and others)
         BRCLR   >Options0329,#$50,L1D8AC                 ; bit 6: upstream O2 sensor 2 fitted (second bank); bit 4: downstream O2 sensor 2 fitted
-        BRCLR   >CylinderIndex,Z,#$01,L1D8AC
+        BRCLR   >CylinderIndex,Z,#$01,L1D8AC             ; bit 0: odd cylinder: the byte is the cylinder counter, 0 to CylinderCount - 1, stepped at each reference by Isr_GPT_IC1 and set at the cam edge by Isr_GPT_PAI; with bit 0 set O2SparkTrimCalc takes the bank 2 trim (ShortTermTrim2) when Options0324 bit 7 and Options0329 bit 6 or 4 are set; FuelEventSchedule copies the count (or the next one) into InjectorIndex
         LDAA    >ShortTermTrim2,Z
         SUBA    >O2DelayWork2,Z
         BRA     L1D8B4
@@ -23783,7 +23783,7 @@ L1F8F0:
         STAA    >FreezeFrame0B,Z
         LDAA    <CoolantRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$08,L1F946
+        BRCLR   >IoCtl12,Z,#$08,L1F946                   ; bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         LDX     #ThermistorCold
 L1F946:
         JSR     Lookup2D

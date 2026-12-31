@@ -8158,7 +8158,7 @@ BitCollectMaps:
 ; map 2 ($437B): used by DiagCmd1A
         dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
         dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
-        dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
+        dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block); FanPwmOutputCheck reads the whole byte)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $05,$28,$20,$08                          ; out bit 3 <- ControlFlags944 & $20 (output toggled by the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay), not read; QSPI driver bit, active low, off when set)
         dc.b    $05,$27,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
@@ -8167,7 +8167,7 @@ BitCollectMaps:
 ; map 3 ($439B): used by DiagCmd1A
         dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
         dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
-        dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
+        dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block); FanPwmOutputCheck reads the whole byte)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $08,$02,$02,$08                          ; out bit 3 <- IoStatus2 & $02 (bit 1)
         dc.b    $05,$27,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
@@ -8176,7 +8176,7 @@ BitCollectMaps:
 ; map 4 ($43BB): used by DiagCmd1A
         dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
         dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
-        dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
+        dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block); FanPwmOutputCheck reads the whole byte)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $08,$02,$01,$08                          ; out bit 3 <- IoStatus2 & $01 (bit 0)
         dc.b    $05,$27,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
@@ -8186,7 +8186,7 @@ BitCollectMaps:
         dc.b    $05,$28,$08,$80                          ; out bit 7 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $05,$28,$10,$40                          ; out bit 6 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it)
         dc.b    $05,$28,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (not used in family C: no instruction sets, clears or tests it)
-        dc.b    $08,$13,$80,$10                          ; out bit 4 <- IoCtl13 & $80 (bit 7)
+        dc.b    $08,$13,$80,$10                          ; out bit 4 <- IoCtl13 & $80 (speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block))
         dc.b    $08,$02,$10,$08                          ; out bit 3 <- IoStatus2 & $10 (bit 4)
         dc.b    $05,$28,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (charge lamp output (QSPI driver bit, active low, lamp on when clear): ChargeLampRequest clears it when ChargeMonFlags bit 2 or bit 0 is set and sets it otherwise)
         dc.b    $05,$28,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp)
@@ -12114,7 +12114,7 @@ L06EC4:
         LDAA    >RJURR1_L,Z
         CMPA    #$40
         BCC     L06F00
-        BCLRW   >IoCtl12,Z,#$0800
+        BCLRW   >IoCtl12,Z,#$0800                        ; IoCtl12.3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         JSR     KickWatchdogsLong
         LDE     #$1388
         JSR     DelayLoop
@@ -12144,7 +12144,7 @@ L06F22:
         CMPA    #$40
         BCC     L06F5E
 L06F30:
-        BCLRW   >IoCtl12,Z,#$1000
+        BCLRW   >IoCtl12,Z,#$1000                        ; IoCtl12.4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         JSR     KickWatchdogsLong
         LDE     #$1388
         JSR     DelayLoop
@@ -12306,7 +12306,7 @@ L07110:
         CMPA    >CoolantRawLow
         BCS     L07138
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$08,L07134
+        BRCLR   >IoCtl12,Z,#$08,L07134                   ; bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         LDX     #ThermistorCold
 L07134:
         JSR     Lookup2D
@@ -12323,7 +12323,7 @@ L07138:
         CMPA    >AirTempRawLow
         BCS     L0716E
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$10,L0716A
+        BRCLR   >IoCtl12,Z,#$10,L0716A                   ; bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         LDX     #ThermistorCold
 L0716A:
         JSR     Lookup2D
@@ -13259,12 +13259,12 @@ L07C9E:
         BEQ     L07CC6
         CMPA    #$14
         BEQ     L07CC6
-        BRCLR   >IoDriver6E,Z,#$DE,L07CB2                ; bit 7: driver status, checked by HardwareCheck; bit 6: driver status, checked by HardwareCheck
+        BRCLR   >IoDriver6E,Z,#$DE,L07CB2                ; bit 7: driver status, checked by HardwareCheck; bit 6: driver status, checked by HardwareCheck; bit 4: driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set; bit 3: driver status, expected clear (see bit 4); bit 2: driver status, expected clear (see bit 4); bit 1: driver status, expected clear (see bit 4)
         BRA     L07CB8
 L07CB2:
         BRCLR   $086F,Z,#$3F,L07CC6
 L07CB8:
-        BCLRW   >IoDriver6E,Z,#$DE3F                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
+        BCLRW   >IoDriver6E,Z,#$DE3F                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck; IoDriver6E.4: driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set; IoDriver6E.3: driver status, expected clear (see bit 4); IoDriver6E.2: driver status, expected clear (see bit 4); IoDriver6E.1: driver status, expected clear (see bit 4)
         LDE     #$0055
         STE     >HwCheckCode,Z
 L07CC6:
@@ -13288,8 +13288,8 @@ L07CFC:
         LDE     #$0059
         STE     >HwCheckCode,Z
 L07D0E:
-        BRSET   >IoIrqStatus,Z,#$01,L07D22
-        BSETW   >IoIrqStatus,Z,#$0100
+        BRSET   >IoIrqStatus,Z,#$01,L07D22               ; bit 0: expected set: HardwareCheck sets it again (BSETW #$0100 on the word) when it finds it clear and records HwCheckCode $5A
+        BSETW   >IoIrqStatus,Z,#$0100                    ; IoIrqStatus.0: expected set: HardwareCheck sets it again (BSETW #$0100 on the word) when it finds it clear and records HwCheckCode $5A
         LDE     #$005A
         STE     >HwCheckCode,Z
 L07D22:
@@ -15047,7 +15047,7 @@ L08DFA:
         BSET    >FuelEventFlags,Z,#$04                   ; bit 2: start pulse of the first kind done (FuelEventStart, FuelEventSchedule)
 L08E04:
         LDE     >FuelPulseBank1,Z
-        BRCLR   >InjectorIndex,Z,#$01,L08E12
+        BRCLR   >InjectorIndex,Z,#$01,L08E12             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte
         LDE     >FuelPulseBank2,Z
 L08E12:
         JSR     StartPulseCurrent
@@ -15196,7 +15196,7 @@ L08F86:
         LDX     #InjectionModeRpmFactor
         JSR     Lookup2D
         CLRB
-        BRCLR   >InjectorIndex,Z,#$01,L08FA8
+        BRCLR   >InjectorIndex,Z,#$01,L08FA8             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte
         LDE     >FuelPulseBank2,Z
         TSTA
         BEQ     L08FA2
@@ -15380,7 +15380,7 @@ L09132:
 ;---------------------------------------------------------------------------------------------------
 FinishFuelPulse:
         LDD     >FinishFuel78C,Z
-        BRCLR   >InjectorIndex,Z,#$01,L09142
+        BRCLR   >InjectorIndex,Z,#$01,L09142             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte
         LDD     >FinishFuel796,Z
 L09142:
         CLRW    >Temp4F4,Z
@@ -15607,7 +15607,7 @@ L0938E:
         LSRD
         TDE
 L09396:
-        BRCLR   >InjectorIndex,Z,#$01,L093A2
+        BRCLR   >InjectorIndex,Z,#$01,L093A2             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte
         STE     >FuelPulseBank2,Z
         BRA     L093A6
 L093A2:
@@ -19304,7 +19304,7 @@ ClosedLoopManager:
         LDAB    >O2Bank2Flags,Z
         ANDD    #$CFCF
         STD     <Scratch0,Z
-        BRSET   >IoCtl12,Z,#$40,L0B6C2
+        BRSET   >IoCtl12,Z,#$40,L0B6C2                   ; bit 6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well
         TST     >O2InactiveTimer,Z
         LBNE    L0B6C2
         BRCLR   >Options0329,#$80,L0B660                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, O2HighVoltMonitor)
@@ -24083,7 +24083,7 @@ ChargeControl:
 L0E980:
         BRSET   >FaultSet00,Z,#$08,L0E9B6                ; bit 3: fault row $0B, no P-code
         BRCLR   >IoInputs0,Z,#$04,L0E9B6                 ; bit 2: ASD relay output present, probably (AsdRelayCheck, the reference-event code)
-        BRCLR   >IoCtl13,Z,#$20,L0E99A
+        BRCLR   >IoCtl13,Z,#$20,L0E99A                   ; bit 5: generator field command read back: ChargeControl compares it with the field driver read-back (IoDriver6E bit 5) and sets HwErrorFlags bit 3 when they differ; no instruction writes it here
         BRCLR   >IoDriver6E,Z,#$20,L0E9B6                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BRA     L0E9A0
 L0E99A:
@@ -24102,7 +24102,7 @@ L0E9B6:
         CMPA    #$14
         BNE     L0E9CC
 L0E9C2:
-        BRSET   >MainLoopCounter,Z,#$80,L0EA96
+        BRSET   >MainLoopCounter,Z,#$80,L0EA96           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         LBRA    L0EA7E
 L0E9CC:
         JSR     IacChargeStepCalc
@@ -24295,7 +24295,7 @@ L0EB9A:
         BRA     L0EC00
 L0EBB2:
         LDAA    #$F0
-        BRCLR   >MainLoopCounter,Z,#$80,L0EBBC
+        BRCLR   >MainLoopCounter,Z,#$80,L0EBBC           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
         LDAA    #$0F
 L0EBBC:
         BRA     L0EC00

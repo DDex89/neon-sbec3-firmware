@@ -647,6 +647,7 @@
   "1": "tested by OutputDriverCheck"
  },
  "IoStatus2": {
+  "3": "read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block); FanPwmOutputCheck reads the whole byte",
   "2": "only whole-byte or word accesses reach it here (FanPwmOutputCheck, Isr_GPT_IC1) (05293190AC: tested by KnockChipConfig)"
  },
  "ThrottleState": {
@@ -868,7 +869,9 @@
   "0": "PIT tick parity: with it clear (every second tick) Isr_PIT calls an empty hook (with Options032C bit 4), the high-rpm PIT timer and the OBD request handler; with it set, the charge control as bit 1 says"
  },
  "IoCtl13": {
-  "6": "read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here"
+  "7": "speed control switched on, probably: SpeedCtlSwitchCheck, ThrottleInputs and CcdA4StatusBytes act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)",
+  "6": "read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here",
+  "5": "generator field command read back: ChargeControl compares it with the field driver read-back (IoDriver6E bit 5) and sets HwErrorFlags bit 3 when they differ; no instruction writes it here"
  },
  "O2Post71E": {
   "1": "bank 1 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank1Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set"
@@ -1015,5 +1018,40 @@
   "2": "cylinder 3 in the current event pattern (see bit 0)",
   "1": "cylinder 2 in the current event pattern (see bit 0)",
   "0": "cylinder 1 in the current event pattern: EventOptionStep picks a pattern of cylinders at random (TCNT_L) from the 4- or 6-cylinder list for EventOption bits 2-0 and stores it in bits 5-0; EventOptionUpdate (mode $80 of EventOptionWord) checks it against EventOption62F"
+ },
+ "IoCtl12": {
+  "6": "high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set; in the plant test MonTaskC drives it as well",
+  "4": "air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40",
+  "3": "coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)",
+  "0": "speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 6) when it reads set at the probe; SpeedCtlCancelMonitor and SpeedCtlSwitchCheck read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)"
+ },
+ "IoDriver6E": {
+  "7": "driver status, checked by HardwareCheck",
+  "6": "driver status, checked by HardwareCheck",
+  "5": "generator field output on (word bit 13; ChargeControl, Isr_PIT)",
+  "4": "driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set",
+  "3": "driver status, expected clear (see bit 4)",
+  "2": "driver status, expected clear (see bit 4)",
+  "1": "driver status, expected clear (see bit 4)"
+ },
+ "IoIrqStatus": {
+  "1": "timer event: Isr_IRQ2 counts it in Irq2Counter for the misfire segment times",
+  "0": "expected set: HardwareCheck sets it again (BSETW #$0100 on the word) when it finds it clear and records HwCheckCode $5A"
+ },
+ "CylinderIndex": {
+  "0": "odd cylinder: the byte is the cylinder counter, 0 to CylinderCount - 1, stepped at each reference by Isr_GPT_IC1 and set at the cam edge by Isr_GPT_PAI; with bit 0 set O2SparkTrimCalc takes the bank 2 trim (ShortTermTrim2) when Options0324 bit 7 and Options0329 bit 6 or 4 are set; FuelEventSchedule copies the count (or the next one) into InjectorIndex"
+ },
+ "InjectorIndex": {
+  "0": "odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte"
+ },
+ "MainLoopCounter": {
+  "7": "the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive",
+  "6": "counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes",
+  "5": "counter bit; tested with bits 6-0 (see bit 6)",
+  "4": "counter bit; tested with bits 6-0 (see bit 6)",
+  "3": "counter bit; tested with bits 6-0 (see bit 6)",
+  "2": "counter bit; tested with bits 6-0 (see bit 6)",
+  "1": "counter bit; tested with bits 6-0 (see bit 6)",
+  "0": "counter bit; tested with bits 6-0 (see bit 6)"
  }
 }
