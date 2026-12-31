@@ -227,7 +227,14 @@ cross-project documentation audit that stays there.
     after-run code is off by Options0321 bit 7 on A and 05269854), RevLimitFlags (rpm and vehicle speed fuel
     cut) and ThrottleFilterState: 130 left on 05269854, 127 on 04887050; then MainLoopCounter, PitTickCounter,
     CylinderIndex and InjectorIndex, and flag_xref --all no longer checks the shared work bytes ScratchN and
-    TempNNN, whose bits mean something only inside each routine: 82 left on 05269854, 79 on 04887050); RAM descriptions,
+    TempNNN, whose bits mean something only inside each routine: 82 left on 05269854, 79 on 04887050. Left,
+    by group: idle and A/C (IdleAcFlags 5-4, IdleFlags 3-2, IdleFlags3 1, AcClutchCycleWork 2-0, ThrottleState
+    5 and 2, EngineStateFlags 5), speed control and transmission (SpeedCtlNibble, SpeedCtlState, SpeedCtlTimer2,
+    TccMapDropFlags, VssEdgeState), fuel events (FuelEventFlags 6-4, FuelPulseOptFlags 3-1, DecelFlags 5),
+    purge and leak (PurgeCellFlags, PurgeFlags2, VacLeakFlags), O2 per-bank blocks (O2Bank2Flags, O2Post71E/746,
+    O2NoActivityFlags2), bus/SCI/IO (BusFlags9CE, BusIdleByte, BusMsg91Byte1, EepromAddrLow, Ic4Flags, IoCfg18,
+    IoCtl12, IoCtl13, IoDriver6E, IoIrqStatus, IoStatus2, SwitchPolarity, SystemFlags00A, ControlFlagsC33));
+    RAM descriptions,
     table texts and the catalogue pages.
 - [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF
   addresses and addresses embedded in prose, table axes, data widths and scaling. Do not copy
