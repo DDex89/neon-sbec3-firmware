@@ -957,5 +957,63 @@
  },
  "DevPortFlags": {
   "0": "DevPortService holds the port semaphore: set (word bit 8) when it takes it after a valid key; at its end it writes $0001 back while bit 0 of the low byte is set, and clears this bit; DevPortInit and a key change clear the word"
+ },
+ "SecurityStatus": {
+  "7": "count in bits 7-2, kept in the EEPROM byte (see bit 0)",
+  "6": "count in bits 7-2, kept in the EEPROM byte (see bit 0)",
+  "5": "count in bits 7-2, kept in the EEPROM byte (see bit 0)",
+  "4": "count in bits 7-2, kept in the EEPROM byte (see bit 0)",
+  "3": "count in bits 7-2, kept in the EEPROM byte (see bit 0)",
+  "2": "count in bits 7-2, kept in the EEPROM byte (see bit 0)",
+  "0": "security state (EEPROM byte at $0008): CcdA4StatusBytes reports it in bit 1 of the second CCD $A4 byte (set while this bit is set with Options032E bit 1, while it is clear without); while it is set SecurityExchange takes its timeout branch and SecurityTimeoutStore, with the engine running and no FaultSet07 bit 1, writes the byte back to the EEPROM: with Options032E bit 1 it counts bits 7-2 up by 4 up to $0C (all six set: cleared) and sets SecurityTimeoutFlags bit 0, without it it clears this bit"
+ },
+ "SecurityTimeoutFlags": {
+  "0": "security timeout running: set by SecurityTimeoutStore when it writes SecurityStatus back with Options032E bit 1; SecurityExchange then counts SecurityMsgTimer to $C9 and writes SecurityStatus back with only bits 1-0"
+ },
+ "NvFlags18A": {
+  "7": "NvInit has run: set by NvInit after it has found the latest entry of the four-word ring at $F8114 (RingFindLatest) and loaded the counter Nv187; NvInit does nothing while it is set",
+  "6": "counter Nv187 at its limit ($9C40 or more): set by NvInit and NvWriteRequest; NvUpdate stops counting while it is set",
+  "5": "write of Nv187 pending: set by NvUpdate when Nv189 has counted to $BB and Nv187 has been stepped (the next slot in bits 1-0); NvWriteRequest then writes Nv187 to the EEPROM at $00C4 + 2 x slot and clears it",
+  "4": "ring of Nv187 unreadable: set by NvInit and NvUpdate when RingFindLatest fails, cleared by NvUpdate when it succeeds"
+ },
+ "PnSwitchMonFlags": {
+  "7": "park/neutral switch monitor off for this key cycle: set by PnSwitchMonitor in its once-per-start check (CamCrankFlags bit 7 clear) when Options0326 bit 7 or 3 is set or the cam/crank state (CamCrankFlags bit 5) is clear with CrankSyncFlags bit 7; with bits 7 and 6 both set the monitor ends as passed (ObdPriorFailSwitch bit 6 and SwitchMonFlags bit 6 cleared, freeze frame stored unless FaultMem0F bit 2)",
+  "6": "switch reads park/neutral while driving: set by PnSwitchMonitor when SwitchInputs2 bit 5 stays set for PnSwitchCount counts under its driving conditions (VehicleSpeed at or above PnSwitchSpeedMin, EngineRpm between PnSwitchRpmMin and PnSwitchRpmMax, ThrottleAboveClosed at or above PnSwitchThrottleMin, Map above Baro x PnSwitchMapFactor); the counting stops while it is set",
+  "5": "set in the once-per-start check when CamCrankFlags bit 5 is set (engine stopped, VehicleSpeed at or below $2CDA, the monitor allowed); with it or bit 4 set PnSwitchMonitor reports the switch fault (entry $3CD3: first ObdPriorFailSwitch bit 6 with a freeze frame, then ReportFault)",
+  "4": "switch reads drive while the conditions call for it: set when SwitchInputs2 bit 5 stays clear for PnSwitchCount counts under the driving conditions of bit 6; the fault is then reported as bit 5 says"
+ },
+ "SpeedCtlSwitchFlags": {
+  "4": "speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)",
+  "3": "cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges",
+  "2": "switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset",
+  "1": "resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges",
+  "0": "set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges"
+ },
+ "O2ActivityFlags": {
+  "3": "purge average high: O2ActivityCount (engine running, CoolantTemp at least O2ActivityCoolantMin) filters PurgeRamp into O2ActivityPurgeAvg and sets it while the average is at or above O2ActivityPurgeMax, clears it below; CatMonConditions skips the catalyst test while it is set and O2ResponseMonitorBank2 branches on it; cleared with the byte when cold",
+  "2": "O2 activity 2 high: as bit 0 with the second record (threshold at $2B67); O2HeaterMonitor branches on it",
+  "1": "O2 activity 3 high: as bit 0 with the third record (threshold at $2B62); O2ResponseMonitorBank2 runs only while it is set",
+  "0": "O2 activity 1 high: O2ActivityCount counts a pair of counters (record at $16F82) up and down by throttle state (open at O2ActivitySpeedMin or above, closed after O2ActivityThrottleDelay), O2ActivityFlagUpdate keeps their difference and sets the bit while it is at or above the threshold at $2B8A; CatMonConditions runs the catalyst test only while it is set; cleared with the byte when cold"
+ },
+ "O2NoActivityFlags": {
+  "7": "engine warm at key-off: while MonStartDelay runs O2LowVoltMonitor sets it when CoolantTemp is at or above $4174, clears it otherwise and clears bits 3-0; at the next start it runs its cold-start low-voltage check only while it is set (with Options0337 bit 0)",
+  "3": "downstream bank 2 sensor: as bit 0 (fault entry $3F7B, O2LowVoltDoneFlags bit 3, Options0329 bit 4)",
+  "2": "downstream bank 1 sensor: as bit 0 (fault entry $3E77, O2LowVoltDoneFlags bit 2, Options0329 bit 5)",
+  "1": "upstream bank 2 sensor: as bit 0 (fault entry $3F71, O2LowVoltDoneFlags bit 1, Options0329 bit 6)",
+  "0": "upstream bank 1 sensor read low in the key-off heater test: ORed in by O2HeaterTest; after the next cold start O2LowVoltMonitor reports fault entry $3E6D when the sensor has also stayed below O2NoActivityLowRaw for $28 counts (O2LowVoltDoneFlags bit 0, Options0329 bit 7); cleared with bits 3-0 at key-off"
+ },
+ "O2LowVoltDoneFlags": {
+  "7": "cold-start low-voltage check done for this key cycle: set by O2LowVoltMonitor when its window ($4177 Count191ms ticks after a start with StartCoolantTemp2 below $4175 and within $4176 of BatteryTemp) has ended or the check does not run; while it is set O2LowVoltMonitor runs its running-engine voltage checks instead; bits 3-0 mark the sensors that stayed below O2NoActivityLowRaw for $28 counts in the window"
+ },
+ "EventOption632": {
+  "0": "next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down at cylinder 0, reaches 0; at the last cylinder the timer is loaded from $28E2 again and the bit cleared"
+ },
+ "EventOption633": {
+  "5": "cylinder 6 in the current event pattern (see bit 0)",
+  "4": "cylinder 5 in the current event pattern (see bit 0)",
+  "3": "cylinder 4 in the current event pattern (see bit 0)",
+  "2": "cylinder 3 in the current event pattern (see bit 0)",
+  "1": "cylinder 2 in the current event pattern (see bit 0)",
+  "0": "cylinder 1 in the current event pattern: EventOptionStep picks a pattern of cylinders at random (TCNT_L) from the 4- or 6-cylinder list for EventOption bits 2-0 and stores it in bits 5-0; EventOptionUpdate (mode $80 of EventOptionWord) checks it against EventOption62F"
  }
 }

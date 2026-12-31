@@ -2492,7 +2492,7 @@ L11B26:
 ; On a security timeout stores the security count (SecurityStatus) in the EEPROM (address 8).
 ;---------------------------------------------------------------------------------------------------
 SecurityTimeoutStore:
-        BRCLR   >SecurityStatus,Z,#$01,L11B8A
+        BRCLR   >SecurityStatus,Z,#$01,L11B8A            ; bit 0: security state (EEPROM byte at $0008): CcdA4StatusBytes reports it in bit 1 of the second CCD $A4 byte (set while this bit is set with Options032E bit 1, while it is clear without); while it is set SecurityExchange takes its timeout branch and SecurityTimeoutStore, with the engine running and no FaultSet07 bit 1, writes the byte back to the EEPROM: with Options032E bit 1 it counts bits 7-2 up by 4 up to $0C (all six set: cleared) and sets SecurityTimeoutFlags bit 0, without it it clears this bit
         BRCLR   >EngineStateFlags,Z,#$80,L11B8E          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >FaultSet07,Z,#$02,L11B8A                ; bit 1: P1696
         PSHM    CCR
@@ -2501,9 +2501,9 @@ SecurityTimeoutStore:
         BSET    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         LDAA    >SecurityStatus,Z
         BRCLR   >Options032E,#$02,L11B78                 ; bit 1: security variant: the security timeout is stored and reported (SecurityTimeoutStore, CcdA4StatusBytes)
-        BSET    >SecurityTimeoutFlags,Z,#$01
+        BSET    >SecurityTimeoutFlags,Z,#$01             ; bit 0: security timeout running: set by SecurityTimeoutStore when it writes SecurityStatus back with Options032E bit 1; SecurityExchange then counts SecurityMsgTimer to $C9 and writes SecurityStatus back with only bits 1-0
         BSET    >SecurityFlags,Z,#$10                    ; bit 4: security timer expired (set by SecurityExchange and SecurityTimeoutStore; CcdReceive and SecurityExchange test it)
-        BRSET   >SecurityStatus,Z,#$FC,L11B72
+        BRSET   >SecurityStatus,Z,#$FC,L11B72            ; bit 7: count in bits 7-2, kept in the EEPROM byte (see bit 0); bit 6: count in bits 7-2, kept in the EEPROM byte (see bit 0); bit 5: count in bits 7-2, kept in the EEPROM byte (see bit 0); bit 4: count in bits 7-2, kept in the EEPROM byte (see bit 0); bit 3: count in bits 7-2, kept in the EEPROM byte (see bit 0); bit 2: count in bits 7-2, kept in the EEPROM byte (see bit 0)
         TAB
         ANDB    #$03
         ANDA    #$FC
@@ -2538,7 +2538,7 @@ L11B8E:
 ; Security message exchange over the CCD bus (SecurityFlags bits 2, 3, 6, 7; SecurityMsgTimer).
 ;---------------------------------------------------------------------------------------------------
 SecurityExchange:
-        BRSET   >SecurityStatus,Z,#$01,L11C22
+        BRSET   >SecurityStatus,Z,#$01,L11C22            ; bit 0: security state (EEPROM byte at $0008): CcdA4StatusBytes reports it in bit 1 of the second CCD $A4 byte (set while this bit is set with Options032E bit 1, while it is clear without); while it is set SecurityExchange takes its timeout branch and SecurityTimeoutStore, with the engine running and no FaultSet07 bit 1, writes the byte back to the EEPROM: with Options032E bit 1 it counts bits 7-2 up by 4 up to $0C (all six set: cleared) and sets SecurityTimeoutFlags bit 0, without it it clears this bit
         LDAA    >MonStartDelay,Z
         LBNE    L11C54
         BRCLR   >EngineStateFlags,Z,#$80,L11C54          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -2590,7 +2590,7 @@ L11C18:
         BSET    >SecurityFlags,Z,#$20                    ; bit 5: SKIM state count past $14: engine start blocked, probably (SecurityExchange sets and clears it; EventCorrections reads it)
         BRA     L11C54
 L11C22:
-        BRCLR   >SecurityTimeoutFlags,Z,#$01,L11C3C
+        BRCLR   >SecurityTimeoutFlags,Z,#$01,L11C3C      ; bit 0: security timeout running: set by SecurityTimeoutStore when it writes SecurityStatus back with Options032E bit 1; SecurityExchange then counts SecurityMsgTimer to $C9 and writes SecurityStatus back with only bits 1-0
         INC     >SecurityMsgTimer,Z
         LDAB    >SecurityMsgTimer,Z
         CMPB    #$C9
@@ -3019,7 +3019,7 @@ L12026:
         LDAA    <Count3s,Z
         BEQ     L12048
 L12034:
-        BRCLR   >SpeedCtlSwitchFlags,Z,#$10,L1204A
+        BRCLR   >SpeedCtlSwitchFlags,Z,#$10,L1204A       ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)
         BRSET   >FaultSet00,Z,#$80,L1204A                ; bit 7: fault row $0F, no P-code
         BRCLR   >FaultSet0B,Z,#$C4,L12048                ; bit 7: fault row $57, no P-code; bit 6: fault row $56, no P-code; bit 2: fault row $52, no P-code
         BRA     L1204A
@@ -3046,11 +3046,11 @@ L12076:
         LDAB    $0322
         ANDB    #$FC
         BRCLR   >Options032E,#$02,L1208C                 ; bit 1: security variant: the security timeout is stored and reported (SecurityTimeoutStore, CcdA4StatusBytes)
-        BRCLR   >SecurityStatus,Z,#$01,L12094
+        BRCLR   >SecurityStatus,Z,#$01,L12094            ; bit 0: security state (EEPROM byte at $0008): CcdA4StatusBytes reports it in bit 1 of the second CCD $A4 byte (set while this bit is set with Options032E bit 1, while it is clear without); while it is set SecurityExchange takes its timeout branch and SecurityTimeoutStore, with the engine running and no FaultSet07 bit 1, writes the byte back to the EEPROM: with Options032E bit 1 it counts bits 7-2 up by 4 up to $0C (all six set: cleared) and sets SecurityTimeoutFlags bit 0, without it it clears this bit
         ORAB    #$02
         BRA     L12094
 L1208C:
-        BRSET   >SecurityStatus,Z,#$01,L12094
+        BRSET   >SecurityStatus,Z,#$01,L12094            ; bit 0: security state (EEPROM byte at $0008): CcdA4StatusBytes reports it in bit 1 of the second CCD $A4 byte (set while this bit is set with Options032E bit 1, while it is clear without); while it is set SecurityExchange takes its timeout branch and SecurityTimeoutStore, with the engine running and no FaultSet07 bit 1, writes the byte back to the EEPROM: with Options032E bit 1 it counts bits 7-2 up by 4 up to $0C (all six set: cleared) and sets SecurityTimeoutFlags bit 0, without it it clears this bit
         ORAB    #$02
 L12094:
         BRCLR   >SecurityFlags,Z,#$01,L120A0             ; bit 0: security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it)
@@ -5353,47 +5353,47 @@ L1371C:
 L13720:
         BRSET   >SpeedCtlFlags,Z,#$01,L138C2             ; bit 0: switch event handled (SpeedCtlSwitchRead)
         BSET    <SpeedCtlFlags,Z,#$01                    ; bit 0: switch event handled (SpeedCtlSwitchRead)
-        BRSET   >SpeedCtlSwitchFlags,Z,#$10,L13736
-        BSET    >SpeedCtlSwitchFlags,Z,#$10
+        BRSET   >SpeedCtlSwitchFlags,Z,#$10,L13736       ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)
+        BSET    >SpeedCtlSwitchFlags,Z,#$10              ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)
         BRA     L1373A
 L13736:
-        BCLR    >SpeedCtlSwitchFlags,Z,#$10
+        BCLR    >SpeedCtlSwitchFlags,Z,#$10              ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)
 L1373A:
-        BSET    >SpeedCtlSwitchFlags,Z,#$04
-        BCLR    >SpeedCtlSwitchFlags,Z,#$0B
+        BSET    >SpeedCtlSwitchFlags,Z,#$04              ; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
+        BCLR    >SpeedCtlSwitchFlags,Z,#$0B              ; bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges; bit 1: resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
         JMP     L13896
 L13746:
-        BRCLR   >SpeedCtlSwitchFlags,Z,#$10,L138C2
-        BCLR    >SpeedCtlSwitchFlags,Z,#$19
-        BSET    >SpeedCtlSwitchFlags,Z,#$04
+        BRCLR   >SpeedCtlSwitchFlags,Z,#$10,L138C2       ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)
+        BCLR    >SpeedCtlSwitchFlags,Z,#$19              ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6); bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
+        BSET    >SpeedCtlSwitchFlags,Z,#$04              ; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
         JMP     L13896
 L13758:
-        BRSET   >SpeedCtlSwitchFlags,Z,#$10,L138C2
-        BCLR    >SpeedCtlSwitchFlags,Z,#$09
-        BSET    >SpeedCtlSwitchFlags,Z,#$14
+        BRSET   >SpeedCtlSwitchFlags,Z,#$10,L138C2       ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)
+        BCLR    >SpeedCtlSwitchFlags,Z,#$09              ; bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
+        BSET    >SpeedCtlSwitchFlags,Z,#$14              ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6); bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
         JMP     L13896
 L1376A:
-        BCLR    >SpeedCtlSwitchFlags,Z,#$0A
-        BSET    >SpeedCtlSwitchFlags,Z,#$05
+        BCLR    >SpeedCtlSwitchFlags,Z,#$0A              ; bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges; bit 1: resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
+        BSET    >SpeedCtlSwitchFlags,Z,#$05              ; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
         BCLR    <SpeedCtlFlags,Z,#$01                    ; bit 0: switch event handled (SpeedCtlSwitchRead)
         LBRA    L138C2
 L1377A:
-        BCLR    >SpeedCtlSwitchFlags,Z,#$0F
+        BCLR    >SpeedCtlSwitchFlags,Z,#$0F              ; bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset; bit 1: resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
         BCLR    <SpeedCtlFlags,Z,#$01                    ; bit 0: switch event handled (SpeedCtlSwitchRead)
         LBRA    L138C2
 L13786:
-        BCLR    >SpeedCtlSwitchFlags,Z,#$03
-        BSET    >SpeedCtlSwitchFlags,Z,#$0C
+        BCLR    >SpeedCtlSwitchFlags,Z,#$03              ; bit 1: resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
+        BSET    >SpeedCtlSwitchFlags,Z,#$0C              ; bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
         BCLR    <SpeedCtlFlags,Z,#$01                    ; bit 0: switch event handled (SpeedCtlSwitchRead)
         LBRA    L138C2
 L13796:
-        BCLR    >SpeedCtlSwitchFlags,Z,#$09
-        BSET    >SpeedCtlSwitchFlags,Z,#$06
+        BCLR    >SpeedCtlSwitchFlags,Z,#$09              ; bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
+        BSET    >SpeedCtlSwitchFlags,Z,#$06              ; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset; bit 1: resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
         BCLR    <SpeedCtlFlags,Z,#$01                    ; bit 0: switch event handled (SpeedCtlSwitchRead)
         LBRA    L138C2
 L137A6:
-        BCLR    >SpeedCtlSwitchFlags,Z,#$0B
-        BSET    >SpeedCtlSwitchFlags,Z,#$04
+        BCLR    >SpeedCtlSwitchFlags,Z,#$0B              ; bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges; bit 1: resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
+        BSET    >SpeedCtlSwitchFlags,Z,#$04              ; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
         BCLR    <SpeedCtlFlags,Z,#$01                    ; bit 0: switch event handled (SpeedCtlSwitchRead)
         LBRA    L138C2
         dc.b    $27,$33,$4A,$6C,$84,$9B,$C0,$D4,$FC,$FF
@@ -5434,7 +5434,7 @@ L1380C:
         BSET    >SpeedCtlFlags2,Z,#$1C                   ; bit 4: speed control switch held (switch code); bit 3: speed control switch held, first kind (switch code); bit 2: speed control switch held, second kind (switch code)
         TST     >SpeedCtlSwitchState,Z
         LBNE    L138C2
-        BSET    >SpeedCtlSwitchFlags,Z,#$01
+        BSET    >SpeedCtlSwitchFlags,Z,#$01              ; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
         BRA     L1388C
 L1381E:
         BSET    >SpeedCtlFlags2,Z,#$18                   ; bit 4: speed control switch held (switch code); bit 3: speed control switch held, first kind (switch code)
@@ -5453,13 +5453,13 @@ L1384A:
         TST     >SpeedCtlSwitchState,Z
         BNE     L138C2
         BRSET   >SpeedCtlFlags2,Z,#$08,L138C2            ; bit 3: speed control switch held, first kind (switch code)
-        BCLR    >SpeedCtlSwitchFlags,Z,#$04
+        BCLR    >SpeedCtlSwitchFlags,Z,#$04              ; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
         BRA     L13890
 L13860:
         TST     >SpeedCtlSwitchState,Z
         BNE     L138C2
         BRSET   >SpeedCtlFlags2,Z,#$10,L13890            ; bit 4: speed control switch held (switch code)
-        BSET    >SpeedCtlSwitchFlags,Z,#$08
+        BSET    >SpeedCtlSwitchFlags,Z,#$08              ; bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges
         BRA     L138C2
 L13872:
         TST     >SpeedCtlSwitchState,Z
@@ -5473,11 +5473,11 @@ L13882:
         LDAA    #$04
         STAA    >SpeedCtlSwitchState,Z
 L13888:
-        BCLR    >SpeedCtlSwitchFlags,Z,#$01
+        BCLR    >SpeedCtlSwitchFlags,Z,#$01              ; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
 L1388C:
-        BSET    >SpeedCtlSwitchFlags,Z,#$04
+        BSET    >SpeedCtlSwitchFlags,Z,#$04              ; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
 L13890:
-        BCLR    >SpeedCtlSwitchFlags,Z,#$08
+        BCLR    >SpeedCtlSwitchFlags,Z,#$08              ; bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges
         BRA     L138C2
 L13896:
         BRCLR   >Options0331,#$08,L138C2                 ; bit 3: speed control switch variant (SpeedCtlSwitchRead)
@@ -5488,8 +5488,8 @@ L138A2:
         BRSET   >FaultSet0B,Z,#$40,L13908                ; bit 6: fault row $56, no P-code
         LDY     #$3BBB
         JSR     ReportFault
-        BSET    >SpeedCtlSwitchFlags,Z,#$04
-        BCLR    >SpeedCtlSwitchFlags,Z,#$19
+        BSET    >SpeedCtlSwitchFlags,Z,#$04              ; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
+        BCLR    >SpeedCtlSwitchFlags,Z,#$19              ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6); bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges; bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
         CLR     >SpeedCtlSwitchState,Z
 L138C2:
         LDAA    >ReadAnalogA4B,Z
@@ -7942,8 +7942,8 @@ O2LowVoltMonitor:
         TBXK
         LDX     #$5244
         BRCLR   $0337,#$01,L15522
-        BRSET   >O2LowVoltDoneFlags,Z,#$80,L15342
-        BRCLR   >O2NoActivityFlags,Z,#$80,L15502
+        BRSET   >O2LowVoltDoneFlags,Z,#$80,L15342        ; bit 7: cold-start low-voltage check done for this key cycle: set by O2LowVoltMonitor when its window ($4177 Count191ms ticks after a start with StartCoolantTemp2 below $4175 and within $4176 of BatteryTemp) has ended or the check does not run; while it is set O2LowVoltMonitor runs its running-engine voltage checks instead; bits 3-0 mark the sensors that stayed below O2NoActivityLowRaw for $28 counts in the window
+        BRCLR   >O2NoActivityFlags,Z,#$80,L15502         ; bit 7: engine warm at key-off: while MonStartDelay runs O2LowVoltMonitor sets it when CoolantTemp is at or above $4174, clears it otherwise and clears bits 3-0; at the next start it runs its cold-start low-voltage check only while it is set (with Options0337 bit 0)
         LDAA    >Count191ms,Z
         CMPA    $4177
         LBCC    L15312
@@ -8161,18 +8161,18 @@ L154F8:
         CPX     #$5294
         LBCS    L153E6
 L15502:
-        BSET    >O2LowVoltDoneFlags,Z,#$80
+        BSET    >O2LowVoltDoneFlags,Z,#$80               ; bit 7: cold-start low-voltage check done for this key cycle: set by O2LowVoltMonitor when its window ($4177 Count191ms ticks after a start with StartCoolantTemp2 below $4175 and within $4176 of BatteryTemp) has ended or the check does not run; while it is set O2LowVoltMonitor runs its running-engine voltage checks instead; bits 3-0 mark the sensors that stayed below O2NoActivityLowRaw for $28 counts in the window
         TST     >MonStartDelay,Z
         BEQ     L15522
         LDAA    <CoolantTemp,Z
         CMPA    $4174
         BCS     L1551A
-        BSET    <O2NoActivityFlags,Z,#$80
+        BSET    <O2NoActivityFlags,Z,#$80                ; bit 7: engine warm at key-off: while MonStartDelay runs O2LowVoltMonitor sets it when CoolantTemp is at or above $4174, clears it otherwise and clears bits 3-0; at the next start it runs its cold-start low-voltage check only while it is set (with Options0337 bit 0)
         BRA     L1551E
 L1551A:
-        BCLR    <O2NoActivityFlags,Z,#$80
+        BCLR    <O2NoActivityFlags,Z,#$80                ; bit 7: engine warm at key-off: while MonStartDelay runs O2LowVoltMonitor sets it when CoolantTemp is at or above $4174, clears it otherwise and clears bits 3-0; at the next start it runs its cold-start low-voltage check only while it is set (with Options0337 bit 0)
 L1551E:
-        BCLR    <O2NoActivityFlags,Z,#$0F
+        BCLR    <O2NoActivityFlags,Z,#$0F                ; bit 3: downstream bank 2 sensor: as bit 0 (fault entry $3F7B, O2LowVoltDoneFlags bit 3, Options0329 bit 4); bit 2: downstream bank 1 sensor: as bit 0 (fault entry $3E77, O2LowVoltDoneFlags bit 2, Options0329 bit 5); bit 1: upstream bank 2 sensor: as bit 0 (fault entry $3F71, O2LowVoltDoneFlags bit 1, Options0329 bit 6); bit 0: upstream bank 1 sensor read low in the key-off heater test: ORed in by O2HeaterTest; after the next cold start O2LowVoltMonitor reports fault entry $3E6D when the sensor has also stayed below O2NoActivityLowRaw for $28 counts (O2LowVoltDoneFlags bit 0, Options0329 bit 7); cleared with bits 3-0 at key-off
 L15522:
         RTS
 
@@ -8569,7 +8569,7 @@ L1591C:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 PnSwitchMonitor:
-        BRSET   >PnSwitchMonFlags,Z,#$C0,L15A5E
+        BRSET   >PnSwitchMonFlags,Z,#$C0,L15A5E          ; bit 7: park/neutral switch monitor off for this key cycle: set by PnSwitchMonitor in its once-per-start check (CamCrankFlags bit 7 clear) when Options0326 bit 7 or 3 is set or the cam/crank state (CamCrankFlags bit 5) is clear with CrankSyncFlags bit 7; with bits 7 and 6 both set the monitor ends as passed (ObdPriorFailSwitch bit 6 and SwitchMonFlags bit 6 cleared, freeze frame stored unless FaultMem0F bit 2); bit 6: switch reads park/neutral while driving: set by PnSwitchMonitor when SwitchInputs2 bit 5 stays set for PnSwitchCount counts under its driving conditions (VehicleSpeed at or above PnSwitchSpeedMin, EngineRpm between PnSwitchRpmMin and PnSwitchRpmMax, ThrottleAboveClosed at or above PnSwitchThrottleMin, Map above Baro x PnSwitchMapFactor); the counting stops while it is set
         BRSET   >CamCrankFlags,Z,#$80,L15980             ; bit 7: park/neutral switch monitor done this drive cycle (PnSwitchMonitor)
         BRSET   >Options0326,#$80,L15978                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         BRSET   >Options0326,#$08,L15978                 ; bit 3: board variant (CcdA4StatusBytes, FanControl, PnSwitchMonitor, QspiOutputStatus)
@@ -8585,15 +8585,15 @@ PnSwitchMonitor:
         ORP     #$00E0
         BRCLR   >CrankSyncFlags,Z,#$80,L15980            ; bit 7: crank/cam synchronised (set with bit 2 as $84 by Isr_GPT_PAI)
         BRCLR   >CamCrankFlags,Z,#$20,L15978             ; bit 5: park/neutral switch seen in drive at a cam edge (Isr_GPT_PAI; cleared in Isr_GPT_IC1)
-        BSET    >PnSwitchMonFlags,Z,#$20
+        BSET    >PnSwitchMonFlags,Z,#$20                 ; bit 5: set in the once-per-start check when CamCrankFlags bit 5 is set (engine stopped, VehicleSpeed at or below $2CDA, the monitor allowed); with it or bit 4 set PnSwitchMonitor reports the switch fault (entry $3CD3: first ObdPriorFailSwitch bit 6 with a freeze frame, then ReportFault)
         BRA     L1597C
 L15978:
-        BSET    >PnSwitchMonFlags,Z,#$80
+        BSET    >PnSwitchMonFlags,Z,#$80                 ; bit 7: park/neutral switch monitor off for this key cycle: set by PnSwitchMonitor in its once-per-start check (CamCrankFlags bit 7 clear) when Options0326 bit 7 or 3 is set or the cam/crank state (CamCrankFlags bit 5) is clear with CrankSyncFlags bit 7; with bits 7 and 6 both set the monitor ends as passed (ObdPriorFailSwitch bit 6 and SwitchMonFlags bit 6 cleared, freeze frame stored unless FaultMem0F bit 2)
 L1597C:
         BSET    >CamCrankFlags,Z,#$80                    ; bit 7: park/neutral switch monitor done this drive cycle (PnSwitchMonitor)
 L15980:
         ANDP    #$FF1F
-        BRSET   >PnSwitchMonFlags,Z,#$40,L15A2A
+        BRSET   >PnSwitchMonFlags,Z,#$40,L15A2A          ; bit 6: switch reads park/neutral while driving: set by PnSwitchMonitor when SwitchInputs2 bit 5 stays set for PnSwitchCount counts under its driving conditions (VehicleSpeed at or above PnSwitchSpeedMin, EngineRpm between PnSwitchRpmMin and PnSwitchRpmMax, ThrottleAboveClosed at or above PnSwitchThrottleMin, Map above Baro x PnSwitchMapFactor); the counting stops while it is set
         BRCLR   $0337,#$40,L15A2A
         BRSET   >Options0324,#$08,L15A2A                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >EngineStateFlags,Z,#$80,L15A2A          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -8626,7 +8626,7 @@ L15980:
         LDAA    >PnSwitch665,Z
         CMPA    >PnSwitchCount
         BCS     L15A2A
-        BSET    >PnSwitchMonFlags,Z,#$10
+        BSET    >PnSwitchMonFlags,Z,#$10                 ; bit 4: switch reads drive while the conditions call for it: set when SwitchInputs2 bit 5 stays clear for PnSwitchCount counts under the driving conditions of bit 6; the fault is then reported as bit 5 says
         BRA     L15A22
 L15A0C:
         CLR     >PnSwitch665,Z
@@ -8634,12 +8634,12 @@ L15A0C:
         LDAA    >PnSwitchCounter,Z
         CMPA    >PnSwitchCount
         BCS     L15A2A
-        BSET    >PnSwitchMonFlags,Z,#$40
+        BSET    >PnSwitchMonFlags,Z,#$40                 ; bit 6: switch reads park/neutral while driving: set by PnSwitchMonitor when SwitchInputs2 bit 5 stays set for PnSwitchCount counts under its driving conditions (VehicleSpeed at or above PnSwitchSpeedMin, EngineRpm between PnSwitchRpmMin and PnSwitchRpmMax, ThrottleAboveClosed at or above PnSwitchThrottleMin, Map above Baro x PnSwitchMapFactor); the counting stops while it is set
 L15A22:
         CLR     >PnSwitch665,Z
         CLR     >PnSwitchCounter,Z
 L15A2A:
-        BRCLR   >PnSwitchMonFlags,Z,#$30,L15A74
+        BRCLR   >PnSwitchMonFlags,Z,#$30,L15A74          ; bit 5: set in the once-per-start check when CamCrankFlags bit 5 is set (engine stopped, VehicleSpeed at or below $2CDA, the monitor allowed); with it or bit 4 set PnSwitchMonitor reports the switch fault (entry $3CD3: first ObdPriorFailSwitch bit 6 with a freeze frame, then ReportFault); bit 4: switch reads drive while the conditions call for it: set when SwitchInputs2 bit 5 stays clear for PnSwitchCount counts under the driving conditions of bit 6; the fault is then reported as bit 5 says
         BRCLR   >ObdPriorFailSwitch,Z,#$40,L15A4A        ; bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >SwitchMonFlags,Z,#$40,L15A74            ; bit 6: P1899: park/neutral switch monitor: fault reported (PnSwitchMonitor)
         BSET    >SwitchMonFlags,Z,#$40                   ; bit 6: P1899: park/neutral switch monitor: fault reported (PnSwitchMonitor)
@@ -10530,10 +10530,10 @@ O2ActivityCount:
         STAB    >O2ActivityPurgeAvg,Z
         CMPB    >O2ActivityPurgeMax
         BCS     L16FE4
-        BSET    >O2ActivityFlags,Z,#$08
+        BSET    >O2ActivityFlags,Z,#$08                  ; bit 3: purge average high: O2ActivityCount (engine running, CoolantTemp at least O2ActivityCoolantMin) filters PurgeRamp into O2ActivityPurgeAvg and sets it while the average is at or above O2ActivityPurgeMax, clears it below; CatMonConditions skips the catalyst test while it is set and O2ResponseMonitorBank2 branches on it; cleared with the byte when cold
         BRA     L16FE8
 L16FE4:
-        BCLR    >O2ActivityFlags,Z,#$08
+        BCLR    >O2ActivityFlags,Z,#$08                  ; bit 3: purge average high: O2ActivityCount (engine running, CoolantTemp at least O2ActivityCoolantMin) filters PurgeRamp into O2ActivityPurgeAvg and sets it while the average is at or above O2ActivityPurgeMax, clears it below; CatMonConditions skips the catalyst test while it is set and O2ResponseMonitorBank2 branches on it; cleared with the byte when cold
 L16FE8:
         CLRB
         TBYK
@@ -11087,8 +11087,8 @@ L17578:
         BSET    >CatMonFlags,Z,#$02                      ; bit 1: steady cruise long enough (CatMonCruiseTime, CatMonConditions)
         CLR     >CatMonSteadyTimer,Z
 L17580:
-        BRCLR   >O2ActivityFlags,Z,#$01,L17640
-        BRSET   >O2ActivityFlags,Z,#$08,L17640
+        BRCLR   >O2ActivityFlags,Z,#$01,L17640           ; bit 0: O2 activity 1 high: O2ActivityCount counts a pair of counters (record at $16F82) up and down by throttle state (open at O2ActivitySpeedMin or above, closed after O2ActivityThrottleDelay), O2ActivityFlagUpdate keeps their difference and sets the bit while it is at or above the threshold at $2B8A; CatMonConditions runs the catalyst test only while it is set; cleared with the byte when cold
+        BRSET   >O2ActivityFlags,Z,#$08,L17640           ; bit 3: purge average high: O2ActivityCount (engine running, CoolantTemp at least O2ActivityCoolantMin) filters PurgeRamp into O2ActivityPurgeAvg and sets it while the average is at or above O2ActivityPurgeMax, clears it below; CatMonConditions skips the catalyst test while it is set and O2ResponseMonitorBank2 branches on it; cleared with the byte when cold
         BSET    >CatMonFlags,Z,#$04                      ; bit 2: O2 switching suitable for the catalyst test (CatMonConditions)
         BRSET   >MonitorDisableFlags,Z,#$04,L17644       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L17644       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
@@ -11333,8 +11333,8 @@ L178A0:
         LDAA    >O2MonData2,Z
         ANDA    $30,Y
         BNE     L178E4
-        BRCLR   >O2ActivityFlags,Z,#$02,L178C6
-        BRCLR   >O2ActivityFlags,Z,#$08,L178E4
+        BRCLR   >O2ActivityFlags,Z,#$02,L178C6           ; bit 1: O2 activity 3 high: as bit 0 with the third record (threshold at $2B62); O2ResponseMonitorBank2 runs only while it is set
+        BRCLR   >O2ActivityFlags,Z,#$08,L178E4           ; bit 3: purge average high: O2ActivityCount (engine running, CoolantTemp at least O2ActivityCoolantMin) filters PurgeRamp into O2ActivityPurgeAvg and sets it while the average is at or above O2ActivityPurgeMax, clears it below; CatMonConditions skips the catalyst test while it is set and O2ResponseMonitorBank2 branches on it; cleared with the byte when cold
 L178C6:
         LDE     $0000,Y
         LDAA    E,Z
@@ -11757,7 +11757,7 @@ L17CD4:
         LDAB    >RunTime,Z
         CMPB    >O2HeaterRunTimeMin
         BCS     L17D20
-        BRSET   >O2ActivityFlags,Z,#$04,L17D28
+        BRSET   >O2ActivityFlags,Z,#$04,L17D28           ; bit 2: O2 activity 2 high: as bit 0 with the second record (threshold at $2B67); O2HeaterMonitor branches on it
 L17D20:
         CLR     >O2HeaterSample,Z
         LBRA    L17F64
@@ -15302,7 +15302,7 @@ L1A03A:
         DEC     >EventOptionTimer,Z
         TST     >EventOptionTimer,Z
         BNE     L1A054
-        BSET    >EventOption632,Z,#$01
+        BSET    >EventOption632,Z,#$01                   ; bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down at cylinder 0, reaches 0; at the last cylinder the timer is loaded from $28E2 again and the bit cleared
 L1A054:
         LDAA    >EventOption,Z
         ANDA    #$3F
@@ -15313,7 +15313,7 @@ L1A054:
 L1A06A:
         JMP     L1A10A
 L1A06E:
-        BRCLR   >EventOption633,Z,#$3F,L1A078
+        BRCLR   >EventOption633,Z,#$3F,L1A078            ; bit 5: cylinder 6 in the current event pattern (see bit 0); bit 4: cylinder 5 in the current event pattern (see bit 0); bit 3: cylinder 4 in the current event pattern (see bit 0); bit 2: cylinder 3 in the current event pattern (see bit 0); bit 1: cylinder 2 in the current event pattern (see bit 0); bit 0: cylinder 1 in the current event pattern: EventOptionStep picks a pattern of cylinders at random (TCNT_L) from the 4- or 6-cylinder list for EventOption bits 2-0 and stores it in bits 5-0; EventOptionUpdate (mode $80 of EventOptionWord) checks it against EventOption62F
         JSR     EventOptionStep
 L1A078:
         LDD     >EventOptionWord
@@ -15329,7 +15329,7 @@ L1A08A:
         DEC     >EventOptionTimer,Z
         TST     >EventOptionTimer,Z
         BNE     L1A0A4
-        BSET    >EventOption632,Z,#$01
+        BSET    >EventOption632,Z,#$01                   ; bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down at cylinder 0, reaches 0; at the last cylinder the timer is loaded from $28E2 again and the bit cleared
 L1A0A4:
         LDAA    >EventOption633,Z
         ANDA    >EventOption62F,Z
@@ -15377,7 +15377,7 @@ L1A102:
         BRA     L1A112
 L1A10A:
         PULM    E
-        BRCLR   >EventOption632,Z,#$01,L1A128
+        BRCLR   >EventOption632,Z,#$01,L1A128            ; bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down at cylinder 0, reaches 0; at the last cylinder the timer is loaded from $28E2 again and the bit cleared
 L1A112:
         LDAA    >CylinderCount
         DECA
@@ -15385,7 +15385,7 @@ L1A112:
         BNE     L1A128
         LDAA    $28E2
         STAA    >EventOptionTimer,Z
-        BCLR    >EventOption632,Z,#$01
+        BCLR    >EventOption632,Z,#$01                   ; bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down at cylinder 0, reaches 0; at the last cylinder the timer is loaded from $28E2 again and the bit cleared
 L1A128:
         RTS
         dc.b    $A1,$3E,$A1,$48,$A1,$5A,$A1,$70,$A1,$82,$A1,$8C,$A1,$90,$A1,$9A

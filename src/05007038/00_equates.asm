@@ -234,6 +234,11 @@ SparkOcTime4     equ $008A        ; $F808A
 BusMsgA9Value    equ $0095        ; $F8095
 EngineOffTime    equ $0096        ; $F8096
 O2NoActivityFlags equ $009C        ; $F809C
+;                 bit 7: engine warm at key-off: while MonStartDelay runs O2LowVoltMonitor sets it when CoolantTemp is at or above $4174, clears it otherwise and clears bits 3-0; at the next start it runs its cold-start low-voltage check only while it is set (with Options0337 bit 0)
+;                 bit 3: downstream bank 2 sensor: as bit 0 (fault entry $3F7B, O2LowVoltDoneFlags bit 3, Options0329 bit 4)
+;                 bit 2: downstream bank 1 sensor: as bit 0 (fault entry $3E77, O2LowVoltDoneFlags bit 2, Options0329 bit 5)
+;                 bit 1: upstream bank 2 sensor: as bit 0 (fault entry $3F71, O2LowVoltDoneFlags bit 1, Options0329 bit 6)
+;                 bit 0: upstream bank 1 sensor read low in the key-off heater test: ORed in by O2HeaterTest; after the next cold start O2LowVoltMonitor reports fault entry $3E6D when the sensor has also stayed below O2NoActivityLowRaw for $28 counts (O2LowVoltDoneFlags bit 0, Options0329 bit 7); cleared with bits 3-0 at key-off
 CatMonRatio1     equ $009D        ; $F809D
 CatMonRatioFast1 equ $009E        ; $F809E
 CatMonRatioJumps1 equ $009F        ; $F809F
@@ -446,6 +451,10 @@ TransBusFaultCode equ $0112        ; $F8112
 Nv187            equ $011C        ; $F811C
 Nv189            equ $011E        ; $F811E
 NvFlags18A       equ $011F        ; $F811F
+;                 bit 7: NvInit has run: set by NvInit after it has found the latest entry of the four-word ring at $F8114 (RingFindLatest) and loaded the counter Nv187; NvInit does nothing while it is set
+;                 bit 6: counter Nv187 at its limit ($9C40 or more): set by NvInit and NvWriteRequest; NvUpdate stops counting while it is set
+;                 bit 5: write of Nv187 pending: set by NvUpdate when Nv189 has counted to $BB and Nv187 has been stepped (the next slot in bits 1-0); NvWriteRequest then writes Nv187 to the EEPROM at $00C4 + 2 x slot and clears it
+;                 bit 4: ring of Nv187 unreadable: set by NvInit and NvUpdate when RingFindLatest fails, cleared by NvUpdate when it succeeds
 MilFaultCount    equ $0120        ; $F8120
 ObdTid11Status   equ $0121        ; $F8121
 ;                 bit 7: result of service $06 test $11 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $11 only while it is set, never answers it
@@ -881,6 +890,10 @@ PspSwitch668     equ $0202        ; $F8202
 PnSwitch665      equ $0203        ; $F8203
 PnSwitchCounter  equ $0204        ; $F8204
 PnSwitchMonFlags equ $0205        ; $F8205
+;                 bit 7: park/neutral switch monitor off for this key cycle: set by PnSwitchMonitor in its once-per-start check (CamCrankFlags bit 7 clear) when Options0326 bit 7 or 3 is set or the cam/crank state (CamCrankFlags bit 5) is clear with CrankSyncFlags bit 7; with bits 7 and 6 both set the monitor ends as passed (ObdPriorFailSwitch bit 6 and SwitchMonFlags bit 6 cleared, freeze frame stored unless FaultMem0F bit 2)
+;                 bit 6: switch reads park/neutral while driving: set by PnSwitchMonitor when SwitchInputs2 bit 5 stays set for PnSwitchCount counts under its driving conditions (VehicleSpeed at or above PnSwitchSpeedMin, EngineRpm between PnSwitchRpmMin and PnSwitchRpmMax, ThrottleAboveClosed at or above PnSwitchThrottleMin, Map above Baro x PnSwitchMapFactor); the counting stops while it is set
+;                 bit 5: set in the once-per-start check when CamCrankFlags bit 5 is set (engine stopped, VehicleSpeed at or below $2CDA, the monitor allowed); with it or bit 4 set PnSwitchMonitor reports the switch fault (entry $3CD3: first ObdPriorFailSwitch bit 6 with a freeze frame, then ReportFault)
+;                 bit 4: switch reads drive while the conditions call for it: set when SwitchInputs2 bit 5 stays clear for PnSwitchCount counts under the driving conditions of bit 6; the fault is then reported as bit 5 says
 O2InactiveTimer  equ $0207        ; $F8207
 MonSpeedCounter  equ $020A        ; $F820A
 KnockChannel1Filtered equ $020B        ; $F820B
@@ -1137,6 +1150,7 @@ Unread0243       equ $0243        ; $F8243
 Unread0244       equ $0244        ; $F8244
 Unread0245       equ $0245        ; $F8245
 O2LowVoltDoneFlags equ $0246        ; $F8246
+;                 bit 7: cold-start low-voltage check done for this key cycle: set by O2LowVoltMonitor when its window ($4177 Count191ms ticks after a start with StartCoolantTemp2 below $4175 and within $4176 of BatteryTemp) has ended or the check does not run; while it is set O2LowVoltMonitor runs its running-engine voltage checks instead; bits 3-0 mark the sensors that stayed below O2NoActivityLowRaw for $28 counts in the window
 Unread0249       equ $0249        ; $F8249
 Unread024A       equ $024A        ; $F824A
 AcPresentCounter equ $024D        ; $F824D
@@ -1424,7 +1438,14 @@ EventOption62F   equ $0300        ; $F8300
 EventOption      equ $0301        ; $F8301
 EventOptionTimer equ $0302        ; $F8302
 EventOption632   equ $0303        ; $F8303
+;                 bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down at cylinder 0, reaches 0; at the last cylinder the timer is loaded from $28E2 again and the bit cleared
 EventOption633   equ $0304        ; $F8304
+;                 bit 5: cylinder 6 in the current event pattern (see bit 0)
+;                 bit 4: cylinder 5 in the current event pattern (see bit 0)
+;                 bit 3: cylinder 4 in the current event pattern (see bit 0)
+;                 bit 2: cylinder 3 in the current event pattern (see bit 0)
+;                 bit 1: cylinder 2 in the current event pattern (see bit 0)
+;                 bit 0: cylinder 1 in the current event pattern: EventOptionStep picks a pattern of cylinders at random (TCNT_L) from the 4- or 6-cylinder list for EventOption bits 2-0 and stores it in bits 5-0; EventOptionUpdate (mode $80 of EventOptionWord) checks it against EventOption62F
 MisfireThreshold634 equ $0305        ; $F8305
 MisfireThreshold635 equ $0306        ; $F8306
 MisfireThreshold636 equ $0307        ; $F8307
@@ -1539,6 +1560,10 @@ O2Activity546    equ $036C        ; $F836C
 Unread0371       equ $0371        ; $F8371
 Unread0372       equ $0372        ; $F8372
 O2ActivityFlags  equ $0373        ; $F8373
+;                 bit 3: purge average high: O2ActivityCount (engine running, CoolantTemp at least O2ActivityCoolantMin) filters PurgeRamp into O2ActivityPurgeAvg and sets it while the average is at or above O2ActivityPurgeMax, clears it below; CatMonConditions skips the catalyst test while it is set and O2ResponseMonitorBank2 branches on it; cleared with the byte when cold
+;                 bit 2: O2 activity 2 high: as bit 0 with the second record (threshold at $2B67); O2HeaterMonitor branches on it
+;                 bit 1: O2 activity 3 high: as bit 0 with the third record (threshold at $2B62); O2ResponseMonitorBank2 runs only while it is set
+;                 bit 0: O2 activity 1 high: O2ActivityCount counts a pair of counters (record at $16F82) up and down by throttle state (open at O2ActivitySpeedMin or above, closed after O2ActivityThrottleDelay), O2ActivityFlagUpdate keeps their difference and sets the bit while it is at or above the threshold at $2B8A; CatMonConditions runs the catalyst test only while it is set; cleared with the byte when cold
 O2ActivityThrottleTimer equ $0374        ; $F8374
 O2ActivityPurgeAvg equ $0375        ; $F8375
 EgrMonFlags      equ $0376        ; $F8376
@@ -1913,6 +1938,13 @@ MonEnable5FA     equ $04FA        ; $F84FA
 MonTaskDVoltsLow equ $04FB        ; $F84FB
 MonTaskDVoltsHigh equ $04FC        ; $F84FC
 SecurityStatus   equ $0500        ; $F8500
+;                 bit 7: count in bits 7-2, kept in the EEPROM byte (see bit 0)
+;                 bit 6: count in bits 7-2, kept in the EEPROM byte (see bit 0)
+;                 bit 5: count in bits 7-2, kept in the EEPROM byte (see bit 0)
+;                 bit 4: count in bits 7-2, kept in the EEPROM byte (see bit 0)
+;                 bit 3: count in bits 7-2, kept in the EEPROM byte (see bit 0)
+;                 bit 2: count in bits 7-2, kept in the EEPROM byte (see bit 0)
+;                 bit 0: security state (EEPROM byte at $0008): CcdA4StatusBytes reports it in bit 1 of the second CCD $A4 byte (set while this bit is set with Options032E bit 1, while it is clear without); while it is set SecurityExchange takes its timeout branch and SecurityTimeoutStore, with the engine running and no FaultSet07 bit 1, writes the byte back to the EEPROM: with Options032E bit 1 it counts bits 7-2 up by 4 up to $0C (all six set: cleared) and sets SecurityTimeoutFlags bit 0, without it it clears this bit
 OutputTest94D    equ $0501        ; $F8501
 Eeprom0DCopy     equ $0502        ; $F8502
 CamCrank950      equ $0504        ; $F8504
@@ -1973,6 +2005,11 @@ SwitchInputs2    equ $0532        ; $F8532
 ;                 bit 0: speed control switch
 SwitchInputsA48  equ $0533        ; $F8533
 SpeedCtlSwitchFlags equ $0535        ; $F8535
+;                 bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)
+;                 bit 3: cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges
+;                 bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
+;                 bit 1: resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
+;                 bit 0: set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges
 SwitchPolarity   equ $0536        ; $F8536
 ReadAnalogA4B    equ $0538        ; $F8538
 BatteryVolts     equ $0539        ; $F8539
@@ -2418,6 +2455,7 @@ SecurityFlags    equ $06BF        ; $F86BF
 ;                 bit 2: security exchange step 1 (CcdReceive)
 ;                 bit 0: security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it)
 SecurityTimeoutFlags equ $06C0        ; $F86C0
+;                 bit 0: security timeout running: set by SecurityTimeoutStore when it writes SecurityStatus back with Options032E bit 1; SecurityExchange then counts SecurityMsgTimer to $C9 and writes SecurityStatus back with only bits 1-0
 SecurityMsgTimer equ $06C1        ; $F86C1
 BusTemp          equ $06C2        ; $F86C2
 BusMsg52Value    equ $06C3        ; $F86C3

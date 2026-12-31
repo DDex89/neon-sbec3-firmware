@@ -8213,11 +8213,11 @@ BitCollectMaps:
         dc.b    $05,$34,$80,$80                          ; out bit 7 <- $0534,Z & $80 (bit 7)
         dc.b    $05,$34,$40,$40                          ; out bit 6 <- $0534,Z & $40 (bit 6)
         dc.b    $05,$34,$20,$20                          ; out bit 5 <- $0534,Z & $20 (bit 5)
-        dc.b    $05,$35,$10,$10                          ; out bit 4 <- SpeedCtlSwitchFlags & $10 (bit 4)
-        dc.b    $05,$35,$08,$08                          ; out bit 3 <- SpeedCtlSwitchFlags & $08 (bit 3)
-        dc.b    $05,$35,$04,$04                          ; out bit 2 <- SpeedCtlSwitchFlags & $04 (bit 2)
-        dc.b    $05,$35,$02,$02                          ; out bit 1 <- SpeedCtlSwitchFlags & $02 (bit 1)
-        dc.b    $05,$35,$01,$01                          ; out bit 0 <- SpeedCtlSwitchFlags & $01 (bit 0)
+        dc.b    $05,$35,$10,$10                          ; out bit 4 <- SpeedCtlSwitchFlags & $10 (speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6))
+        dc.b    $05,$35,$08,$08                          ; out bit 3 <- SpeedCtlSwitchFlags & $08 (cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges)
+        dc.b    $05,$35,$04,$04                          ; out bit 2 <- SpeedCtlSwitchFlags & $04 (switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset)
+        dc.b    $05,$35,$02,$02                          ; out bit 1 <- SpeedCtlSwitchFlags & $02 (resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges)
+        dc.b    $05,$35,$01,$01                          ; out bit 0 <- SpeedCtlSwitchFlags & $01 (set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges)
 ; map 9 ($445B): used by SwitchInputsRead
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$00,$00,$40                          ; unused
@@ -8232,10 +8232,10 @@ BitCollectMaps:
         dc.b    $05,$34,$40,$40                          ; out bit 6 <- $0534,Z & $40 (bit 6)
         dc.b    $05,$34,$20,$20                          ; out bit 5 <- $0534,Z & $20 (bit 5)
         dc.b    $05,$34,$10,$10                          ; out bit 4 <- $0534,Z & $10 (bit 4)
-        dc.b    $05,$35,$08,$08                          ; out bit 3 <- SpeedCtlSwitchFlags & $08 (bit 3)
-        dc.b    $05,$35,$04,$04                          ; out bit 2 <- SpeedCtlSwitchFlags & $04 (bit 2)
+        dc.b    $05,$35,$08,$08                          ; out bit 3 <- SpeedCtlSwitchFlags & $08 (cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges)
+        dc.b    $05,$35,$04,$04                          ; out bit 2 <- SpeedCtlSwitchFlags & $04 (switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset)
         dc.b    $00,$00,$00,$02                          ; unused
-        dc.b    $05,$35,$01,$01                          ; out bit 0 <- SpeedCtlSwitchFlags & $01 (bit 0)
+        dc.b    $05,$35,$01,$01                          ; out bit 0 <- SpeedCtlSwitchFlags & $01 (set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges)
 ; map 11 ($449B): used by SwitchInputsRead
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$00,$00,$40                          ; unused
@@ -8249,11 +8249,11 @@ BitCollectMaps:
         dc.b    $05,$34,$40,$80                          ; out bit 7 <- $0534,Z & $40 (bit 6)
         dc.b    $05,$34,$80,$40                          ; out bit 6 <- $0534,Z & $80 (bit 7)
         dc.b    $05,$34,$20,$20                          ; out bit 5 <- $0534,Z & $20 (bit 5)
-        dc.b    $05,$35,$10,$10                          ; out bit 4 <- SpeedCtlSwitchFlags & $10 (bit 4)
-        dc.b    $05,$35,$08,$08                          ; out bit 3 <- SpeedCtlSwitchFlags & $08 (bit 3)
-        dc.b    $05,$35,$04,$04                          ; out bit 2 <- SpeedCtlSwitchFlags & $04 (bit 2)
-        dc.b    $05,$35,$02,$02                          ; out bit 1 <- SpeedCtlSwitchFlags & $02 (bit 1)
-        dc.b    $05,$35,$01,$01                          ; out bit 0 <- SpeedCtlSwitchFlags & $01 (bit 0)
+        dc.b    $05,$35,$10,$10                          ; out bit 4 <- SpeedCtlSwitchFlags & $10 (speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6))
+        dc.b    $05,$35,$08,$08                          ; out bit 3 <- SpeedCtlSwitchFlags & $08 (cancel button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range of ReadAnalogA4B, cleared for the other ranges)
+        dc.b    $05,$35,$04,$04                          ; out bit 2 <- SpeedCtlSwitchFlags & $04 (switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset)
+        dc.b    $05,$35,$02,$02                          ; out bit 1 <- SpeedCtlSwitchFlags & $02 (resume/accelerate button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges)
+        dc.b    $05,$35,$01,$01                          ; out bit 0 <- SpeedCtlSwitchFlags & $01 (set/coast button pressed, probably: set by SpeedCtlSwitchRead (with bit 2) for its range, cleared for the other ranges)
 ; map 13 ($44DB): used by SwitchBitsCollect
         dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
         dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
@@ -8342,7 +8342,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$10                          ; unused
         dc.b    $00,$00,$00,$08                          ; unused
         dc.b    $00,$00,$00,$04                          ; unused
-        dc.b    $05,$00,$01,$02                          ; out bit 1 <- SecurityStatus & $01 (bit 0)
+        dc.b    $05,$00,$01,$02                          ; out bit 1 <- SecurityStatus & $01 (security state (EEPROM byte at $0008): CcdA4StatusBytes reports it in bit 1 of the second CCD $A4 byte (set while this bit is set with Options032E bit 1, while it is clear without); while it is set SecurityExchange takes its timeout branch and SecurityTimeoutStore, with the engine running and no FaultSet07 bit 1, writes the byte back to the EEPROM: with Options032E bit 1 it counts bits 7-2 up by 4 up to $0C (all six set: cleared) and sets SecurityTimeoutFlags bit 0, without it it clears this bit)
         dc.b    $06,$BF,$01,$01                          ; out bit 0 <- SecurityFlags & $01 (security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it))
 ; map 23 ($461B): used by CcdA4StatusBytes
         dc.b    $00,$00,$00,$80                          ; unused
@@ -12224,11 +12224,11 @@ L06FA4:
         BRCLR   >Options0332,#$01,L07032                 ; bit 0: speed control switch preset at reset (sets SwitchInputs2 bit 4 with VacLeakFlags bit 2)
         BRCLR   >VacLeakFlags,Z,#$04,L07032
         BSET    >SwitchInputs2,Z,#$10                    ; bit 4: speed control on/off switch (speed control code, lamp state, EquipmentDetect)
-        BSET    >SpeedCtlSwitchFlags,Z,#$10
+        BSET    >SpeedCtlSwitchFlags,Z,#$10              ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)
 L07032:
         BSET    >SpeedCtlState,Z,#$A0                    ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel); bit 5: set at reset, on cancel and on engage; meaning not settled
         BSET    >SwitchInputs2,Z,#$04                    ; bit 2: speed control switch (set at reset)
-        BSET    >SpeedCtlSwitchFlags,Z,#$04
+        BSET    >SpeedCtlSwitchFlags,Z,#$04              ; bit 2: switch reading valid: set by SpeedCtlSwitchRead (with the button bit) for every range it recognises, cleared for the range it does not; set at reset
         LDD     #$8013
         STAA    >SpeedCtlNibble,Z
         STAA    >BattTempModelAcc,Z
@@ -13324,24 +13324,24 @@ L07D76:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 NvInit:
-        BRSET   >NvFlags18A,Z,#$80,L07DAA
+        BRSET   >NvFlags18A,Z,#$80,L07DAA                ; bit 7: NvInit has run: set by NvInit after it has found the latest entry of the four-word ring at $F8114 (RingFindLatest) and loaded the counter Nv187; NvInit does nothing while it is set
         TZX
         LDX     #$8114
         LDAB    #$04
         JSR     RingFindLatest
         BCC     L07D90
-        BSET    >NvFlags18A,Z,#$10
+        BSET    >NvFlags18A,Z,#$10                       ; bit 4: ring of Nv187 unreadable: set by NvInit and NvUpdate when RingFindLatest fails, cleared by NvUpdate when it succeeds
 L07D90:
         STE     >Nv187,Z
         CPE     #$9C40
         BCS     L07DA0
-        BSET    >NvFlags18A,Z,#$40
+        BSET    >NvFlags18A,Z,#$40                       ; bit 6: counter Nv187 at its limit ($9C40 or more): set by NvInit and NvWriteRequest; NvUpdate stops counting while it is set
         BRA     L07DA6
 L07DA0:
         LDAA    #$5D
         STAA    >Nv189,Z
 L07DA6:
-        BSET    >NvFlags18A,Z,#$80
+        BSET    >NvFlags18A,Z,#$80                       ; bit 7: NvInit has run: set by NvInit after it has found the latest entry of the four-word ring at $F8114 (RingFindLatest) and loaded the counter Nv187; NvInit does nothing while it is set
 L07DAA:
         RTS
 
@@ -13350,7 +13350,7 @@ L07DAA:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 NvUpdate:
-        BRSET   >NvFlags18A,Z,#$40,L07DF6
+        BRSET   >NvFlags18A,Z,#$40,L07DF6                ; bit 6: counter Nv187 at its limit ($9C40 or more): set by NvInit and NvWriteRequest; NvUpdate stops counting while it is set
         LDAA    >Nv189,Z
         INCA
         STAA    >Nv189,Z
@@ -13362,10 +13362,10 @@ NvUpdate:
         LDAB    #$04
         JSR     RingFindLatest
         BCC     L07DD8
-        BSET    >NvFlags18A,Z,#$10
+        BSET    >NvFlags18A,Z,#$10                       ; bit 4: ring of Nv187 unreadable: set by NvInit and NvUpdate when RingFindLatest fails, cleared by NvUpdate when it succeeds
         BRA     L07DF6
 L07DD8:
-        BCLR    >NvFlags18A,Z,#$10
+        BCLR    >NvFlags18A,Z,#$10                       ; bit 4: ring of Nv187 unreadable: set by NvInit and NvUpdate when RingFindLatest fails, cleared by NvUpdate when it succeeds
         ADDE    #$01
         STE     >Nv187,Z
         ANDB    #$03
@@ -13384,13 +13384,13 @@ L07DF6:
 ; Called from: NvUpdate
 ;---------------------------------------------------------------------------------------------------
 NvWriteRequest:
-        BRCLR   >NvFlags18A,Z,#$20,L07E30
+        BRCLR   >NvFlags18A,Z,#$20,L07E30                ; bit 5: write of Nv187 pending: set by NvUpdate when Nv189 has counted to $BB and Nv187 has been stepped (the next slot in bits 1-0); NvWriteRequest then writes Nv187 to the EEPROM at $00C4 + 2 x slot and clears it
         BRSET   >EepromFlags,Z,#$80,L07E30               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         LDD     >Nv187,Z
         STD     >EepromData,Z
         CPD     #$9C40
         BCS     L07E16
-        BSET    >NvFlags18A,Z,#$40
+        BSET    >NvFlags18A,Z,#$40                       ; bit 6: counter Nv187 at its limit ($9C40 or more): set by NvInit and NvWriteRequest; NvUpdate stops counting while it is set
 L07E16:
         LDAB    >NvFlags18A,Z
         ANDB    #$03
@@ -13399,7 +13399,7 @@ L07E16:
         ADDD    #$00C4
         STD     >EepromAddr,Z
         BSET    >EepromFlags,Z,#$C0                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set); bit 6: word write: two bytes to write (set with bit 7 by NvWriteRequest, SriMileageStore)
-        BCLR    >NvFlags18A,Z,#$20
+        BCLR    >NvFlags18A,Z,#$20                       ; bit 5: write of Nv187 pending: set by NvUpdate when Nv189 has counted to $BB and Nv187 has been stepped (the next slot in bits 1-0); NvWriteRequest then writes Nv187 to the EEPROM at $00C4 + 2 x slot and clears it
 L07E30:
         RTS
 
