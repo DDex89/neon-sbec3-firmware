@@ -740,5 +740,9 @@
   "5": "expected set: HardwareCheck sets it (HwCheckCode $43) when it finds it clear; Reset writes the word",
   "4": "expected clear with bit 3: HardwareCheck clears both (HwCheckCode $42) when either is set; Reset writes the word",
   "3": "expected clear with bit 4 (see bit 4)"
+ },
+ "ThrottleFilterState": {
+  "1": "the byte is a pass counter for lowering the learned closed-throttle position: ThrottleInputs counts it down while the engine runs (Count3s not zero, no DashpotTimer, throttle not open) and Throttle reads below ThrottleClosed; at 1 ThrottleClosed steps down by one (from ThrottleClosedDefault when it is 0) and ThrottleState bit 4 is cleared; otherwise it is reloaded from $040E each pass. Reset sets bits 1-0 (BSET #$03)",
+  "0": "low bit of the counter (see bit 1); set by Reset with bit 1"
  }
 }

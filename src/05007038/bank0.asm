@@ -12215,7 +12215,7 @@ L06FA4:
         LDAA    <SystemFlags00A,Z
         ADDA    #$40
         STAA    <SystemFlags00A,Z
-        BSET    >ThrottleFilterState,Z,#$03
+        BSET    >ThrottleFilterState,Z,#$03              ; bit 1: the byte is a pass counter for lowering the learned closed-throttle position: ThrottleInputs counts it down while the engine runs (Count3s not zero, no DashpotTimer, throttle not open) and Throttle reads below ThrottleClosed; at 1 ThrottleClosed steps down by one (from ThrottleClosedDefault when it is 0) and ThrottleState bit 4 is cleared; otherwise it is reloaded from $040E each pass. Reset sets bits 1-0 (BSET #$03); bit 0: low bit of the counter (see bit 1); set by Reset with bit 1
         LDAA    #$7F
         STAA    >SparkStartRamp,Z
         BSET    >VssFlags,Z,#$10                         ; bit 4: vehicle speed reading valid (set at reset and by CalcVehicleSpeed)

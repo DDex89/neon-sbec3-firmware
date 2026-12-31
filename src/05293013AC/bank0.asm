@@ -8896,7 +8896,7 @@ L051A8:
         CMPA    #$0A
         BNE     L051D4
         CLR     >DiagCommand,Z
-        BCLR    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BCLR    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $5B4A (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
 L051D4:
         PULM    E,D
         RTI
@@ -9429,7 +9429,7 @@ L05720:
 ; Called from: Isr_PIT (2 calls)
 ;---------------------------------------------------------------------------------------------------
 SciLogReceive:
-        BRCLR   >DiagFlags,Z,#$80,L0585C                 ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
+        BRCLR   >DiagFlags,Z,#$80,L0585C                 ; bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE)
         LDD     >SCSR,Z
         BITB    #$0E
         BEQ     L05748
@@ -9482,7 +9482,7 @@ L057BA:
         BNE     L057CE
 L057BE:
         CLR     >SciErrors,Z
-        BCLR    >DiagFlags,Z,#$B0                        ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BCLR    >DiagFlags,Z,#$B0                        ; bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE); bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $5B4A (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         LBRA    L05858
 L057CE:
@@ -18938,7 +18938,7 @@ L0C2D2:
         LDAA    >DiagCommand,Z
         CMPA    #$19
         BNE     L0C2FA
-        BRSET   >DiagFlags,Z,#$10,L0C648                 ; bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BRSET   >DiagFlags,Z,#$10,L0C648                 ; bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $5B4A (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         CLR     >DiagCommand,Z
         BSET    <IacStepFlags,Z,#$04                     ; bit 2: diagnostic idle air command active (IdleRpmTarget, DiagCommand)
         LDAA    >DiagParam1,Z
@@ -19173,7 +19173,7 @@ L0C5B6:
 L0C5C2:
         BRSET   >Options0325,#$20,L0C5E2                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRSET   >Options0321,#$20,L0C5E2                 ; bit 5: transmission variant: at reset an automatic gets EquipmentFlags bit 4 instead of bit 5 and transmission type 3 instead of 4; also GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget and others
-        BRCLR   >BusFlags9CE,Z,#$02,L0C5E2
+        BRCLR   >BusFlags9CE,Z,#$02,L0C5E2               ; bit 1: with Options0325 bit 5 and Options0321 bit 5 clear, IdleRpmTarget compares $1DFB with its target only while it is set (see bit 7)
         LDD     $1DFB
         CPD     >ScratchE,Z
         BLS     L0C5E2
@@ -22225,7 +22225,7 @@ L0E8DE:
         CLR     $00,X
 L0E8E6:
         BRCLR   >MainLoopPhaseMask,Z,#$04,L0E8F8         ; bit 2: one pass in 8 (about 100 ms)
-        BRCLR   >PurgeCellFlags,Z,#$04,L0E8F8
+        BRCLR   >PurgeCellFlags,Z,#$04,L0E8F8            ; bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count at $13AD; PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
         LDX     #$82E0
         BSR     IncSaturate
 L0E8F8:
@@ -22926,7 +22926,7 @@ L0EF88:
         RTS
 L0EF8A:
         BSET    <PurgeCellRichFlags,Z,#$C0               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it); bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
-        BSET    >PurgeCellFlags,Z,#$80
+        BSET    >PurgeCellFlags,Z,#$80                   ; bit 7: purge cell 1 learning requested: set by PurgeCellRefCheck (at reset and from CalcEngineRpm, with PurgeCellRichFlags bits 7-6); PurgeVaporLearn turns it into bit 5 at its next pass in cell 1 and clears it
         LDAB    $13A2
         LDAA    >CoolantTemp,Z
         CMPA    >PurgeCoolantMin
@@ -22975,7 +22975,7 @@ L0F006:
         LDAA    >CoolantTemp,Z
         CMPA    $13B4
         BCC     L0F014
-        BSET    >PurgeCellFlags,Z,#$40
+        BSET    >PurgeCellFlags,Z,#$40                   ; bit 6: cold at the cell check: set by PurgeCellRefCheck when CoolantTemp is below $13B4; PurgeCellCheck does nothing while it is set; only the byte clear in DiagCmd23 (and the RAM clear at reset) clears it
 L0F014:
         RTS
 
@@ -23560,11 +23560,11 @@ L0F664:
         ASLB
         ASLB
         ASLB
-        BRCLR   >PurgeCellFlags,Z,#$80,L0F68A
+        BRCLR   >PurgeCellFlags,Z,#$80,L0F68A            ; bit 7: purge cell 1 learning requested: set by PurgeCellRefCheck (at reset and from CalcEngineRpm, with PurgeCellRichFlags bits 7-6); PurgeVaporLearn turns it into bit 5 at its next pass in cell 1 and clears it
         CMPB    #$20
         BNE     L0F68A
-        BSET    >PurgeCellFlags,Z,#$20
-        BCLR    >PurgeCellFlags,Z,#$80
+        BSET    >PurgeCellFlags,Z,#$20                   ; bit 5: learning allowed in purge cell 1 (bits 4 and 3 do the same for cells 2 and 3): O2CellSelect toggles the cell's bit (EORA) when it stores that purge cell in O2MemCell, and PurgeVaporLearn sets bit 5 from bit 7; PurgeVaporLearn learns in a cell only while its bit is set and its learned bit (bits 2-0) is clear
+        BCLR    >PurgeCellFlags,Z,#$80                   ; bit 7: purge cell 1 learning requested: set by PurgeCellRefCheck (at reset and from CalcEngineRpm, with PurgeCellRichFlags bits 7-6); PurgeVaporLearn turns it into bit 5 at its next pass in cell 1 and clears it
 L0F68A:
         BITB    >PurgeCellFlags,Z
         BEQ     L0F6F4
@@ -23893,7 +23893,7 @@ L0F9F8:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 PurgeCellCheck:
-        BRSET   >PurgeCellFlags,Z,#$40,L0FB00
+        BRSET   >PurgeCellFlags,Z,#$40,L0FB00            ; bit 6: cold at the cell check: set by PurgeCellRefCheck when CoolantTemp is below $13B4; PurgeCellCheck does nothing while it is set; only the byte clear in DiagCmd23 (and the RAM clear at reset) clears it
         TZX
         BRCLR   <PurgeCellRichFlags,Z,#$04,L0FA58        ; bit 2: read by PurgeCellCheck
         LDX     #$8040

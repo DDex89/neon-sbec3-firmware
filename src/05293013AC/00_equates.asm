@@ -979,6 +979,10 @@ EgrMonTrimOff2   equ $029F        ; $F829F
 EgrMonTrimMax2   equ $02A0        ; $F82A0
 EgrMonTrimMin2   equ $02A1        ; $F82A1
 TccMapDropFlags  equ $02A6        ; $F82A6
+;                 bit 7: MAP drop at large throttle: at or above vehicle speed $0382, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0383, otherwise bit 6, and then checks the drop against $0384 (bit 7) or $0385 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample
+;                 bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0383); see bit 7
+;                 bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
+;                 bit 4: lock-up confirmed by TccMonitor: set (TccFailCount cleared) when RpmSpeedRatioFiltered has fallen by TccRatioDropMin or more from its peak since lock-up; cleared when TccTestDelay runs out without that drop (TccFailCount counts these, fault entry $3AF8); the test runs with RpmSpeedRatioFiltered below TccRatioMax, TccStableTimer at TccStableTimeMin and Tcc674 above TccThrottleMin; no instruction reads it here
 TccHoldCount     equ $02A7        ; $F82A7
 TccMapSample     equ $02A8        ; $F82A8
 BrakeOnTime      equ $02A9        ; $F82A9
@@ -1127,8 +1131,10 @@ FlexSensorAdcRaw equ $0335        ; $F8335
 ThrottleState    equ $0336        ; $F8336
 ;                 bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 ;                 bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
+;                 bit 5: set by ThrottleInputs when the throttle closes (bit 7 going clear, dashpot start) unless AcFlags bit 4 is set; no instruction reads or clears it here
 ;                 bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
 ;                 bit 3: closed position taken from the calibration default, probably (ThrottleInputs)
+;                 bit 2: no instruction sets it here; ThrottleInputs clears it when its throttle checks pass; while it is set the low-limit check of ThrottleRaw against $3DCD runs without the vehicle speed, rpm and vacuum conditions
 ;                 bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
 ;                 bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
 KnockChannel1Raw equ $0337        ; $F8337
@@ -1319,6 +1325,10 @@ PurgeFlags       equ $03CC        ; $F83CC
 ;                 bit 0: battery temperature between PurgeBattTempMin and PurgeBattTempMax: timer started (PurgeEnable)
 PurgeCellCount   equ $03CD        ; $F83CD
 PurgeCellFlags   equ $03CE        ; $F83CE
+;                 bit 7: purge cell 1 learning requested: set by PurgeCellRefCheck (at reset and from CalcEngineRpm, with PurgeCellRichFlags bits 7-6); PurgeVaporLearn turns it into bit 5 at its next pass in cell 1 and clears it
+;                 bit 6: cold at the cell check: set by PurgeCellRefCheck when CoolantTemp is below $13B4; PurgeCellCheck does nothing while it is set; only the byte clear in DiagCmd23 (and the RAM clear at reset) clears it
+;                 bit 5: learning allowed in purge cell 1 (bits 4 and 3 do the same for cells 2 and 3): O2CellSelect toggles the cell's bit (EORA) when it stores that purge cell in O2MemCell, and PurgeVaporLearn sets bit 5 from bit 7; PurgeVaporLearn learns in a cell only while its bit is set and its learned bit (bits 2-0) is clear
+;                 bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count at $13AD; PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
 PurgeDelay       equ $03CF        ; $F83CF
 PurgeDuty        equ $03D0        ; $F83D0
 PurgeRamp        equ $03D1        ; $F83D1
@@ -1509,6 +1519,8 @@ FuelUsedWord     equ $047E        ; $F847E
 DistancePulses   equ $0480        ; $F8480
 BusMsg02Scaled   equ $0481        ; $F8481
 BusFlags9CE      equ $0483        ; $F8483
+;                 bit 7: first data byte of the CCD bus message $DC, stored by CcdReceive; with Options0325 bit 5 and Options0321 bit 5 clear, AcClutchSpark takes its other branch while bit 7 is set; SpeedCtlShift loads the byte
+;                 bit 1: with Options0325 bit 5 and Options0321 bit 5 clear, IdleRpmTarget compares $1DFB with its target only while it is set (see bit 7)
 VinIndex         equ $0484        ; $F8484
 FuelLevelScaled  equ $0485        ; $F8485
 FuelSenderScaled equ $0486        ; $F8486
@@ -1524,10 +1536,14 @@ DiagParam1       equ $048D        ; $F848D
 DiagParam2       equ $048E        ; $F848E
 DiagParam3       equ $048F        ; $F848F
 DiagFlags        equ $0490        ; $F8490
-;                 bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
-;                 bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
-;                 bit 5: SCI request state bit (SciRequestReceive)
-;                 bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+;                 bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE)
+;                 bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
+;                 bit 5: high bit of the two-bit count in bits 5-4 (see bit 4)
+;                 bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $5B4A (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
+;                 bit 3: high bit of the receive gap count in bits 3-0 (see bit 0)
+;                 bit 2: receive gap count bit (see bit 0)
+;                 bit 1: receive gap count bit (see bit 0)
+;                 bit 0: low bit of the receive gap count in bits 3-0: SciRequestReceive counts it up on each call with no byte received, up to 15, and clears it with each byte; at 15 a command still waiting for parameter bytes (bits 5-4) is dropped (DiagCommand cleared)
 ActuatorTest     equ $0491        ; $F8491
 InjectorKillCyl1 equ $0492        ; $F8492
 InjectorKillCyl2 equ $0493        ; $F8493

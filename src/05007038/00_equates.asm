@@ -1904,6 +1904,8 @@ ThrottleRaw      equ $0548        ; $F8548
 ThrottleAboveClosed equ $0549        ; $F8549
 ThrottleAboveClosedPrev equ $054A        ; $F854A
 ThrottleFilterState equ $054C        ; $F854C
+;                 bit 1: the byte is a pass counter for lowering the learned closed-throttle position: ThrottleInputs counts it down while the engine runs (Count3s not zero, no DashpotTimer, throttle not open) and Throttle reads below ThrottleClosed; at 1 ThrottleClosed steps down by one (from ThrottleClosedDefault when it is 0) and ThrottleState bit 4 is cleared; otherwise it is reloaded from $040E each pass. Reset sets bits 1-0 (BSET #$03)
+;                 bit 0: low bit of the counter (see bit 1); set by Reset with bit 1
 ThrottlePrevRaw  equ $054D        ; $F854D
 ThrottleDelta    equ $054E        ; $F854E
 MapLast          equ $0550        ; $F8550

@@ -2386,7 +2386,7 @@ ThrottleInputs:
         TBXK
         LDX     #$18D0
         LDAA    >ThrottleRaw,Z
-        BRSET   >ThrottleState,Z,#$04,L11918
+        BRSET   >ThrottleState,Z,#$04,L11918             ; bit 2: no instruction sets it here; ThrottleInputs clears it when its throttle checks pass; while it is set the low-limit check of ThrottleRaw against $3DCD runs without the vehicle speed, rpm and vacuum conditions
         LDAB    >VehicleSpeed,Z
         CMPB    $3DCE
         BCS     L11920
@@ -2438,7 +2438,7 @@ L11986:
         BRSET   >FaultSet11,Z,#$10,L119A8                ; bit 4: P0121
         BRSET   >FaultSet02,Z,#$0C,L119A8                ; bit 3: P0123; bit 2: P0122
         LDAA    >ThrottleRaw,Z
-        BCLR    >ThrottleState,Z,#$04
+        BCLR    >ThrottleState,Z,#$04                    ; bit 2: no instruction sets it here; ThrottleInputs clears it when its throttle checks pass; while it is set the low-limit check of ThrottleRaw against $3DCD runs without the vehicle speed, rpm and vacuum conditions
         BRA     L119DC
 L1199C:
         BRSET   >VacLeakFlags,Z,#$08,L119DC              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
@@ -2568,7 +2568,7 @@ L11AEE:
 L11AF6:
         BRCLR   >ThrottleState,Z,#$80,L11B6C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   >AcFlags,Z,#$10,L11B06                   ; bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
-        BSET    >ThrottleState,Z,#$20
+        BSET    >ThrottleState,Z,#$20                    ; bit 5: set by ThrottleInputs when the throttle closes (bit 7 going clear, dashpot start) unless AcFlags bit 4 is set; no instruction reads or clears it here
 L11B06:
         LDAB    >VehicleSpeed,Z
         CMPB    >IdleRollSpeed
@@ -5447,24 +5447,24 @@ L13AA2:
         BCS     L13B04
 L13ABC:
         BSET    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
-        BCLR    >TccMapDropFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0                  ; bit 7: MAP drop at large throttle: at or above vehicle speed $0382, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0383, otherwise bit 6, and then checks the drop against $0384 (bit 7) or $0385 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample; bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0383); see bit 7
         CLR     >TccHoldCount,Z
         JMP     L13BA6
 L13ACC:
         LDAA    >Scratch0,Z
         SUBA    >Map,Z
         BCS     L13B04
-        BRSET   >TccMapDropFlags,Z,#$80,L13AF0
-        BRSET   >TccMapDropFlags,Z,#$40,L13AFA
+        BRSET   >TccMapDropFlags,Z,#$80,L13AF0           ; bit 7: MAP drop at large throttle: at or above vehicle speed $0382, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0383, otherwise bit 6, and then checks the drop against $0384 (bit 7) or $0385 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample
+        BRSET   >TccMapDropFlags,Z,#$40,L13AFA           ; bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0383); see bit 7
         LDAB    >ThrottleAboveClosed,Z
         CMPB    $0383
         BCS     L13AF6
-        BSET    >TccMapDropFlags,Z,#$80
+        BSET    >TccMapDropFlags,Z,#$80                  ; bit 7: MAP drop at large throttle: at or above vehicle speed $0382, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0383, otherwise bit 6, and then checks the drop against $0384 (bit 7) or $0385 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample
 L13AF0:
         LDAB    $0384
         BRA     L13AFE
 L13AF6:
-        BSET    >TccMapDropFlags,Z,#$40
+        BSET    >TccMapDropFlags,Z,#$40                  ; bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0383); see bit 7
 L13AFA:
         LDAB    $0385
 L13AFE:
@@ -5472,7 +5472,7 @@ L13AFE:
         BCC     L13ABC
         BRA     L13B08
 L13B04:
-        BCLR    >TccMapDropFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0                  ; bit 7: MAP drop at large throttle: at or above vehicle speed $0382, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0383, otherwise bit 6, and then checks the drop against $0384 (bit 7) or $0385 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample; bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0383); see bit 7
 L13B08:
         LDAA    >TccHoldCount,Z
         BEQ     L13B1A
@@ -5562,7 +5562,7 @@ TccMonitor:
         BRSET   >VacLeakFlags,Z,#$08,L13D30              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L13D30           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >ControlFlags943,Z,#$20,L13CE8           ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
-        BRCLR   >TccMapDropFlags,Z,#$20,L13C64
+        BRCLR   >TccMapDropFlags,Z,#$20,L13C64           ; bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
         CLRB
         LDAA    >RpmSpeedRatio,Z
         CPD     >RpmSpeedRatioFiltered,Z
@@ -5573,7 +5573,7 @@ L13C50:
         STD     >TccMonTimer,Z
         LDD     >TccThrottleAvg,Z
         STD     >Tcc674,Z
-        BCLR    >TccMapDropFlags,Z,#$20
+        BCLR    >TccMapDropFlags,Z,#$20                  ; bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
 L13C64:
         LDAA    >RpmSpeedRatioFiltered,Z
         CMPA    >TccRatioMax
@@ -5599,7 +5599,7 @@ L13CA0:
         LDAB    >TccTestTimer,Z
         CMPB    >TccTestDelay
         BCS     L13CDA
-        BCLR    >TccMapDropFlags,Z,#$10
+        BCLR    >TccMapDropFlags,Z,#$10                  ; bit 4: lock-up confirmed by TccMonitor: set (TccFailCount cleared) when RpmSpeedRatioFiltered has fallen by TccRatioDropMin or more from its peak since lock-up; cleared when TccTestDelay runs out without that drop (TccFailCount counts these, fault entry $3AF8); the test runs with RpmSpeedRatioFiltered below TccRatioMax, TccStableTimer at TccStableTimeMin and Tcc674 above TccThrottleMin; no instruction reads it here
         INC     >TccFailCount,Z
         LDAA    >TccFailCount,Z
         CMPA    $29A8
@@ -5608,7 +5608,7 @@ L13CA0:
         JSR     ReportFault
         BRA     L13CD4
 L13CCC:
-        BSET    >TccMapDropFlags,Z,#$10
+        BSET    >TccMapDropFlags,Z,#$10                  ; bit 4: lock-up confirmed by TccMonitor: set (TccFailCount cleared) when RpmSpeedRatioFiltered has fallen by TccRatioDropMin or more from its peak since lock-up; cleared when TccTestDelay runs out without that drop (TccFailCount counts these, fault entry $3AF8); the test runs with RpmSpeedRatioFiltered below TccRatioMax, TccStableTimer at TccStableTimeMin and Tcc674 above TccThrottleMin; no instruction reads it here
         CLR     >TccFailCount,Z
 L13CD4:
         CLR     >TccStableTimer,Z
@@ -5620,9 +5620,9 @@ L13CDA:
         STAA    >TccTestTimer,Z
         BRA     L13D38
 L13CE8:
-        BRSET   >TccMapDropFlags,Z,#$20,L13CF6
+        BRSET   >TccMapDropFlags,Z,#$20,L13CF6           ; bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
         CLR     >TccStableTimer,Z
-        BSET    >TccMapDropFlags,Z,#$20
+        BSET    >TccMapDropFlags,Z,#$20                  ; bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
 L13CF6:
         LDAA    >VehicleSpeed,Z
         CMPA    $29A1
@@ -6710,7 +6710,7 @@ L14882:
         BCS     L148A2
         BRSET   >Options0325,#$20,L148BE                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRSET   >Options0321,#$20,L1489C                 ; bit 5: transmission variant: at reset an automatic gets EquipmentFlags bit 4 instead of bit 5 and transmission type 3 instead of 4; also GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget and others
-        BRSET   >BusFlags9CE,Z,#$80,L148BE
+        BRSET   >BusFlags9CE,Z,#$80,L148BE               ; bit 7: first data byte of the CCD bus message $DC, stored by CcdReceive; with Options0325 bit 5 and Options0321 bit 5 clear, AcClutchSpark takes its other branch while bit 7 is set; SpeedCtlShift loads the byte
         BRA     L148A2
 L1489C:
         BRCLR   >ControlFlags943,Z,#$20,L148BE           ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
@@ -8549,8 +8549,8 @@ L15A80:
 SciRequestReceive:
         BRSET   >DiagBusFlags,Z,#$40,L15C9A              ; bit 6: OBD request of $33 bytes taken: reply pending (ObdRequest sets, clears and tests it; HardwareCheck and SciRequestReceive read it)
         LDE     >SCCR0,Z
-        BRSET   >DiagFlags,Z,#$80,L15BD2                 ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
-        BRCLR   >DiagFlags,Z,#$40,L15BD2                 ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BRSET   >DiagFlags,Z,#$80,L15BD2                 ; bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE)
+        BRCLR   >DiagFlags,Z,#$40,L15BD2                 ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         JSR     SciSecurityReceive
         LBCS    L15C9A
         LDE     >SCCR0,Z
@@ -8590,12 +8590,12 @@ L15BF6:
 L15C16:
         BITA    #$40
         BNE     L15C34
-        BRSET   >DiagFlags,Z,#$0F,L15C24
+        BRSET   >DiagFlags,Z,#$0F,L15C24                 ; bit 3: high bit of the receive gap count in bits 3-0 (see bit 0); bit 2: receive gap count bit (see bit 0); bit 1: receive gap count bit (see bit 0); bit 0: low bit of the receive gap count in bits 3-0: SciRequestReceive counts it up on each call with no byte received, up to 15, and clears it with each byte; at 15 a command still waiting for parameter bytes (bits 5-4) is dropped (DiagCommand cleared)
         INCB
         BRA     L15C96
 L15C24:
-        BRCLR   >DiagFlags,Z,#$30,L15C9A                 ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
-        BCLR    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BRCLR   >DiagFlags,Z,#$30,L15C9A                 ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $5B4A (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
+        BCLR    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $5B4A (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         CLR     >DiagCommand,Z
         BRA     L15C9A
 L15C34:
@@ -8745,7 +8745,7 @@ L15D9E:
         LDAB    >SciUnlockState,Z
         ADDB    #$20
         STAB    >SciUnlockState,Z
-        BSET    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BSET    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $5B4A (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         LDD     >SCSR,Z
         LDD     >SCDR,Z
         LDAB    #$14
@@ -8917,7 +8917,7 @@ BusDataRequest:
         XGEX
         JMP     $158C0,X
 L15F2A:
-        BCLR    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BCLR    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $5B4A (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         CLR     >DiagCommand,Z
 L15F32:
         RTS
@@ -8974,7 +8974,7 @@ L15F84:
 ; (command - $10) x 4; commands $10-$2D).
 ;---------------------------------------------------------------------------------------------------
 DiagCmd12:
-        BSET    >DiagFlags,Z,#$80                        ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
+        BSET    >DiagFlags,Z,#$80                        ; bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE)
         CLR     >DiagCommand,Z
 L15F94:
         BRCLR   >SCSR_L,Z,#$80,L15F94                    ; bit 7: TC: SCI transmit complete
@@ -9280,7 +9280,7 @@ L1624A:
 ; (command - $10) x 4; commands $10-$2D).
 ;---------------------------------------------------------------------------------------------------
 DiagCmd1B:
-        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         CLR     >DiagCommand,Z
         RTS
 DiagWriteRamByte:
@@ -10481,7 +10481,7 @@ ActuatorTestCancel:
         BNE     L16D5C
 L16D54:
         CLR     >DiagCommand,Z
-        BCLR    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BCLR    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $5B4A (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
 L16D5C:
         RTS
         dc.b    $6D,$70,$6D,$B2,$6D,$C8,$6D,$EE,$6D,$F8,$6D,$FE,$6E,$18,$6E,$36
@@ -11230,10 +11230,10 @@ L1763A:
         BEQ     L17654
 L1763E:
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         CMPB    #$1B
         LBNE    L17730
-        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         JMP     L17730
 L17654:
         LDAA    >SciSecurityState,Z
@@ -11244,7 +11244,7 @@ L17654:
         BCS     L17674
 L17666:
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         LDAB    #$17
         JMP     L17730
 L17674:
@@ -11274,7 +11274,7 @@ L176A0:
         LDAB    $00,Y
 L176A8:
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         ANDP    #$FF1F
         JMP     L17730
 L176B8:
@@ -11293,7 +11293,7 @@ L176C4:
         DECW    >SciSecurityC59,Z
         BNE     L176E6
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         BRA     L1773C
 L176E6:
         CBA
@@ -15954,7 +15954,7 @@ L1A8AE:
         LDAA    >StartCoolantTemp2,Z
         CMPA    >PurgeTestColdStartMax
         BCC     L1A8EC
-        BRCLR   >PurgeCellFlags,Z,#$04,L1AD40
+        BRCLR   >PurgeCellFlags,Z,#$04,L1AD40            ; bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count at $13AD; PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
         LDAA    <PurgeCellRichFlags,Z
         BITA    #$38
         BEQ     L1A8D8
@@ -16487,7 +16487,7 @@ L1AF5A:
         LBCC    L1AFB4
         TST     >PurgeDelay,Z
         BNE     L1AF84
-        BRCLR   >PurgeCellFlags,Z,#$04,L1AF7C
+        BRCLR   >PurgeCellFlags,Z,#$04,L1AF7C            ; bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count at $13AD; PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
         LDAA    >O2MonPurgeOffTimer,Z
         CMPA    >O2MonPurgeOffTime
         LBCS    L1AFB4

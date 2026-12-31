@@ -3,6 +3,7 @@
 
     python3 tools/bit_text_carry.py B            # report what would be carried
     python3 tools/bit_text_carry.py C --write    # write it into the hand and port bit files
+    python3 tools/bit_text_carry.py B --why      # also list why each untexted byte was not carried
 
 For each bit that flag_xref.py --all reports without text on an image of the family, the text of
 05269854 (port file, or the reference text when the port has none) is carried when:
@@ -12,7 +13,11 @@ For each bit that flag_xref.py --all reports without text on an image of the fam
 - every routine the text names exists in every image of the family;
 - every other "<Byte> bit N" the text names is used there as in 05269854, in the routines that use
   this byte, and is used at all;
-- every hex operand of three or more digits in the text occurs in the family's code;
+- every hex operand of three or more digits in the text occurs in the family's code; one that does
+  not is translated when the routines that use the byte line up instruction by instruction (labels
+  aside) in 05269854, 04887050 and every image of the family, and the operand that holds it maps to
+  one and the same operand in every image of the family (a calibration or fault entry address that
+  moved; a named operand there takes the name);
 - the text names no image, family, fault code (P0xxx) or table row;
 - every untexted bit of the byte passes (the byte goes over whole), and each "see bit N" in a
   carried text points at a bit whose text is carried or already the same.
@@ -79,11 +84,53 @@ def untexted(pn):
     return sorted({(m.group(1), int(m.group(2))) for m in re.finditer(r': (\w+) bit (\d) is used but has no text', out)})
 
 
+LBL = re.compile(r"\bL[0-9A-F]{5}\b")
+
+
+def norm(line):
+    t = line.strip()
+    if t.endswith(':'):
+        return ('LABEL', '')
+    parts = t.split(None, 1)
+    return (parts[0], LBL.sub('L', parts[1]) if len(parts) > 1 else '')
+
+
+def operand_map(RA, RB, rs):
+    """A hex operand -> B operand, from the routines rs where A and B line up (difflib on mnemonics)."""
+    import difflib
+    out = {}
+    for r in rs:
+        if r not in RA or r not in RB:
+            continue
+        a = [norm(l) for l in RA[r] if l.strip()]
+        b = [norm(l) for l in RB[r] if l.strip()]
+        sm = difflib.SequenceMatcher(a=[x[0] for x in a], b=[x[0] for x in b], autojunk=False)
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag != 'equal':
+                continue
+            for x, y in zip(a[i1:i2], b[j1:j2]):
+                if x[1] == y[1]:
+                    continue
+                ha = re.findall(r'\$([0-9A-F]{3,5})\b', x[1])
+                if len(ha) != 1:
+                    continue
+                rest_a = x[1].replace('$' + ha[0], '@')
+                hb = re.findall(r'\$([0-9A-F]{3,5})\b', y[1])
+                if len(hb) == 1 and y[1].replace('$' + hb[0], '@') == rest_a:
+                    out.setdefault(ha[0], set()).add('$' + hb[0])
+                    continue
+                m = re.fullmatch(re.escape(rest_a).replace('@', r'([A-Za-z_]\w*)'), y[1])
+                if m:
+                    out.setdefault(ha[0], set()).add(m.group(1))
+    return out
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] not in FAM:
         raise SystemExit(__doc__)
     fam = FAM[sys.argv[1]]
     write = '--write' in sys.argv
+    why_list = {}
     RA = routines('05269854')
     RA2 = routines('04887050')
     RT = {pn: routines(pn) for pn in fam['src']}
@@ -92,6 +139,7 @@ def main():
     for pn in fam['src']:
         want |= set(untexted(pn))
     carry, skip = {}, collections.Counter()
+    translated = {}
     ref_all = json.load(open(ANN + '/bits.json'))
 
     def ok(byte, bit, text):
@@ -122,8 +170,18 @@ def main():
         def present(h, pn):
             cands = {h, h[1:] if len(h) == 5 and h[0] == 'F' else h}
             return any(re.search(r'\$0*%s\b' % re.escape(c.lstrip('0') or '0'), asm[pn]) for c in cands)
-        if any(not present(h, pn) for h in hexes for pn in fam['src']):
-            return 'hex operand missing'
+        missing = sorted({h for h in hexes for pn in fam['src'] if not present(h, pn)})
+        if missing:
+            rs = {r for r, _ in sa} | {n for n in names if n in RA}
+            maps = [operand_map(RA, RT[pn], rs) for pn in fam['src']] + [operand_map(RA, RA2, rs)]
+            for h in missing:
+                tb = [m.get(h) for m in maps[:-1]]
+                ta = maps[-1].get(h, {'$' + h})            # 04887050 may name it
+                if any(t is None or len(t) != 1 for t in tb) or len({next(iter(t)) for t in tb}) != 1 or len(ta) != 1:
+                    return 'hex operand missing'
+            for h in missing:
+                text = re.sub(r'\$%s\b' % h, next(iter(maps[0][h])), text)
+            translated[(byte, bit)] = text
         return None
 
     bytes_ = collections.defaultdict(set)
@@ -133,19 +191,24 @@ def main():
     for byte, bits in sorted(bytes_.items()):
         atexts = effective('ports/05269854', byte)
         if not all(str(b) in atexts for b in bits):
-            skip['no A text'] += len(bits); continue
+            skip['no A text'] += len(bits)
+            why_list[byte] = {b: 'no A text' for b in bits if str(b) not in atexts}
+            continue
         why = [ok(byte, b, atexts[str(b)]) for b in sorted(bits)]
         bad = [w for w in why if w]
         if bad:
+            why_list[byte] = {b: w for b, w in zip(sorted(bits), why) if w}
             for w in bad:
                 skip[w] += 1
             skip['same byte, other bit failed'] += len(bits) - len(bad)
             continue
-        new = {str(b): atexts[str(b)] for b in bits}
+        new = {str(b): translated.get((byte, b), atexts[str(b)]) for b in bits}
+        if any((byte, b) in translated for b in bits):
+            skip['operands translated'] += sum((byte, b) in translated for b in bits)
         tc = effective(fam['files'][1], byte)
         for b, t in atexts.items():                     # reference texts of the other bits: take A's
             if b not in new and tc.get(b) == ref_all.get(byte, {}).get(b) and tc.get(b) != t and ok(byte, int(b), t) is None:
-                new[b] = t
+                new[b] = translated.get((byte, int(b)), t)
                 skip['reference text replaced'] += 1
         seen = {b for b in new} | {b for b, t in tc.items() if atexts.get(b) == t}
         if any(m not in seen for t in new.values() for m in re.findall(r'see bit (\d)', t)):
@@ -168,6 +231,9 @@ def main():
             open(path, 'w').write(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
     for byte, bits in sorted(carry.items()):
         print('  %s: bits %s' % (byte, ''.join(sorted(bits, reverse=True))))
+    if '--why' in sys.argv:
+        for byte, w in sorted(why_list.items()):
+            print('  not carried %s: %s' % (byte, ', '.join('%d %s' % (b, r) for b, r in sorted(w.items(), reverse=True))))
 
 
 if __name__ == '__main__':
