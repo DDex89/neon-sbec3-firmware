@@ -166,6 +166,7 @@
  },
  "FanBusFlags": {
   "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7",
+  "6": "starter cut state: StarterCut sets it while the park/neutral switch is set (SwitchInputs2 bit 5, with Options0324 bit 3 clear) or for the bus starter branch (BusMsgBEFlags bits 6 and 4 with StarterCut9D1 bit 0); while it is set StarterCut skips its rpm check, otherwise at EngineRpm at or below IdleRpmRefStart it reloads StarterCutTimer from StarterCutHold and clears it; the byte is also an output driver byte (Reset, CheckPowerDown, the heater test and OutputTestOcFire write it whole)",
   "2": "only whole-byte accesses reach it here (05293190AC: flex idle learning active, reported on the bus, FlexIdleEnable, FlexColdStart)",
   "1": "only whole-byte accesses reach it here (05293190AC: charge lamp off: no charge fault and battery not low, ChargeLampRequest)",
   "0": "only whole-byte accesses reach it here (05293190AC: fan request on the bus, BusTempFlag, output test)"
@@ -512,6 +513,7 @@
   "0": "the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)"
  },
  "EgrFlags": {
+  "7": "SCI system test 4 running: DiagCmd25 sets it (with bit 6 in one case) when test 4 starts and returns at once while it is set; cleared by SystemTestStart and when DiagCmd25 ends or changes the test",
   "5": "EGR held off by a stored EGR-related fault (FaultMem04 bit 6 or FaultMem03 bit 1)",
   "4": "coolant above EgrCoolantOn (off again below EgrCoolantOff)",
   "3": "warm start: start coolant at or below EgrStartWarmMax, start delay running",
@@ -748,12 +750,15 @@
   "5": "generator field command read back: ChargeControl compares it with the field driver read-back (IoDriver6E bit 5) and sets HwErrorFlags bit 3 when they differ; no instruction writes it here"
  },
  "O2Post71E": {
+  "7": "bank 1 post-fuel hold: O2PostFuelCheck clears O2ResetFlags bit 5 while it is set and clears it (with O2Post746 bit 7, O2ResetFlags bits 5-4 set, O2PostFuel reloaded from O2PostFuelHold) when the hold ends; no instruction sets it by name here (the per-bank block is written through its pointer)",
   "1": "bank 1 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank1Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set"
  },
  "O2Post746": {
+  "7": "bank 2 post-fuel hold: as O2Post71E bit 7, with O2ResetFlags bit 4",
   "1": "bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set"
  },
  "TransMilState": {
+  "7": "CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte",
   "4": "transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set"
  },
  "HwErrorFlags": {
@@ -1008,5 +1013,58 @@
  },
  "MonStatusO2Resp2": {
   "2": "test running: set by O2ResponseMonitorBank2 (through its parameter block at $17694) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; AcClutchControl holds an A/C clutch change (AcPressureFlags bit 1, with AcCycleCount bit 2) while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2"
+ },
+ "AcCycleCount": {
+  "2": "high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0)",
+  "1": "bit of the pass count in bits 2-0 (see bit 0)",
+  "0": "low bit of a pass count in bits 2-0 (it stops at 7) since the last A/C clutch change (AcClutchControl clears the byte at each change); a pending change (AcFlags bit 6 against bit 7) is made only once bit 2 is set; with bit 2 set an O2 response test running (MonStatusO2Resp1 or 2 bit 2) holds it (AcPressureFlags bit 1) while BatteryTemp lies between AcCycleBattTempMin and AcCycleBattTempMax, until AcCycleTimeMin"
+ },
+ "AsdRelay940": {
+  "4": "output status bit 4 changed: QspiOutputStatus writes the word as OutputStatusWord against OutputStatusPrev each pass; AsdRelayCheck reports fault entry $3A17 unless it is set when it expects the change"
+ },
+ "BusMsgBEFlags": {
+  "6": "bit of the first data byte of the CCD bus message $BE (stored by CcdReceive, BusTimeout1 cleared): with bits 6 and 4 both set StarterCut takes its starter branch (StarterCut9D1 bit 0), with bit 4 alone it sets StarterCut9D1 bit 0; TccEnableUpdate counts TccEnableCount while bit 6 is set",
+  "4": "bit of the first data byte of the CCD bus message $BE (see bit 6); TccEnableUpdate stops counting while bit 4 is set and bit 6 is clear"
+ },
+ "CatTemp6B1": {
+  "0": "catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report"
+ },
+ "EepromWrite947": {
+  "1": "low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split",
+  "0": "see bit 1"
+ },
+ "FinishFuel911": {
+  "4": "development port fuel log (only with Options0331 bit 4): while it is set StartInjectorPulse copies its pulse data into the port memory (bank 2); no instruction writes it by name here",
+  "3": "development port fuel log: as bit 4 for the first copy in FinishFuelPulse",
+  "2": "development port fuel log: as bit 4 for the second copy in FinishFuelPulse"
+ },
+ "IdleMonFlags": {
+  "7": "idle rpm monitor passed this run: IdleRpmMonitor (Options0337 bit 7) sets it while EngineRpm stays within IdleMonRpmHigh above and IdleMonRpmLow below IdleTarget or the drop from IdleDropRpmRef stays below IdleDropRpm, and clears it when IdleDropCount reaches IdleMonCount (then fault entry $3DC3: ObdPriorFailSwitch bit 3 with a freeze frame first, then ReportFault); while MonStartDelay runs with it set it stores the freeze frame (unless FaultMem10 bit 2) and clears ObdPriorFailSwitch bit 3",
+  "0": "idle monitor conditions met: IdleMonitorEnable sets it while ManifoldVacuum and its other conditions are inside their limits, clears it otherwise; IdleRpmMonitor checks the idle only while it is set"
+ },
+ "O2Switch568": {
+  "2": "O2SwitchState takes another branch (CatMonFailLookup1 pushed) while it is set; no instruction writes it by name here"
+ },
+ "O2Switch569": {
+  "2": "as O2Switch568 bit 2 for bank 2; no instruction writes it by name here"
+ },
+ "SparkEvent907": {
+  "1": "with it set and Options0331 bit 4 SparkEventCalc takes a second value by cylinder from the table at $2516; no instruction writes it by name here",
+  "0": "with it set SparkEventCalc takes its value by cylinder from the table at $2502; no instruction writes it by name here (set through the development port, probably)"
+ },
+ "StarterCut9D1": {
+  "0": "set by StarterCut when the CCD $BE byte has bit 4 set and bit 6 clear, cleared otherwise; with BusMsgBEFlags bits 6 and 4 both set and this bit set StarterCut clears StarterCutTimer and sets FanBusFlags bit 6"
+ },
+ "Tcc65C": {
+  "7": "TCC monitor done this drive cycle: set by TccMonitor when its test passes (SwitchMonFlags bit 7 and ObdPriorFailSwitch bit 7 cleared, freeze frame stored unless FaultMem13 bit 4); TccMonitor does nothing while it is set; MonitorFlagsClear clears the byte"
+ },
+ "VacLeakFlags": {
+  "2": "with Options0332 bit 0 and this bit set Reset starts with the speed control switched on (SwitchInputs2 bit 4, SpeedCtlSwitchFlags bit 4); no instruction writes it by name here"
+ },
+ "BusFlags9CE": {
+  "7": "first data byte of the CCD bus message $DC, stored by CcdReceive; with an electronic transmission (EquipmentFlags bit 5, Options0324 bit 3 clear) AcClutchSpark takes its other branch while bit 7 is set; with bit 7 or 6 IdleTargetControl starts the bus A/C idle step (IacAcFlags bit 3, IacAcBusTimer) and BusRpmHold holds the rpm; SpeedCtlShift and SpeedCtlControl test bits 5 and 4-2",
+  "6": "with IacAcBusTimer running BusRpmHold sets IacAcFlags bit 1 while it is set (see bit 7)",
+  "1": "with an electronic transmission (EquipmentFlags bit 5) IdleRpmTarget raises the idle target to at least IdleAtxTargetMin while it is set (see bit 7)",
+  "0": "with an electronic transmission and no bus fault (FaultSet0D bit 0) SpeedDampControl skips its damping while it is set (see bit 7)"
  }
 }

@@ -349,7 +349,7 @@ L10386:
 L10396:
         BRCLR   >AcFlags,Z,#$80,L10428                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 L1039C:
-        BRCLR   >AcCycleCount,Z,#$04,L10432
+        BRCLR   >AcCycleCount,Z,#$04,L10432              ; bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0)
         BRSET   >AcPressureFlags,Z,#$02,L103BE           ; bit 1: A/C clutch cycle time running (AcCycleTimeMin, AcClutchControl)
         BRSET   >MonStatusO2Resp1,Z,#$04,L103B6          ; bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $1765A) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; AcClutchControl holds an A/C clutch change (AcPressureFlags bit 1, with AcCycleCount bit 2) while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         BRSET   >MonStatusO2Resp2,Z,#$04,L103B6          ; bit 2: test running: set by O2ResponseMonitorBank2 (through its parameter block at $17694) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; AcClutchControl holds an A/C clutch change (AcPressureFlags bit 1, with AcCycleCount bit 2) while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
@@ -399,7 +399,7 @@ L10422:
 L10428:
         CMPB    #$28
         BCC     L10440
-        BRSET   >AcCycleCount,Z,#$07,L10436
+        BRSET   >AcCycleCount,Z,#$07,L10436              ; bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0); bit 1: bit of the pass count in bits 2-0 (see bit 0); bit 0: low bit of a pass count in bits 2-0 (it stops at 7) since the last A/C clutch change (AcClutchControl clears the byte at each change); a pending change (AcFlags bit 6 against bit 7) is made only once bit 2 is set; with bit 2 set an O2 response test running (MonStatusO2Resp1 or 2 bit 2) holds it (AcPressureFlags bit 1) while BatteryTemp lies between AcCycleBattTempMin and AcCycleBattTempMax, until AcCycleTimeMin
 L10432:
         INC     >AcCycleCount,Z
 L10436:
@@ -1440,7 +1440,7 @@ StarterCut:
         BRSET   >Options0324,#$08,L10FC0                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRSET   >SwitchInputs2,Z,#$20,L1100A             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
 L10FC0:
-        BRSET   >FanBusFlags,Z,#$40,L10FF4
+        BRSET   >FanBusFlags,Z,#$40,L10FF4               ; bit 6: starter cut state: StarterCut sets it while the park/neutral switch is set (SwitchInputs2 bit 5, with Options0324 bit 3 clear) or for the bus starter branch (BusMsgBEFlags bits 6 and 4 with StarterCut9D1 bit 0); while it is set StarterCut skips its rpm check, otherwise at EngineRpm at or below IdleRpmRefStart it reloads StarterCutTimer from StarterCutHold and clears it; the byte is also an output driver byte (Reset, CheckPowerDown, the heater test and OutputTestOcFire write it whole)
         LDAA    <EngineRpm,Z
         CMPA    >IdleRpmRefStart,Z
         BLS     L10FFC
@@ -1449,7 +1449,7 @@ L10FC0:
         BEQ     L10FE6
         EORA    #$50
         BNE     L10FE6
-        BRCLR   >StarterCut9D1,Z,#$01,L10FE6
+        BRCLR   >StarterCut9D1,Z,#$01,L10FE6             ; bit 0: set by StarterCut when the CCD $BE byte has bit 4 set and bit 6 clear, cleared otherwise; with BusMsgBEFlags bits 6 and 4 both set and this bit set StarterCut clears StarterCutTimer and sets FanBusFlags bit 6
         CLR     >StarterCutTimer,Z
         BRA     L1100A
 L10FE6:
@@ -1465,19 +1465,19 @@ L10FF4:
 L10FFC:
         LDAA    >StarterCutHold
         STAA    >StarterCutTimer,Z
-        BCLR    >FanBusFlags,Z,#$40
+        BCLR    >FanBusFlags,Z,#$40                      ; bit 6: starter cut state: StarterCut sets it while the park/neutral switch is set (SwitchInputs2 bit 5, with Options0324 bit 3 clear) or for the bus starter branch (BusMsgBEFlags bits 6 and 4 with StarterCut9D1 bit 0); while it is set StarterCut skips its rpm check, otherwise at EngineRpm at or below IdleRpmRefStart it reloads StarterCutTimer from StarterCutHold and clears it; the byte is also an output driver byte (Reset, CheckPowerDown, the heater test and OutputTestOcFire write it whole)
         BRA     L1100E
 L1100A:
-        BSET    >FanBusFlags,Z,#$40
+        BSET    >FanBusFlags,Z,#$40                      ; bit 6: starter cut state: StarterCut sets it while the park/neutral switch is set (SwitchInputs2 bit 5, with Options0324 bit 3 clear) or for the bus starter branch (BusMsgBEFlags bits 6 and 4 with StarterCut9D1 bit 0); while it is set StarterCut skips its rpm check, otherwise at EngineRpm at or below IdleRpmRefStart it reloads StarterCutTimer from StarterCutHold and clears it; the byte is also an output driver byte (Reset, CheckPowerDown, the heater test and OutputTestOcFire write it whole)
 L1100E:
         LDAA    #$50
         ANDA    >BusMsgBEFlags,Z
         EORA    #$10
         BNE     L1101E
-        BSET    >StarterCut9D1,Z,#$01
+        BSET    >StarterCut9D1,Z,#$01                    ; bit 0: set by StarterCut when the CCD $BE byte has bit 4 set and bit 6 clear, cleared otherwise; with BusMsgBEFlags bits 6 and 4 both set and this bit set StarterCut clears StarterCutTimer and sets FanBusFlags bit 6
         BRA     L11022
 L1101E:
-        BCLR    >StarterCut9D1,Z,#$01
+        BCLR    >StarterCut9D1,Z,#$01                    ; bit 0: set by StarterCut when the CCD $BE byte has bit 4 set and bit 6 clear, cleared otherwise; with BusMsgBEFlags bits 6 and 4 both set and this bit set StarterCut clears StarterCutTimer and sets FanBusFlags bit 6
 L11022:
         RTS
 
@@ -2133,7 +2133,7 @@ BusRpmHold:
         TST     >IacAcBusTimer,Z
         BEQ     L11696
 L1168A:
-        BRCLR   >BusFlags9CE,Z,#$40,L11696
+        BRCLR   >BusFlags9CE,Z,#$40,L11696               ; bit 6: with IacAcBusTimer running BusRpmHold sets IacAcFlags bit 1 while it is set (see bit 7)
         BSET    >IacAcFlags,Z,#$02                       ; bit 1: used only by BusRpmHold, which sets, clears and tests it
         BRA     L1169A
 L11696:
@@ -2142,7 +2142,7 @@ L1169A:
         LDAA    #$AA
         BRSET   >IacAcFlags,Z,#$02,L116B2                ; bit 1: used only by BusRpmHold, which sets, clears and tests it
         CLRA
-        BRCLR   >BusFlags9CE,Z,#$C0,L116B2
+        BRCLR   >BusFlags9CE,Z,#$C0,L116B2               ; bit 7: first data byte of the CCD bus message $DC, stored by CcdReceive; with an electronic transmission (EquipmentFlags bit 5, Options0324 bit 3 clear) AcClutchSpark takes its other branch while bit 7 is set; with bit 7 or 6 IdleTargetControl starts the bus A/C idle step (IacAcFlags bit 3, IacAcBusTimer) and BusRpmHold holds the rpm; SpeedCtlShift and SpeedCtlControl test bits 5 and 4-2; bit 6: with IacAcBusTimer running BusRpmHold sets IacAcFlags bit 1 while it is set (see bit 7)
         LDAA    >BusRpmHoldTimer,Z
         BEQ     L116B2
         DECA
@@ -2298,7 +2298,7 @@ L1190E:
 L11916:
         CMPA    #$A1
         BNE     L1197E
-        BSET    >TransMilState,Z,#$80
+        BSET    >TransMilState,Z,#$80                    ; bit 7: CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte
         CLR     >BusMsgSilentCount,Z
         BCLR    >FaultSet0D,Z,#$01                       ; bit 0: P1698
         LDAB    $01,Y
@@ -2335,7 +2335,7 @@ L1197E:
         CMPA    #$02
         BNE     L119A4
         CLR     >BusMsgSilentCount,Z
-        BRCLR   >TransMilState,Z,#$80,L11994
+        BRCLR   >TransMilState,Z,#$80,L11994             ; bit 7: CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte
         BSET    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         LDAB    #$04
         STAB    <TransmissionType,Z
@@ -2349,7 +2349,7 @@ L11994:
 L119A4:
         CMPA    #$DC
         BNE     L119BA
-        BSET    >TransMilState,Z,#$80
+        BSET    >TransMilState,Z,#$80                    ; bit 7: CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte
         CLR     >BusMsgSilentCount,Z
         LDAA    $01,Y
         STAA    >BusFlags9CE,Z
@@ -2394,7 +2394,7 @@ L11A14:
 L11A28:
         CMPA    #$7C
         BNE     L11A3C
-        BSET    >TransMilState,Z,#$80
+        BSET    >TransMilState,Z,#$80                    ; bit 7: CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte
         CLR     >BusMsgSilentCount,Z
         LDAA    $01,Y
         STAA    >BusTemp,Z
@@ -2402,7 +2402,7 @@ L11A28:
 L11A3C:
         CMPA    #$52
         BNE     L11A50
-        BSET    >TransMilState,Z,#$80
+        BSET    >TransMilState,Z,#$80                    ; bit 7: CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte
         CLR     >BusMsgSilentCount,Z
         LDAA    $01,Y
         STAA    >BusMsg52Value,Z
@@ -2413,7 +2413,7 @@ L11A50:
         LDAA    $01,Y
         CMPA    #$41
         BNE     L11A98
-        BSET    >TransMilState,Z,#$80
+        BSET    >TransMilState,Z,#$80                    ; bit 7: CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte
         CLR     >BusMsgSilentCount,Z
         LDE     $0002,Y
         LDAB    >FreezeFrame01,Z
@@ -6712,10 +6712,10 @@ L14544:
         LDAA    >CatTempFiltered,Z
         CMPA    >CatTempOverheatOff
         BLS     L14580
-        BRSET   >CatTemp6B1,Z,#$01,L1455E
+        BRSET   >CatTemp6B1,Z,#$01,L1455E                ; bit 0: catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report
         CMPA    >CatTempOverheat
         BCS     L14580
-        BSET    >CatTemp6B1,Z,#$01
+        BSET    >CatTemp6B1,Z,#$01                       ; bit 0: catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report
 L1455E:
         BRSET   >FaultSet19,Z,#$08,L14588                ; bit 3: P1484
         LDAA    >CatTempFaultCounter,Z
@@ -6728,7 +6728,7 @@ L1455E:
         JSR     ReportFault
         BRA     L14584
 L14580:
-        BCLR    >CatTemp6B1,Z,#$01
+        BCLR    >CatTemp6B1,Z,#$01                       ; bit 0: catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report
 L14584:
         CLR     >CatTempFaultCounter,Z
 L14588:
@@ -7343,7 +7343,7 @@ L14BEA:
         BNE     L14C00
 L14BEE:
         ANDP    #$FF1F
-        BRSET   >AsdRelay940,Z,#$10,L14C00
+        BRSET   >AsdRelay940,Z,#$10,L14C00               ; bit 4: output status bit 4 changed: QspiOutputStatus writes the word as OutputStatusWord against OutputStatusPrev each pass; AsdRelayCheck reports fault entry $3A17 unless it is set when it expects the change
         LDY     #$3A17
         JSR     ReportFault
 L14C00:
@@ -8222,7 +8222,7 @@ IdleRpmMonitor:
         TST     >MonStartDelay,Z
         LBNE    L15616
         JSR     IdleMonitorEnable
-        BRCLR   >IdleMonFlags,Z,#$01,L15632
+        BRCLR   >IdleMonFlags,Z,#$01,L15632              ; bit 0: idle monitor conditions met: IdleMonitorEnable sets it while ManifoldVacuum and its other conditions are inside their limits, clears it otherwise; IdleRpmMonitor checks the idle only while it is set
         LDE     >EngineRpm,Z
         SUBE    >IdleTarget,Z
         BLT     L15592
@@ -8260,7 +8260,7 @@ L155CA:
         STAA    >IdleDropCount,Z
         CMPA    >IdleMonCount
         BCS     L15632
-        BCLR    >IdleMonFlags,Z,#$80
+        BCLR    >IdleMonFlags,Z,#$80                     ; bit 7: idle rpm monitor passed this run: IdleRpmMonitor (Options0337 bit 7) sets it while EngineRpm stays within IdleMonRpmHigh above and IdleMonRpmLow below IdleTarget or the drop from IdleDropRpmRef stays below IdleDropRpm, and clears it when IdleDropCount reaches IdleMonCount (then fault entry $3DC3: ObdPriorFailSwitch bit 3 with a freeze frame first, then ReportFault); while MonStartDelay runs with it set it stores the freeze frame (unless FaultMem10 bit 2) and clears ObdPriorFailSwitch bit 3
         BRSET   >ObdPriorFailSwitch,Z,#$08,L15602        ; bit 3: P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BSET    <ObdPriorFailSwitch,Z,#$08               ; bit 3: P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BSET    >SwitchMonFlags,Z,#$08                   ; bit 3: P1294: idle rpm monitor: fault reported (IdleRpmMonitor)
@@ -8274,10 +8274,10 @@ L15602:
         JSR     ReportFault
         BRA     L1563A
 L15610:
-        BSET    >IdleMonFlags,Z,#$80
+        BSET    >IdleMonFlags,Z,#$80                     ; bit 7: idle rpm monitor passed this run: IdleRpmMonitor (Options0337 bit 7) sets it while EngineRpm stays within IdleMonRpmHigh above and IdleMonRpmLow below IdleTarget or the drop from IdleDropRpmRef stays below IdleDropRpm, and clears it when IdleDropCount reaches IdleMonCount (then fault entry $3DC3: ObdPriorFailSwitch bit 3 with a freeze frame first, then ReportFault); while MonStartDelay runs with it set it stores the freeze frame (unless FaultMem10 bit 2) and clears ObdPriorFailSwitch bit 3
         BRA     L15632
 L15616:
-        BRCLR   >IdleMonFlags,Z,#$80,L1563A
+        BRCLR   >IdleMonFlags,Z,#$80,L1563A              ; bit 7: idle rpm monitor passed this run: IdleRpmMonitor (Options0337 bit 7) sets it while EngineRpm stays within IdleMonRpmHigh above and IdleMonRpmLow below IdleTarget or the drop from IdleDropRpmRef stays below IdleDropRpm, and clears it when IdleDropCount reaches IdleMonCount (then fault entry $3DC3: ObdPriorFailSwitch bit 3 with a freeze frame first, then ReportFault); while MonStartDelay runs with it set it stores the freeze frame (unless FaultMem10 bit 2) and clears ObdPriorFailSwitch bit 3
         BRSET   >FaultMem10,Z,#$04,L1562A                ; bit 2: P1294
         LDAA    $3DC3
         JSR     FreezeFrameStore
@@ -8342,10 +8342,10 @@ L156CA:
 L156E2:
         CMPB    >ManifoldVacuum,Z
         BCC     L156EE
-        BSET    >IdleMonFlags,Z,#$01
+        BSET    >IdleMonFlags,Z,#$01                     ; bit 0: idle monitor conditions met: IdleMonitorEnable sets it while ManifoldVacuum and its other conditions are inside their limits, clears it otherwise; IdleRpmMonitor checks the idle only while it is set
         BRA     L156F2
 L156EE:
-        BCLR    >IdleMonFlags,Z,#$01
+        BCLR    >IdleMonFlags,Z,#$01                     ; bit 0: idle monitor conditions met: IdleMonitorEnable sets it while ManifoldVacuum and its other conditions are inside their limits, clears it otherwise; IdleRpmMonitor checks the idle only while it is set
 L156F2:
         RTS
 
@@ -15414,8 +15414,8 @@ TccEnableUpdate:
         BRSET   >Options032C,#$20,L1A200                 ; bit 5: force PCM torque converter lock-up control on (TccEnableUpdate)
         BRSET   >EquipmentFlags,Z,#$10,L1A20E            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         BRCLR   >EngineStateFlags,Z,#$80,L1A1F8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >BusMsgBEFlags,Z,#$40,L1A1E2
-        BRSET   >BusMsgBEFlags,Z,#$10,L1A1F8
+        BRSET   >BusMsgBEFlags,Z,#$40,L1A1E2             ; bit 6: bit of the first data byte of the CCD bus message $BE (stored by CcdReceive, BusTimeout1 cleared): with bits 6 and 4 both set StarterCut takes its starter branch (StarterCut9D1 bit 0), with bit 4 alone it sets StarterCut9D1 bit 0; TccEnableUpdate counts TccEnableCount while bit 6 is set
+        BRSET   >BusMsgBEFlags,Z,#$10,L1A1F8             ; bit 4: bit of the first data byte of the CCD bus message $BE (see bit 6); TccEnableUpdate stops counting while bit 4 is set and bit 6 is clear
 L1A1E2:
         LDAB    <MainLoopCounter,Z
         BNE     L1A20E
@@ -15574,7 +15574,7 @@ L1A350:
 ;---------------------------------------------------------------------------------------------------
 TccMonitor:
         BRCLR   >EquipmentFlags,Z,#$10,L1A528            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
-        BRSET   >Tcc65C,Z,#$80,L1A528
+        BRSET   >Tcc65C,Z,#$80,L1A528                    ; bit 7: TCC monitor done this drive cycle: set by TccMonitor when its test passes (SwitchMonFlags bit 7 and ObdPriorFailSwitch bit 7 cleared, freeze frame stored unless FaultMem13 bit 4); TccMonitor does nothing while it is set; MonitorFlagsClear clears the byte
         LDAA    >ThrottleAboveClosed,Z
         CLRB
         TDE
@@ -15673,7 +15673,7 @@ L1A49C:
         JSR     ReportFault
         BRA     L1A4CE
 L1A4B0:
-        BSET    >Tcc65C,Z,#$80
+        BSET    >Tcc65C,Z,#$80                           ; bit 7: TCC monitor done this drive cycle: set by TccMonitor when its test passes (SwitchMonFlags bit 7 and ObdPriorFailSwitch bit 7 cleared, freeze frame stored unless FaultMem13 bit 4); TccMonitor does nothing while it is set; MonitorFlagsClear clears the byte
         BCLR    >SwitchMonFlags,Z,#$80                   ; bit 7: P0740: torque converter clutch monitor: fault reported (TccMonitor)
         BCLR    <ObdPriorFailSwitch,Z,#$80               ; bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >FaultMem13,Z,#$10,L1A4CA                ; bit 4: P0740
@@ -16478,7 +16478,7 @@ L1ACCA:
         LDAA    #$FF
         STAA    >InjectorKillCyl1,Z
         STAA    >InjectorKillCyl2,Z
-        BCLR    <EgrFlags,Z,#$80
+        BCLR    <EgrFlags,Z,#$80                         ; bit 7: SCI system test 4 running: DiagCmd25 sets it (with bit 6 in one case) when test 4 starts and returns at once while it is set; cleared by SystemTestStart and when DiagCmd25 ends or changes the test
 L1ACE8:
         RTS
 
@@ -17314,7 +17314,7 @@ L1B422:
         CLR     >SystemTestMode,Z
         CLR     >SystemTestValue,Z
         BCLR    >DiagBusFlags,Z,#$10                     ; bit 4: output-compare test pulse running (diagnostic test, JumpTable_35BB0)
-        BCLR    <EgrFlags,Z,#$80
+        BCLR    <EgrFlags,Z,#$80                         ; bit 7: SCI system test 4 running: DiagCmd25 sets it (with bit 6 in one case) when test 4 starts and returns at once while it is set; cleared by SystemTestStart and when DiagCmd25 ends or changes the test
 L1B432:
         LDAB    #$FF
         STAB    >InjectorKillCyl1,Z
@@ -17323,7 +17323,7 @@ L1B43C:
         LDAB    >SystemTestMode,Z
         CMPB    #$04
         BEQ     L1B448
-        BCLR    <EgrFlags,Z,#$80
+        BCLR    <EgrFlags,Z,#$80                         ; bit 7: SCI system test 4 running: DiagCmd25 sets it (with bit 6 in one case) when test 4 starts and returns at once while it is set; cleared by SystemTestStart and when DiagCmd25 ends or changes the test
 L1B448:
         JMP     SciSendByte
 L1B44C:
@@ -21241,7 +21241,7 @@ L1DD80:
         BCS     L1DDA0
         BRSET   >Options0324,#$08,L1DDBC                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >EquipmentFlags,Z,#$20,L1DD9A            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        BRSET   >BusFlags9CE,Z,#$80,L1DDBC
+        BRSET   >BusFlags9CE,Z,#$80,L1DDBC               ; bit 7: first data byte of the CCD bus message $DC, stored by CcdReceive; with an electronic transmission (EquipmentFlags bit 5, Options0324 bit 3 clear) AcClutchSpark takes its other branch while bit 7 is set; with bit 7 or 6 IdleTargetControl starts the bus A/C idle step (IacAcFlags bit 3, IacAcBusTimer) and BusRpmHold holds the rpm; SpeedCtlShift and SpeedCtlControl test bits 5 and 4-2
         BRA     L1DDA0
 L1DD9A:
         BRCLR   >FanBusFlags,Z,#$80,L1DDBC               ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
@@ -21426,7 +21426,7 @@ SpeedDampControl:
         BRSET   >ObdPriorFailSwitch,Z,#$10,L1DFAE        ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRCLR   >EquipmentFlags,Z,#$20,L1DF5E            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         BRSET   >FaultSet0D,Z,#$01,L1DF5E                ; bit 0: P1698
-        BRSET   >BusFlags9CE,Z,#$01,L1DFAE
+        BRSET   >BusFlags9CE,Z,#$01,L1DFAE               ; bit 0: with an electronic transmission and no bus fault (FaultSet0D bit 0) SpeedDampControl skips its damping while it is set (see bit 7)
         BRA     L1DF64
 L1DF5E:
         BRCLR   >DriveFlags,Z,#$20,L1DFAE                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
@@ -22133,7 +22133,7 @@ L1E660:
         TBXK
         TBYK
         LDY     #$0000
-        BRCLR   >SparkEvent907,Z,#$01,L1E69C
+        BRCLR   >SparkEvent907,Z,#$01,L1E69C             ; bit 0: with it set SparkEventCalc takes its value by cylinder from the table at $2502; no instruction writes it by name here (set through the development port, probably)
         LDX     #$2502
         LDAB    <CylinderIndex,Z
         ASLB
@@ -22156,7 +22156,7 @@ L1E69C:
 L1E6A6:
         STAA    >SparkEvent908,Z
         BRCLR   >Options0331,#$10,L1E6D6                 ; bit 4: development port on: external 16 KB device on chip select 1 at $20000, probably the dual-port RAM of a calibration tool (DevPortInit, DevPortService, DevPortChannel1-8; FinishFuelPulse, StartInjectorPulse and SparkEventCalc write per-event values to it); clear in 05007038 and 05293148AA
-        BRCLR   >SparkEvent907,Z,#$02,L1E6D6
+        BRCLR   >SparkEvent907,Z,#$02,L1E6D6             ; bit 1: with it set and Options0331 bit 4 SparkEventCalc takes a second value by cylinder from the table at $2516; no instruction writes it by name here
         LDX     #$2516
         LDAB    <CylinderIndex,Z
         ASLB
@@ -22679,7 +22679,7 @@ L1ED36:
         LDAB    >EepromData,Z
         STD     >TR6,Z
         BRCLR   >EepromFlags,Z,#$40,L1EDA0               ; bit 6: word write: two bytes to write (set with bit 7 by NvWriteRequest, SriMileageStore)
-        BRSET   >EepromWrite947,Z,#$03,L1ED98
+        BRSET   >EepromWrite947,Z,#$03,L1ED98            ; bit 1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split; bit 0: see bit 1
         BSET    >CR6,Z,#$80
         LDAB    >EepromDataLow,Z
         STD     >TR7,Z
@@ -22753,7 +22753,7 @@ L1EE4A:
         BSET    >EepromFlags,Z,#$02                      ; bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
 L1EE54:
         BCLR    >EepromFlags,Z,#$A1                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set); bit 5: write in progress (EepromWriteService); bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
-        BSETW   >EepromAddr,Z,#$FFFF
+        BSETW   >EepromAddr,Z,#$FFFF                     ; EepromWrite947.1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split; EepromWrite947.0: see bit 1
 L1EE5E:
         RTS
 

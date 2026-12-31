@@ -8199,7 +8199,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$20                          ; unused
         dc.b    $00,$00,$00,$10                          ; unused
         dc.b    $00,$00,$00,$08                          ; unused
-        dc.b    $05,$26,$40,$04                          ; out bit 2 <- FanBusFlags & $40 (bit 6)
+        dc.b    $05,$26,$40,$04                          ; out bit 2 <- FanBusFlags & $40 (starter cut state: StarterCut sets it while the park/neutral switch is set (SwitchInputs2 bit 5, with Options0324 bit 3 clear) or for the bus starter branch (BusMsgBEFlags bits 6 and 4 with StarterCut9D1 bit 0); while it is set StarterCut skips its rpm check, otherwise at EngineRpm at or below IdleRpmRefStart it reloads StarterCutTimer from StarterCutHold and clears it; the byte is also an output driver byte (Reset, CheckPowerDown, the heater test and OutputTestOcFire write it whole))
         dc.b    $08,$03,$40,$02                          ; out bit 1 <- IoStatus3 & $40 (leak detection pump solenoid status (LdpSolenoidCheck))
         dc.b    $05,$26,$80,$01                          ; out bit 0 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
 ; map 7 ($441B): used by SwitchInputsRead
@@ -8273,7 +8273,7 @@ BitCollectMaps:
         dc.b    $05,$28,$08,$08                          ; out bit 3 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $05,$28,$04,$04                          ; out bit 2 <- ControlFlags944 & $04 (EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults)
         dc.b    $05,$28,$02,$02                          ; out bit 1 <- ControlFlags944 & $02 (charge lamp output (QSPI driver bit, active low, lamp on when clear): ChargeLampRequest clears it when ChargeMonFlags bit 2 or bit 0 is set and sets it otherwise)
-        dc.b    $05,$26,$40,$01                          ; out bit 0 <- FanBusFlags & $40 (bit 6)
+        dc.b    $05,$26,$40,$01                          ; out bit 0 <- FanBusFlags & $40 (starter cut state: StarterCut sets it while the park/neutral switch is set (SwitchInputs2 bit 5, with Options0324 bit 3 clear) or for the bus starter branch (BusMsgBEFlags bits 6 and 4 with StarterCut9D1 bit 0); while it is set StarterCut skips its rpm check, otherwise at EngineRpm at or below IdleRpmRefStart it reloads StarterCutTimer from StarterCutHold and clears it; the byte is also an output driver byte (Reset, CheckPowerDown, the heater test and OutputTestOcFire write it whole))
 ; map 15 ($451B): used by SwitchBitsCollect
         dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
         dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
@@ -8327,7 +8327,7 @@ BitCollectMaps:
         dc.b    $05,$28,$08,$08                          ; out bit 3 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $05,$28,$04,$04                          ; out bit 2 <- ControlFlags944 & $04 (EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults)
         dc.b    $05,$26,$80,$02                          ; out bit 1 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
-        dc.b    $05,$26,$40,$01                          ; out bit 0 <- FanBusFlags & $40 (bit 6)
+        dc.b    $05,$26,$40,$01                          ; out bit 0 <- FanBusFlags & $40 (starter cut state: StarterCut sets it while the park/neutral switch is set (SwitchInputs2 bit 5, with Options0324 bit 3 clear) or for the bus starter branch (BusMsgBEFlags bits 6 and 4 with StarterCut9D1 bit 0); while it is set StarterCut skips its rpm check, otherwise at EngineRpm at or below IdleRpmRefStart it reloads StarterCutTimer from StarterCutHold and clears it; the byte is also an output driver byte (Reset, CheckPowerDown, the heater test and OutputTestOcFire write it whole))
 ; map 21 ($45DB): used by CcdA4StatusBytes
         dc.b    $02,$2E,$06,$80                          ; out bit 7 <- FaultSet12 & $06 (P1492; P1493)
         dc.b    $02,$22,$06,$40                          ; out bit 6 <- FaultSet06 & $06 (P0113; P0112)
@@ -8357,7 +8357,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$01                          ; unused
 ; map 24 ($463B): used by CcdA4StatusBytes
         dc.b    $05,$B2,$04,$80                          ; out bit 7 <- AcPressureFlags & $04 (bit 2)
-        dc.b    $03,$90,$01,$40                          ; out bit 6 <- CatTemp6B1 & $01 (bit 0)
+        dc.b    $03,$90,$01,$40                          ; out bit 6 <- CatTemp6B1 & $01 (catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report)
         dc.b    $05,$CC,$08,$20                          ; out bit 5 <- IacAcFlags & $08 (A/C request from the transmission module on the bus (IdleTargetControl))
         dc.b    $06,$96,$40,$03                          ; out bit 1 <- EventSparkFlags2 & $40 (input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus)
         dc.b    $00,$29,$08,$08                          ; out bit 3 <- SpeedCtlFlags & $08 (driver override: throttle past SpeedCtlOverrideMargin (SpeedCtlControl))
@@ -9106,7 +9106,7 @@ L04E0E:
         BRSET   >IacAcFlags,Z,#$08,L04E44                ; bit 3: A/C request from the transmission module on the bus (IdleTargetControl)
         BRCLR   >EquipmentFlags,Z,#$20,L04E50            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         BRSET   >FaultSet0D,Z,#$01,L04E50                ; bit 0: P1698
-        BRCLR   >BusFlags9CE,Z,#$C0,L04E50
+        BRCLR   >BusFlags9CE,Z,#$C0,L04E50               ; bit 7: first data byte of the CCD bus message $DC, stored by CcdReceive; with an electronic transmission (EquipmentFlags bit 5, Options0324 bit 3 clear) AcClutchSpark takes its other branch while bit 7 is set; with bit 7 or 6 IdleTargetControl starts the bus A/C idle step (IacAcFlags bit 3, IacAcBusTimer) and BusRpmHold holds the rpm; SpeedCtlShift and SpeedCtlControl test bits 5 and 4-2; bit 6: with IacAcBusTimer running BusRpmHold sets IacAcFlags bit 1 while it is set (see bit 7)
         BSET    >IacAcFlags,Z,#$08                       ; bit 3: A/C request from the transmission module on the bus (IdleTargetControl)
         LDAA    >IacAcBusDelay
         STAA    >IacAcBusTimer,Z
@@ -11493,7 +11493,7 @@ L06840:
         BSET    >IdleFlags,Z,#$40                        ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
 L0684A:
         BRCLR   >EquipmentFlags,Z,#$20,L06860            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        BRCLR   >BusFlags9CE,Z,#$02,L06860
+        BRCLR   >BusFlags9CE,Z,#$02,L06860               ; bit 1: with an electronic transmission (EquipmentFlags bit 5) IdleRpmTarget raises the idle target to at least IdleAtxTargetMin while it is set (see bit 7)
         LDD     >IdleAtxTargetMin
         CPD     <ScratchE,Z
         BLS     L06860
@@ -12224,7 +12224,7 @@ L06FA4:
         BSET    <ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
         BSET    <AcFlags,Z,#$B0                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off); bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
         BRCLR   >Options0332,#$01,L07032                 ; bit 0: speed control switch preset at reset (sets SwitchInputs2 bit 4 with VacLeakFlags bit 2)
-        BRCLR   >VacLeakFlags,Z,#$04,L07032
+        BRCLR   >VacLeakFlags,Z,#$04,L07032              ; bit 2: with Options0332 bit 0 and this bit set Reset starts with the speed control switched on (SwitchInputs2 bit 4, SpeedCtlSwitchFlags bit 4); no instruction writes it by name here
         BSET    >SwitchInputs2,Z,#$10                    ; bit 4: speed control on/off switch (speed control code, lamp state, EquipmentDetect)
         BSET    >SpeedCtlSwitchFlags,Z,#$10              ; bit 4: speed control switched on: SpeedCtlSwitchRead toggles it on each press of the on/off button (sets and clears it with separate on and off buttons with Options0332 bit 5) once ReadAnalogA4B has stayed in the same range for 4 passes (SpeedCtlSwitchState); set at reset; CcdA4StatusBytes reports it (sent at once by CcdTxA4 with Options0331 bit 3); cleared with bits 3 and 0 when the switch voltage is out of range (fault entry $3BBB with EquipmentFlags bit 6)
 L07032:
@@ -15300,7 +15300,7 @@ L0906C:
         PULM    E
         PSHM    X,Y,K
         BRCLR   >Options0331,#$10,L090B2                 ; bit 4: development port on: external 16 KB device on chip select 1 at $20000, probably the dual-port RAM of a calibration tool (DevPortInit, DevPortService, DevPortChannel1-8; FinishFuelPulse, StartInjectorPulse and SparkEventCalc write per-event values to it); clear in 05007038 and 05293148AA
-        BRCLR   >FinishFuel911,Z,#$10,L090B2
+        BRCLR   >FinishFuel911,Z,#$10,L090B2             ; bit 4: development port fuel log (only with Options0331 bit 4): while it is set StartInjectorPulse copies its pulse data into the port memory (bank 2); no instruction writes it by name here
         LDAB    #$02
         TBXK
         TBYK
@@ -15394,7 +15394,7 @@ L09142:
         LDE     >Temp4F4,Z
         PSHM    X,Y,K
         BRCLR   >Options0331,#$10,L091A0                 ; bit 4: development port on: external 16 KB device on chip select 1 at $20000, probably the dual-port RAM of a calibration tool (DevPortInit, DevPortService, DevPortChannel1-8; FinishFuelPulse, StartInjectorPulse and SparkEventCalc write per-event values to it); clear in 05007038 and 05293148AA
-        BRCLR   >FinishFuel911,Z,#$08,L091A0
+        BRCLR   >FinishFuel911,Z,#$08,L091A0             ; bit 3: development port fuel log: as bit 4 for the first copy in FinishFuelPulse
         LDAB    #$02
         TBXK
         TBYK
@@ -15563,7 +15563,7 @@ L09310:
         LBCS    L091F0
         PSHM    X,Y,K
         BRCLR   >Options0331,#$10,L0936E                 ; bit 4: development port on: external 16 KB device on chip select 1 at $20000, probably the dual-port RAM of a calibration tool (DevPortInit, DevPortService, DevPortChannel1-8; FinishFuelPulse, StartInjectorPulse and SparkEventCalc write per-event values to it); clear in 05007038 and 05293148AA
-        BRCLR   >FinishFuel911,Z,#$04,L0936E
+        BRCLR   >FinishFuel911,Z,#$04,L0936E             ; bit 2: development port fuel log: as bit 4 for the second copy in FinishFuelPulse
         LDAB    #$02
         TBXK
         TBYK
@@ -20279,14 +20279,14 @@ L0C0EE:
         CPE     #$00B8
         BNE     L0C10A
         LDAB    <CatMonFailLookup1,Z
-        BRCLR   >O2Switch568,Z,#$04,L0C12A
+        BRCLR   >O2Switch568,Z,#$04,L0C12A               ; bit 2: O2SwitchState takes another branch (CatMonFailLookup1 pushed) while it is set; no instruction writes it by name here
         PSHB
         BRA     L0C11A
 L0C10A:
         CPE     #$00B9
         BNE     L0C12A
         LDAB    <CatMonFailLookup2,Z
-        BRCLR   >O2Switch569,Z,#$04,L0C12A
+        BRCLR   >O2Switch569,Z,#$04,L0C12A               ; bit 2: as O2Switch568 bit 2 for bank 2; no instruction writes it by name here
         PSHB
 L0C11A:
         LDE     >Temp4FE,Z
@@ -20760,10 +20760,10 @@ L0C4F4:
         BEQ     L0C54E
         DEC     >O2PostFuel,Z
 L0C538:
-        BRCLR   >O2Post71E,Z,#$80,L0C542
+        BRCLR   >O2Post71E,Z,#$80,L0C542                 ; bit 7: bank 1 post-fuel hold: O2PostFuelCheck clears O2ResetFlags bit 5 while it is set and clears it (with O2Post746 bit 7, O2ResetFlags bits 5-4 set, O2PostFuel reloaded from O2PostFuelHold) when the hold ends; no instruction sets it by name here (the per-bank block is written through its pointer)
         BCLR    >O2ResetFlags,Z,#$20                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)
 L0C542:
-        BRCLR   >O2Post746,Z,#$80,L0C568
+        BRCLR   >O2Post746,Z,#$80,L0C568                 ; bit 7: bank 2 post-fuel hold: as O2Post71E bit 7, with O2ResetFlags bit 4
         BCLR    >O2ResetFlags,Z,#$10                     ; bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
         BRA     L0C568
 L0C54E:
@@ -20771,8 +20771,8 @@ L0C54E:
         BRA     L0C568
 L0C554:
         BSET    >O2ResetFlags,Z,#$30                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
-        BCLR    >O2Post71E,Z,#$80
-        BCLR    >O2Post746,Z,#$80
+        BCLR    >O2Post71E,Z,#$80                        ; bit 7: bank 1 post-fuel hold: O2PostFuelCheck clears O2ResetFlags bit 5 while it is set and clears it (with O2Post746 bit 7, O2ResetFlags bits 5-4 set, O2PostFuel reloaded from O2PostFuelHold) when the hold ends; no instruction sets it by name here (the per-bank block is written through its pointer)
+        BCLR    >O2Post746,Z,#$80                        ; bit 7: bank 2 post-fuel hold: as O2Post71E bit 7, with O2ResetFlags bit 4
         LDAA    >O2PostFuelHold
         STAA    >O2PostFuel,Z
 L0C568:

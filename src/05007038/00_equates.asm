@@ -73,6 +73,7 @@ CrankSyncFlags   equ $001E        ; $F801E
 ;                 bit 1: reference counter, see bit 2
 ;                 bit 0: reference counter, see bit 2
 EgrFlags         equ $001F        ; $F801F
+;                 bit 7: SCI system test 4 running: DiagCmd25 sets it (with bit 6 in one case) when test 4 starts and returns at once while it is set; cleared by SystemTestStart and when DiagCmd25 ends or changes the test
 ;                 bit 5: EGR held off by a stored EGR-related fault (FaultMem04 bit 6 or FaultMem03 bit 1)
 ;                 bit 4: coolant above EgrCoolantOn (off again below EgrCoolantOff)
 ;                 bit 3: warm start: start coolant at or below EgrStartWarmMax, start delay running
@@ -414,6 +415,7 @@ FlexStartFlags   equ $00DC        ; $F80DC
 VacLeakFlags     equ $00DD        ; $F80DD
 ;                 bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
 ;                 bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+;                 bit 2: with Options0332 bit 0 and this bit set Reset starts with the speed control switched on (SwitchInputs2 bit 4, SpeedCtlSwitchFlags bit 4); no instruction writes it by name here
 ;                 bit 1: cam/crank offset to be stored, second kind (CamCrankRelation)
 ;                 bit 0: cam/crank offset to be stored, first kind (CamCrankRelation)
 RunTimeAtSpeed   equ $00DE        ; $F80DE
@@ -1266,7 +1268,9 @@ FuelSysCount2B   equ $0271        ; $F8271
 FuelSysTooRichFaults equ $0272        ; $F8272
 FuelSys5AD       equ $0273        ; $F8273
 O2Switch568      equ $0274        ; $F8274
+;                 bit 2: O2SwitchState takes another branch (CatMonFailLookup1 pushed) while it is set; no instruction writes it by name here
 O2Switch569      equ $0275        ; $F8275
+;                 bit 2: as O2Switch568 bit 2 for bank 2; no instruction writes it by name here
 CatMonFlags      equ $0276        ; $F8276
 ;                 bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
 ;                 bit 5: catalyst monitor condition bit (CatMonConditions)
@@ -1397,8 +1401,11 @@ O2MonFlags       equ $02CF        ; $F82CF
 ;                 bit 1: only whole-byte accesses reach it here (CatMonitorBank2, ClosedLoopManager, MonitorFlagsClear, O2LowVoltMonitor) (05293190AC: P0153 per-cycle failure latch of the catalyst monitor)
 ;                 bit 0: only whole-byte accesses reach it here (CatMonitorBank2, ClosedLoopManager, MonitorFlagsClear, O2LowVoltMonitor) (05293190AC: P0133 per-cycle failure latch of the catalyst monitor)
 Tcc65C           equ $02D0        ; $F82D0
+;                 bit 7: TCC monitor done this drive cycle: set by TccMonitor when its test passes (SwitchMonFlags bit 7 and ObdPriorFailSwitch bit 7 cleared, freeze frame stored unless FaultMem13 bit 4); TccMonitor does nothing while it is set; MonitorFlagsClear clears the byte
 IdleMonTimer     equ $02D1        ; $F82D1
 IdleMonFlags     equ $02D2        ; $F82D2
+;                 bit 7: idle rpm monitor passed this run: IdleRpmMonitor (Options0337 bit 7) sets it while EngineRpm stays within IdleMonRpmHigh above and IdleMonRpmLow below IdleTarget or the drop from IdleDropRpmRef stays below IdleDropRpm, and clears it when IdleDropCount reaches IdleMonCount (then fault entry $3DC3: ObdPriorFailSwitch bit 3 with a freeze frame first, then ReportFault); while MonStartDelay runs with it set it stores the freeze frame (unless FaultMem10 bit 2) and clears ObdPriorFailSwitch bit 3
+;                 bit 0: idle monitor conditions met: IdleMonitorEnable sets it while ManifoldVacuum and its other conditions are inside their limits, clears it otherwise; IdleRpmMonitor checks the idle only while it is set
 IdleDropCount    equ $02D3        ; $F82D3
 IdleDropRpmRef   equ $02D4        ; $F82D4
 MonEnableFlags2  equ $02D6        ; $F82D6
@@ -1522,6 +1529,7 @@ MisfireThreshold63A equ $030B        ; $F830B
 MisfireHoldRpmValue equ $030C        ; $F830C
 MonData63C       equ $030D        ; $F830D
 TransMilState    equ $030F        ; $F830F
+;                 bit 7: CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte
 ;                 bit 4: transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set
 LimpFlags        equ $0310        ; $F8310
 ;                 bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
@@ -1667,6 +1675,7 @@ CatTempA65       equ $038C        ; $F838C
 CatTempFiltered  equ $038E        ; $F838E
 CatTempInputRaw  equ $038F        ; $F838F
 CatTemp6B1       equ $0390        ; $F8390
+;                 bit 0: catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report
 CatTempFaultCounter equ $0391        ; $F8391
 EgrOnTimer       equ $039C        ; $F839C
 EgrStartDelay    equ $039D        ; $F839D
@@ -1692,6 +1701,7 @@ O2Bank1Flags     equ $03BB        ; $F83BB
 ;                 bit 4: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only
 ;                 bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
 O2Post71E        equ $03BC        ; $F83BC
+;                 bit 7: bank 1 post-fuel hold: O2PostFuelCheck clears O2ResetFlags bit 5 while it is set and clears it (with O2Post746 bit 7, O2ResetFlags bits 5-4 set, O2PostFuel reloaded from O2PostFuelHold) when the hold ends; no instruction sets it by name here (the per-bank block is written through its pointer)
 ;                 bit 1: bank 1 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank1Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
 ShortTermTrim2   equ $03BF        ; $F83BF
 O2UpBank2Raw     equ $03C0        ; $F83C0
@@ -1710,6 +1720,7 @@ ClosedLoop740    equ $03D7        ; $F83D7
 ClosedLoop741    equ $03D8        ; $F83D8
 O2Bank2Flags     equ $03DC        ; $F83DC
 O2Post746        equ $03DD        ; $F83DD
+;                 bit 7: bank 2 post-fuel hold: as O2Post71E bit 7, with O2ResetFlags bit 4
 ;                 bit 1: bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
 ObdTxHeader      equ $03F0        ; $F83F0
 Iso9141InitSteps equ $03F1        ; $F83F1
@@ -2017,8 +2028,10 @@ SwitchBits93B    equ $051F        ; $F851F
 OutputStatusWord equ $0520        ; $F8520
 OutputStatusPrev equ $0522        ; $F8522
 AsdRelay940      equ $0524        ; $F8524
+;                 bit 4: output status bit 4 changed: QspiOutputStatus writes the word as OutputStatusWord against OutputStatusPrev each pass; AsdRelayCheck reports fault entry $3A17 unless it is set when it expects the change
 FanBusFlags      equ $0526        ; $F8526
 ;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
+;                 bit 6: starter cut state: StarterCut sets it while the park/neutral switch is set (SwitchInputs2 bit 5, with Options0324 bit 3 clear) or for the bus starter branch (BusMsgBEFlags bits 6 and 4 with StarterCut9D1 bit 0); while it is set StarterCut skips its rpm check, otherwise at EngineRpm at or below IdleRpmRefStart it reloads StarterCutTimer from StarterCutHold and clears it; the byte is also an output driver byte (Reset, CheckPowerDown, the heater test and OutputTestOcFire write it whole)
 ;                 bit 2: only whole-byte accesses reach it here (05293190AC: flex idle learning active, reported on the bus, FlexIdleEnable, FlexColdStart)
 ;                 bit 1: only whole-byte accesses reach it here (05293190AC: charge lamp off: no charge fault and battery not low, ChargeLampRequest)
 ;                 bit 0: only whole-byte accesses reach it here (05293190AC: fan request on the bus, BusTempFlag, output test)
@@ -2196,6 +2209,9 @@ OutputTestC25    equ $05B5        ; $F85B5
 OutputTestC27    equ $05B7        ; $F85B7
 AcClutchTimer    equ $05B9        ; $F85B9
 AcCycleCount     equ $05BA        ; $F85BA
+;                 bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0)
+;                 bit 1: bit of the pass count in bits 2-0 (see bit 0)
+;                 bit 0: low bit of a pass count in bits 2-0 (it stops at 7) since the last A/C clutch change (AcClutchControl clears the byte at each change); a pending change (AcFlags bit 6 against bit 7) is made only once bit 2 is set; with bit 2 set an O2 response test running (MonStatusO2Resp1 or 2 bit 2) holds it (AcPressureFlags bit 1) while BatteryTemp lies between AcCycleBattTempMin and AcCycleBattTempMax, until AcCycleTimeMin
 AcWotCutTimer    equ $05BD        ; $F85BD
 AcLaunchCutTimer equ $05BE        ; $F85BE
 RpmRate          equ $05BF        ; $F85BF
@@ -2230,6 +2246,8 @@ Vss6F0           equ $05F0        ; $F85F0
 VssWork6F1       equ $05F1        ; $F85F1
 EepromAddr       equ $05FA        ; $F85FA
 EepromWrite947   equ $05FB        ; $F85FB
+;                 bit 1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split
+;                 bit 0: see bit 1
 EepromData       equ $05FC        ; $F85FC
 EepromDataLow    equ $05FD        ; $F85FD
 EepromFlags      equ $05FE        ; $F85FE
@@ -2528,9 +2546,16 @@ FuelUsedWord     equ $06CC        ; $F86CC
 DistancePulses   equ $06CE        ; $F86CE
 Unread06CF       equ $06CF        ; $F86CF
 BusFlags9CE      equ $06D0        ; $F86D0
+;                 bit 7: first data byte of the CCD bus message $DC, stored by CcdReceive; with an electronic transmission (EquipmentFlags bit 5, Options0324 bit 3 clear) AcClutchSpark takes its other branch while bit 7 is set; with bit 7 or 6 IdleTargetControl starts the bus A/C idle step (IacAcFlags bit 3, IacAcBusTimer) and BusRpmHold holds the rpm; SpeedCtlShift and SpeedCtlControl test bits 5 and 4-2
+;                 bit 6: with IacAcBusTimer running BusRpmHold sets IacAcFlags bit 1 while it is set (see bit 7)
+;                 bit 1: with an electronic transmission (EquipmentFlags bit 5) IdleRpmTarget raises the idle target to at least IdleAtxTargetMin while it is set (see bit 7)
+;                 bit 0: with an electronic transmission and no bus fault (FaultSet0D bit 0) SpeedDampControl skips its damping while it is set (see bit 7)
 VinIndex         equ $06D1        ; $F86D1
 BusMsgBEFlags    equ $06D2        ; $F86D2
+;                 bit 6: bit of the first data byte of the CCD bus message $BE (stored by CcdReceive, BusTimeout1 cleared): with bits 6 and 4 both set StarterCut takes its starter branch (StarterCut9D1 bit 0), with bit 4 alone it sets StarterCut9D1 bit 0; TccEnableUpdate counts TccEnableCount while bit 6 is set
+;                 bit 4: bit of the first data byte of the CCD bus message $BE (see bit 6); TccEnableUpdate stops counting while bit 4 is set and bit 6 is clear
 StarterCut9D1    equ $06D3        ; $F86D3
+;                 bit 0: set by StarterCut when the CCD $BE byte has bit 4 set and bit 6 clear, cleared otherwise; with BusMsgBEFlags bits 6 and 4 both set and this bit set StarterCut clears StarterCutTimer and sets FanBusFlags bit 6
 BusMsgFlags      equ $06D4        ; $F86D4
 ;                 bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit)
 ;                 bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
@@ -2585,9 +2610,14 @@ DevPortReadMaskLow equ $0735        ; $F8735
 DevPortParam1    equ $0736        ; $F8736
 DevPortParam2    equ $0738        ; $F8738
 SparkEvent907    equ $0739        ; $F8739
+;                 bit 1: with it set and Options0331 bit 4 SparkEventCalc takes a second value by cylinder from the table at $2516; no instruction writes it by name here
+;                 bit 0: with it set SparkEventCalc takes its value by cylinder from the table at $2502; no instruction writes it by name here (set through the development port, probably)
 SparkEvent908    equ $073A        ; $F873A
 DevPortParam3    equ $0741        ; $F8741
 FinishFuel911    equ $0742        ; $F8742
+;                 bit 4: development port fuel log (only with Options0331 bit 4): while it is set StartInjectorPulse copies its pulse data into the port memory (bank 2); no instruction writes it by name here
+;                 bit 3: development port fuel log: as bit 4 for the first copy in FinishFuelPulse
+;                 bit 2: development port fuel log: as bit 4 for the second copy in FinishFuelPulse
 DevPortFlags     equ $074F        ; $F874F
 ;                 bit 0: DevPortService holds the port semaphore: set (word bit 8) when it takes it after a valid key; at its end it writes $0001 back while bit 0 of the low byte is set, and clears this bit; DevPortInit and a key change clear the word
 DevPortFlagsLow  equ $0750        ; $F8750
