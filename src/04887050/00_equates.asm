@@ -1406,6 +1406,7 @@ MonStatusBits3   equ $03ED        ; $F83ED
 ;                 bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
 LoadValue        equ $03EF        ; $F83EF
 Ic4Flags         equ $0400        ; $F8400
+;                 bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
 EventSparkFlags  equ $0401        ; $F8401
 ;                 bit 7: not used in family A: no instruction sets, clears or tests it (no per-event spark report on the bus)
 ;                 bit 6: not used in family A: no instruction sets, clears or tests it (no per-event spark report on the bus)
@@ -2181,6 +2182,10 @@ IoIrqStatusL     equ $080F        ; $F880F
 ;                 bit 1: tested by OutputDriverCheck
 IoTimer10        equ $0810        ; $F8810
 IoCtl12          equ $0812        ; $F8812
+;                 bit 6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
+;                 bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
+;                 bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
+;                 bit 0: speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 5) when it reads set at the probe; SpeedCtlCancelMonitor and QspiOutputStatus read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)
 IoCtl13          equ $0813        ; $F8813
 ;                 bit 7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
 ;                 bit 6: read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here
@@ -2188,6 +2193,9 @@ IoCtl13          equ $0813        ; $F8813
 IoCfg14          equ $0814        ; $F8814
 IoBusData        equ $0816        ; $F8816
 IoCfg18          equ $0818        ; $F8818
+;                 bit 5: expected set: HardwareCheck sets it (HwCheckCode $43) when it finds it clear; Reset writes the word
+;                 bit 4: expected clear with bit 3: HardwareCheck clears both (HwCheckCode $42) when either is set; Reset writes the word
+;                 bit 3: expected clear with bit 4 (see bit 4)
 IoBusStatus      equ $081A        ; $F881A
 IoBusStatusL     equ $081B        ; $F881B
 ;                 bit 7: tested by BusTxStart before a byte is sent
@@ -2220,6 +2228,10 @@ IoDriver6E       equ $086E        ; $F886E
 ;                 bit 7: driver status, checked by HardwareCheck
 ;                 bit 6: driver status, checked by HardwareCheck
 ;                 bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
+;                 bit 4: driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set
+;                 bit 3: driver status, expected clear (see bit 4)
+;                 bit 2: driver status, expected clear (see bit 4)
+;                 bit 1: driver status, expected clear (see bit 4)
 IoEvent70        equ $0870        ; $F8870
 IoEvent72        equ $0872        ; $F8872
 IoEvent74        equ $0874        ; $F8874

@@ -966,7 +966,7 @@ SpeedCtlCancelMonitor:
         BRCLR   >EquipmentFlags,Z,#$20,L10A8E            ; bit 5: speed control fitted: set by EquipmentDetect once the speed control switch inputs were seen, or by EquipmentProbe when the probed input answers
         BRSET   >FaultSet00,Z,#$80,L10A8E                ; bit 7: fault row $0F, no P-code
         BRSET   >SwitchInputs,Z,#$01,L10A0C              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
-        BRSET   >IoCtl12,Z,#$01,L10A0C
+        BRSET   >IoCtl12,Z,#$01,L10A0C                   ; bit 0: speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 5) when it reads set at the probe; SpeedCtlCancelMonitor and QspiOutputStatus read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)
         BRCLR   >MainLoopPhaseMask,Z,#$04,L10A94         ; bit 2: one pass in 8 (about 100 ms)
         LDY     #$3839
         JSR     ReportFault
@@ -1487,7 +1487,7 @@ L110B4:
 ProcessCoolantTemp:
         LDAA    >CoolantRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$08,L110F4
+        BRCLR   >IoCtl12,Z,#$08,L110F4                   ; bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         LDX     #ThermistorCold
         CMPA    #$40
         BCC     L110F8
@@ -1547,7 +1547,7 @@ L11148:
 L11166:
         LDAA    >AirTempRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$10,L111A2
+        BRCLR   >IoCtl12,Z,#$10,L111A2                   ; bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         LDX     #ThermistorCold
         CMPA    #$40
         BCC     L111A6
@@ -3492,7 +3492,7 @@ EquipmentProbe:
         LDX     #$7F86
         JSR     PowerInputHold
         BCS     L12598
-        BRCLR   >IoCtl12,Z,#$01,L12598
+        BRCLR   >IoCtl12,Z,#$01,L12598                   ; bit 0: speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 5) when it reads set at the probe; SpeedCtlCancelMonitor and QspiOutputStatus read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)
         BSET    >EquipmentFlags,Z,#$20                   ; bit 5: speed control fitted: set by EquipmentDetect once the speed control switch inputs were seen, or by EquipmentProbe when the probed input answers
 L12598:
         BCLRW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
@@ -5442,7 +5442,7 @@ L138A0:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         RTS
 L138AA:
-        BSETW   >IoCtl12,Z,#$4000
+        BSETW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
         RTS
 L138B2:
         JSR     OcOutputsReset
@@ -5862,7 +5862,7 @@ L13D90:
         BITA    #$0A
         BNE     L13DC4
         BRCLR   >IoCtl13,Z,#$80,L13DC4                   ; bit 7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
-        BRCLR   >IoCtl12,Z,#$01,L13DC4
+        BRCLR   >IoCtl12,Z,#$01,L13DC4                   ; bit 0: speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 5) when it reads set at the probe; SpeedCtlCancelMonitor and QspiOutputStatus read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)
         BRSET   >FaultSet00,Z,#$80,L13DC4                ; bit 7: fault row $0F, no P-code
         LDAA    >QspiStatusCount,Z
         INCA
@@ -10911,7 +10911,7 @@ L17636:
         BRSET   >FaultSet17,Z,#$40,L17654                ; bit 6: P0157
         BSET    <O2HeaterFlags,Z,#$10                    ; bit 4: sensor 4 (descriptor at $174B9) in the key-off heater test: as bit 7, with Options031E bit 4 and FaultSet0E bits 7 and 3, FaultSet11 bit 2 and FaultSet17 bit 6 clear
 L17654:
-        BSETW   >IoCtl12,Z,#$4000
+        BSETW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
         BCLRW   >IoCtl12,Z,#$2000
         LDX     #$BF53
         JSR     PowerInputHold
@@ -16136,14 +16136,14 @@ L1AE08:
         BEQ     L1AE1A
         CMPA    #$42
         BEQ     L1AE1A
-        BCLRW   >IoCtl12,Z,#$6000
+        BCLRW   >IoCtl12,Z,#$6000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
 L1AE1A:
         LDAA    >O2InactiveTimer,Z
         LBEQ    L1AEFE
         DEC     >O2InactiveTimer,Z
         LBRA    L1AEFE
 L1AE2A:
-        BSETW   >IoCtl12,Z,#$4000
+        BSETW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
         CLR     >O2InactiveTimer,Z
         LBRA    L1AEFE
 L1AE38:
@@ -16216,7 +16216,7 @@ L1AEE2:
         BRCLR   >FaultSet09,Z,#$02,L1AEEC                ; bit 1: P0154
         JSR     O2MemClearLeanBank2
 L1AEEC:
-        BCLRW   >IoCtl12,Z,#$6000
+        BCLRW   >IoCtl12,Z,#$6000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
         LDAA    >O2InactiveTimer,Z
         BEQ     L1AEFE
         DECA
@@ -20730,7 +20730,7 @@ L1DD22:
 L1DD2A:
         LDAA    >CoolantRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$08,L1DD3C
+        BRCLR   >IoCtl12,Z,#$08,L1DD3C                   ; bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         LDX     #ThermistorCold
 L1DD3C:
         JSR     Lookup2D
@@ -20793,7 +20793,7 @@ L1DDC2:
         BRCLR   >ObdPidSupport2,#$02,L1E3E8
         LDAA    >AirTempRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$10,L1DDDA
+        BRCLR   >IoCtl12,Z,#$10,L1DDDA                   ; bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         LDX     #ThermistorCold
 L1DDDA:
         JSR     Lookup2D
@@ -22489,7 +22489,7 @@ FreezeFrameCapture:
         STAA    <FreezeFrame0B,Z
         LDAA    >CoolantRaw,Z
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$08,L1F8CA
+        BRCLR   >IoCtl12,Z,#$08,L1F8CA                   ; bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         LDX     #ThermistorCold
 L1F8CA:
         JSR     Lookup2D

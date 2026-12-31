@@ -8883,7 +8883,7 @@ L05ED4:
         BCC     L05F40
         JMP     $00000,X
 L05EE6:
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BSET    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl)
         BCLR    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl)
         BCLR    >EventSparkFlags2,Z,#$50                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus; bit 4: per-event spark state from the park/neutral switch (Isr_GPT_IC4OC5); EventSparkControl reads it
@@ -8892,18 +8892,18 @@ L05EE6:
         LDX     #$1D52
         BRA     L05F52
 L05F00:
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BCLR    >EventSparkFlags2,Z,#$01                 ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
         BSET    >EventSparkFlags2,Z,#$40                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus
         JSR     CcdTxA4Queue
         BCLR    >EventSparkFlags2,Z,#$40                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus
         LBRA    L05FA0
 L05F18:
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl)
         BRA     L05FA0
 L05F22:
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BSET    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl)
         BCLR    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl)
         BSET    >EventSparkFlags2,Z,#$10                 ; bit 4: per-event spark state from the park/neutral switch (Isr_GPT_IC4OC5); EventSparkControl reads it
@@ -8913,10 +8913,10 @@ L05F22:
         LDX     #$1D45
         BRA     L05F52
 L05F40:
-        BSET    >Ic4Flags,Z,#$10
+        BSET    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BCLR    >EventSparkFlags2,Z,#$01                 ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
         JSR     BusTxEvent
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BRA     L05FA0
 L05F52:
         BSET    >EventSparkFlags2,Z,#$01                 ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
@@ -12955,7 +12955,7 @@ ClosedLoopManager:
         LDAB    >O2Bank2Flags,Z
         ANDD    #$CFCF
         STD     >Scratch0,Z
-        BRSET   >IoCtl12,Z,#$40,L08EA6
+        BRSET   >IoCtl12,Z,#$40,L08EA6                   ; bit 6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
         TST     >O2InactiveTimer,Z
         LBNE    L08EA6
         BRCLR   >Options031E,#$80,L08E44                 ; bit 7: First upstream oxygen channel configuration gate
@@ -18612,7 +18612,7 @@ L0CBE0:
         LDAA    >RJURR1_L,Z
         CMPA    #$40
         BCC     L0CC1C
-        BCLRW   >IoCtl12,Z,#$0800
+        BCLRW   >IoCtl12,Z,#$0800                        ; IoCtl12.3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         JSR     KickWatchdogsLong
         LDE     #$1388
         JSR     DelayLoop
@@ -18640,7 +18640,7 @@ L0CC3A:
         LDAA    >RJURR2_L,Z
         CMPA    #$40
         BCC     L0CC76
-        BCLRW   >IoCtl12,Z,#$1000
+        BCLRW   >IoCtl12,Z,#$1000                        ; IoCtl12.4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         JSR     KickWatchdogsLong
         LDE     #$1388
         JSR     DelayLoop
@@ -18797,7 +18797,7 @@ L0CDEA:
         CMPA    >CoolantRawLow
         BCS     L0CE10
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$08,L0CE0C
+        BRCLR   >IoCtl12,Z,#$08,L0CE0C                   ; bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         LDX     #ThermistorCold
 L0CE0C:
         JSR     Lookup2D
@@ -18810,7 +18810,7 @@ L0CE10:
         CMPA    >AirTempRawLow
         BCS     L0CE3A
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$10,L0CE36
+        BRCLR   >IoCtl12,Z,#$10,L0CE36                   ; bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         LDX     #ThermistorCold
 L0CE36:
         JSR     Lookup2D
@@ -19771,12 +19771,12 @@ L0D982:
 L0D99C:
         ORP     #$00E0
         LDD     >IoCfg18,Z
-        BRCLR   >IoCfg18,Z,#$18,L0D9B4
+        BRCLR   >IoCfg18,Z,#$18,L0D9B4                   ; bit 4: expected clear with bit 3: HardwareCheck clears both (HwCheckCode $42) when either is set; Reset writes the word; bit 3: expected clear with bit 4 (see bit 4)
         ANDA    #$E7
         LDE     #$0042
         STE     >HwCheckCode,Z
 L0D9B4:
-        BRSET   >IoCfg18,Z,#$20,L0D9C4
+        BRSET   >IoCfg18,Z,#$20,L0D9C4                   ; bit 5: expected set: HardwareCheck sets it (HwCheckCode $43) when it finds it clear; Reset writes the word
         ORAA    #$20
         LDE     #$0043
         STE     >HwCheckCode,Z
@@ -19843,12 +19843,12 @@ L0DA80:
         BEQ     L0DAA8
         CMPA    #$14
         BEQ     L0DAA8
-        BRCLR   >IoDriver6E,Z,#$DE,L0DA94                ; bit 7: driver status, checked by HardwareCheck; bit 6: driver status, checked by HardwareCheck
+        BRCLR   >IoDriver6E,Z,#$DE,L0DA94                ; bit 7: driver status, checked by HardwareCheck; bit 6: driver status, checked by HardwareCheck; bit 4: driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set; bit 3: driver status, expected clear (see bit 4); bit 2: driver status, expected clear (see bit 4); bit 1: driver status, expected clear (see bit 4)
         BRA     L0DA9A
 L0DA94:
         BRCLR   $086F,Z,#$3F,L0DAA8
 L0DA9A:
-        BCLRW   >IoDriver6E,Z,#$DE3F                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
+        BCLRW   >IoDriver6E,Z,#$DE3F                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck; IoDriver6E.4: driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set; IoDriver6E.3: driver status, expected clear (see bit 4); IoDriver6E.2: driver status, expected clear (see bit 4); IoDriver6E.1: driver status, expected clear (see bit 4)
         LDE     #$0055
         STE     >HwCheckCode,Z
 L0DAA8:
