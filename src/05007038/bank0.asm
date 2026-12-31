@@ -22993,7 +22993,7 @@ L0DB8C:
         STD     $4000,Y
         LDD     $4000,Y
         BNE     L0DB8C
-        BSETW   >DevPortFlags,Z,#$0100
+        BSETW   >DevPortFlags,Z,#$0100                   ; DevPortFlags.0: DevPortService holds the port semaphore: set (word bit 8) when it takes it after a valid key; at its end it writes $0001 back while bit 0 of the low byte is set, and clears this bit; DevPortInit and a key change clear the word
 L0DB9E:
         LDD     $04,Y
         STD     >DevPortWriteMask,Z
@@ -23006,11 +23006,11 @@ L0DB9E:
         LDD     $2600,Y
         STD     >DevPortParam3,Z
 L0DBC2:
-        BRCLR   >DevPortFlags,Z,#$01,L0DBD0
+        BRCLR   >DevPortFlags,Z,#$01,L0DBD0              ; bit 0: DevPortService holds the port semaphore: set (word bit 8) when it takes it after a valid key; at its end it writes $0001 back while bit 0 of the low byte is set, and clears this bit; DevPortInit and a key change clear the word
         LDD     #$0001
         STD     $4000,Y
 L0DBD0:
-        BCLRW   >DevPortFlags,Z,#$0100
+        BCLRW   >DevPortFlags,Z,#$0100                   ; DevPortFlags.0: DevPortService holds the port semaphore: set (word bit 8) when it takes it after a valid key; at its end it writes $0001 back while bit 0 of the low byte is set, and clears this bit; DevPortInit and a key change clear the word
         PULM    CCR
         PULM    K,Y,D
 L0DBDA:
@@ -23037,7 +23037,7 @@ DevPortChannel1:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   >DevPortWriteMaskLow,Z,#$01,L0DC64
+        BRCLR   >DevPortWriteMaskLow,Z,#$01,L0DC64       ; bit 0: development port channel 1 (DevPortChannel1, called from Isr_PIT, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
         LDD     $4000,Y
         BEQ     L0DC12
 L0DC00:
@@ -23045,7 +23045,7 @@ L0DC00:
         STD     $4000,Y
         LDD     $4000,Y
         BNE     L0DC00
-        BSETW   >DevPortFlags,Z,#$0001
+        BSETW   >DevPortFlags,Z,#$0001                   ; DevPortFlagsLow.0: development port channel 1 holds the port semaphore: set by DevPortChannel1 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
 L0DC12:
         LDX     #$0400
         LDY     #$0600
@@ -23087,15 +23087,15 @@ L0DC54:
         BRA     L0DC54
 L0DC64:
         LDY     #$0000
-        BRCLR   >DevPortFlagsLow,Z,#$01,L0DC76
+        BRCLR   >DevPortFlagsLow,Z,#$01,L0DC76           ; bit 0: development port channel 1 holds the port semaphore: set by DevPortChannel1 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         LDD     #$0001
         STD     $4000,Y
 L0DC76:
-        BRCLR   >DevPortReadMaskLow,Z,#$01,L0DC84
+        BRCLR   >DevPortReadMaskLow,Z,#$01,L0DC84        ; bit 0: development port channel 1: DevPortChannel1 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
         LDD     #$0001
         STD     $3FFE,Y
 L0DC84:
-        BCLRW   >DevPortFlags,Z,#$0001
+        BCLRW   >DevPortFlags,Z,#$0001                   ; DevPortFlagsLow.0: development port channel 1 holds the port semaphore: set by DevPortChannel1 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         PULM    CCR
         PULM    K,Y,X,E,D
 L0DC8E:
@@ -23114,7 +23114,7 @@ DevPortChannel2:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   >DevPortWriteMaskLow,Z,#$02,L0DD18
+        BRCLR   >DevPortWriteMaskLow,Z,#$02,L0DD18       ; bit 1: development port channel 2 (DevPortChannel2, called from Isr_PIT, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
         LDD     $4000,Y
         BEQ     L0DCC6
 L0DCB4:
@@ -23122,7 +23122,7 @@ L0DCB4:
         STD     $4000,Y
         LDD     $4000,Y
         BNE     L0DCB4
-        BSETW   >DevPortFlags,Z,#$0002
+        BSETW   >DevPortFlags,Z,#$0002                   ; DevPortFlagsLow.1: development port channel 2 holds the port semaphore: set by DevPortChannel2 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
 L0DCC6:
         LDX     #$0800
         LDY     #$0A00
@@ -23164,15 +23164,15 @@ L0DD08:
         BRA     L0DD08
 L0DD18:
         LDY     #$0000
-        BRCLR   >DevPortFlagsLow,Z,#$02,L0DD2A
+        BRCLR   >DevPortFlagsLow,Z,#$02,L0DD2A           ; bit 1: development port channel 2 holds the port semaphore: set by DevPortChannel2 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         LDD     #$0001
         STD     $4000,Y
 L0DD2A:
-        BRCLR   >DevPortReadMaskLow,Z,#$02,L0DD38
+        BRCLR   >DevPortReadMaskLow,Z,#$02,L0DD38        ; bit 1: development port channel 2: DevPortChannel2 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
         LDD     #$0002
         STD     $3FFE,Y
 L0DD38:
-        BCLRW   >DevPortFlags,Z,#$0002
+        BCLRW   >DevPortFlags,Z,#$0002                   ; DevPortFlagsLow.1: development port channel 2 holds the port semaphore: set by DevPortChannel2 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         PULM    CCR
         PULM    K,Y,X,E,D
 L0DD42:
@@ -23191,7 +23191,7 @@ DevPortChannel3:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   >DevPortWriteMaskLow,Z,#$04,L0DDCC
+        BRCLR   >DevPortWriteMaskLow,Z,#$04,L0DDCC       ; bit 2: development port channel 3 (DevPortChannel3, called from the main loop, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
         LDD     $4000,Y
         BEQ     L0DD7A
 L0DD68:
@@ -23199,7 +23199,7 @@ L0DD68:
         STD     $4000,Y
         LDD     $4000,Y
         BNE     L0DD68
-        BSETW   >DevPortFlags,Z,#$0004
+        BSETW   >DevPortFlags,Z,#$0004                   ; DevPortFlagsLow.2: development port channel 3 holds the port semaphore: set by DevPortChannel3 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
 L0DD7A:
         LDX     #$0C00
         LDY     #$0E00
@@ -23241,15 +23241,15 @@ L0DDBC:
         BRA     L0DDBC
 L0DDCC:
         LDY     #$0000
-        BRCLR   >DevPortFlagsLow,Z,#$04,L0DDDE
+        BRCLR   >DevPortFlagsLow,Z,#$04,L0DDDE           ; bit 2: development port channel 3 holds the port semaphore: set by DevPortChannel3 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         LDD     #$0001
         STD     $4000,Y
 L0DDDE:
-        BRCLR   >DevPortReadMaskLow,Z,#$04,L0DDEC
+        BRCLR   >DevPortReadMaskLow,Z,#$04,L0DDEC        ; bit 2: development port channel 3: DevPortChannel3 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
         LDD     #$0004
         STD     $3FFE,Y
 L0DDEC:
-        BCLRW   >DevPortFlags,Z,#$0004
+        BCLRW   >DevPortFlags,Z,#$0004                   ; DevPortFlagsLow.2: development port channel 3 holds the port semaphore: set by DevPortChannel3 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         PULM    CCR
         PULM    K,Y,X,E,D
 L0DDF6:
@@ -23268,7 +23268,7 @@ DevPortChannel4:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   >DevPortWriteMaskLow,Z,#$08,L0DE80
+        BRCLR   >DevPortWriteMaskLow,Z,#$08,L0DE80       ; bit 3: development port channel 4 (DevPortChannel4, called from the main loop, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
         LDD     $4000,Y
         BEQ     L0DE2E
 L0DE1C:
@@ -23276,7 +23276,7 @@ L0DE1C:
         STD     $4000,Y
         LDD     $4000,Y
         BNE     L0DE1C
-        BSETW   >DevPortFlags,Z,#$0008
+        BSETW   >DevPortFlags,Z,#$0008                   ; DevPortFlagsLow.3: development port channel 4 holds the port semaphore: set by DevPortChannel4 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
 L0DE2E:
         LDX     #$1000
         LDY     #$1200
@@ -23318,15 +23318,15 @@ L0DE70:
         BRA     L0DE70
 L0DE80:
         LDY     #$0000
-        BRCLR   >DevPortFlagsLow,Z,#$08,L0DE92
+        BRCLR   >DevPortFlagsLow,Z,#$08,L0DE92           ; bit 3: development port channel 4 holds the port semaphore: set by DevPortChannel4 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         LDD     #$0001
         STD     $4000,Y
 L0DE92:
-        BRCLR   >DevPortReadMaskLow,Z,#$08,L0DEA0
+        BRCLR   >DevPortReadMaskLow,Z,#$08,L0DEA0        ; bit 3: development port channel 4: DevPortChannel4 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
         LDD     #$0008
         STD     $3FFE,Y
 L0DEA0:
-        BCLRW   >DevPortFlags,Z,#$0008
+        BCLRW   >DevPortFlags,Z,#$0008                   ; DevPortFlagsLow.3: development port channel 4 holds the port semaphore: set by DevPortChannel4 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         PULM    CCR
         PULM    K,Y,X,E,D
 L0DEAA:
@@ -23345,7 +23345,7 @@ DevPortChannel5:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   >DevPortWriteMaskLow,Z,#$10,L0DF34
+        BRCLR   >DevPortWriteMaskLow,Z,#$10,L0DF34       ; bit 4: development port channel 5 (DevPortChannel5, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
         LDD     $4000,Y
         BEQ     L0DEE2
 L0DED0:
@@ -23353,7 +23353,7 @@ L0DED0:
         STD     $4000,Y
         LDD     $4000,Y
         BNE     L0DED0
-        BSETW   >DevPortFlags,Z,#$0010
+        BSETW   >DevPortFlags,Z,#$0010                   ; DevPortFlagsLow.4: development port channel 5 holds the port semaphore: set by DevPortChannel5 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
 L0DEE2:
         LDX     #$1400
         LDY     #EventCorrStepsAux
@@ -23395,15 +23395,15 @@ L0DF24:
         BRA     L0DF24
 L0DF34:
         LDY     #$0000
-        BRCLR   >DevPortFlagsLow,Z,#$10,L0DF46
+        BRCLR   >DevPortFlagsLow,Z,#$10,L0DF46           ; bit 4: development port channel 5 holds the port semaphore: set by DevPortChannel5 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         LDD     #$0001
         STD     $4000,Y
 L0DF46:
-        BRCLR   >DevPortReadMaskLow,Z,#$10,L0DF54
+        BRCLR   >DevPortReadMaskLow,Z,#$10,L0DF54        ; bit 4: development port channel 5: DevPortChannel5 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
         LDD     #$0010
         STD     $3FFE,Y
 L0DF54:
-        BCLRW   >DevPortFlags,Z,#$0010
+        BCLRW   >DevPortFlags,Z,#$0010                   ; DevPortFlagsLow.4: development port channel 5 holds the port semaphore: set by DevPortChannel5 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         PULM    CCR
         PULM    K,Y,X,E,D
 L0DF5E:
@@ -23422,7 +23422,7 @@ DevPortChannel6:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   >DevPortWriteMaskLow,Z,#$20,L0DFE8
+        BRCLR   >DevPortWriteMaskLow,Z,#$20,L0DFE8       ; bit 5: development port channel 6 (DevPortChannel6, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
         LDD     $4000,Y
         BEQ     L0DF96
 L0DF84:
@@ -23430,7 +23430,7 @@ L0DF84:
         STD     $4000,Y
         LDD     $4000,Y
         BNE     L0DF84
-        BSETW   >DevPortFlags,Z,#$0020
+        BSETW   >DevPortFlags,Z,#$0020                   ; DevPortFlagsLow.5: development port channel 6 holds the port semaphore: set by DevPortChannel6 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
 L0DF96:
         LDX     #$1800
         LDY     #$1A00
@@ -23472,15 +23472,15 @@ L0DFD8:
         BRA     L0DFD8
 L0DFE8:
         LDY     #$0000
-        BRCLR   >DevPortFlagsLow,Z,#$20,L0DFFA
+        BRCLR   >DevPortFlagsLow,Z,#$20,L0DFFA           ; bit 5: development port channel 6 holds the port semaphore: set by DevPortChannel6 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         LDD     #$0001
         STD     $4000,Y
 L0DFFA:
-        BRCLR   >DevPortReadMaskLow,Z,#$20,L0E008
+        BRCLR   >DevPortReadMaskLow,Z,#$20,L0E008        ; bit 5: development port channel 6: DevPortChannel6 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
         LDD     #$0020
         STD     $3FFE,Y
 L0E008:
-        BCLRW   >DevPortFlags,Z,#$0020
+        BCLRW   >DevPortFlags,Z,#$0020                   ; DevPortFlagsLow.5: development port channel 6 holds the port semaphore: set by DevPortChannel6 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         PULM    CCR
         PULM    K,Y,X,E,D
 L0E012:
@@ -23499,7 +23499,7 @@ DevPortChannel7:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   >DevPortWriteMaskLow,Z,#$40,L0E09C
+        BRCLR   >DevPortWriteMaskLow,Z,#$40,L0E09C       ; bit 6: development port channel 7 (DevPortChannel7, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
         LDD     $4000,Y
         BEQ     L0E04A
 L0E038:
@@ -23507,7 +23507,7 @@ L0E038:
         STD     $4000,Y
         LDD     $4000,Y
         BNE     L0E038
-        BSETW   >DevPortFlags,Z,#$0040
+        BSETW   >DevPortFlags,Z,#$0040                   ; DevPortFlagsLow.6: development port channel 7 holds the port semaphore: set by DevPortChannel7 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
 L0E04A:
         LDX     #$1C00
         LDY     #$1E00
@@ -23549,15 +23549,15 @@ L0E08C:
         BRA     L0E08C
 L0E09C:
         LDY     #$0000
-        BRCLR   >DevPortFlagsLow,Z,#$40,L0E0AE
+        BRCLR   >DevPortFlagsLow,Z,#$40,L0E0AE           ; bit 6: development port channel 7 holds the port semaphore: set by DevPortChannel7 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         LDD     #$0001
         STD     $4000,Y
 L0E0AE:
-        BRCLR   >DevPortReadMaskLow,Z,#$40,L0E0BC
+        BRCLR   >DevPortReadMaskLow,Z,#$40,L0E0BC        ; bit 6: development port channel 7: DevPortChannel7 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
         LDD     #$0040
         STD     $3FFE,Y
 L0E0BC:
-        BCLRW   >DevPortFlags,Z,#$0040
+        BCLRW   >DevPortFlags,Z,#$0040                   ; DevPortFlagsLow.6: development port channel 7 holds the port semaphore: set by DevPortChannel7 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         PULM    CCR
         PULM    K,Y,X,E,D
 L0E0C6:
@@ -23576,7 +23576,7 @@ DevPortChannel8:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   >DevPortWriteMaskLow,Z,#$80,L0E150
+        BRCLR   >DevPortWriteMaskLow,Z,#$80,L0E150       ; bit 7: development port channel 8 (DevPortChannel8, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
         LDD     $4000,Y
         BEQ     L0E0FE
 L0E0EC:
@@ -23584,7 +23584,7 @@ L0E0EC:
         STD     $4000,Y
         LDD     $4000,Y
         BNE     L0E0EC
-        BSETW   >DevPortFlags,Z,#$0080
+        BSETW   >DevPortFlags,Z,#$0080                   ; DevPortFlagsLow.7: development port channel 8 holds the port semaphore: set by DevPortChannel8 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
 L0E0FE:
         LDX     #$2000
         LDY     #IdleStepOpenFactor
@@ -23626,15 +23626,15 @@ L0E140:
         BRA     L0E140
 L0E150:
         LDY     #$0000
-        BRCLR   >DevPortFlagsLow,Z,#$80,L0E162
+        BRCLR   >DevPortFlagsLow,Z,#$80,L0E162           ; bit 7: development port channel 8 holds the port semaphore: set by DevPortChannel8 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         LDD     #$0001
         STD     $4000,Y
 L0E162:
-        BRCLR   >DevPortReadMaskLow,Z,#$80,L0E170
+        BRCLR   >DevPortReadMaskLow,Z,#$80,L0E170        ; bit 7: development port channel 8: DevPortChannel8 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
         LDD     #$0080
         STD     $3FFE,Y
 L0E170:
-        BCLRW   >DevPortFlags,Z,#$0080
+        BCLRW   >DevPortFlags,Z,#$0080                   ; DevPortFlagsLow.7: development port channel 8 holds the port semaphore: set by DevPortChannel8 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
         PULM    CCR
         PULM    K,Y,X,E,D
 L0E17A:

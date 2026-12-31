@@ -2466,8 +2466,24 @@ BusTx97E         equ $0702        ; $F8702
 BusTx990         equ $0714        ; $F8714
 DevPortWriteMask equ $0732        ; $F8732
 DevPortWriteMaskLow equ $0733        ; $F8733
+;                 bit 7: development port channel 8 (DevPortChannel8, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
+;                 bit 6: development port channel 7 (DevPortChannel7, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
+;                 bit 5: development port channel 6 (DevPortChannel6, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
+;                 bit 4: development port channel 5 (DevPortChannel5, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
+;                 bit 3: development port channel 4 (DevPortChannel4, called from the main loop, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
+;                 bit 2: development port channel 3 (DevPortChannel3, called from the main loop, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
+;                 bit 1: development port channel 2 (DevPortChannel2, called from Isr_PIT, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
+;                 bit 0: development port channel 1 (DevPortChannel1, called from Isr_PIT, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes
 DevPortReadMask  equ $0734        ; $F8734
 DevPortReadMaskLow equ $0735        ; $F8735
+;                 bit 7: development port channel 8: DevPortChannel8 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
+;                 bit 6: development port channel 7: DevPortChannel7 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
+;                 bit 5: development port channel 6: DevPortChannel6 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
+;                 bit 4: development port channel 5: DevPortChannel5 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
+;                 bit 3: development port channel 4: DevPortChannel4 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
+;                 bit 2: development port channel 3: DevPortChannel3 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
+;                 bit 1: development port channel 2: DevPortChannel2 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
+;                 bit 0: development port channel 1: DevPortChannel1 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService
 DevPortParam1    equ $0736        ; $F8736
 DevPortParam2    equ $0738        ; $F8738
 SparkEvent907    equ $0739        ; $F8739
@@ -2475,7 +2491,16 @@ SparkEvent908    equ $073A        ; $F873A
 DevPortParam3    equ $0741        ; $F8741
 FinishFuel911    equ $0742        ; $F8742
 DevPortFlags     equ $074F        ; $F874F
+;                 bit 0: DevPortService holds the port semaphore: set (word bit 8) when it takes it after a valid key; at its end it writes $0001 back while bit 0 of the low byte is set, and clears this bit; DevPortInit and a key change clear the word
 DevPortFlagsLow  equ $0750        ; $F8750
+;                 bit 7: development port channel 8 holds the port semaphore: set by DevPortChannel8 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
+;                 bit 6: development port channel 7 holds the port semaphore: set by DevPortChannel7 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
+;                 bit 5: development port channel 6 holds the port semaphore: set by DevPortChannel6 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
+;                 bit 4: development port channel 5 holds the port semaphore: set by DevPortChannel5 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
+;                 bit 3: development port channel 4 holds the port semaphore: set by DevPortChannel4 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
+;                 bit 2: development port channel 3 holds the port semaphore: set by DevPortChannel3 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
+;                 bit 1: development port channel 2 holds the port semaphore: set by DevPortChannel2 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
+;                 bit 0: development port channel 1 holds the port semaphore: set by DevPortChannel1 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit
 DevPortWord1     equ $0751        ; $F8751
 DevPortWord2     equ $0753        ; $F8753
 DevPortWord3     equ $0755        ; $F8755

@@ -797,5 +797,38 @@
  "MilRequestFlags": {
   "1": "MIL on for the plant test: set by MonTaskE while the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault (FaultListLast, ObdPriorFailSwitch, ObdPriorFailO2) still ask for it, cleared otherwise, when the plant test mode is off and by MonEnableCheck when it ends; while it is set (bit 0 clear) MilRequestControl turns the MIL on (ControlFlagsC39 bit 4)",
   "0": "MIL blink for the plant test: set by MonTaskE (with DiagStatusFlags bit 4) while a test step runs (LdpFlags3 not zero), cleared otherwise; while it is set MilRequestControl runs DiagModeTimer, which blinks the MIL"
+ },
+ "DevPortWriteMaskLow": {
+  "7": "development port channel 8 (DevPortChannel8, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes",
+  "6": "development port channel 7 (DevPortChannel7, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes",
+  "5": "development port channel 6 (DevPortChannel6, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes",
+  "4": "development port channel 5 (DevPortChannel5, called from Isr_GPT_IC1, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes",
+  "3": "development port channel 4 (DevPortChannel4, called from the main loop, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes",
+  "2": "development port channel 3 (DevPortChannel3, called from the main loop, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes",
+  "1": "development port channel 2 (DevPortChannel2, called from Isr_PIT, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes",
+  "0": "development port channel 1 (DevPortChannel1, called from Isr_PIT, only with Options0331 bit 4): while it is set the channel takes the port semaphore and stores the values of its write list in the port memory (bank 2) into the RAM addresses the list names; DevPortService loads the mask from the port and clears it when the port's key word changes"
+ },
+ "DevPortReadMaskLow": {
+  "7": "development port channel 8: DevPortChannel8 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService",
+  "6": "development port channel 7: DevPortChannel7 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService",
+  "5": "development port channel 6: DevPortChannel6 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService",
+  "4": "development port channel 5: DevPortChannel5 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService",
+  "3": "development port channel 4: DevPortChannel4 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService",
+  "2": "development port channel 3: DevPortChannel3 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService",
+  "1": "development port channel 2: DevPortChannel2 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService",
+  "0": "development port channel 1: DevPortChannel1 copies the RAM values its read list names into the port memory, and while this bit is set it posts $0001 at $23FFE (data ready) afterwards; loaded by DevPortService"
+ },
+ "DevPortFlagsLow": {
+  "7": "development port channel 8 holds the port semaphore: set by DevPortChannel8 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit",
+  "6": "development port channel 7 holds the port semaphore: set by DevPortChannel7 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit",
+  "5": "development port channel 6 holds the port semaphore: set by DevPortChannel6 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit",
+  "4": "development port channel 5 holds the port semaphore: set by DevPortChannel5 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit",
+  "3": "development port channel 4 holds the port semaphore: set by DevPortChannel4 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit",
+  "2": "development port channel 3 holds the port semaphore: set by DevPortChannel3 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit",
+  "1": "development port channel 2 holds the port semaphore: set by DevPortChannel2 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit",
+  "0": "development port channel 1 holds the port semaphore: set by DevPortChannel1 when it takes it (the word was $0001); at its end the channel writes $0001 back while it is set and then clears the bit"
+ },
+ "DevPortFlags": {
+  "0": "DevPortService holds the port semaphore: set (word bit 8) when it takes it after a valid key; at its end it writes $0001 back while bit 0 of the low byte is set, and clears this bit; DevPortInit and a key change clear the word"
  }
 }
