@@ -940,5 +940,25 @@
   "2": "bank 2 disagreement carried from bit 4: as bit 3",
   "1": "cold start O2 trim limit window: set by ClosedLoopTiming while StartCoolantTemp2 is below O2ColdStartCoolant and O2ColdStartTimer (counted in main loop phase 7) is below $11EC ($11EE in gear, DriveFlags bit 5), cleared otherwise; O2UpTrim limits the trim to O2ColdTrimMin (O2ColdTrimMinDrive in gear) while it is set",
   "0": "purge ramp high on a cold start: set by ClosedLoopTiming while PurgeRamp is at or above $11E9 (2 lower once set) with the throttle open (ThrottleState bit 7), and O2ColdPurgeCounter then counts up in main loop phase 2; cleared with the counter otherwise"
+ },
+ "FanAfterRunFlags": {
+  "7": "only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Hot at the stop: set while the engine is stopped when CoolantTemp is above FanAfterRunCoolantMin (FanAfterRunTimer then starts from FanAfterRunTimeHot, otherwise FanAfterRunTime)",
+  "6": "only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0474, cleared above $0475 (bits 6 and 5 exclusive)",
+  "5": "only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0476, cleared below $0477",
+  "4": "only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $047B, cleared above $047C (bits 4 and 3 exclusive)",
+  "3": "only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $047D, cleared below $047E",
+  "2": "only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $047F, cleared above $0480 (bits 2 and 1 exclusive)",
+  "1": "only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0481, cleared below $0482",
+  "0": "only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Start timer done: after a start FanOutputControl counts FanAfterRunTimer down with ControlFlags943 bit 5 clear and sets this bit at 0; then, in any band of bits 6-1 the timer reloads from $047A with ControlFlags943 bit 5 set, outside them it counts down with the bit clear (not while a catalyst or O2 response test runs, status bit 2). The whole byte is cleared while the engine is stopped"
+ },
+ "RevLimitFlags": {
+  "7": "vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (set on 05269854, clear on 04887050), when EngineRpm is at or above $1161 and VehicleSpeedCoarse at or above $115F; cleared when EngineRpm falls below $1162 or VehicleSpeedCoarse below $1160; FuelModeFlags2 bit 7 goes with it",
+  "6": "rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it",
+  "5": "copy of EventSparkFlags bits 3-2 (either set): FuelCutControl rebuilds the byte at the end of each pass with its bit-collecting subroutine (table $4306 on 05269854, $4312 on 04887050: bits 7-6 from the byte itself, 5 from EventSparkFlags, 4 from FuelModeFlags2 bit 7, bits 3-0 never) and ORs it into LimitCauseFlags; ClosedLoopManager opens the loop while bit 7 or 6 is set, O2CrossCheck does not count while bits 7-4 are",
+  "4": "copy of FuelModeFlags2 bit 7 (fuel cut), written by FuelCutControl at the end of each pass (see bit 5)"
+ },
+ "ThrottleFilterState": {
+  "1": "the byte is a pass counter for lowering the learned closed-throttle position: ThrottleInputs counts it down while the engine runs (Count3s not zero, no DashpotTimer, throttle not open) and Throttle reads below ThrottleClosed; at 1 ThrottleClosed steps down by one (from ThrottleClosedDefault when it is 0) and ThrottleState bit 4 is cleared; otherwise it is reloaded from $0318 each pass. Reset sets bits 1-0 (BSET #$03)",
+  "0": "low bit of the counter (see bit 1); set by Reset with bit 1"
  }
 }

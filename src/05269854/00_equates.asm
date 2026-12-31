@@ -1141,6 +1141,8 @@ BatteryVoltsA55  equ $0339        ; $F8339
 RpmSpeedRatio    equ $033B        ; $F833B
 BaroUpdateSteps  equ $033C        ; $F833C
 ThrottleFilterState equ $033D        ; $F833D
+;                 bit 1: the byte is a pass counter for lowering the learned closed-throttle position: ThrottleInputs counts it down while the engine runs (Count3s not zero, no DashpotTimer, throttle not open) and Throttle reads below ThrottleClosed; at 1 ThrottleClosed steps down by one (from ThrottleClosedDefault when it is 0) and ThrottleState bit 4 is cleared; otherwise it is reloaded from $0318 each pass. Reset sets bits 1-0 (BSET #$03)
+;                 bit 0: low bit of the counter (see bit 1); set by Reset with bit 1
 MapRawStart      equ $033E        ; $F833E
 ReadMapA81       equ $033F        ; $F833F
 FlexSensorA8F    equ $0340        ; $F8340
@@ -1338,6 +1340,14 @@ PurgeLearnTimer  equ $03D5        ; $F83D5
 PurgeRampStep    equ $03D6        ; $F83D6
 FanAfterRunTimer equ $03D7        ; $F83D7
 FanAfterRunFlags equ $03D8        ; $F83D8
+;                 bit 7: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Hot at the stop: set while the engine is stopped when CoolantTemp is above FanAfterRunCoolantMin (FanAfterRunTimer then starts from FanAfterRunTimeHot, otherwise FanAfterRunTime)
+;                 bit 6: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0474, cleared above $0475 (bits 6 and 5 exclusive)
+;                 bit 5: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0476, cleared below $0477
+;                 bit 4: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $047B, cleared above $047C (bits 4 and 3 exclusive)
+;                 bit 3: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $047D, cleared below $047E
+;                 bit 2: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $047F, cleared above $0480 (bits 2 and 1 exclusive)
+;                 bit 1: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0481, cleared below $0482
+;                 bit 0: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Start timer done: after a start FanOutputControl counts FanAfterRunTimer down with ControlFlags943 bit 5 clear and sets this bit at 0; then, in any band of bits 6-1 the timer reloads from $047A with ControlFlags943 bit 5 set, outside them it counts down with the bit clear (not while a catalyst or O2 response test runs, status bit 2). The whole byte is cleared while the engine is stopped
 FanFlags         equ $03D9        ; $F83D9
 ;                 bit 7: A/C fan stage bit (FanAcStage)
 ;                 bit 6: A/C fan stage bit (FanAcStage)
@@ -1713,6 +1723,10 @@ FuelEventFlags   equ $055D        ; $F855D
 ;                 bit 1: start pulse of the second kind done (FuelEventStart, FuelEventSchedule)
 ;                 bit 0: start pulse of the third kind done (FuelEventStart, FuelEventSchedule)
 RevLimitFlags    equ $055E        ; $F855E
+;                 bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (set on 05269854, clear on 04887050), when EngineRpm is at or above $1161 and VehicleSpeedCoarse at or above $115F; cleared when EngineRpm falls below $1162 or VehicleSpeedCoarse below $1160; FuelModeFlags2 bit 7 goes with it
+;                 bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it
+;                 bit 5: copy of EventSparkFlags bits 3-2 (either set): FuelCutControl rebuilds the byte at the end of each pass with its bit-collecting subroutine (table $4306 on 05269854, $4312 on 04887050: bits 7-6 from the byte itself, 5 from EventSparkFlags, 4 from FuelModeFlags2 bit 7, bits 3-0 never) and ORs it into LimitCauseFlags; ClosedLoopManager opens the loop while bit 7 or 6 is set, O2CrossCheck does not count while bits 7-4 are
+;                 bit 4: copy of FuelModeFlags2 bit 7 (fuel cut), written by FuelCutControl at the end of each pass (see bit 5)
 DecelLeanFlags   equ $055F        ; $F855F
 ;                 bit 7: WOT lean condition counted (WotLeanMonitor); closed loop and O2 activity read it
 ;                 bit 2: MAP drop past DecelLeanMapDrop: deceleration lean-out by MAP (DecelLeanControl)

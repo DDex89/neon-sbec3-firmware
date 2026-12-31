@@ -9954,94 +9954,94 @@ L16A6A:
         LDAA    >CoolantTemp,Z
         CMPA    >FanAfterRunCoolantMin
         BHI     L16A92
-        BCLR    >FanAfterRunFlags,Z,#$80
+        BCLR    >FanAfterRunFlags,Z,#$80                 ; bit 7: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Hot at the stop: set while the engine is stopped when CoolantTemp is above FanAfterRunCoolantMin (FanAfterRunTimer then starts from FanAfterRunTimeHot, otherwise FanAfterRunTime)
         LDAA    >FanAfterRunTime
         BRA     L16A9A
 L16A92:
         LDAA    >FanAfterRunTimeHot
-        BSET    >FanAfterRunFlags,Z,#$80
+        BSET    >FanAfterRunFlags,Z,#$80                 ; bit 7: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Hot at the stop: set while the engine is stopped when CoolantTemp is above FanAfterRunCoolantMin (FanAfterRunTimer then starts from FanAfterRunTimeHot, otherwise FanAfterRunTime)
 L16A9A:
         STAA    >FanAfterRunTimer,Z
         LBRA    L16BBE
 L16AA2:
-        BRSET   >FanAfterRunFlags,Z,#$01,L16ABE
+        BRSET   >FanAfterRunFlags,Z,#$01,L16ABE          ; bit 0: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Start timer done: after a start FanOutputControl counts FanAfterRunTimer down with ControlFlags943 bit 5 clear and sets this bit at 0; then, in any band of bits 6-1 the timer reloads from $047A with ControlFlags943 bit 5 set, outside them it counts down with the bit clear (not while a catalyst or O2 response test runs, status bit 2). The whole byte is cleared while the engine is stopped
         TST     >FanAfterRunTimer,Z
         BEQ     L16AB6
         DEC     >FanAfterRunTimer,Z
         LBRA    L16BB0
 L16AB6:
-        BSET    >FanAfterRunFlags,Z,#$01
+        BSET    >FanAfterRunFlags,Z,#$01                 ; bit 0: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Start timer done: after a start FanOutputControl counts FanAfterRunTimer down with ControlFlags943 bit 5 clear and sets this bit at 0; then, in any band of bits 6-1 the timer reloads from $047A with ControlFlags943 bit 5 set, outside them it counts down with the bit clear (not while a catalyst or O2 response test runs, status bit 2). The whole byte is cleared while the engine is stopped
         LBRA    L16BB6
 L16ABE:
         LDAA    >Map,Z
-        BRSET   >FanAfterRunFlags,Z,#$10,L16ADA
+        BRSET   >FanAfterRunFlags,Z,#$10,L16ADA          ; bit 4: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $047B, cleared above $047C (bits 4 and 3 exclusive)
         CMPA    $047B
         BHI     L16AE4
-        BSET    >FanAfterRunFlags,Z,#$10
-        BCLR    >FanAfterRunFlags,Z,#$08
+        BSET    >FanAfterRunFlags,Z,#$10                 ; bit 4: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $047B, cleared above $047C (bits 4 and 3 exclusive)
+        BCLR    >FanAfterRunFlags,Z,#$08                 ; bit 3: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $047D, cleared below $047E
         LBRA    L16BB6
 L16ADA:
         CMPA    $047C
         BLS     L16B3E
-        BCLR    >FanAfterRunFlags,Z,#$10
+        BCLR    >FanAfterRunFlags,Z,#$10                 ; bit 4: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $047B, cleared above $047C (bits 4 and 3 exclusive)
 L16AE4:
-        BRSET   >FanAfterRunFlags,Z,#$08,L16AFA
+        BRSET   >FanAfterRunFlags,Z,#$08,L16AFA          ; bit 3: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $047D, cleared below $047E
         CMPA    $047D
         BCS     L16B04
-        BSET    >FanAfterRunFlags,Z,#$08
-        BCLR    >FanAfterRunFlags,Z,#$10
+        BSET    >FanAfterRunFlags,Z,#$08                 ; bit 3: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $047D, cleared below $047E
+        BCLR    >FanAfterRunFlags,Z,#$10                 ; bit 4: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $047B, cleared above $047C (bits 4 and 3 exclusive)
         BRA     L16B3E
 L16AFA:
         CMPA    $047E
         BCC     L16B3E
-        BCLR    >FanAfterRunFlags,Z,#$08
+        BCLR    >FanAfterRunFlags,Z,#$08                 ; bit 3: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $047D, cleared below $047E
 L16B04:
         LDAA    >CoolantTemp,Z
-        BRSET   >FanAfterRunFlags,Z,#$40,L16B1E
+        BRSET   >FanAfterRunFlags,Z,#$40,L16B1E          ; bit 6: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0474, cleared above $0475 (bits 6 and 5 exclusive)
         CMPA    $0474
         BHI     L16B2A
-        BSET    >FanAfterRunFlags,Z,#$40
-        BCLR    >FanAfterRunFlags,Z,#$20
+        BSET    >FanAfterRunFlags,Z,#$40                 ; bit 6: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0474, cleared above $0475 (bits 6 and 5 exclusive)
+        BCLR    >FanAfterRunFlags,Z,#$20                 ; bit 5: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0476, cleared below $0477
         BRA     L16B3E
 L16B1E:
         CMPA    $0475
         LBLS    L16BB6
-        BCLR    >FanAfterRunFlags,Z,#$40
+        BCLR    >FanAfterRunFlags,Z,#$40                 ; bit 6: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0474, cleared above $0475 (bits 6 and 5 exclusive)
 L16B2A:
-        BRSET   >FanAfterRunFlags,Z,#$20,L16B40
+        BRSET   >FanAfterRunFlags,Z,#$20,L16B40          ; bit 5: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0476, cleared below $0477
         CMPA    $0476
         BCS     L16B4A
-        BSET    >FanAfterRunFlags,Z,#$20
-        BCLR    >FanAfterRunFlags,Z,#$40
+        BSET    >FanAfterRunFlags,Z,#$20                 ; bit 5: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0476, cleared below $0477
+        BCLR    >FanAfterRunFlags,Z,#$40                 ; bit 6: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0474, cleared above $0475 (bits 6 and 5 exclusive)
 L16B3E:
         BRA     L16BB6
 L16B40:
         CMPA    $0477
         BCC     L16BB6
-        BCLR    >FanAfterRunFlags,Z,#$20
+        BCLR    >FanAfterRunFlags,Z,#$20                 ; bit 5: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0476, cleared below $0477
 L16B4A:
         LDAA    >EngineRpm,Z
-        BRSET   >FanAfterRunFlags,Z,#$04,L16B64
+        BRSET   >FanAfterRunFlags,Z,#$04,L16B64          ; bit 2: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $047F, cleared above $0480 (bits 2 and 1 exclusive)
         CMPA    $047F
         BHI     L16B6E
-        BSET    >FanAfterRunFlags,Z,#$04
-        BCLR    >FanAfterRunFlags,Z,#$02
+        BSET    >FanAfterRunFlags,Z,#$04                 ; bit 2: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $047F, cleared above $0480 (bits 2 and 1 exclusive)
+        BCLR    >FanAfterRunFlags,Z,#$02                 ; bit 1: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0481, cleared below $0482
         BRA     L16BB6
 L16B64:
         CMPA    $0480
         BLS     L16BB6
-        BCLR    >FanAfterRunFlags,Z,#$04
+        BCLR    >FanAfterRunFlags,Z,#$04                 ; bit 2: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $047F, cleared above $0480 (bits 2 and 1 exclusive)
 L16B6E:
-        BRSET   >FanAfterRunFlags,Z,#$02,L16B84
+        BRSET   >FanAfterRunFlags,Z,#$02,L16B84          ; bit 1: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0481, cleared below $0482
         CMPA    $0481
         BCS     L16BA6
-        BSET    >FanAfterRunFlags,Z,#$02
-        BCLR    >FanAfterRunFlags,Z,#$04
+        BSET    >FanAfterRunFlags,Z,#$02                 ; bit 1: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0481, cleared below $0482
+        BCLR    >FanAfterRunFlags,Z,#$04                 ; bit 2: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $047F, cleared above $0480 (bits 2 and 1 exclusive)
         BRA     L16BB6
 L16B84:
         CMPA    $0482
         BCC     L16BB6
-        BCLR    >FanAfterRunFlags,Z,#$02
+        BCLR    >FanAfterRunFlags,Z,#$02                 ; bit 1: only with Options0321 bit 7, which is clear on 04887050 and 05269854, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0481, cleared below $0482
         BRSET   >MonStatusCatBank1,Z,#$04,L16BB6         ; bit 2: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
         BRSET   >MonStatusCatBank2,Z,#$04,L16BB6         ; bit 2: test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
         BRSET   >MonStatusO2Resp1,Z,#$04,L16BB6          ; bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $17F2C) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2

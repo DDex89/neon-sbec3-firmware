@@ -10114,7 +10114,7 @@ L06576:
         CMPA    $1160
         LBCC    L066F4
         LDAA    >EngineRpm,Z
-        BCLR    >RevLimitFlags,Z,#$80
+        BCLR    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (set on 05269854, clear on 04887050), when EngineRpm is at or above $1161 and VehicleSpeedCoarse at or above $115F; cleared when EngineRpm falls below $1162 or VehicleSpeedCoarse below $1160; FuelModeFlags2 bit 7 goes with it
 L0659A:
         BRCLR   >DriveFlags,Z,#$20,L065AA                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         CMPA    >RevLimit
@@ -10124,7 +10124,7 @@ L065AA:
         CMPA    >RevLimitAlt
         LBCC    L066F4
 L065B2:
-        BCLR    >RevLimitFlags,Z,#$40
+        BCLR    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it
         ANDB    #$BF
         LBRA    L066F4
 L065BC:
@@ -10136,7 +10136,7 @@ L065CC:
         CMPA    >RevLimitActive
 L065D0:
         LBHI    L066B6
-        BCLR    >RevLimitFlags,Z,#$40
+        BCLR    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it
         BRCLR   >Options0323,#$08,L065F0                 ; bit 3: speed limiter on (FuelCutControl)
         CMPA    $1161
         BCS     L065F0
@@ -10144,7 +10144,7 @@ L065D0:
         CMPA    $115F
         LBCC    L066BE
 L065F0:
-        BCLR    >RevLimitFlags,Z,#$80
+        BCLR    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (set on 05269854, clear on 04887050), when EngineRpm is at or above $1161 and VehicleSpeedCoarse at or above $115F; cleared when EngineRpm falls below $1162 or VehicleSpeedCoarse below $1160; FuelModeFlags2 bit 7 goes with it
         BRSET   >ThrottleState,Z,#$01,L06600             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         ANDB    #$7F
         LBRA    L066F4
@@ -10206,11 +10206,11 @@ L066A8:
         BRA     L066F4
 L066B6:
         ANDB    #$7F
-        BSET    >RevLimitFlags,Z,#$40
+        BSET    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it
         BRA     L066F2
 L066BE:
         ANDB    #$7F
-        BSET    >RevLimitFlags,Z,#$80
+        BSET    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (set on 05269854, clear on 04887050), when EngineRpm is at or above $1161 and VehicleSpeedCoarse at or above $115F; cleared when EngineRpm falls below $1162 or VehicleSpeedCoarse below $1160; FuelModeFlags2 bit 7 goes with it
         BRA     L066F2
 L066C6:
         BITB    #$80
@@ -14263,7 +14263,7 @@ L091EA:
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning); bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
 L09200:
-        BRCLR   >RevLimitFlags,Z,#$C0,L0920A
+        BRCLR   >RevLimitFlags,Z,#$C0,L0920A             ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (set on 05269854, clear on 04887050), when EngineRpm is at or above $1161 and VehicleSpeedCoarse at or above $115F; cleared when EngineRpm falls below $1162 or VehicleSpeedCoarse below $1160; FuelModeFlags2 bit 7 goes with it; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it
         BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning); bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
 L0920A:
         LDAA    >O2ResetFlags2,Z
@@ -19674,7 +19674,7 @@ L0CCAE:
         LDAA    <SystemFlags00A,Z
         ADDA    #$40
         STAA    <SystemFlags00A,Z
-        BSET    >ThrottleFilterState,Z,#$03
+        BSET    >ThrottleFilterState,Z,#$03              ; bit 1: the byte is a pass counter for lowering the learned closed-throttle position: ThrottleInputs counts it down while the engine runs (Count3s not zero, no DashpotTimer, throttle not open) and Throttle reads below ThrottleClosed; at 1 ThrottleClosed steps down by one (from ThrottleClosedDefault when it is 0) and ThrottleState bit 4 is cleared; otherwise it is reloaded from $0318 each pass. Reset sets bits 1-0 (BSET #$03); bit 0: low bit of the counter (see bit 1); set by Reset with bit 1
         LDAA    #$7F
         STAA    >SparkStartRamp,Z
         BSET    >SciLogFlags,Z,#$02                      ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
