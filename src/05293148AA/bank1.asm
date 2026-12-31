@@ -351,8 +351,8 @@ L10396:
 L1039C:
         BRCLR   >AcCycleCount,Z,#$04,L10432
         BRSET   >AcPressureFlags,Z,#$02,L103BE           ; bit 1: A/C clutch cycle time running (AcCycleTimeMin, AcClutchControl)
-        BRSET   >MonStatusO2Resp1,Z,#$04,L103B6
-        BRSET   >MonStatusO2Resp2,Z,#$04,L103B6
+        BRSET   >MonStatusO2Resp1,Z,#$04,L103B6          ; bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $1765A) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; AcClutchControl holds an A/C clutch change (AcPressureFlags bit 1, with AcCycleCount bit 2) while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
+        BRSET   >MonStatusO2Resp2,Z,#$04,L103B6          ; bit 2: test running: set by O2ResponseMonitorBank2 (through its parameter block at $17694) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; AcClutchControl holds an A/C clutch change (AcPressureFlags bit 1, with AcCycleCount bit 2) while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         BRA     L103D8
 L103B6:
         BRSET   <AcFlags,Z,#$40,L103D8                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
@@ -9215,7 +9215,7 @@ L16070:
 ;---------------------------------------------------------------------------------------------------
 EgrFlowMonitor:
         BRCLR   >Options0335,#$01,L16306                 ; bit 0: EGR flow monitor supported (EgrFlowMonitor)
-        BRSET   >MonStatusEgrFlow,Z,#$02,L16306
+        BRSET   >MonStatusEgrFlow,Z,#$02,L16306          ; bit 1: EgrFlowMonitor does nothing while it is set; no instruction sets it by name here
         BRCLR   >MonStatusEgrFlow,Z,#$80,L162F6          ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   >DiagStatusFlags,Z,#$01,L162F6           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         LDAA    <StartCoolantTemp2,Z
@@ -9303,7 +9303,7 @@ L16190:
         LBHI    L162FA
         BRSET   >EgrMonFlags,Z,#$04,L16240               ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
         BSET    >EgrMonFlags,Z,#$02                      ; bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
-        BSET    <MonStatusEgrFlow,Z,#$04
+        BSET    <MonStatusEgrFlow,Z,#$04                 ; bit 2: test running: set by EgrFlowMonitor while its operating window (MAP plus MapBaroOffset, rpm and throttle within the limits of the record at $2AEB, $2AF1 with EquipmentFlags bit 5) holds in its first phase, cleared when the window or the conditions fail
         LDAA    >ShortTermTrim1,Z
         CMPA    >EgrMonTrimMin
         LBLT    L162FA
@@ -9372,7 +9372,7 @@ L1628A:
         BHI     L162B2
         BSET    >EgrMonFlags,Z,#$88                      ; bit 7: EGR flow monitor passed (result at or below EgrMonResultMax); bit 3: EGR flow monitor result available (set with bit 7 or bit 6)
         BCLR    >EgrMonFlags,Z,#$30                      ; bit 5: EGR flow result below the pass window this test; bit 4: EGR flow result above the pass window this test
-        BSET    <MonStatusEgrFlow,Z,#$40
+        BSET    <MonStatusEgrFlow,Z,#$40                 ; bit 6: monitor complete this drive cycle: set by EgrFlowMonitor when its flow result (EgrFlow588, the rise of the averaged O2 delay values between its two phases) lies between EgrMonResultMin and EgrMonResultMax, or with bit 3 when the failures reach EgrMonFailCount
         CLR     >EgrFlow589,Z
         BRA     L162CC
 L162AC:
@@ -9386,7 +9386,7 @@ L162B6:
         CMPB    >EgrMonFailCount
         BCS     L162F6
         BSET    >EgrMonFlags,Z,#$48                      ; bit 6: EGR flow monitor failed (fail count reached EgrMonFailCount); bit 3: EGR flow monitor result available (set with bit 7 or bit 6)
-        BSET    <MonStatusEgrFlow,Z,#$48
+        BSET    <MonStatusEgrFlow,Z,#$48                 ; bit 6: monitor complete this drive cycle: set by EgrFlowMonitor when its flow result (EgrFlow588, the rise of the averaged O2 delay values between its two phases) lies between EgrMonResultMin and EgrMonResultMax, or with bit 3 when the failures reach EgrMonFailCount; bit 3: monitor failed this drive cycle: set with bit 6 by EgrFlowMonitor when EgrFlow589 has counted EgrMonFailCount results outside EgrMonResultMin to EgrMonResultMax; while it is set with DiagStatusFlags bit 1 the monitor keeps bit 7 (enabled)
 L162CC:
         STAA    >ObdTid41Result,Z
         LDAA    >ObdTid41Status,Z
@@ -9397,7 +9397,7 @@ L162CC:
         ORAA    #$20
 L162E2:
         STAA    >ObdTid41Status,Z
-        BRCLR   >MonStatusEgrFlow,Z,#$08,L162F2
+        BRCLR   >MonStatusEgrFlow,Z,#$08,L162F2          ; bit 3: monitor failed this drive cycle: set with bit 6 by EgrFlowMonitor when EgrFlow589 has counted EgrMonFailCount results outside EgrMonResultMin to EgrMonResultMax; while it is set with DiagStatusFlags bit 1 the monitor keeps bit 7 (enabled)
         BRSET   >DiagStatusFlags,Z,#$02,L162F6           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 L162F2:
         BCLR    <MonStatusEgrFlow,Z,#$80                 ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
@@ -9405,7 +9405,7 @@ L162F6:
         BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
 L162FA:
         BCLR    >EgrMonFlags,Z,#$06                      ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor); bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
-        BCLR    <MonStatusEgrFlow,Z,#$04
+        BCLR    <MonStatusEgrFlow,Z,#$04                 ; bit 2: test running: set by EgrFlowMonitor while its operating window (MAP plus MapBaroOffset, rpm and throttle within the limits of the record at $2AEB, $2AF1 with EquipmentFlags bit 5) holds in its first phase, cleared when the window or the conditions fail
         CLRW    >EgrMonPhaseTimer,Z
 L16306:
         RTS
@@ -9780,7 +9780,7 @@ L167C2:
 ;---------------------------------------------------------------------------------------------------
 LdpMonitor:
         BRCLR   >Options0335,#$02,L16D5A                 ; bit 1: leak detection pump fitted (LDP monitor and tests); copied to EquipmentFlags bit 3 at reset; set in 05007038, clear in 05293148AA
-        BRSET   >MonStatusLdp,Z,#$02,L16D5A
+        BRSET   >MonStatusLdp,Z,#$02,L16D5A              ; bit 1: LdpMonitor branches on it; no instruction sets it by name here
         BRSET   >DiagStatusFlags,Z,#$01,L16D5A           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         BRCLR   >EngineStateFlags,Z,#$80,L16D5A          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    >LdpState,Z
@@ -9932,7 +9932,7 @@ L1694C:
 L16972:
         LBRA    L16D5A
 L16976:
-        BSET    <MonStatusLdp,Z,#$04
+        BSET    <MonStatusLdp,Z,#$04                     ; bit 2: test running: set by LdpMonitor when it starts the leak test, cleared by LdpPurgedCheck; MonTaskLdp reads it for the plant LDP test
         BRSET   >LdpFlags3,Z,#$02,L16992                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
         TST     >PurgeDelay,Z
         BNE     L16992
@@ -10275,14 +10275,14 @@ L16D2C:
 L16D2E:
         BRCLR   >LdpFlags,Z,#$64,L16D4A                  ; bit 6: large leak: pump strokes faster than LdpLargeLeakStrokeTime; bit 5: leak test step result: small leak or not settled, probably; bit 2: pump switch closed in the current step (IoInputs0 bit 1)
         BRCLR   >LdpFlags2,Z,#$01,L16D4A                 ; bit 0: soak difference under LdpSoakDiffMax (LDP state machine); PurgeRampControl reads it
-        BSET    <MonStatusLdp,Z,#$48
+        BSET    <MonStatusLdp,Z,#$48                     ; bit 6: monitor complete this drive cycle: set by LdpMonitor when the test ends sealed (bit 7 cleared) or, with bit 3, failed; bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes
         BRSET   >DiagStatusFlags,Z,#$02,L16D58           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
         BCLR    <MonStatusLdp,Z,#$80                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRA     L16D58
 L16D4A:
-        BCLR    <MonStatusLdp,Z,#$88                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BCLR    <MonStatusLdp,Z,#$88                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes
         BRSET   >LdpFlags,Z,#$08,L16D58                  ; bit 3: pump step ended (LDP state machine, LdpMonitor voltage check)
-        BSET    <MonStatusLdp,Z,#$40
+        BSET    <MonStatusLdp,Z,#$40                     ; bit 6: monitor complete this drive cycle: set by LdpMonitor when the test ends sealed (bit 7 cleared) or, with bit 3, failed
 L16D58:
         BRA     L16D5A
 L16D5A:
@@ -10417,7 +10417,7 @@ L16E7C:
         ANDA    #$0F
         CMPA    #$09
         LBNE    L16F02
-        BCLR    <MonStatusLdp,Z,#$04
+        BCLR    <MonStatusLdp,Z,#$04                     ; bit 2: test running: set by LdpMonitor when it starts the leak test, cleared by LdpPurgedCheck; MonTaskLdp reads it for the plant LDP test
         BRSET   >FaultSet17,Z,#$80,L16E9C                ; bit 7: P1495
         BRSET   >FaultSet16,Z,#$01,L16E9C                ; bit 0: P1494
         BRSET   <MonStatusPurge,Z,#$04,L16EF6            ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
@@ -11715,7 +11715,7 @@ O2MonData2Step:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitor:
         BRCLR   >Options0336,#$F0,L17D20                 ; bit 7: heater monitor for O2 sensor 1 supported (O2HeaterMonitor); bit 6: heater monitor for O2 sensor 2 supported; bit 5: heater monitor for O2 sensor 3 (downstream 1) supported; bit 4: heater monitor for O2 sensor 4 (downstream 2) supported
-        BRCLR   >MonStatusO2Heaters,Z,#$80,L17D20
+        BRCLR   >MonStatusO2Heaters,Z,#$80,L17D20        ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7, Options0329 bit 1) by ObdRecordFlags at reset and on a code clear; O2HeaterMonitor runs only while it is set; at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set
         CLRB
         TBYK
         LDY     #CondList30FF
@@ -11790,7 +11790,7 @@ L17D28:
         BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
         BSET    <O2HeaterWork,Z,#$80
-        BSET    <MonStatusO2Heaters,Z,#$04
+        BSET    <MonStatusO2Heaters,Z,#$04               ; bit 2: test running: set by O2HeaterMonitor when its key-off test starts; at the end, when O2HeaterFlags2 holds a result in bits 4-7, the status is stored with this bit cleared, bit 6 (complete) set and bit 3 (failed) set when bits 0-3 of O2HeaterFlags2 are also set
         BRCLR   >Options0329,#$80,L17DA8                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, O2HighVoltMonitor)
         BRSET   >FaultSet05,Z,#$01,L17DA8                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L17DA8                ; bit 6: P0132
@@ -12539,7 +12539,7 @@ L184B2:
         STAA    >FuelSysTooRichFaults,Z
         CMPA    >FuelSysTooRichFaultCount
         BCS     L184E2
-        BSET    <MonStatusFuelSysTooRich1,Z,#$40
+        BSET    <MonStatusFuelSysTooRich1,Z,#$40         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich1Check when FuelSysTooRichFaults reaches FuelSysTooRichFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooRich1Done when the failure is recorded
         LDAA    <MonRecordC0,Z
         INCA
         BPL     L184DE
@@ -12566,8 +12566,8 @@ FuelSysTooRich1Done:
         CMPA    <MonRecordC0,Z
         BEQ     L18520
         STAA    <MonRecordC0,Z
-        BSET    <MonStatusFuelSysTooRich1,Z,#$48
-        BCLR    <MonStatusFuelSysTooRich1,Z,#$84         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BSET    <MonStatusFuelSysTooRich1,Z,#$48         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich1Check when FuelSysTooRichFaults reaches FuelSysTooRichFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooRich1Done when the failure is recorded; bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich1Done (bits 7 and 2 cleared), which also stores the conditions once
+        BCLR    <MonStatusFuelSysTooRich1,Z,#$84         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; bit 2: cleared with bit 7 by FuelSysTooRich1Done when the failure is recorded; no instruction sets it by name here
         BRSET   >MonRecordC3,Z,#$08,L18520
         BSET    <MonRecordC3,Z,#$08
         LDX     #$EF28
@@ -12713,7 +12713,7 @@ L1867C:
         STAA    >FuelSys5AD,Z
         CMPA    >FuelSysTooRichFaultCount
         BCS     L186AC
-        BSET    <MonStatusFuelSysTooRich2,Z,#$40
+        BSET    <MonStatusFuelSysTooRich2,Z,#$40         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich2Check when FuelSysTooRichFaults reaches FuelSysTooRichFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooRich2Done when the failure is recorded
         LDAA    <MonRecordC4,Z
         INCA
         BPL     L186A8
@@ -12740,8 +12740,8 @@ FuelSysTooRich2Done:
         CMPA    <MonRecordC4,Z
         BEQ     L186EA
         STAA    <MonRecordC4,Z
-        BSET    <MonStatusFuelSysTooRich2,Z,#$48
-        BCLR    <MonStatusFuelSysTooRich2,Z,#$84         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BSET    <MonStatusFuelSysTooRich2,Z,#$48         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich2Check when FuelSysTooRichFaults reaches FuelSysTooRichFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooRich2Done when the failure is recorded; bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich2Done (bits 7 and 2 cleared), which also stores the conditions once
+        BCLR    <MonStatusFuelSysTooRich2,Z,#$84         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; bit 2: cleared with bit 7 by FuelSysTooRich2Done when the failure is recorded; no instruction sets it by name here
         BRSET   >MonRecordC7,Z,#$08,L186EA
         BSET    <MonRecordC7,Z,#$08
         LDX     #$EF3C
@@ -12864,7 +12864,7 @@ L1880E:
         STAA    >FuelSysTooLeanFaults,Z
         CMPA    >FuelSysTooLeanFaultCount
         BCS     L1883E
-        BSET    <MonStatusFuelSysTooLean1,Z,#$40
+        BSET    <MonStatusFuelSysTooLean1,Z,#$40         ; bit 6: monitor complete this drive cycle: set by FuelSysTooLean1Check when FuelSysTooLeanFaults reaches FuelSysTooLeanFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooLean1Done when the failure is recorded
         LDAA    <MonRecordB8,Z
         INCA
         BPL     L1883A
@@ -12891,8 +12891,8 @@ FuelSysTooLean1Done:
         CMPA    <MonRecordB8,Z
         BEQ     L1887C
         STAA    <MonRecordB8,Z
-        BSET    <MonStatusFuelSysTooLean1,Z,#$48
-        BCLR    <MonStatusFuelSysTooLean1,Z,#$84         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BSET    <MonStatusFuelSysTooLean1,Z,#$48         ; bit 6: monitor complete this drive cycle: set by FuelSysTooLean1Check when FuelSysTooLeanFaults reaches FuelSysTooLeanFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooLean1Done when the failure is recorded; bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooLean1Done (bits 7 and 2 cleared), which also stores the conditions once
+        BCLR    <MonStatusFuelSysTooLean1,Z,#$84         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; bit 2: cleared with bit 7 by FuelSysTooLean1Done when the failure is recorded; no instruction sets it by name here
         BRSET   >MonRecordBB,Z,#$08,L1887C
         BSET    <MonRecordBB,Z,#$08
         LDX     #$EF00
@@ -13015,7 +13015,7 @@ L189A0:
         STAA    >FuelSysCount2B,Z
         CMPA    >FuelSysTooLeanFaultCount
         BCS     L189D0
-        BSET    <MonStatusFuelSysTooLean2,Z,#$40
+        BSET    <MonStatusFuelSysTooLean2,Z,#$40         ; bit 6: monitor complete this drive cycle: set by FuelSysTooLean2Check when FuelSysTooLeanFaults reaches FuelSysTooLeanFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooLean2Done when the failure is recorded
         LDAA    <MonRecordBC,Z
         INCA
         BPL     L189CC
@@ -13042,8 +13042,8 @@ FuelSysTooLean2Done:
         CMPA    <MonRecordBC,Z
         BEQ     L18A0E
         STAA    <MonRecordBC,Z
-        BSET    <MonStatusFuelSysTooLean2,Z,#$48
-        BCLR    <MonStatusFuelSysTooLean2,Z,#$84         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BSET    <MonStatusFuelSysTooLean2,Z,#$48         ; bit 6: monitor complete this drive cycle: set by FuelSysTooLean2Check when FuelSysTooLeanFaults reaches FuelSysTooLeanFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooLean2Done when the failure is recorded; bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooLean2Done (bits 7 and 2 cleared), which also stores the conditions once
+        BCLR    <MonStatusFuelSysTooLean2,Z,#$84         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; bit 2: cleared with bit 7 by FuelSysTooLean2Done when the failure is recorded; no instruction sets it by name here
         BRSET   >MonRecordBF,Z,#$08,L18A0E
         BSET    <MonRecordBF,Z,#$08
         LDX     #$EF14
@@ -13323,7 +13323,7 @@ L18CBC:
         BRCLR   >MisfireFlags4,Z,#$04,L18D20             ; bit 2: set by MisfireDevCalc from its deviation curve check (two places); with bits 1 and 2 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
         BCLR    >MisfireFlags4,Z,#$08                    ; bit 3: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 1 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 4)
         BSET    <MisfireFlags,Z,#$40                     ; bit 6: misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)
-        BSET    <MonStatusMisfire,Z,#$49
+        BSET    <MonStatusMisfire,Z,#$49                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5); bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
         LDAB    #$80
         STAB    <MonRecordB4,Z
         BRA     L18D20
@@ -13349,7 +13349,7 @@ L18CFA:
 L18D06:
         ORAB    #$80
         STAB    <MonRecordB4,Z
-        BSET    <MonStatusMisfire,Z,#$40
+        BSET    <MonStatusMisfire,Z,#$40                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded)
         BRA     L18D20
 L18D10:
         BRSET   >MisfireFlags,Z,#$80,L18D24              ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
@@ -13666,7 +13666,7 @@ MisfireCount:
 L19026:
         LDAA    >MisfireCylFailAlt,Z
         STAA    <MisfireRecordDD,Z
-        BSET    <MonStatusMisfire,Z,#$49
+        BSET    <MonStatusMisfire,Z,#$49                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5); bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
         BRA     L1909A
 L19032:
         LDAA    >MisfireTotalA,Z
@@ -13674,7 +13674,7 @@ L19032:
         BCS     L19090
         BSET    >MisfireCylFailA,Z,#$80                  ; bit 7: window A failed: weighted misfire total above $293D (MisfireCount)
         BSET    >MisfireFlags2,Z,#$10                    ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
-        BSET    <MonStatusMisfire,Z,#$49
+        BSET    <MonStatusMisfire,Z,#$49                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5); bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
         BSET    >DiagStatusFlags,Z,#$18                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer; bit 3: misfire record taken (MisfireCount), cleared by ClearMilRequestState and DiagModeTimer
         BSET    <MonRecordB7,Z,#$08
         LDAA    #$80
@@ -13735,9 +13735,9 @@ L190F0:
         STAA    <MonRecordB4,Z
         BRSET   >MisfireFlags2,Z,#$20,L19150             ; bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
         BSET    >MisfireFlags2,Z,#$20                    ; bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
-        BSET    <MonStatusMisfire,Z,#$48
-        BRCLR   <MonStatusMisfire,Z,#$10,L19124
-        BSET    <MonStatusMisfire,Z,#$01
+        BSET    <MonStatusMisfire,Z,#$48                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5)
+        BRCLR   <MonStatusMisfire,Z,#$10,L19124          ; bit 4: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; ObdClearCodes clears the byte
+        BSET    <MonStatusMisfire,Z,#$01                 ; bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
 L19124:
         TZX
         LDX     #$82B5
@@ -13805,7 +13805,7 @@ L191CC:
         ORAB    #$80
 L191CE:
         STAB    <MonRecordB4,Z
-        BSET    <MonStatusMisfire,Z,#$40
+        BSET    <MonStatusMisfire,Z,#$40                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded)
 L191D4:
         CLR     >MisfireWindowsD,Z
         CLR     >MisfireTotalD,Z
@@ -20366,7 +20366,7 @@ MonTaskLdp:
         BRA     L1D524
 L1D4D4:
         BRSET   >LdpFlags3,Z,#$02,L1D4F8                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
-        BRSET   >MonStatusLdp,Z,#$04,L1D524
+        BRSET   >MonStatusLdp,Z,#$04,L1D524              ; bit 2: test running: set by LdpMonitor when it starts the leak test, cleared by LdpPurgedCheck; MonTaskLdp reads it for the plant LDP test
         BRSET   >MonStatusLdp,Z,#$80,L1D4EE              ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRCLR   >EngineStateFlags,Z,#$80,L1D524          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRA     L1D504

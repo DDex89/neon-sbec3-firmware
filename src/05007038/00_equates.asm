@@ -318,10 +318,15 @@ MonStatusCatBank2 equ $00B9        ; $F80B9
 MonStatusO2Resp1 equ $00BA        ; $F80BA
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $1765A) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; AcClutchControl holds an A/C clutch change (AcPressureFlags bit 1, with AcCycleCount bit 2) while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 MonStatusO2Resp2 equ $00BB        ; $F80BB
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 2: test running: set by O2ResponseMonitorBank2 (through its parameter block at $17694) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; AcClutchControl holds an A/C clutch change (AcPressureFlags bit 1, with AcCycleCount bit 2) while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 MonStatusO2Heaters equ $00BC        ; $F80BC
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7, Options0329 bit 1) by ObdRecordFlags at reset and on a code clear; O2HeaterMonitor runs only while it is set; at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set
+;                 bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 7) when the heater fault is reported and the freeze frame is taken; while it is set O2StartDelays adds O2ColdTrimHeaterAdder to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set
+;                 bit 2: test running: set by O2HeaterMonitor when its key-off test starts; at the end, when O2HeaterFlags2 holds a result in bits 4-7, the status is stored with this bit cleared, bit 6 (complete) set and bit 3 (failed) set when bits 0-3 of O2HeaterFlags2 are also set
 MonStatusPurge   equ $00BD        ; $F80BD
 ;                 bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 6: purge flow monitor complete this drive cycle
@@ -331,24 +336,48 @@ MonStatusPurge   equ $00BD        ; $F80BD
 ;                 bit 1: read by ObdReadiness and PurgeFlowTest
 MonStatusEgrFlow equ $00BE        ; $F80BE
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by EgrFlowMonitor when its flow result (EgrFlow588, the rise of the averaged O2 delay values between its two phases) lies between EgrMonResultMin and EgrMonResultMax, or with bit 3 when the failures reach EgrMonFailCount
 ;                 bit 4: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by EgrFlowMonitor when EgrFlow589 has counted EgrMonFailCount results outside EgrMonResultMin to EgrMonResultMax; while it is set with DiagStatusFlags bit 1 the monitor keeps bit 7 (enabled)
+;                 bit 2: test running: set by EgrFlowMonitor while its operating window (MAP plus MapBaroOffset, rpm and throttle within the limits of the record at $2AEB, $2AF1 with EquipmentFlags bit 5) holds in its first phase, cleared when the window or the conditions fail
+;                 bit 1: EgrFlowMonitor does nothing while it is set; no instruction sets it by name here
 MonStatusMisfire equ $00BF        ; $F80BF
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 15) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded)
+;                 bit 4: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; ObdClearCodes clears the byte
+;                 bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5)
+;                 bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
 MonStatusFuelSysTooLean1 equ $00C0        ; $F80C0
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by FuelSysTooLean1Check when FuelSysTooLeanFaults reaches FuelSysTooLeanFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooLean1Done when the failure is recorded
 ;                 bit 4: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooLean1Done (bits 7 and 2 cleared), which also stores the conditions once
+;                 bit 2: cleared with bit 7 by FuelSysTooLean1Done when the failure is recorded; no instruction sets it by name here
 MonStatusFuelSysTooLean2 equ $00C1        ; $F80C1
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by FuelSysTooLean2Check when FuelSysTooLeanFaults reaches FuelSysTooLeanFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooLean2Done when the failure is recorded
 ;                 bit 4: P0174 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooLean2Done (bits 7 and 2 cleared), which also stores the conditions once
+;                 bit 2: cleared with bit 7 by FuelSysTooLean2Done when the failure is recorded; no instruction sets it by name here
 MonStatusFuelSysTooRich1 equ $00C2        ; $F80C2
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by FuelSysTooRich1Check when FuelSysTooRichFaults reaches FuelSysTooRichFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooRich1Done when the failure is recorded
 ;                 bit 4: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich1Done (bits 7 and 2 cleared), which also stores the conditions once
+;                 bit 2: cleared with bit 7 by FuelSysTooRich1Done when the failure is recorded; no instruction sets it by name here
 MonStatusFuelSysTooRich2 equ $00C3        ; $F80C3
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by FuelSysTooRich2Check when FuelSysTooRichFaults reaches FuelSysTooRichFaultCount outside its limit (the count kept in the monitor record), and with bit 3 by FuelSysTooRich2Done when the failure is recorded
 ;                 bit 4: P0175 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich2Done (bits 7 and 2 cleared), which also stores the conditions once
+;                 bit 2: cleared with bit 7 by FuelSysTooRich2Done when the failure is recorded; no instruction sets it by name here
 MonStatusLdp     equ $00C4        ; $F80C4
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by LdpMonitor when the test ends sealed (bit 7 cleared) or, with bit 3, failed
 ;                 bit 4: P0442 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes
+;                 bit 2: test running: set by LdpMonitor when it starts the leak test, cleared by LdpPurgedCheck; MonTaskLdp reads it for the plant LDP test
+;                 bit 1: LdpMonitor branches on it; no instruction sets it by name here
 MonStatusO2Heater equ $00C5        ; $F80C5
 ;                 bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
 ;                 bit 0: heater primary condition group failed; start path exits (O2HeaterMonitor)

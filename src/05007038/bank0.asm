@@ -6992,7 +6992,7 @@ CondList2D09:
 CondList2D5A:
         dc.b    $04                                      ; entries
         dc.b    $00,$18,$04,$24                          ; VehicleSpeed needs above $24
-        dc.b    $00,$BE,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $00,$BE,$00,$04                          ; MonStatusEgrFlow needs clear: test running: set by EgrFlowMonitor while its operating window (MAP plus MapBaroOffset, rpm and throttle within the limits of the record at $2AEB, $2AF1 with EquipmentFlags bit 5) holds in its first phase, cleared when the window or the conditions fail
         dc.b    $04,$2F,$00,$FF                          ; DecelFuelFactor needs clear: bit 7; bit 6; bit 5; bit 4; bit 3; bit 2; bit 1; bit 0
         dc.b    $06,$45,$00,$80                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn)
 
@@ -7016,7 +7016,7 @@ CondList2DBF:
         dc.b    $00,$C0,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$C2,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$BD,$00,$10                          ; MonStatusPurge needs clear: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; ObdClearCodes clears the byte
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -7109,7 +7109,7 @@ CondList2F91:
         dc.b    $04                                      ; entries
         dc.b    $00,$B5,$00,$48                          ; ObdPriorFailSwitch needs clear: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.; P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         dc.b    $00,$BC,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
-        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; ObdClearCodes clears the byte
         dc.b    $01,$5D,$00,$04                          ; FaultMem10 needs clear: P1294
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -7236,7 +7236,7 @@ CondList3128:
 ;---------------------------------------------------------------------------------------------------
 CondList318D:
         dc.b    $02                                      ; entries
-        dc.b    $00,$BA,$00,$04                          ; MonStatusO2Resp1 needs clear: bit 2
+        dc.b    $00,$BA,$00,$04                          ; MonStatusO2Resp1 needs clear: test running: set by O2ResponseMonitorBank1 (through its parameter block at $1765A) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; AcClutchControl holds an A/C clutch change (AcPressureFlags bit 1, with AcCycleCount bit 2) while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         dc.b    $00,$BF,$00,$04                          ; MonStatusMisfire needs clear: bit 2
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -7253,7 +7253,7 @@ CondList318D:
 CondList31F2:
         dc.b    $06                                      ; entries
         dc.b    $00,$BC,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
-        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; ObdClearCodes clears the byte
         dc.b    $00,$C0,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$BE,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$BA,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
@@ -7320,7 +7320,7 @@ CondList32F9:
         dc.b    $00,$BC,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$C0,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$C2,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; ObdClearCodes clears the byte
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -7358,7 +7358,7 @@ CondList3373:
         dc.b    $03                                      ; entries
         dc.b    $00,$12,$04,$13                          ; EngineRpm needs above $13
         dc.b    $00,$BD,$00,$04                          ; MonStatusPurge needs clear: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
-        dc.b    $00,$BE,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $00,$BE,$00,$04                          ; MonStatusEgrFlow needs clear: test running: set by EgrFlowMonitor while its operating window (MAP plus MapBaroOffset, rpm and throttle within the limits of the record at $2AEB, $2AF1 with EquipmentFlags bit 5) holds in its first phase, cleared when the window or the conditions fail
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -7408,7 +7408,7 @@ CondList33D9:
 ;---------------------------------------------------------------------------------------------------
 CondList342A:
         dc.b    $02                                      ; entries
-        dc.b    $00,$BE,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $00,$BE,$00,$04                          ; MonStatusEgrFlow needs clear: test running: set by EgrFlowMonitor while its operating window (MAP plus MapBaroOffset, rpm and throttle within the limits of the record at $2AEB, $2AF1 with EquipmentFlags bit 5) holds in its first phase, cleared when the window or the conditions fail
         dc.b    $06,$45,$00,$80                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn)
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -7459,7 +7459,7 @@ CondList3490:
 ;---------------------------------------------------------------------------------------------------
 CondList34E1:
         dc.b    $02                                      ; entries
-        dc.b    $00,$BE,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $00,$BE,$00,$04                          ; MonStatusEgrFlow needs clear: test running: set by EgrFlowMonitor while its operating window (MAP plus MapBaroOffset, rpm and throttle within the limits of the record at $2AEB, $2AF1 with EquipmentFlags bit 5) holds in its first phase, cleared when the window or the conditions fail
         dc.b    $06,$45,$00,$80                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn)
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -7475,7 +7475,7 @@ CondList351E:
         dc.b    $05                                      ; entries
         dc.b    $00,$BA,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$BC,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
-        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BF,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; ObdClearCodes clears the byte
         dc.b    $00,$BD,$00,$10                          ; MonStatusPurge needs clear: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$BE,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
 
@@ -19249,7 +19249,7 @@ L0B56E:
         LDX     #O2StartDelayCoolant
         JSR     Lookup2D
         PULM    K,X
-        BRCLR   <MonStatusO2Heaters,Z,#$20,L0B592
+        BRCLR   <MonStatusO2Heaters,Z,#$20,L0B592        ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 7) when the heater fault is reported and the freeze frame is taken; while it is set O2StartDelays adds O2ColdTrimHeaterAdder to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set
         ADDA    >O2ColdTrimHeaterAdder
         BCC     L0B592
         LDAA    #$FF
