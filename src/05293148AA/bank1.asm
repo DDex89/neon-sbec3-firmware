@@ -2428,7 +2428,7 @@ L11A74:
         TSTW    >TransBusFaultCode,Z
         BEQ     L11A98
 L11A84:
-        BSET    >TransMilState,Z,#$10
+        BSET    >TransMilState,Z,#$10                    ; bit 4: transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set
         BRA     L11A98
 L11A8A:
         CMPA    #$BE
@@ -8189,10 +8189,10 @@ PurgeCircuitCheck:
         CMPB    #$A1
         BCS     L15562
         BRSET   >IoStatus2,Z,#$08,L1553E
-        BRSET   >IoCtl13,Z,#$40,L1555E
+        BRSET   >IoCtl13,Z,#$40,L1555E                   ; bit 6: read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here
         BRA     L15544
 L1553E:
-        BRCLR   >IoCtl13,Z,#$40,L1555E
+        BRCLR   >IoCtl13,Z,#$40,L1555E                   ; bit 6: read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here
 L15544:
         BRCLR   >PurgeFlags2,Z,#$10,L15558               ; bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
         BRSET   >FaultSet03,Z,#$04,L15558                ; bit 2: P0443
@@ -10164,7 +10164,7 @@ L16BF6:
         CMPA    >LdpLargeLeakStrokeTime
         BCC     L16C2A
         BSET    >LdpFlags,Z,#$40                         ; bit 6: large leak: pump strokes faster than LdpLargeLeakStrokeTime
-        BSET    >ObdTid61Status,Z,#$01
+        BSET    >ObdTid61Status,Z,#$01                   ; bit 0: large leak: LdpMonitor sets it (with LdpFlags bit 6) when LdpStrokeTimeAvg is below LdpLargeLeakStrokeTime; ObdRequest then reports LdpLargeLeakStrokeTime as the limit instead of LdpSmallLeakStrokeTime
         LBRA    L16B74
 L16C2A:
         BSET    >LdpFlags,Z,#$20                         ; bit 5: leak test step result: small leak or not settled, probably
@@ -11796,14 +11796,14 @@ L17D28:
         BRSET   >FaultSet06,Z,#$40,L17DA8                ; bit 6: P0132
         BRSET   >FaultSet0D,Z,#$40,L17DA8                ; bit 6: P0133
         BRSET   >FaultSet12,Z,#$08,L17DA8                ; bit 3: P0131
-        BSET    <O2HeaterFlags,Z,#$80
+        BSET    <O2HeaterFlags,Z,#$80                    ; bit 7: sensor 1 (descriptor at $17BF8) in the key-off heater test: set by O2HeaterMonitor when the test starts, with the sensor enabled (Options0336 bits 7-4) and its fault bits (named in its descriptor) clear; cleared when the sensor leaves the test (its reading passes the descriptor limit in O2HeaterSampleStep, it is dropped in O2HeaterTest or finished in O2HeaterResult), and its stage byte then gets O2HeaterSample; with bits 7-4 all clear the test ends (O2HeaterWork bit 6)
 L17DA8:
         BRCLR   >Options0329,#$40,L17DCA                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
         BRSET   >FaultSet11,Z,#$02,L17DCA                ; bit 1: P0140
         BRSET   >FaultSet0E,Z,#$40,L17DCA                ; bit 6: P0138
         BRSET   >FaultSet0C,Z,#$01,L17DCA                ; bit 0: P0139
         BRSET   >FaultSet12,Z,#$10,L17DCA                ; bit 4: P0137
-        BSET    <O2HeaterFlags,Z,#$40
+        BSET    <O2HeaterFlags,Z,#$40                    ; bit 6: sensor 2 (descriptor at $17C22) in the key-off heater test: as bit 7
 L17DCA:
         BRCLR   >Options0329,#$20,L17DE8                 ; bit 5: downstream O2 sensor 1 fitted
         LDAA    >FaultSet09,Z
@@ -11811,7 +11811,7 @@ L17DCA:
         BNE     L17DE8
         BRSET   >FaultSet0E,Z,#$04,L17DE8                ; bit 2: P0153
         BRSET   >FaultSet17,Z,#$20,L17DE8                ; bit 5: P0151
-        BSET    <O2HeaterFlags,Z,#$20
+        BSET    <O2HeaterFlags,Z,#$20                    ; bit 5: sensor 3 (descriptor at $17C4C) in the key-off heater test: as bit 7
 L17DE8:
         BRCLR   >Options0329,#$10,L17E06                 ; bit 4: downstream O2 sensor 2 fitted
         LDAA    >FaultSet0E,Z
@@ -11819,7 +11819,7 @@ L17DE8:
         BNE     L17E06
         BRSET   >FaultSet11,Z,#$04,L17E06                ; bit 2: P0160
         BRSET   >FaultSet17,Z,#$40,L17E06                ; bit 6: P0157
-        BSET    <O2HeaterFlags,Z,#$10
+        BSET    <O2HeaterFlags,Z,#$10                    ; bit 4: sensor 4 (descriptor at $17C76) in the key-off heater test: as bit 7
 L17E06:
         BSETW   >IoCtl12,Z,#$4000
         BCLRW   >IoCtl12,Z,#$2000
@@ -15488,7 +15488,7 @@ L1A254:
         LDAA    >Map,Z
         SUBA    >TccMapRef,Z
         BCS     L1A292
-        BCLR    >TccMapDropFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0                  ; bit 7: MAP drop at large throttle: TccLockupControl compares Map with TccMapRef; a rise clears bits 7-6 (below TccSpeedSplit a rise of TccMapRiseMax or more unlocks the converter); on the first pass with MAP below the reference it sets bit 7 if ThrottleAboveClosed is at or above TccMapDropThrottle, otherwise bit 6, and then checks the drop against TccMapDropMax (bit 7) or TccMapDropMaxLow (bit 6); a drop that large unlocks the converter (FanBusFlags bit 7 set, TccApplyTimer cleared) and clears bits 7-6; bit 6: MAP drop at small throttle (ThrottleAboveClosed below TccMapDropThrottle); see bit 7
         LDAB    <VehicleSpeed,Z
         CMPB    >TccSpeedSplit
         BCC     L1A2C0
@@ -15497,17 +15497,17 @@ L1A254:
         LBRA    L1A334
 L1A292:
         NEGA
-        BRSET   >TccMapDropFlags,Z,#$80,L1A2AE
-        BRSET   >TccMapDropFlags,Z,#$40,L1A2B8
+        BRSET   >TccMapDropFlags,Z,#$80,L1A2AE           ; bit 7: MAP drop at large throttle: TccLockupControl compares Map with TccMapRef; a rise clears bits 7-6 (below TccSpeedSplit a rise of TccMapRiseMax or more unlocks the converter); on the first pass with MAP below the reference it sets bit 7 if ThrottleAboveClosed is at or above TccMapDropThrottle, otherwise bit 6, and then checks the drop against TccMapDropMax (bit 7) or TccMapDropMaxLow (bit 6); a drop that large unlocks the converter (FanBusFlags bit 7 set, TccApplyTimer cleared) and clears bits 7-6
+        BRSET   >TccMapDropFlags,Z,#$40,L1A2B8           ; bit 6: MAP drop at small throttle (ThrottleAboveClosed below TccMapDropThrottle); see bit 7
         LDAB    >ThrottleAboveClosed,Z
         CMPB    >TccMapDropThrottle
         BCS     L1A2B4
-        BSET    >TccMapDropFlags,Z,#$80
+        BSET    >TccMapDropFlags,Z,#$80                  ; bit 7: MAP drop at large throttle: TccLockupControl compares Map with TccMapRef; a rise clears bits 7-6 (below TccSpeedSplit a rise of TccMapRiseMax or more unlocks the converter); on the first pass with MAP below the reference it sets bit 7 if ThrottleAboveClosed is at or above TccMapDropThrottle, otherwise bit 6, and then checks the drop against TccMapDropMax (bit 7) or TccMapDropMaxLow (bit 6); a drop that large unlocks the converter (FanBusFlags bit 7 set, TccApplyTimer cleared) and clears bits 7-6
 L1A2AE:
         LDAB    >TccMapDropMax
         BRA     L1A2BC
 L1A2B4:
-        BSET    >TccMapDropFlags,Z,#$40
+        BSET    >TccMapDropFlags,Z,#$40                  ; bit 6: MAP drop at small throttle (ThrottleAboveClosed below TccMapDropThrottle); see bit 7
 L1A2B8:
         LDAB    >TccMapDropMaxLow
 L1A2BC:
@@ -15557,7 +15557,7 @@ L1A32E:
         BRA     L1A340
 L1A334:
         BSET    >FanBusFlags,Z,#$80                      ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
-        BCLR    >TccMapDropFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0                  ; bit 7: MAP drop at large throttle: TccLockupControl compares Map with TccMapRef; a rise clears bits 7-6 (below TccSpeedSplit a rise of TccMapRiseMax or more unlocks the converter); on the first pass with MAP below the reference it sets bit 7 if ThrottleAboveClosed is at or above TccMapDropThrottle, otherwise bit 6, and then checks the drop against TccMapDropMax (bit 7) or TccMapDropMaxLow (bit 6); a drop that large unlocks the converter (FanBusFlags bit 7 set, TccApplyTimer cleared) and clears bits 7-6; bit 6: MAP drop at small throttle (ThrottleAboveClosed below TccMapDropThrottle); see bit 7
         CLR     >TccApplyTimer,Z
 L1A340:
         LDAA    <MainLoopCounter,Z
@@ -15609,7 +15609,7 @@ TccMonitor:
         CMPA    >TccMonSpeedMax
         LBHI    L1A520
         BRSET   >FanBusFlags,Z,#$80,L1A4E2               ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
-        BRCLR   >TccMapDropFlags,Z,#$20,L1A410
+        BRCLR   >TccMapDropFlags,Z,#$20,L1A410           ; bit 5: converter unlocked, seen by TccMonitor: set while FanBusFlags bit 7 (converter unlocked) is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
         CLRB
         LDAA    >RpmSpeedRatio,Z
         CPD     >RpmSpeedRatioFiltered,Z
@@ -15620,7 +15620,7 @@ L1A3FC:
         STD     >TccMonTimer,Z
         LDD     >TccThrottleAvg,Z
         STD     >Tcc674,Z
-        BCLR    >TccMapDropFlags,Z,#$20
+        BCLR    >TccMapDropFlags,Z,#$20                  ; bit 5: converter unlocked, seen by TccMonitor: set while FanBusFlags bit 7 (converter unlocked) is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
 L1A410:
         LDAA    >RpmSpeedRatioFiltered,Z
         CMPA    >TccRatioMax
@@ -15691,9 +15691,9 @@ L1A4D4:
         STAA    >TccTestTimer,Z
         BRA     L1A528
 L1A4E2:
-        BRSET   >TccMapDropFlags,Z,#$20,L1A4F0
+        BRSET   >TccMapDropFlags,Z,#$20,L1A4F0           ; bit 5: converter unlocked, seen by TccMonitor: set while FanBusFlags bit 7 (converter unlocked) is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
         CLR     >TccStableTimer,Z
-        BSET    >TccMapDropFlags,Z,#$20
+        BSET    >TccMapDropFlags,Z,#$20                  ; bit 5: converter unlocked, seen by TccMonitor: set while FanBusFlags bit 7 (converter unlocked) is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
 L1A4F0:
         LDAA    >TccStableTimer,Z
         INCA
@@ -19263,7 +19263,7 @@ L1C856:
         LDAB    $0347
         LBRA    L1CB9A
 L1C872:
-        BRCLR   >ObdTid11Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid11Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $11 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $11 only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19272,7 +19272,7 @@ L1C872:
         LDAB    $2B4A
         LBRA    L1CB9A
 L1C88E:
-        BRCLR   >ObdTid13Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid13Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $13 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $13 only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19281,7 +19281,7 @@ L1C88E:
         LDAB    $2B49
         LBRA    L1CB9A
 L1C8AA:
-        BRCLR   >ObdTid15Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid15Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $15 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $15 only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19290,7 +19290,7 @@ L1C8AA:
         LDAB    >CatMonUpSwitchMin
         LBRA    L1CB9A
 L1C8C6:
-        BRCLR   >ObdTid19Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid19Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $19 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $19 only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19299,7 +19299,7 @@ L1C8C6:
         LDAB    >O2HtrFallCountMax1
         LBRA    L1CB9A
 L1C8E2:
-        BRCLR   >ObdTid1AStatus,Z,#$80,L1CDA4
+        BRCLR   >ObdTid1AStatus,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $1A present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $1A only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19308,7 +19308,7 @@ L1C8E2:
         LDAB    >O2HtrFallCountMax3
         LBRA    L1CB9A
 L1C8FE:
-        BRCLR   >ObdTid1BStatus,Z,#$80,L1CDA4
+        BRCLR   >ObdTid1BStatus,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $1B present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $1B only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19317,7 +19317,7 @@ L1C8FE:
         LDAB    >O2HtrDropDone1
         LBRA    L1CB9A
 L1C91A:
-        BRCLR   >ObdTid1CStatus,Z,#$80,L1CDA4
+        BRCLR   >ObdTid1CStatus,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $1C present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $1C only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19335,7 +19335,7 @@ L1C936:
         LDAB    $034B
         LBRA    L1CB9A
 L1C952:
-        BRCLR   >ObdTid21Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid21Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $21 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $21 only while it is set, never answers it
         LDAA    #$00
         STAA    >ObdResponse,Z
         CLRA
@@ -19345,7 +19345,7 @@ L1C952:
         BLS     L1C978
         CMPB    >ObdTid21LimitAlt
         BLS     L1C982
-        BRCLR   >ObdTid21Status,Z,#$10,L1C982
+        BRCLR   >ObdTid21Status,Z,#$10,L1C982            ; bit 4: previous result failed (no instruction writes it here, see bit 7); when ObdTid21Result is above both ObdTid21Limit and ObdTid21LimitAlt, ObdRequest reports ObdTid21Limit while it is set and ObdTid21LimitAlt while it is clear
 L1C978:
         CLRA
         LDAB    >ObdTid21Limit
@@ -19355,7 +19355,7 @@ L1C982:
         LDAB    >ObdTid21LimitAlt
         LBRA    L1CB9A
 L1C98C:
-        BRCLR   >ObdTid22Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid22Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $22 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $22 only while it is set, never answers it
         LDAA    #$00
         STAA    >ObdResponse,Z
         CLRA
@@ -19365,7 +19365,7 @@ L1C98C:
         BLS     L1C9B2
         CMPB    >ObdTid22LimitAlt
         BLS     L1C9BC
-        BRCLR   >ObdTid22Status,Z,#$10,L1C9BC
+        BRCLR   >ObdTid22Status,Z,#$10,L1C9BC            ; bit 4: previous result failed (no instruction writes it here, see bit 7); when ObdTid22Result is above both ObdTid22Limit and ObdTid22LimitAlt, ObdRequest reports ObdTid22Limit while it is set and ObdTid22LimitAlt while it is clear
 L1C9B2:
         CLRA
         LDAB    >ObdTid22Limit
@@ -19375,7 +19375,7 @@ L1C9BC:
         LDAB    >ObdTid22LimitAlt
         LBRA    L1CB9A
 L1C9C6:
-        BRCLR   >ObdTid31Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid31Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $31 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $31 only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19384,7 +19384,7 @@ L1C9C6:
         LDAB    $2B4C
         LBRA    L1CB9A
 L1C9E2:
-        BRCLR   >ObdTid33Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid33Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $33 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $33 only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19393,7 +19393,7 @@ L1C9E2:
         LDAB    $2B4B
         LBRA    L1CB9A
 L1C9FE:
-        BRCLR   >ObdTid35Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid35Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $35 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $35 only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19402,7 +19402,7 @@ L1C9FE:
         LDAB    >CatMonUpSwitchMin
         LBRA    L1CB9A
 L1CA1A:
-        BRCLR   >ObdTid39Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid39Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $39 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $39 only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         LDAB    >ObdTid39Result,Z
@@ -19410,7 +19410,7 @@ L1CA1A:
         LDAB    >O2HtrFallCountMax2
         LBRA    L1CB9A
 L1CA34:
-        BRCLR   >ObdTid3AStatus,Z,#$80,L1CDA4
+        BRCLR   >ObdTid3AStatus,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $3A present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $3A only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19419,7 +19419,7 @@ L1CA34:
         LDAB    >O2HtrFallCountMax4
         LBRA    L1CB9A
 L1CA50:
-        BRCLR   >ObdTid3BStatus,Z,#$80,L1CDA4
+        BRCLR   >ObdTid3BStatus,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $3B present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $3B only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19428,7 +19428,7 @@ L1CA50:
         LDAB    >O2HtrDropDone2
         LBRA    L1CB9A
 L1CA6C:
-        BRCLR   >ObdTid3CStatus,Z,#$80,L1CDA4
+        BRCLR   >ObdTid3CStatus,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $3C present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $3C only while it is set, never answers it
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
@@ -19446,7 +19446,7 @@ L1CA88:
         LDAB    $034F
         LBRA    L1CB9A
 L1CAA4:
-        BRCLR   >ObdTid41Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid41Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $41 present: EgrFlowMonitor writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $41 only while it is set; ObdClearCodes clears the byte
         TST     >ObdTxItemsLeft,Z
         BNE     L1CACA
         LDAA    #$80
@@ -19467,36 +19467,36 @@ L1CACA:
         CLR     >ObdTxItemsLeft,Z
         LBRA    L1CB9A
 L1CAE4:
-        BRCLR   >ObdTid51Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid51Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $51 present: PurgeFlowTest writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $51 only while it is set; ObdClearCodes clears the byte
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
         LDAB    >ObdTid51Result,Z
         TDE
         LDAB    >PurgeFlowIacDrop
-        BRCLR   >ObdTid51Status,Z,#$01,L1CB06
+        BRCLR   >ObdTid51Status,Z,#$01,L1CB06            ; bit 0: other limit: PurgeFlowTest sets it with PurgeFlowTestFlags2 bit 1; ObdRequest then reports PurgeFlowIacDropAlt as the limit instead of PurgeFlowIacDrop
         LDAB    >PurgeFlowIacDropAlt
 L1CB06:
         LBRA    L1CB9A
 L1CB0A:
-        BRCLR   >ObdTid52Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid52Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $52 present: PurgeFlowTest writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $52 only while it is set; ObdClearCodes clears the byte
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
         LDAB    >ObdTid52Result,Z
         TDE
         LDAB    >PurgeFlowTrimDrop
-        BRCLR   >ObdTid52Status,Z,#$01,L1CB2C
+        BRCLR   >ObdTid52Status,Z,#$01,L1CB2C            ; bit 0: other limit: PurgeFlowTest sets it with PurgeFlowTestFlags2 bit 1; ObdRequest then reports PurgeFlowTrimDropAlt as the limit instead of PurgeFlowTrimDrop
         LDAB    >PurgeFlowTrimDropAlt
 L1CB2C:
         LBRA    L1CB9A
 L1CB30:
-        BRCLR   >ObdTid53Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid53Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $53 present: PurgeFlowTest writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $53 only while it is set; ObdClearCodes clears the byte
         LDAA    #$80
         STAA    >ObdResponse,Z
         LDE     >ObdTid53Result,Z
         LDD     >PurgeFlowRpmRise
-        BRCLR   >ObdTid53Status,Z,#$01,L1CB4E
+        BRCLR   >ObdTid53Status,Z,#$01,L1CB4E            ; bit 0: other limit: PurgeFlowTest sets it with PurgeFlowTestFlags2 bit 1; ObdRequest then reports PurgeFlowRpmRiseAlt as the limit instead of PurgeFlowRpmRise
         LDD     >PurgeFlowRpmRiseAlt
 L1CB4E:
         LBRA    L1CB9A
@@ -19510,15 +19510,15 @@ L1CB52:
         LDAB    $0353
         LBRA    L1CB9A
 L1CB6E:
-        BRCLR   >ObdTid61Status,Z,#$80,L1CDA4
+        BRCLR   >ObdTid61Status,Z,#$80,L1CDA4            ; bit 7: result of service $06 test $61 present: LdpMonitor writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $61 only while it is set; ObdClearCodes clears the byte
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
         LDAB    >ObdTid61Result,Z
         TDE
         LDAB    >LdpSmallLeakStrokeTime
-        BRCLR   >ObdTid61Status,Z,#$80,L1CB96
-        BRCLR   >ObdTid61Status,Z,#$01,L1CB96
+        BRCLR   >ObdTid61Status,Z,#$80,L1CB96            ; bit 7: result of service $06 test $61 present: LdpMonitor writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $61 only while it is set; ObdClearCodes clears the byte
+        BRCLR   >ObdTid61Status,Z,#$01,L1CB96            ; bit 0: large leak: LdpMonitor sets it (with LdpFlags bit 6) when LdpStrokeTimeAvg is below LdpLargeLeakStrokeTime; ObdRequest then reports LdpLargeLeakStrokeTime as the limit instead of LdpSmallLeakStrokeTime
         LDAB    >LdpLargeLeakStrokeTime
 L1CB96:
         LBRA    L1CB9A
