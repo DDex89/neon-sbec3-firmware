@@ -1134,8 +1134,10 @@ FlexSensorAdcRaw equ $031E        ; $F831E
 ThrottleState    equ $031F        ; $F831F
 ;                 bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 ;                 bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
+;                 bit 5: set by ThrottleInputs when the throttle closes (bit 7 going clear, dashpot start) unless AcFlags bit 4 is set; no instruction reads or clears it here
 ;                 bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
 ;                 bit 3: closed position taken from the calibration default, probably (ThrottleInputs)
+;                 bit 2: no instruction sets it here; ThrottleInputs clears it when its throttle checks pass; while it is set the low-limit check of ThrottleRaw against $3DA2 runs without the vehicle speed, rpm and vacuum conditions
 ;                 bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
 ;                 bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
 KnockChannel1Raw equ $0320        ; $F8320
@@ -1252,6 +1254,9 @@ IacEventTimer    equ $038A        ; $F838A
 OutputTestC25    equ $038B        ; $F838B
 OutputTestC27    equ $038D        ; $F838D
 AcClutchCycleWork equ $038F        ; $F838F
+;                 bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0)
+;                 bit 1: bit of the pass count in bits 2-0 (see bit 0)
+;                 bit 0: low bit of a pass count in bits 2-0 (it stops at 7) since the last A/C clutch change; AcClutchControl also adds 8 (bits 7-3) on passes with MainLoopCounter bits 4-1 clear, two in every 32 (up to $60 with the A/C on); a pending change (AcFlags bit 6 against bit 7) is made only once bit 2 is set and the byte has reached $28, and then the byte is cleared; with IdleAcFlags bit 7 set the A/C is switched off (AcFlags bit 7) at once
 AcWotCutTimer    equ $0392        ; $F8392
 AcLaunchCutTimer equ $0393        ; $F8393
 MonStartDelay    equ $0394        ; $F8394
@@ -2027,6 +2032,8 @@ IdleFlags        equ $0664        ; $F8664
 ;                 bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
 ;                 bit 5: gear-engagement idle step started (IdleTargetControl)
 ;                 bit 4: idle air target set from the coolant branch of IdleTargetControl, probably; read by IacLearn
+;                 bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step
+;                 bit 2: A/C-off idle step while coasting: started like bit 3 (see bit 3) with the A/C off (AcFlags bit 7 set), if AcSensor is at or above AcPressureHighCut, SegmentRpm is below IacLowRpm or IacGearSteps is 0 (otherwise only IdleFlags8 bit 1 is set); its first pass calls IacShiftKick with $FF00 (PurgeFlags2 bit 5, IdleFlags8 bit 1), the next with $FFFF (IdleFlags5 bit 5; AcFlags bit 5 follows AcFlags bit 7); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 5 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and with bit 3
 ;                 bit 1: shift idle step applied (IacShiftStepApply)
 ;                 bit 0: idle rpm loop hold timer started (IdleRpmLoop)
 IdleFlags5       equ $0665        ; $F8665
@@ -2070,6 +2077,7 @@ IdleFlags3       equ $0669        ; $F8669
 ;                 bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
 ;                 bit 3: SegmentRpm below the gear-step rpm (IdleTargetControl, GearStateUpdate)
 ;                 bit 2: closed-throttle coast seen (IdleStateUpdate; cleared by IacRollingControl)
+;                 bit 1: run time reached: IdleStateFlags counts IdleStableCount (it stops at $FF) on passes with the throttle closed (ThrottleState bit 7 clear), no fault in FaultSet02 bits 7-6 or SparkFaultFlags bit 5 and RefPeriod at or below RunPeriodOn, and sets the bit once the count reaches $1D5F; nothing clears it by name, so it holds until reset; once it is set IdleStateFlags compares RefPeriod with $1D62 ($1D60 when CylinderCount is not 4) for IdleFlags7 bit 6
 ;                 bit 0: throttle closed since the last opening: dashpot started (ThrottleInputs)
 IdleFlags8       equ $066A        ; $F866A
 ;                 bit 7: dashpot timer running while moving (IdleRpmLoop)
@@ -2083,6 +2091,8 @@ IdleFlags8       equ $066A        ; $F866A
 IdleAcFlags      equ $066B        ; $F866B
 ;                 bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
 ;                 bit 6: set with bit 7 when the A/C idle step starts
+;                 bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
+;                 bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
 ;                 bit 3: A/C state bit cleared by IdleTargetControl and AcCutLogic
 ;                 bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
 ;                 bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)

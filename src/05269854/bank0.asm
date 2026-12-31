@@ -15621,7 +15621,7 @@ L0A9AE:
         BCLR    >IdleFlags5,Z,#$40                       ; bit 6: gear idle step state (IdleTargetControl)
         BCLR    >IdleFlags5,Z,#$0C                       ; bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl); bit 2: shift idle step applied (IacShiftStepApply in IdleTargetControl)
         BCLR    >IdleFlags6,Z,#$02                       ; bit 1: gear-step idle air step applied (IdleTargetControl)
-        BCLR    >IdleFlags,Z,#$0A                        ; bit 1: shift idle step applied (IacShiftStepApply)
+        BCLR    >IdleFlags,Z,#$0A                        ; bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step; bit 1: shift idle step applied (IacShiftStepApply)
         LDAA    >CoolantTemp,Z
         CMPA    >IacHotCoolantMin
         BLS     L0A9D8
@@ -15659,7 +15659,7 @@ L0AA30:
         LDD     >SegmentRpm,Z
         CPD     >IacLowRpm
         BCC     L0AA66
-        BCLR    >IdleFlags,Z,#$0C
+        BCLR    >IdleFlags,Z,#$0C                        ; bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step; bit 2: A/C-off idle step while coasting: started like bit 3 (see bit 3) with the A/C off (AcFlags bit 7 set), if AcSensor is at or above AcPressureHighCut, SegmentRpm is below IacLowRpm or IacGearSteps is 0 (otherwise only IdleFlags8 bit 1 is set); its first pass calls IacShiftKick with $FF00 (PurgeFlags2 bit 5, IdleFlags8 bit 1), the next with $FFFF (IdleFlags5 bit 5; AcFlags bit 5 follows AcFlags bit 7); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 5 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and with bit 3
         BCLR    >IdleFlags5,Z,#$18                       ; bit 4: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl); bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
         BCLR    >IdleFlags6,Z,#$06                       ; bit 2: idle step state, cleared with IdleFlags5 bits 3-4 (IdleTargetControl); bit 1: gear-step idle air step applied (IdleTargetControl)
         BCLR    >IdleFlags5,Z,#$60                       ; bit 6: gear idle step state (IdleTargetControl); bit 5: gear idle step state (IdleTargetControl)
@@ -15702,7 +15702,7 @@ L0AAC0:
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
         BCLR    >IdleAcFlags,Z,#$01                      ; bit 0: A/C idle state bit (IdleTargetControl, AcCutLogic)
         CLR     >IacShiftTimer,Z
-        BCLR    >IdleFlags,Z,#$0C
+        BCLR    >IdleFlags,Z,#$0C                        ; bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step; bit 2: A/C-off idle step while coasting: started like bit 3 (see bit 3) with the A/C off (AcFlags bit 7 set), if AcSensor is at or above AcPressureHighCut, SegmentRpm is below IacLowRpm or IacGearSteps is 0 (otherwise only IdleFlags8 bit 1 is set); its first pass calls IacShiftKick with $FF00 (PurgeFlags2 bit 5, IdleFlags8 bit 1), the next with $FFFF (IdleFlags5 bit 5; AcFlags bit 5 follows AcFlags bit 7); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 5 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and with bit 3
         BCLR    >IdleFlags5,Z,#$18                       ; bit 4: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl); bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
         BCLR    >IdleFlags6,Z,#$06                       ; bit 2: idle step state, cleared with IdleFlags5 bits 3-4 (IdleTargetControl); bit 1: gear-step idle air step applied (IdleTargetControl)
         BCLR    >IdleFlags5,Z,#$60                       ; bit 6: gear idle step state (IdleTargetControl); bit 5: gear idle step state (IdleTargetControl)
@@ -15710,21 +15710,21 @@ L0AAC0:
 L0AAE2:
         BRCLR   >IdleAcFlags,Z,#$02,L0AB24               ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BRSET   >AcFlags,Z,#$80,L0AB1C                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
-        BRSET   >IdleAcFlags,Z,#$20,L0AAFE
-        BSET    >IdleAcFlags,Z,#$20
+        BRSET   >IdleAcFlags,Z,#$20,L0AAFE               ; bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
+        BSET    >IdleAcFlags,Z,#$20                      ; bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
         BCLR    >IdleAcFlags,Z,#$80                      ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
         BRA     L0AB24
 L0AAFE:
-        BRSET   >IdleFlags,Z,#$08,L0AB16
+        BRSET   >IdleFlags,Z,#$08,L0AB16                 ; bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step
         BRSET   >IdleFlags5,Z,#$08,L0AB16                ; bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
         BRSET   >IdleFlags6,Z,#$02,L0AB16                ; bit 1: gear-step idle air step applied (IdleTargetControl)
-        BRSET   >IdleAcFlags,Z,#$20,L0AB24
+        BRSET   >IdleAcFlags,Z,#$20,L0AB24               ; bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
 L0AB16:
         BRSET   >IdleFlags2,Z,#$80,L0AB24                ; bit 7: shift idle timer running (IacShiftTimer not zero, IdleTargetControl)
 L0AB1C:
         BCLR    >IdleAcFlags,Z,#$02                      ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
 L0AB20:
-        BCLR    >IdleAcFlags,Z,#$A0                      ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
+        BCLR    >IdleAcFlags,Z,#$A0                      ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it; bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
 L0AB24:
         LDAA    >IdleFlags,Z
         BITA    #$08
@@ -15910,8 +15910,8 @@ L0AD40:
         LBLS    L0AF72
         BCLR    >IdleFlags3,Z,#$20                       ; bit 5: idle step after shift requested (IdleRpmTarget; cleared when SegmentRpm passes IacGearRpmEnd)
 L0AD80:
-        BRSET   >IdleFlags,Z,#$08,L0AD98
-        BSET    >IdleFlags,Z,#$08
+        BRSET   >IdleFlags,Z,#$08,L0AD98                 ; bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step
+        BSET    >IdleFlags,Z,#$08                        ; bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step
         CLRD
         JSR     IacShiftKick
         BSET    >PurgeFlags2,Z,#$20                      ; bit 5: set by IdleTargetControl, cleared and tested by PurgeFlowTest (05293190AC: purge reset since the last start, PurgeReset; cleared at stall)
@@ -15934,7 +15934,7 @@ L0ADD2:
         LDAA    <IacPosition,Z
         CMPA    >IacTarget,Z
         LBNE    L0B474
-        BCLR    >IdleFlags,Z,#$08
+        BCLR    >IdleFlags,Z,#$08                        ; bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step
         BCLR    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         BCLR    >IdleFlags5,Z,#$40                       ; bit 6: gear idle step state (IdleTargetControl)
         BSET    >MisfireFlags4,Z,#$20                    ; bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
@@ -15952,8 +15952,8 @@ L0ADF0:
         BSET    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         LBRA    L0AF72
 L0AE18:
-        BRSET   >IdleFlags,Z,#$04,L0AE36
-        BSET    >IdleFlags,Z,#$04
+        BRSET   >IdleFlags,Z,#$04,L0AE36                 ; bit 2: A/C-off idle step while coasting: started like bit 3 (see bit 3) with the A/C off (AcFlags bit 7 set), if AcSensor is at or above AcPressureHighCut, SegmentRpm is below IacLowRpm or IacGearSteps is 0 (otherwise only IdleFlags8 bit 1 is set); its first pass calls IacShiftKick with $FF00 (PurgeFlags2 bit 5, IdleFlags8 bit 1), the next with $FFFF (IdleFlags5 bit 5; AcFlags bit 5 follows AcFlags bit 7); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 5 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and with bit 3
+        BSET    >IdleFlags,Z,#$04                        ; bit 2: A/C-off idle step while coasting: started like bit 3 (see bit 3) with the A/C off (AcFlags bit 7 set), if AcSensor is at or above AcPressureHighCut, SegmentRpm is below IacLowRpm or IacGearSteps is 0 (otherwise only IdleFlags8 bit 1 is set); its first pass calls IacShiftKick with $FF00 (PurgeFlags2 bit 5, IdleFlags8 bit 1), the next with $FFFF (IdleFlags5 bit 5; AcFlags bit 5 follows AcFlags bit 7); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 5 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and with bit 3
         BSET    >PurgeFlags2,Z,#$20                      ; bit 5: set by IdleTargetControl, cleared and tested by PurgeFlowTest (05293190AC: purge reset since the last start, PurgeReset; cleared at stall)
         BSET    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         LDD     #$FF00
@@ -15973,7 +15973,7 @@ L0AE5E:
         LDAA    <IacPosition,Z
         CMPA    >IacTarget,Z
         LBNE    L0B474
-        BCLR    >IdleFlags,Z,#$04
+        BCLR    >IdleFlags,Z,#$04                        ; bit 2: A/C-off idle step while coasting: started like bit 3 (see bit 3) with the A/C off (AcFlags bit 7 set), if AcSensor is at or above AcPressureHighCut, SegmentRpm is below IacLowRpm or IacGearSteps is 0 (otherwise only IdleFlags8 bit 1 is set); its first pass calls IacShiftKick with $FF00 (PurgeFlags2 bit 5, IdleFlags8 bit 1), the next with $FFFF (IdleFlags5 bit 5; AcFlags bit 5 follows AcFlags bit 7); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 5 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and with bit 3
         BCLR    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         BCLR    >IdleFlags5,Z,#$20                       ; bit 5: gear idle step state (IdleTargetControl)
         BSET    >MisfireFlags4,Z,#$20                    ; bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
@@ -17501,7 +17501,7 @@ L0BECC:
         ANDB    #$C0
         BNE     L0BF3E
         BRSET   >ThrottleState,Z,#$80,L0BF3E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        BRSET   >IdleFlags3,Z,#$02,L0BF1E
+        BRSET   >IdleFlags3,Z,#$02,L0BF1E                ; bit 1: run time reached: IdleStateFlags counts IdleStableCount (it stops at $FF) on passes with the throttle closed (ThrottleState bit 7 clear), no fault in FaultSet02 bits 7-6 or SparkFaultFlags bit 5 and RefPeriod at or below RunPeriodOn, and sets the bit once the count reaches $1D5F; nothing clears it by name, so it holds until reset; once it is set IdleStateFlags compares RefPeriod with $1D62 ($1D60 when CylinderCount is not 4) for IdleFlags7 bit 6
         LDX     >RunPeriodOn
         LDAA    >CylinderCount
         CMPA    #$04
@@ -17520,7 +17520,7 @@ L0BF06:
 L0BF14:
         CMPB    $1D5F
         BCS     L0BF3E
-        BSET    >IdleFlags3,Z,#$02
+        BSET    >IdleFlags3,Z,#$02                       ; bit 1: run time reached: IdleStateFlags counts IdleStableCount (it stops at $FF) on passes with the throttle closed (ThrottleState bit 7 clear), no fault in FaultSet02 bits 7-6 or SparkFaultFlags bit 5 and RefPeriod at or below RunPeriodOn, and sets the bit once the count reaches $1D5F; nothing clears it by name, so it holds until reset; once it is set IdleStateFlags compares RefPeriod with $1D62 ($1D60 when CylinderCount is not 4) for IdleFlags7 bit 6
 L0BF1E:
         LDE     $1D62
         LDAA    >CylinderCount

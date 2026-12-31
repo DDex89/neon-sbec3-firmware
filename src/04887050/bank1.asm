@@ -2371,7 +2371,7 @@ ThrottleInputs:
         TBXK
         LDX     #$19D0
         LDAA    >ThrottleRaw,Z
-        BRSET   >ThrottleState,Z,#$04,L11A18
+        BRSET   >ThrottleState,Z,#$04,L11A18             ; bit 2: no instruction sets it here; ThrottleInputs clears it when its throttle checks pass; while it is set the low-limit check of ThrottleRaw against $3DA2 runs without the vehicle speed, rpm and vacuum conditions
         LDAB    >VehicleSpeed,Z
         CMPB    $3DA3
         BCS     L11A20
@@ -2423,7 +2423,7 @@ L11A86:
         BRSET   >FaultSet11,Z,#$10,L11AA8                ; bit 4: P0121
         BRSET   >FaultSet02,Z,#$0C,L11AA8                ; bit 3: P0123; bit 2: P0122
         LDAA    >ThrottleRaw,Z
-        BCLR    >ThrottleState,Z,#$04
+        BCLR    >ThrottleState,Z,#$04                    ; bit 2: no instruction sets it here; ThrottleInputs clears it when its throttle checks pass; while it is set the low-limit check of ThrottleRaw against $3DA2 runs without the vehicle speed, rpm and vacuum conditions
         BRA     L11ADC
 L11A9C:
         BRSET   >VacLeakFlags,Z,#$08,L11ADC              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
@@ -2541,7 +2541,7 @@ L11BD0:
 L11BD8:
         BRCLR   >ThrottleState,Z,#$80,L11C4E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   >AcFlags,Z,#$10,L11BE8                   ; bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
-        BSET    >ThrottleState,Z,#$20
+        BSET    >ThrottleState,Z,#$20                    ; bit 5: set by ThrottleInputs when the throttle closes (bit 7 going clear, dashpot start) unless AcFlags bit 4 is set; no instruction reads or clears it here
 L11BE8:
         LDAB    >VehicleSpeed,Z
         CMPB    >IdleRollSpeed
@@ -8120,7 +8120,7 @@ L1556A:
         BRSET   >AcFlags,Z,#$80,L15594                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 L15570:
         BRSET   >IdleAcFlags,Z,#$80,L15588               ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
-        BRCLR   >AcClutchCycleWork,Z,#$04,L1559E
+        BRCLR   >AcClutchCycleWork,Z,#$04,L1559E         ; bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0)
         CMPB    #$28
         BCS     L155A6
         CLRB
@@ -8136,7 +8136,7 @@ L15594:
         CMPB    #$60
         BCC     L155B2
 L1559E:
-        BRSET   >AcClutchCycleWork,Z,#$07,L155A6
+        BRSET   >AcClutchCycleWork,Z,#$07,L155A6         ; bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0); bit 1: bit of the pass count in bits 2-0 (see bit 0); bit 0: low bit of a pass count in bits 2-0 (it stops at 7) since the last A/C clutch change; AcClutchControl also adds 8 (bits 7-3) on passes with MainLoopCounter bits 4-1 clear, two in every 32 (up to $60 with the A/C on); a pending change (AcFlags bit 6 against bit 7) is made only once bit 2 is set and the byte has reached $28, and then the byte is cleared; with IdleAcFlags bit 7 set the A/C is switched off (AcFlags bit 7) at once
         INCB
 L155A6:
         LDAA    >MainLoopCounter,Z
@@ -8161,14 +8161,14 @@ AcCutLogic:
         CMPB    #$14
         LBEQ    L15888
         BRSET   >EquipmentFlags,Z,#$40,L155E8            ; bit 6: A/C fitted: set by EquipmentDetect once an A/C request was seen (AcPresentCounter)
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BCLR    >IdleAcFlags,Z,#$04                      ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$01                      ; bit 0: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$02                      ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$08                      ; bit 3: A/C state bit cleared by IdleTargetControl and AcCutLogic
         LBRA    L157A8
 L155E8:
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BRCLR   >FaultSet02,Z,#$C0,L155F6                ; bit 7: P0118; bit 6: P0117
         LBRA    L15728
 L155F6:
@@ -8178,10 +8178,10 @@ L155F6:
         LDAA    >CoolantTemp,Z
         CMPA    >AcCutCoolantHot
         LBHI    L1561A
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BRA     L15622
 L1561A:
-        BSET    >IdleAcFlags,Z,#$10
+        BSET    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         LBRA    L15728
 L15622:
         BRSET   >IdleAcFlags,Z,#$04,L15634               ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
@@ -8211,14 +8211,14 @@ L15658:
 L15672:
         LDAA    >AcWotCutTimer,Z
         BNE     L15680
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         LBRA    L15728
 L15680:
         BRCLR   >MainLoopPhaseMask,Z,#$20,L1568C         ; bit 5: one pass in 64 (about 803 ms)
         DECA
         STAA    >AcWotCutTimer,Z
 L1568C:
-        BSET    >IdleAcFlags,Z,#$10
+        BSET    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         LBRA    L15728
 L15694:
         BCLR    >AcPressureFlags,Z,#$80                  ; bit 7: A/C cut state (AcCutLogic): WOT or coolant cut
@@ -8257,18 +8257,18 @@ L156F6:
 L15700:
         LDAA    >AcLaunchCutTimer,Z
         BNE     L1570E
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         LBRA    L15728
 L1570E:
         BRCLR   >MainLoopPhaseMask,Z,#$20,L1571A         ; bit 5: one pass in 64 (about 803 ms)
         DECA
         STAA    >AcLaunchCutTimer,Z
 L1571A:
-        BSET    >IdleAcFlags,Z,#$10
+        BSET    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BRA     L15728
         dc.b    $28,$80,$03,$88,$28,$40,$03,$88
 L15728:
-        BRSET   >IdleAcFlags,Z,#$10,L1577A
+        BRSET   >IdleAcFlags,Z,#$10,L1577A               ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 6 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BRSET   >IdleAcFlags,Z,#$04,L15744               ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$02                      ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$01                      ; bit 0: A/C idle state bit (IdleTargetControl, AcCutLogic)
