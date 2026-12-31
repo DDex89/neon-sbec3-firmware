@@ -396,7 +396,11 @@ cross-project documentation audit that stays there.
   releases IPL and executes the displaced TDE/ADDD; repeat shows 207 clocks (12.94 us), zero overruns.
   Independent original-scheduler controls on all three composed PN also have zero overruns at phase
   95, 6000 rpm. No stock bytes changed. Confirm pure-stock runtime, other ROM families, invalid-period
-  and ISR interleaving, stop/rekey and hardware before any OEM bugfix.
+  and ISR interleaving, stop/rekey and hardware before any OEM bugfix. 2026-12-31: pure-stock 05269854
+  runtime against a model-only fix (tools/stock_rpm_mask_keyoff_audit.py, docs/en/calcengine-rpm-mask.md,
+  evidence CALCENGINE_RPM_MASK_KEYOFF_2026-12-31.json): stall, key-off to Reset and rekey, cancelled
+  power-down unchanged except the start windows; 8000 rpm: stock 17 IC1 overruns, fix 0. Open: bench
+  check, other families' stop/rekey, owner decision.
   [Pinned ReCore evidence](https://github.com/DDex89/recore-sbec3/blob/d1de4d375aa6c83480d8272078069e24c798ffed/patches/spark/v2/SCHEDULER_REWRITE.md#combined-road-fixes--2026-12-27)
   (private ReCore repository); [matrix](https://github.com/DDex89/recore-sbec3/blob/d1de4d375aa6c83480d8272078069e24c798ffed/patches/spark/v2/SCHEDULER_ROAD_FIX_MATRIX.json)
   (private ReCore repository).

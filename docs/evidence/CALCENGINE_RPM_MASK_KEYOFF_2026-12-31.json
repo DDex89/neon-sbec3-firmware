@@ -1,0 +1,254 @@
+{
+ "part": "05269854",
+ "window_min_us": 50,
+ "results": [
+  {
+   "case": "stall",
+   "span_ms": 3000.0,
+   "calc_windows": 0,
+   "calc_max_us": 0.0,
+   "calc_masked_ms": 0.0,
+   "other_max_us": {
+    "isr $41": 581.8,
+    "isr $38": 162.2,
+    "fg $1AA1E": 143.8,
+    "fg $08DF2": 73.9
+   },
+   "pit_vector": "$38",
+   "ic1_overruns": 0,
+   "relay": [
+    [
+     787.3,
+     24
+    ]
+   ],
+   "start_calc_max_us": 721.8,
+   "start_calc_windows": 6,
+   "pit_entries": 3348,
+   "asd_off_ms": 787.3,
+   "image": "stock"
+  },
+  {
+   "case": "stall",
+   "span_ms": 3000.0,
+   "calc_windows": 0,
+   "calc_max_us": 0.0,
+   "calc_masked_ms": 0.0,
+   "other_max_us": {
+    "isr $41": 581.8,
+    "isr $38": 162.2,
+    "fg $1AA1E": 143.8,
+    "fg $08DF2": 73.9
+   },
+   "pit_vector": "$38",
+   "ic1_overruns": 0,
+   "relay": [
+    [
+     787.3,
+     24
+    ]
+   ],
+   "start_calc_max_us": 0.0,
+   "start_calc_windows": 0,
+   "pit_entries": 3348,
+   "asd_off_ms": 787.3,
+   "image": "fixed (model only)"
+  },
+  {
+   "case": "keyoff",
+   "span_ms": 2313.1,
+   "calc_windows": 0,
+   "calc_max_us": 0.0,
+   "calc_masked_ms": 0.0,
+   "other_max_us": {
+    "fg $0D35C": 2062249.1,
+    "isr $41": 581.8,
+    "isr $38": 163.2,
+    "fg $08DF2": 73.9
+   },
+   "pit_vector": "$38",
+   "ic1_overruns": 7,
+   "relay": [
+    [
+     364.5,
+     24
+    ],
+    [
+     2294.5,
+     0
+    ]
+   ],
+   "pit_entries": 281,
+   "reset_ms": 2293.1,
+   "counts": {
+    "ADC polls": 1,
+    "hold polls": 81366,
+    "key wait": 4,
+    "main calls": 20,
+    "qualified": 1,
+    "rekey polls": 64,
+    "subroutine returns": 19
+   },
+   "checksums": [
+    [
+     "$0D4FE",
+     "$124A",
+     "$10"
+    ],
+    [
+     "$0D52E",
+     "$1246",
+     "$10"
+    ]
+   ],
+   "markers": [
+    "$4AB6",
+    "$4AB5"
+   ],
+   "nv_sha": "5bc24fddad8a1704",
+   "image": "stock"
+  },
+  {
+   "case": "keyoff",
+   "span_ms": 2313.1,
+   "calc_windows": 0,
+   "calc_max_us": 0.0,
+   "calc_masked_ms": 0.0,
+   "other_max_us": {
+    "fg $0D35C": 2062249.1,
+    "isr $41": 581.8,
+    "isr $38": 163.2,
+    "fg $08DF2": 73.9
+   },
+   "pit_vector": "$38",
+   "ic1_overruns": 7,
+   "relay": [
+    [
+     364.5,
+     24
+    ],
+    [
+     2294.5,
+     0
+    ]
+   ],
+   "pit_entries": 281,
+   "reset_ms": 2293.1,
+   "counts": {
+    "ADC polls": 1,
+    "hold polls": 81366,
+    "key wait": 4,
+    "main calls": 20,
+    "qualified": 1,
+    "rekey polls": 64,
+    "subroutine returns": 19
+   },
+   "checksums": [
+    [
+     "$0D4FE",
+     "$124A",
+     "$10"
+    ],
+    [
+     "$0D52E",
+     "$1246",
+     "$10"
+    ]
+   ],
+   "markers": [
+    "$4AB6",
+    "$4AB5"
+   ],
+   "nv_sha": "5bc24fddad8a1704",
+   "image": "fixed (model only)"
+  },
+  {
+   "case": "cancel",
+   "span_ms": 500.0,
+   "calc_windows": 0,
+   "calc_max_us": 0.0,
+   "calc_masked_ms": 0.0,
+   "other_max_us": {
+    "isr $38": 157.5,
+    "fg $1AA1E": 143.9,
+    "fg $08DF2": 73.9
+   },
+   "pit_vector": "$38",
+   "ic1_overruns": 0,
+   "relay": [],
+   "pit_entries": 558,
+   "counts": {
+    "main calls": 39,
+    "subroutine returns": 39
+   },
+   "qualified": false,
+   "markers": [
+    "$4AB6"
+   ],
+   "image": "stock"
+  },
+  {
+   "case": "cancel",
+   "span_ms": 500.0,
+   "calc_windows": 0,
+   "calc_max_us": 0.0,
+   "calc_masked_ms": 0.0,
+   "other_max_us": {
+    "isr $38": 157.5,
+    "fg $1AA1E": 143.9,
+    "fg $08DF2": 73.9
+   },
+   "pit_vector": "$38",
+   "ic1_overruns": 0,
+   "relay": [],
+   "pit_entries": 558,
+   "counts": {
+    "main calls": 39,
+    "subroutine returns": 39
+   },
+   "qualified": false,
+   "markers": [
+    "$4AB6"
+   ],
+   "image": "fixed (model only)"
+  },
+  {
+   "case": "overrev",
+   "span_ms": 609.8,
+   "calc_windows": 45,
+   "calc_max_us": 1102.8,
+   "calc_masked_ms": 45.89,
+   "other_max_us": {
+    "isr $41": 542.5,
+    "isr $38": 202.9,
+    "fg $1AA1E": 126.8,
+    "fg $08DF2": 73.9
+   },
+   "pit_vector": "$38",
+   "ic1_overruns": 17,
+   "relay": [],
+   "ic1_entries": 624,
+   "crank_edges": 1280,
+   "image": "stock"
+  },
+  {
+   "case": "overrev",
+   "span_ms": 609.8,
+   "calc_windows": 0,
+   "calc_max_us": 0.0,
+   "calc_masked_ms": 0.0,
+   "other_max_us": {
+    "isr $41": 541.9,
+    "isr $38": 202.9,
+    "fg $1AA1E": 126.8,
+    "fg $08DF2": 73.9
+   },
+   "pit_vector": "$38",
+   "ic1_overruns": 0,
+   "relay": [],
+   "ic1_entries": 641,
+   "crank_edges": 1280,
+   "image": "fixed (model only)"
+  }
+ ]
+}

@@ -59,16 +59,48 @@ The ReCore runs are in the private ReCore repository: the Spark V2 lifecycle che
 (`patches/spark/v2/SV2_LIFECYCLE_CHECK.md`, branch research/q11-kernel-20261226, native rows) and
 the earlier composed-image matrix cited in [TODO.md](../../TODO.md).
 
+## Stall, key-off, rekey and overspeed against a model-only fix (2026-12-31)
+
+`tools/stock_rpm_mask_keyoff_audit.py` runs the exact stock 05269854 image (Reset, main loop, PIT,
+GPT, CPU16RM timing, clock 16.000 MHz as in [architecture.md](architecture.md)) and the same image
+with a model-only fix: the join at $11DB0 (`TDE` / `ADDD >EngineRpm`) calls a helper in the erased
+$10E80 that runs `ANDP #$FF1F` and the two displaced instructions (6 hook bytes, 14 helper bytes,
+checksum corrected). The fix is the control that shows what the leak changes, not bytes for a car.
+800 rpm crank/cam profile of `tools/crank_cam_fixture.py`, from power-on
+([results](../evidence/CALCENGINE_RPM_MASK_KEYOFF_2026-12-31.json)):
+
+| Case | Stock | Fix | Same otherwise? |
+|---|---|---|---|
+| Start (first second) | 6 masked windows from CalcEngineRpm, longest 0.72 ms | none | yes |
+| Stall, key on, 3 s after the last reference | no window from CalcEngineRpm (the ASD relay drops: its own path has its own ORP/ANDP); ASD and pump off flags 787 ms after the last reference; no IC1 overrun | the same | yes |
+| Key off while running, references stop 0.3 s later, power-down to its key wait, key back, Reset to MainLoop | no window from CalcEngineRpm; the power-down hold loop ($0D35C) runs 2.06 s at IPL 7 by design and 7 references of the coasting engine overrun there; same main calls, polls, checksum stores, NV checksum words and Reset markers | the same, the same 7 | yes |
+| Key off for four main calls and back on before power-down qualifies | no window, no overrun | the same | yes |
+| Ramp to 8000 rpm, 40 cycles held (a missed downshift; above the 7812 rpm threshold and the fuel cut) | 45 windows, longest 1.10 ms, 45.9 ms masked in 0.6 s; 17 IC1 overruns, 624 IC1 interrupts for 640 references | no window, no overrun, 641 interrupts | yes |
+
+So the leak changes nothing at a stall, at key-off, at rekey or in a cancelled power-down: there
+the engine is stopped (the stopped branch runs with the ASD relay off, whose path ends at IPL 0) or
+the power-down code masks on its own. It costs the start windows, harmless, and above 7812 rpm it
+loses references, all of them caused by the leak in this model. The ReCore overspeed sweep with
+the composed images and the research detour (`sv2_overspeed_sweep.py --unmask`) shows the same:
+05269854 at 7800-8400 rpm loses no spark on either scheduler, where without the detour it loses
+sparks from 7900 rpm (private ReCore repository, `patches/spark/v2/SV2_LIFECYCLE_CHECK.md`).
+
+The shutdown audit (`tools/stock_05269854_shutdown_audit.py`) assumes a 2^24 Hz clock; with it an
+"8000 rpm" timeline reaches the ECU as 7629 rpm (RefPeriod $000F5C), below the threshold, so the
+key-off audit sets its own clock. The power-down sequence does not depend on that choice.
+
 ## Fix, not applied
 
 Route both bypasses through the `ANDP`, as the 256 KiB code does. This is an OEM bugfix
 candidate and needs the owner's decision; the ReCore research has an experimental detour
-(`--rpm-unmask`). Still open: key-off and rekey through this path, and a bench check.
+(`--rpm-unmask`). Checked in the model: stall, key-off, rekey and a cancelled power-down are not
+affected (section above). Still open: a bench check, and the owner's decision.
 
 ## Reproduce
 
 ```sh
 python3 tools/irq_timing_survey.py --rpm 800          # 04887050, 05293013AC, needs roms/
+python3 tools/stock_rpm_mask_keyoff_audit.py --json out.json   # 05269854 stall/key-off/rekey/overrev, needs build/05269854.bin
 ```
 
 The other rows come from the ReCore lifecycle check (see above) and from short runs of
