@@ -12881,7 +12881,7 @@ MonEnableCheck:
         BRSET   >FaultMem07,Z,#$02,L187DA                ; bit 1: P1696
         BRSET   >FaultMem07,Z,#$01,L187DA                ; bit 0: P1697
         BRSET   >FaultMem05,Z,#$08,L187DA                ; bit 3: P0500
-        BRSET   >MonFlags64E,Z,#$40,L187DA
+        BRSET   >MonFlags64E,Z,#$40,L187DA               ; bit 6: plant test done for good: MonEnableCheck keeps the plant test (MonEnableTasks, while MonEnableFlags2 bit 7 is set: SriMileage below MonEnable5FA, see MonEnableCheck) off while it is set; MonDataStore keeps it when it writes MonData646 back; no instruction sets it here (it comes from the EEPROM)
         LDD     <SriMileage,Z
         TSTA
         BNE     L187DA
@@ -12897,7 +12897,7 @@ L187DA:
         CLR     >MonEnableFlags2,Z
         BSET    >MonEnableFlags2,Z,#$40                  ; bit 6: monitor data to be reset (set at reset and by MonEnableCheck)
         CLR     >MisfireRecFlags3,Z
-        BCLR    >MilRequestFlags,Z,#$03
+        BCLR    >MilRequestFlags,Z,#$03                  ; bit 1: MIL on for the plant test: set by MonTaskE while a test step runs or the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault still ask for it, cleared otherwise and by MonEnableCheck when the test mode ends; with bit 1 or 0 set MilRequestControl drives the MIL from these bits instead of its normal state; bit 0: MIL blink for the plant test: set with bit 1 by MonTaskE while a test step runs (LdpFlags3 not zero), with DiagModeFlags loaded with $28 and DiagStatusFlags bit 4 set; MilRequestControl then toggles the MIL (ControlFlagsC39 bit 4) every $28 passes; with bit 1 alone the MIL stays on
         BRA     L18814
 L18802:
         BRSET   >MonEnableFlags2,Z,#$80,L18814           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
@@ -13017,9 +13017,9 @@ L18936:
 L1893C:
         TST     <FaultListLast,Z
         BNE     L18944
-        BCLR    >MonData645,Z,#$10
+        BCLR    >MonData645,Z,#$10                       ; bit 4: working copy of MonFlags64D bit 4: cleared by MonData643Update when its output test sequence (OutputTestDispatch, MonData6435F4 counts, MonFlags64D bit 3 with bit 2 clear) ends with no fault in FaultListLast; the MIL request of the plant test follows the stored bit while stored bit 3 is clear
 L18944:
-        BCLR    >MonData645,Z,#$08
+        BCLR    >MonData645,Z,#$08                       ; bit 3: working copy of MonFlags64D bit 3, the output test sequence of MonData643Update still to run: cleared at its end (see bit 4); the key-on output test (bit 5) waits while the stored bit is set
 L18948:
         BCLR    >LdpFlags3,Z,#$80                        ; bit 7: MonData643Update first pass done (counter MonData643 cleared)
 L1894C:
@@ -13065,7 +13065,7 @@ L189A4:
 L189C4:
         BRA     L189D2
 L189C6:
-        BCLR    >MonData645,Z,#$20
+        BCLR    >MonData645,Z,#$20                       ; bit 5: working copy of MonFlags64D bit 5, the key-on output test of MonTaskB still to run: MonTaskB runs it (OutputTestFlags bit 2) with the engine stopped, RefPeriod above $30, FuelSenderScaled at or below MonTask657 and MonFlags64D bit 3 clear, and clears the bit when the engine starts or MonData643 has passed MonTask5F5
 L189CA:
         BCLR    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         BCLR    >LdpFlags3,Z,#$40                        ; bit 6: MonTaskB first pass done
@@ -13094,7 +13094,7 @@ MonTaskC:
         CLRB
         TBYK
         LDX     #$89D4
-        BRSET   >MonData64C,Z,#$0F,L18A62
+        BRSET   >MonData64C,Z,#$0F,L18A62                ; bit 3: see bit 0; bit 2: see bit 0; bit 1: see bit 0; bit 0: stored list of the plant O2 test (EEPROM copy of MonData644, see there): MonDataReset copies it into MonData644, MonDataStore writes MonData644 back when it differs; MonTaskC does not set bits 3-0 of MonData644 again while bits 3-0 here are all set; MonTaskE asks for the MIL while the byte is not zero
 L18A44:
         LDAA    $05,X
         COMA
@@ -13110,7 +13110,7 @@ L18A5A:
         BCS     L18A44
 L18A62:
         CLR     >MonData643,Z
-        BCLR    >MonData645,Z,#$03
+        BCLR    >MonData645,Z,#$03                       ; bit 1: working copy of MonFlags64D bit 1: cleared with bit 0 by MonTaskC when the first step of the plant O2 test starts; the MIL request of the plant test follows the stored bits 1-0; bit 0: working copy of MonFlags64D bit 0: as bit 1
         BSETW   >IoCtl12,Z,#$4000                        ; IoCtl12.6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
         BSET    >LdpFlags3,Z,#$04                        ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
 L18A74:
@@ -13124,7 +13124,7 @@ L18A74:
         TBYK
         LDX     #$89D4
 L18A8E:
-        BRCLR   >MonData644,Z,#$0F,L18ACC
+        BRCLR   >MonData644,Z,#$0F,L18ACC                ; bit 3: downstream bank 2 sensor (O2DownBank2Raw, Options031E bit 4, reading kept at $04EE): as bit 0; bit 2: upstream bank 2 sensor (O2UpBank2Raw, Options031E bit 6, reading kept at $04ED): as bit 0; bit 1: downstream bank 1 sensor (O2DownBank1Raw, Options031E bit 5, reading kept at $04EC): as bit 0; bit 0: upstream bank 1 sensor (O2UpBank1Raw, record at $189D4) still to pass the first step of the plant O2 test, working copy of MonData64C bit 0 (MonDataReset copies it in, MonDataStore writes a change back to the EEPROM): MonTaskC, with the engine stopped (RefPeriod above $30) and MonFlags64D bit 2, drives the O2 test output (IoCtl12 bit 6, LdpFlags3 bit 2) for MonTask5F0 counts and clears the bit once the sensor reads at or above MonTask5F2 (the reading is kept at $04EB), or at once without its option bit (Options031E bit 7); at the start it is set again while bit 4 is set, unless MonData64C bits 3-0 are all set
         LDE     $0006,X
         LDY     #$0000
         CLRA
@@ -13163,7 +13163,7 @@ L18AE2:
         TBYK
         LDX     #$89D4
 L18AFC:
-        BRCLR   >MonData644,Z,#$F0,L18B46
+        BRCLR   >MonData644,Z,#$F0,L18B46                ; bit 7: downstream bank 2 sensor still to pass the second step: as bit 4; bit 6: upstream bank 2 sensor still to pass the second step: as bit 4; bit 5: downstream bank 1 sensor still to pass the second step: as bit 4; bit 4: upstream bank 1 sensor still to pass the second step of the plant O2 test: after the first step MonTaskC switches the output (ControlFlags943 bit 4, LdpFlags3 bit 3) and, for MonTask5F1 counts, clears the bit once the sensor has fallen by MonTask5F3 or more from the reading kept in the first step and bit 0 is clear, or at once without its option bit; bits 7-4 keep the sensor in the test (see bit 0)
         LDE     $0006,X
         LDY     #$0000
         LDAA    E,Y
@@ -13193,7 +13193,7 @@ L18B3C:
         BCS     L18AFC
         BRA     L18B78
 L18B46:
-        BCLR    >MonData645,Z,#$04
+        BCLR    >MonData645,Z,#$04                       ; bit 2: working copy of MonFlags64D bit 2, the plant O2 test of MonTaskC still to run (see MonData644): cleared when the second step has run its time; MonData643Update waits while the stored bit is set
 L18B4A:
         BRCLR   >LdpFlags3,Z,#$08,L18B54                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         BSET    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
@@ -13215,7 +13215,7 @@ L18B78:
 ;---------------------------------------------------------------------------------------------------
 MonTaskD:
         BRCLR   >MonEnableFlags2,Z,#$80,L18C56           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
-        BRCLR   >MonFlags64E,Z,#$20,L18C56
+        BRCLR   >MonFlags64E,Z,#$20,L18C56               ; bit 5: stored copy of MonData646 bit 5: MonTaskD runs the plant idle test only while it is set; with it set MonTaskE does not check bit 2 and the LDP bits
         BRCLR   >EngineStateFlags,Z,#$80,L18C56          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >DriveFlags,Z,#$20,L18C56                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         BRSET   >ThrottleState,Z,#$80,L18C56             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
@@ -13236,14 +13236,14 @@ L18BC0:
 L18BCC:
         CMPA    >MonTask5F8,Z
         BHI     L18BF0
-        BCLR    >MonData646,Z,#$08
+        BCLR    >MonData646,Z,#$08                       ; bit 3: working copy of MonFlags64E bit 3: MonTaskD clears it when EngineRpm is within MonTask5F8 of IdleRpm5F7 in the first step of the idle test
         LDAA    >MonTaskDVoltsHigh,Z
         CMPA    >BatteryVolts2,Z
         BCS     L18C06
         LDAB    >MonTaskDVoltsLow,Z
         CMPB    >BatteryVolts2,Z
         BHI     L18C06
-        BCLR    >MonData647,Z,#$01
+        BCLR    >MonData647,Z,#$01                       ; bit 0: working copy of MonData64F bit 0 (MonDataReset keeps only this bit): MonTaskD clears it when BatteryVolts2 lies between MonTaskDVoltsLow and MonTaskDVoltsHigh in the first step of the idle test (charging check); the MIL request of the plant test follows the stored bit
         BRA     L18C06
 L18BF0:
         TST     >MainLoopCounter,Z
@@ -13273,7 +13273,7 @@ L18C1E:
         INC     >MonData643,Z
         BRA     L18C5A
 L18C3A:
-        BCLR    >MonData646,Z,#$10
+        BCLR    >MonData646,Z,#$10                       ; bit 4: working copy of MonFlags64E bit 4: MonTaskD clears it when, in the second step of the idle test, EngineRpm stays within MonTask5F8 of IdleTarget (else the step times out after MonTask5F9 counts of 256 passes)
 L18C3E:
         TST     <FaultListLast,Z
         BNE     L18C52
@@ -13281,9 +13281,9 @@ L18C3E:
         BNE     L18C52
         TST     >ObdPriorFailO2,Z
         BNE     L18C52
-        BCLR    >MonData646,Z,#$04
+        BCLR    >MonData646,Z,#$04                       ; bit 2: working copy of MonFlags64E bit 2: MonTaskD clears it at the end of the idle test when FaultListLast, MonStatusBits3 and ObdPriorFailO2 are all zero; the MIL request of the plant test follows the stored bit
 L18C52:
-        BCLR    >MonData646,Z,#$20
+        BCLR    >MonData646,Z,#$20                       ; bit 5: working copy of MonFlags64E bit 5, the plant idle test still to run: MonTaskD runs it with the engine running in park or neutral, the throttle closed and the vehicle stopped, after Ldp5F6 (Count3s), and clears the bit at its end
 L18C56:
         BCLR    >LdpFlags3,Z,#$30                        ; bit 5: MonTaskD first phase started; bit 4: MonTaskD second phase started
 L18C5A:
@@ -13301,14 +13301,14 @@ MonTaskE:
         ANDA    #$FD
 L18C74:
         BEQ     L18C8C
-        BRSET   >MilRequestFlags,Z,#$01,L18D0E
-        BSET    >MilRequestFlags,Z,#$03
+        BRSET   >MilRequestFlags,Z,#$01,L18D0E           ; bit 0: MIL blink for the plant test: set with bit 1 by MonTaskE while a test step runs (LdpFlags3 not zero), with DiagModeFlags loaded with $28 and DiagStatusFlags bit 4 set; MilRequestControl then toggles the MIL (ControlFlagsC39 bit 4) every $28 passes; with bit 1 alone the MIL stays on
+        BSET    >MilRequestFlags,Z,#$03                  ; bit 1: MIL on for the plant test: set by MonTaskE while a test step runs or the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault still ask for it, cleared otherwise and by MonEnableCheck when the test mode ends; with bit 1 or 0 set MilRequestControl drives the MIL from these bits instead of its normal state; bit 0: MIL blink for the plant test: set with bit 1 by MonTaskE while a test step runs (LdpFlags3 not zero), with DiagModeFlags loaded with $28 and DiagStatusFlags bit 4 set; MilRequestControl then toggles the MIL (ControlFlagsC39 bit 4) every $28 passes; with bit 1 alone the MIL stays on
         LDAA    #$28
         STAA    >DiagModeFlags,Z
         BSET    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount sets and clears it, MonTaskE sets it); ObdMonitorRecords reads and clears it, ObdResetInit and MonitorFlagsClear clear it
         BRA     L18D0E
 L18C8C:
-        BCLR    >MilRequestFlags,Z,#$01
+        BCLR    >MilRequestFlags,Z,#$01                  ; bit 0: MIL blink for the plant test: set with bit 1 by MonTaskE while a test step runs (LdpFlags3 not zero), with DiagModeFlags loaded with $28 and DiagStatusFlags bit 4 set; MilRequestControl then toggles the MIL (ControlFlagsC39 bit 4) every $28 passes; with bit 1 alone the MIL stays on
         BRSET   >MonFlags64D,Z,#$04,L18CA4               ; bit 2: monitor data state bit read by MonData643Update, MonTaskC, MonTaskE
         TST     >MonData64C,Z
         BNE     L18D04
@@ -13319,17 +13319,17 @@ L18CA4:
         BRSET   >MonFlags64D,Z,#$08,L18CB0               ; bit 3: monitor data state bit read by MonData643Update, MonTaskB, MonTaskE
         BRSET   >MonFlags64D,Z,#$10,L18D04               ; bit 4: monitor data state bit read by MonTaskE
 L18CB0:
-        BRSET   >MonFlags64E,Z,#$20,L18CCA
-        BRSET   >MonFlags64E,Z,#$04,L18D04
+        BRSET   >MonFlags64E,Z,#$20,L18CCA               ; bit 5: stored copy of MonData646 bit 5: MonTaskD runs the plant idle test only while it is set; with it set MonTaskE does not check bit 2 and the LDP bits
+        BRSET   >MonFlags64E,Z,#$04,L18D04               ; bit 2: stored copy of MonData646 bit 2: MonTaskE asks for the MIL while it is set (with bit 5 clear)
         LDAA    >MonFlags64D,Z
         ANDA    #$18
         BNE     L18D04
-        BRSET   >MonData64F,Z,#$01,L18D04
+        BRSET   >MonData64F,Z,#$01,L18D04                ; bit 0: stored copy of MonData647 bit 0 (charging check of the plant idle test, see there); MonTaskE asks for the MIL while it is set
 L18CCA:
         BRSET   >MonFlags64D,Z,#$40,L18D04               ; bit 6: monitor data state bit read by MisfireCount and MonTaskE
         BRSET   >MonFlags64D,Z,#$80,L18D04               ; bit 7: monitor data state bit read by MonTaskE
-        BRSET   >MonFlags64E,Z,#$01,L18CE4
-        BRSET   >MonFlags64E,Z,#$02,L18D04
+        BRSET   >MonFlags64E,Z,#$01,L18CE4               ; bit 0: stored copy of MonData646 bit 0: MonTaskLdp starts the plant LDP test only while it is set; MonTaskE asks for the MIL while it is set and LdpState is not in state 9
+        BRSET   >MonFlags64E,Z,#$02,L18D04               ; bit 1: stored copy of MonData646 bit 1: MonTaskE asks for the MIL while it is set and bit 0 is clear
         BRA     L18CF4
 L18CE4:
         LDAA    >LdpState,Z
@@ -13347,10 +13347,10 @@ L18CF4:
         TST     >ObdPriorFailO2,Z
         BEQ     L18D0A
 L18D04:
-        BSET    >MilRequestFlags,Z,#$02
+        BSET    >MilRequestFlags,Z,#$02                  ; bit 1: MIL on for the plant test: set by MonTaskE while a test step runs or the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault still ask for it, cleared otherwise and by MonEnableCheck when the test mode ends; with bit 1 or 0 set MilRequestControl drives the MIL from these bits instead of its normal state
         BRA     L18D0E
 L18D0A:
-        BCLR    >MilRequestFlags,Z,#$03
+        BCLR    >MilRequestFlags,Z,#$03                  ; bit 1: MIL on for the plant test: set by MonTaskE while a test step runs or the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault still ask for it, cleared otherwise and by MonEnableCheck when the test mode ends; with bit 1 or 0 set MilRequestControl drives the MIL from these bits instead of its normal state; bit 0: MIL blink for the plant test: set with bit 1 by MonTaskE while a test step runs (LdpFlags3 not zero), with DiagModeFlags loaded with $28 and DiagStatusFlags bit 4 set; MilRequestControl then toggles the MIL (ControlFlagsC39 bit 4) every $28 passes; with bit 1 alone the MIL stays on
 L18D0E:
         RTS
 
@@ -13363,10 +13363,10 @@ ClosedLoopMemClear:
         BRCLR   >EngineStateFlags,Z,#$80,L18D36          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BSET    >ClosedLoopMonFlags,Z,#$80               ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
         BRCLR   >FuelSysFlags1,Z,#$AA,L18D2A             ; bit 7: rich (adaptive at its lower limit, removing fuel) for FuelSysTooRichCount passes: rich monitor armed, bank 1; bit 5: rich fault count reached (FuelSysTooRichFaultCount), bank 1; bit 3: lean (adaptive at its upper limit, adding fuel) for FuelSysTooLeanCount passes: lean monitor armed, bank 1; bit 1: lean fault count reached (FuelSysTooLeanFaultCount), bank 1
-        BSET    >MonData645,Z,#$80
+        BSET    >MonData645,Z,#$80                       ; bit 7: working copy of MonFlags64D bit 7 (MonDataReset, MonDataStore): set by ClosedLoopMemClear in the plant test (MonEnableTasks, while MonEnableFlags2 bit 7 is set: SriMileage below MonEnable5FA, see MonEnableCheck) while the engine runs and FuelSysFlags1 or FuelSysFlags2 has any of bits 7, 5, 3, 1 set; the MIL request of the plant test (MilRequestFlags bit 1) follows the stored bit
 L18D2A:
         BRCLR   >FuelSysFlags2,Z,#$AA,L18D34             ; bit 7: rich (adaptive at its lower limit, removing fuel) for FuelSysTooRichCount passes: rich monitor armed, bank 2; bit 5: rich fault count reached (FuelSysTooRichFaultCount), bank 2; bit 3: lean (adaptive at its upper limit, adding fuel) for FuelSysTooLeanCount passes: lean monitor armed, bank 2; bit 1: lean fault count reached (FuelSysTooLeanFaultCount), bank 2
-        BSET    >MonData645,Z,#$80
+        BSET    >MonData645,Z,#$80                       ; bit 7: working copy of MonFlags64D bit 7 (MonDataReset, MonDataStore): set by ClosedLoopMemClear in the plant test (MonEnableTasks, while MonEnableFlags2 bit 7 is set: SriMileage below MonEnable5FA, see MonEnableCheck) while the engine runs and FuelSysFlags1 or FuelSysFlags2 has any of bits 7, 5, 3, 1 set; the MIL request of the plant test (MilRequestFlags bit 1) follows the stored bit
 L18D34:
         BRA     L18D4A
 L18D36:
@@ -13392,7 +13392,7 @@ ClosedLoopMonTimer:
         LDAA    >MisfireThreshold634,Z
         CMPA    >ClosedLoop639,Z
         BCS     L18D7E
-        BSET    >MonData645,Z,#$40
+        BSET    >MonData645,Z,#$40                       ; bit 6: working copy of MonFlags64D bit 6: set by ClosedLoopMonTimer (with MisfireRecFlags3 bit 7) in the plant test once Count3s has passed ClosedLoopMonDelay and MisfireThreshold634 is at or above ClosedLoop639; the MIL request of the plant test follows the stored bit
         BSET    >MisfireRecFlags3,Z,#$80
         BRA     L18D7E
 L18D7A:
@@ -13406,9 +13406,9 @@ L18D7E:
 ;---------------------------------------------------------------------------------------------------
 MonTaskLdp:
         BRCLR   >MonEnableFlags2,Z,#$80,L18DC8           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
-        BRCLR   >MonFlags64E,Z,#$01,L18DC8
+        BRCLR   >MonFlags64E,Z,#$01,L18DC8               ; bit 0: stored copy of MonData646 bit 0: MonTaskLdp starts the plant LDP test only while it is set; MonTaskE asks for the MIL while it is set and LdpState is not in state 9
         BRSET   $032C,#$80,L18D98
-        BCLR    >MonData646,Z,#$03
+        BCLR    >MonData646,Z,#$03                       ; bit 1: working copy of MonFlags64E bit 1, the plant LDP test: LdpMonitor clears it when LdpStrokeTimeAvg is at or above Ldp59C at the end of the test with LdpFlags3 bit 1 (MonTaskLdp starts it); MonTaskLdp clears bits 1-0 when the vehicle has no LDP (Options032C bit 7 clear); the MIL request of the plant test follows the stored bit; bit 0: working copy of MonFlags64E bit 0: LdpMonitor clears it at the end of the plant LDP test (LdpFlags3 bit 1, LdpCycleFlags bit 4 cleared with it); see bit 1
         BRA     L18DE8
 L18D98:
         BRSET   >LdpFlags3,Z,#$02,L18DBC                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
@@ -21607,8 +21607,8 @@ L1E56E:
 ;---------------------------------------------------------------------------------------------------
 MilRequestControl:
         LDAB    >ControlFlagsC39,Z
-        BRCLR   >MilRequestFlags,Z,#$03,L1E594
-        BRCLR   >MilRequestFlags,Z,#$01,L1E630
+        BRCLR   >MilRequestFlags,Z,#$03,L1E594           ; bit 1: MIL on for the plant test: set by MonTaskE while a test step runs or the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault still ask for it, cleared otherwise and by MonEnableCheck when the test mode ends; with bit 1 or 0 set MilRequestControl drives the MIL from these bits instead of its normal state; bit 0: MIL blink for the plant test: set with bit 1 by MonTaskE while a test step runs (LdpFlags3 not zero), with DiagModeFlags loaded with $28 and DiagStatusFlags bit 4 set; MilRequestControl then toggles the MIL (ControlFlagsC39 bit 4) every $28 passes; with bit 1 alone the MIL stays on
+        BRCLR   >MilRequestFlags,Z,#$01,L1E630           ; bit 0: MIL blink for the plant test: set with bit 1 by MonTaskE while a test step runs (LdpFlags3 not zero), with DiagModeFlags loaded with $28 and DiagStatusFlags bit 4 set; MilRequestControl then toggles the MIL (ControlFlagsC39 bit 4) every $28 passes; with bit 1 alone the MIL stays on
         DEC     >DiagModeFlags,Z
         LBNE    L1E670
         LDAA    #$28
@@ -21935,7 +21935,7 @@ L1E87C:
         BSET    >LdpFlags2,Z,#$04                        ; bit 2: stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)
 L1E880:
         BRCLR   >LdpFlags3,Z,#$02,L1E88C                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
-        BRSET   >LdpCycleFlags,Z,#$10,L1E8AA
+        BRSET   >LdpCycleFlags,Z,#$10,L1E8AA             ; bit 4: sealed system seen at the last gross stroke check: LdpMonitor sets it when LdpStrokeTime is below LdpSealedStrokeTime (next state $23, LdpWindowStrokeCount cleared) and clears it when it is not (state $25, LdpFlags2 bit 3); in the plant LDP test (LdpFlags3 bit 1) with it set LdpMonitor skips its switch input check at the start and leaves MonStatusPurge alone at a gross leak result
 L1E88C:
         BRSET   >IoInputs0,Z,#$02,L1E8AA                 ; bit 1: leak detection pump switch (LdpPumpStroke, LdpMonitor, LdpCircuitCheck)
         BRSET   <VacLeakFlags,Z,#$80,L1E89E              ; bit 7: LDP switch input seen with the pump solenoid off: LdpCircuitCheck sets it (clearing bit 6 and LdpCircuitCount) while IoInputs0 bit 1 is set and the LDP output is not driven, and clears it while the input is clear; LdpMonitor reads it with bit 6 at its test start (LdpFlags2 bit 5 when the input is clear, bit 7 clear and bit 6 set)
@@ -22042,13 +22042,13 @@ L1E9B2:
         STAA    >LdpState,Z
         CLR     >LdpStateTime,Z
         BRCLR   >LdpFlags3,Z,#$02,L1E9E4                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
-        BRSET   >LdpCycleFlags,Z,#$10,L1EA08
+        BRSET   >LdpCycleFlags,Z,#$10,L1EA08             ; bit 4: sealed system seen at the last gross stroke check: LdpMonitor sets it when LdpStrokeTime is below LdpSealedStrokeTime (next state $23, LdpWindowStrokeCount cleared) and clears it when it is not (state $25, LdpFlags2 bit 3); in the plant LDP test (LdpFlags3 bit 1) with it set LdpMonitor skips its switch input check at the start and leaves MonStatusPurge alone at a gross leak result
         BSET    >MonStatusPurge,Z,#$48                   ; bit 6: purge flow monitor complete this drive cycle; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
         BCLR    >MonStatusPurge,Z,#$80                   ; bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         LDAA    #$29
         STAA    >LdpState,Z
 L1E9E4:
-        BCLR    >LdpCycleFlags,Z,#$10
+        BCLR    >LdpCycleFlags,Z,#$10                    ; bit 4: sealed system seen at the last gross stroke check: LdpMonitor sets it when LdpStrokeTime is below LdpSealedStrokeTime (next state $23, LdpWindowStrokeCount cleared) and clears it when it is not (state $25, LdpFlags2 bit 3); in the plant LDP test (LdpFlags3 bit 1) with it set LdpMonitor skips its switch input check at the start and leaves MonStatusPurge alone at a gross leak result
         BRA     L1EA08
 L1E9EA:
         BCLR    >LdpFlags2,Z,#$08                        ; bit 3: pump stroke time average taken (LDP state machine)
@@ -22058,7 +22058,7 @@ L1E9EA:
         BCLR    >LdpFlags2,Z,#$02                        ; bit 1: leak test step started (LDP state machine)
         CLR     >LdpStateTime,Z
         CLR     >LdpWindowStrokeCount,Z
-        BSET    >LdpCycleFlags,Z,#$10
+        BSET    >LdpCycleFlags,Z,#$10                    ; bit 4: sealed system seen at the last gross stroke check: LdpMonitor sets it when LdpStrokeTime is below LdpSealedStrokeTime (next state $23, LdpWindowStrokeCount cleared) and clears it when it is not (state $25, LdpFlags2 bit 3); in the plant LDP test (LdpFlags3 bit 1) with it set LdpMonitor skips its switch input check at the start and leaves MonStatusPurge alone at a gross leak result
 L1EA08:
         LBRA    L1ED84
 L1EA0C:
@@ -22231,12 +22231,12 @@ L1EBF2:
         BRA     L1EC64
 L1EBFA:
         BRCLR   >LdpFlags3,Z,#$02,L1EC1E                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
-        BCLR    >MonData646,Z,#$01
-        BCLR    >LdpCycleFlags,Z,#$10
+        BCLR    >MonData646,Z,#$01                       ; bit 0: working copy of MonFlags64E bit 0: LdpMonitor clears it at the end of the plant LDP test (LdpFlags3 bit 1, LdpCycleFlags bit 4 cleared with it); see bit 1
+        BCLR    >LdpCycleFlags,Z,#$10                    ; bit 4: sealed system seen at the last gross stroke check: LdpMonitor sets it when LdpStrokeTime is below LdpSealedStrokeTime (next state $23, LdpWindowStrokeCount cleared) and clears it when it is not (state $25, LdpFlags2 bit 3); in the plant LDP test (LdpFlags3 bit 1) with it set LdpMonitor skips its switch input check at the start and leaves MonStatusPurge alone at a gross leak result
         LDAA    >LdpStrokeTimeAvg,Z
         CMPA    >Ldp59C,Z
         BCS     L1EC52
-        BCLR    >MonData646,Z,#$02
+        BCLR    >MonData646,Z,#$02                       ; bit 1: working copy of MonFlags64E bit 1, the plant LDP test: LdpMonitor clears it when LdpStrokeTimeAvg is at or above Ldp59C at the end of the test with LdpFlags3 bit 1 (MonTaskLdp starts it); MonTaskLdp clears bits 1-0 when the vehicle has no LDP (Options032C bit 7 clear); the MIL request of the plant test follows the stored bit
         LDAA    #$59
         STAA    >LdpState,Z
         BRA     L1EC64
