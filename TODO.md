@@ -227,7 +227,11 @@ cross-project documentation audit that stays there.
     after-run code is off by Options0321 bit 7 on A and 05269854), RevLimitFlags (rpm and vehicle speed fuel
     cut) and ThrottleFilterState: 130 left on 05269854, 127 on 04887050; then MainLoopCounter, PitTickCounter,
     CylinderIndex and InjectorIndex, and flag_xref --all no longer checks the shared work bytes ScratchN and
-    TempNNN, whose bits mean something only inside each routine: 82 left on 05269854, 79 on 04887050. Left,
+    TempNNN, whose bits mean something only inside each routine: 82 left on 05269854, 79 on 04887050;
+    2026-12-31 later: the per-bank O2 blocks (O2Bank1Flags/O2Bank2Flags at offset $1D, O2Post71E/O2Post746 at
+    $1E of $F8500/$F8521, written by O2SwitchState, O2UpTrim, O2DownTrim and ClosedLoopManager through X/Y;
+    the old O2Bank1Flags texts replaced), flag_xref accepts "through the block pointer" for such bits: 74 left
+    on 05269854, 71 on 04887050. Left,
     by group: idle and A/C (IdleAcFlags 5-4, IdleFlags 3-2, IdleFlags3 1, AcClutchCycleWork 2-0, ThrottleState
     5 and 2, EngineStateFlags 5), speed control and transmission (SpeedCtlNibble, SpeedCtlState, SpeedCtlTimer2,
     TccMapDropFlags, VssEdgeState), fuel events (FuelEventFlags 6-4, FuelPulseOptFlags 3-1, DecelFlags 5),

@@ -295,11 +295,14 @@
   "0": "sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)"
  },
  "O2Bank1Flags": {
-  "7": "bank 1 lean adaptive memory cleared (O2MemClearLeanBank1); cleared when closed loop reopens",
-  "6": "set with bit 7; read by O2DownEnable",
-  "5": "bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only",
-  "4": "bank 1 state written with the byte (ClosedLoopManager); no bit instruction reads it in family A (in 05293190AC: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only)",
-  "3": "bank 1 state read by the purge ramp and vapour learning, byte writes only"
+  "7": "bank 1 upstream trim reset: set with bit 6 by O2MemClearLeanBank1 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8500: $00-$07, bit 2) and O2Post71E bits 4 and 2, and clears bits 7-6 at the end of the pass",
+  "6": "bank 1 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post71E bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5)",
+  "5": "bank 1 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank1, O2SparkTrimCalc and PurgeVaporLearn skip their bank 1 work",
+  "4": "bank 1 trim held: set by ClosedLoopManager with bit 5 for sensor and inactivity states and by O2SwitchState while a monitor's switch point is in use; O2SwitchState and O2DownTrim then skip the downstream switch detection and the downstream trim (block offset $1D, read through X)",
+  "3": "bank 1 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl and PurgeVaporLearn read it",
+  "2": "bank 1 upstream trim started: set by O2UpTrim on its first pass (it then takes the previous error from the current one), cleared by ClosedLoopManager with the upstream trim reset",
+  "1": "bank 1 downstream integral above O2IntegralHighFlag: set or cleared by O2DownTrim on every pass; with it or bit 0 set the slow step can move (O2Post71E bit 1) and ClosedLoopTiming counts the slow step timer down",
+  "0": "bank 1 downstream integral below O2IntegralLowFlag: as bit 1, the other direction"
  },
  "O2ResetFlags": {
   "7": "trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4",
@@ -995,5 +998,31 @@
  },
  "InjectorIndex": {
   "0": "odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1"
+ },
+ "O2Bank2Flags": {
+  "7": "bank 2 upstream trim reset: set with bit 6 by O2MemClearLeanBank2 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8521: $00-$07, bit 2) and O2Post746 bits 4 and 2, and clears bits 7-6 at the end of the pass Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.",
+  "6": "bank 2 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5) Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.",
+  "5": "bank 2 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank2, O2SparkTrimCalc and PurgeVaporLearn skip their bank 2 work Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.",
+  "4": "bank 2 trim held: set by ClosedLoopManager with bit 5 for sensor and inactivity states and by O2SwitchState while a monitor's switch point is in use; O2SwitchState and O2DownTrim then skip the downstream switch detection and the downstream trim (block offset $1D, read through X)",
+  "3": "bank 2 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl reads it",
+  "2": "bank 2 upstream trim started: set by O2UpTrim on its first pass (it then takes the previous error from the current one), cleared by ClosedLoopManager with the upstream trim reset",
+  "1": "bank 2 downstream integral above O2IntegralHighFlag: set or cleared by O2DownTrim on every pass; with it or bit 0 set the slow step can move (O2Post746 bit 1) and ClosedLoopTiming counts the slow step timer down",
+  "0": "bank 2 downstream integral below O2IntegralLowFlag: as bit 1, the other direction"
+ },
+ "O2Post71E": {
+  "6": "bank 1 upstream clearly rich: set by O2SwitchState when the scaled upstream reading is at or above the switch point plus $231A, cleared otherwise; PurgeTestRampUp holds the purge test ramp while every fitted upstream sensor is clearly rich (bank 2 with Options031E bit 6)",
+  "5": "bank 1 monitor switch point in use: set by O2SwitchState (with O2Bank1Flags bits 6 and 4) while a monitor of its table runs (status bit 2: EGR, upstream response, purge or catalyst); the switch point then comes from that monitor's values plus the slow step; after a downstream reset ClosedLoopManager does not reload the switch point from $11F7 while it is set; cleared at the start of each O2SwitchState pass; these routines reach it through the block pointer (offset $1E), not by name",
+  "4": "bank 1 first downstream switch seen: set by O2SwitchState with bit 2 at the first change of bit 3 while the trim is not held (O2Bank1Flags bit 4), and the slow step timer is started; cleared by ClosedLoopManager with the trim resets; these routines reach it through the block pointer (offset $1E), not by name",
+  "3": "bank 1 downstream sensor rich: set by O2SwitchState when the scaled downstream reading ($0F of the block) is above the downstream target ($1C), cleared otherwise; these routines reach it through the block pointer (offset $1E), not by name",
+  "2": "bank 1 slow step allowed: set with bit 4 (above); O2DownTrim moves the slow step only while it is set; cleared by ClosedLoopManager with the trim resets; these routines reach it through the block pointer (offset $1E), not by name",
+  "1": "bank 1 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank1Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set"
+ },
+ "O2Post746": {
+  "6": "bank 2 upstream clearly rich: set by O2SwitchState when the scaled upstream reading is at or above the switch point plus $231A, cleared otherwise; PurgeTestRampUp holds the purge test ramp while every fitted upstream sensor is clearly rich (bank 2 with Options031E bit 6)",
+  "5": "bank 2 monitor switch point in use: set by O2SwitchState (with O2Bank2Flags bits 6 and 4) while a monitor of its table runs (status bit 2: EGR, upstream response, purge or catalyst); the switch point then comes from that monitor's values plus the slow step; after a downstream reset ClosedLoopManager does not reload the switch point from $11F7 while it is set; cleared at the start of each O2SwitchState pass; these routines reach it through the block pointer (offset $1E), not by name",
+  "4": "bank 2 first downstream switch seen: set by O2SwitchState with bit 2 at the first change of bit 3 while the trim is not held (O2Bank2Flags bit 4), and the slow step timer is started; cleared by ClosedLoopManager with the trim resets; these routines reach it through the block pointer (offset $1E), not by name",
+  "3": "bank 2 downstream sensor rich: set by O2SwitchState when the scaled downstream reading ($0F of the block) is above the downstream target ($1C), cleared otherwise; these routines reach it through the block pointer (offset $1E), not by name",
+  "2": "bank 2 slow step allowed: set with bit 4 (above); O2DownTrim moves the slow step only while it is set; cleared by ClosedLoopManager with the trim resets; these routines reach it through the block pointer (offset $1E), not by name",
+  "1": "bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set"
  }
 }

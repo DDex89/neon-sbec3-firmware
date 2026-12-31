@@ -14,7 +14,8 @@ files for 05293190AC) and reports:
 - a table or constant whose description cites "<FLAG> bit N" while no routine that reads the item
   tests or sets bit N of the flag byte;
 - a bit of the flag byte whose text names it as used while no instruction sets, clears or tests
-  it (the text should say it is not used);
+  it (the text should say it is not used; a bit reached only through a pointer to a RAM block, as
+  the per-bank O2 blocks are, says "through the block pointer");
 - a bit that is used in the code but has no text;
 - a bit whose text is the reference text while the reference routines that use that bit use
   another bit of the byte here, and none of them uses this bit (the bit layout of the byte moved;
@@ -152,7 +153,7 @@ def check(pn, src, flag, ref_R=None, R=None, bit_only=False):
     bitwise = set(bit_users(R, flag, whole=False))
     for b in range(8):
         t = texts.get(str(b))
-        if b not in used and t and "not used" not in t:
+        if b not in used and t and "not used" not in t and "through the block pointer" not in t:
             problems.append("%s: %s bit %d text says '%s' but no instruction touches the bit" % (pn, flag, b, t[:80]))
         if b in (bitwise if bit_only else used) and not t:
             problems.append("%s: %s bit %d is used but has no text" % (pn, flag, b))

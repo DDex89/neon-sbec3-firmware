@@ -11723,9 +11723,9 @@ L17EC4:
 PurgeTestRampUp:
         CMPA    >PurgeTestTick,Z
         BCC     L17EEE
-        BRCLR   >O2Post71E,Z,#$40,L17EDE
+        BRCLR   >O2Post71E,Z,#$40,L17EDE                 ; bit 6: bank 1 upstream clearly rich: set by O2SwitchState when the scaled upstream reading is at or above the switch point plus $231A, cleared otherwise; PurgeTestRampUp holds the purge test ramp while every fitted upstream sensor is clearly rich (bank 2 with Options031E bit 6)
         BRCLR   >Options031E,#$40,L17EEE                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        BRSET   >O2Post746,Z,#$40,L17EEE
+        BRSET   >O2Post746,Z,#$40,L17EEE                 ; bit 6: bank 2 upstream clearly rich: set by O2SwitchState when the scaled upstream reading is at or above the switch point plus $231A, cleared otherwise; PurgeTestRampUp holds the purge test ramp while every fitted upstream sensor is clearly rich (bank 2 with Options031E bit 6)
 L17EDE:
         CLR     >PurgeTestTick,Z
         ADDB    >PurgeTestRamp,Z
@@ -12632,7 +12632,7 @@ CatMonitorBank1:
         BRSET   >CatMonFlags,Z,#$04,L18A00               ; bit 2: conditions not ready this pass: engine stopped, O2 delays running, not warm or cruise time not reached (CatMonConditions); the bank monitors skip
         BRSET   >CatMonFlags,Z,#$08,L189F4               ; bit 3: conditions broken this pass: not cruising, speed/rpm ratio above $25E1 or acceleration, tip-in or decel fuel active (CatMonConditions); the bank monitors stop the test
         BRSET   >DiagStatusFlags,Z,#$01,L189F4           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
-        BRSET   >O2Bank1Flags,Z,#$20,L189F4              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
+        BRSET   >O2Bank1Flags,Z,#$20,L189F4              ; bit 5: bank 1 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank1, O2SparkTrimCalc and PurgeVaporLearn skip their bank 1 work
         BRSET   >O2ActiveFlags,Z,#$88,L18894             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         LBRA    L189F4
 L18894:
@@ -12799,7 +12799,7 @@ L18A30:
         BRSET   >CatMonFlags,Z,#$04,L18BC2               ; bit 2: conditions not ready this pass: engine stopped, O2 delays running, not warm or cruise time not reached (CatMonConditions); the bank monitors skip
         BRSET   >CatMonFlags,Z,#$08,L18BB6               ; bit 3: conditions broken this pass: not cruising, speed/rpm ratio above $25E1 or acceleration, tip-in or decel fuel active (CatMonConditions); the bank monitors stop the test
         BRSET   >DiagStatusFlags,Z,#$01,L18BB6           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
-        BRSET   >O2Bank2Flags,Z,#$20,L18BB6
+        BRSET   >O2Bank2Flags,Z,#$20,L18BB6              ; bit 5: bank 2 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank2, O2SparkTrimCalc and PurgeVaporLearn skip their bank 2 work Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.
         BRSET   >O2ActiveFlags,Z,#$44,L18A56             ; bit 6: upstream O2 sensor 2 active (as bit 7); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         LBRA    L18BB6
 L18A56:
@@ -18078,9 +18078,9 @@ L1C1CE:
         JMP     L1C26E
 L1C1DC:
         BRCLR   >O2ActiveFlags,Z,#$80,L1C1CE             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
-        BRSET   >O2Bank1Flags,Z,#$20,L1C1CE              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
+        BRSET   >O2Bank1Flags,Z,#$20,L1C1CE              ; bit 5: bank 1 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank1, O2SparkTrimCalc and PurgeVaporLearn skip their bank 1 work
         BRCLR   >Options031E,#$40,L1C1FA                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        BRSET   >O2Bank2Flags,Z,#$20,L1C1CE
+        BRSET   >O2Bank2Flags,Z,#$20,L1C1CE              ; bit 5: bank 2 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank2, O2SparkTrimCalc and PurgeVaporLearn skip their bank 2 work Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.
         BRCLR   >O2ActiveFlags,Z,#$40,L1C1CE             ; bit 6: upstream O2 sensor 2 active (as bit 7)
 L1C1FA:
         TST     >O2WarmDelay,Z

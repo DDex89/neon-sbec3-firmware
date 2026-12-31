@@ -13405,7 +13405,7 @@ L092F4:
         STAA    >O2Bank1Flags,Z
         STAB    >O2Bank2Flags,Z
         ANDP    #$FF1F
-        BRCLR   >O2Bank1Flags,Z,#$80,L09328              ; bit 7: bank 1 lean adaptive memory cleared (O2MemClearLeanBank1); cleared when closed loop reopens
+        BRCLR   >O2Bank1Flags,Z,#$80,L09328              ; bit 7: bank 1 upstream trim reset: set with bit 6 by O2MemClearLeanBank1 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8500: $00-$07, bit 2) and O2Post71E bits 4 and 2, and clears bits 7-6 at the end of the pass
         BCLR    $1E,X,#$14
         CLR     $02,X
         CLR     $03,X
@@ -13417,7 +13417,7 @@ L092F4:
         BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning)
         BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 L09328:
-        BRCLR   >O2Bank2Flags,Z,#$80,L0934C
+        BRCLR   >O2Bank2Flags,Z,#$80,L0934C              ; bit 7: bank 2 upstream trim reset: set with bit 6 by O2MemClearLeanBank2 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8521: $00-$07, bit 2) and O2Post746 bits 4 and 2, and clears bits 7-6 at the end of the pass Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.
         BCLR    $1E,Y,#$14
         CLR     $02,Y
         CLR     $03,Y
@@ -13429,7 +13429,7 @@ L09328:
         BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 L0934C:
-        BRCLR   >O2Bank1Flags,Z,#$40,L093AE              ; bit 6: set with bit 7; read by O2DownEnable
+        BRCLR   >O2Bank1Flags,Z,#$40,L093AE              ; bit 6: bank 1 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post71E bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5)
         BCLR    $1E,X,#$14
         CLRW    $000C,X
         CLR     $0E,X
@@ -13467,7 +13467,7 @@ L093A2:
 L093AC:
         STAB    $14,X
 L093AE:
-        BRCLR   >O2Bank2Flags,Z,#$40,L09410
+        BRCLR   >O2Bank2Flags,Z,#$40,L09410              ; bit 6: bank 2 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5) Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.
         BCLR    $1E,Y,#$14
         CLRW    $000C,Y
         CLR     $0E,Y
@@ -13505,8 +13505,8 @@ L09404:
 L0940E:
         STAB    $14,Y
 L09410:
-        BCLR    >O2Bank1Flags,Z,#$C0                     ; bit 7: bank 1 lean adaptive memory cleared (O2MemClearLeanBank1); cleared when closed loop reopens; bit 6: set with bit 7; read by O2DownEnable
-        BCLR    >O2Bank2Flags,Z,#$C0
+        BCLR    >O2Bank1Flags,Z,#$C0                     ; bit 7: bank 1 upstream trim reset: set with bit 6 by O2MemClearLeanBank1 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8500: $00-$07, bit 2) and O2Post71E bits 4 and 2, and clears bits 7-6 at the end of the pass; bit 6: bank 1 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post71E bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5)
+        BCLR    >O2Bank2Flags,Z,#$C0                     ; bit 7: bank 2 upstream trim reset: set with bit 6 by O2MemClearLeanBank2 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8521: $00-$07, bit 2) and O2Post746 bits 4 and 2, and clears bits 7-6 at the end of the pass Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.; bit 6: bank 2 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5) Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.
         BCLR    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BCLR    >O2ResetFlags2,Z,#$3C                    ; bit 5: bank 1 short-term trim reset, memory change hold started (O2CellSelect, FuelCutControl); bit 4: bank 2 short-term trim reset (O2CellSelect, FuelCutControl); bit 3: bank 1 trim at or below PurgeLearnTrimMin during vapour learning (PurgeVaporLearn); bit 2: bank 2 trim at or below PurgeLearnTrimMin (PurgeVaporLearn)
         BCLR    >O2ResetFlags,Z,#$F0                     ; bit 7: trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4; bit 6: trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$34), as bit 7 for the Y trim block (the block bit 4 restores); bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
@@ -13749,7 +13749,7 @@ L096B6:
         LDAA    >O2Bank1Flags,Z
         BITA    #$03
         BEQ     L096CE
-        BRCLR   >O2Post71E,Z,#$02,L096CE
+        BRCLR   >O2Post71E,Z,#$02,L096CE                 ; bit 1: bank 1 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank1Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
         TST     >ClosedLoop712,Z
         BEQ     L096CE
         DEC     >ClosedLoop712,Z
@@ -13762,7 +13762,7 @@ L096DE:
         LDAA    >O2Bank2Flags,Z
         BITA    #$03
         BEQ     L096F6
-        BRCLR   >O2Post746,Z,#$02,L096F6
+        BRCLR   >O2Post746,Z,#$02,L096F6                 ; bit 1: bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
         TST     >O2SlowPeriod2,Z
         BEQ     L096F6
         DEC     >O2SlowPeriod2,Z
@@ -14850,7 +14850,7 @@ L0A170:
 ;---------------------------------------------------------------------------------------------------
 O2MemClearLeanBank1:
         PSHM    X,K
-        BSET    >O2Bank1Flags,Z,#$C0                     ; bit 7: bank 1 lean adaptive memory cleared (O2MemClearLeanBank1); cleared when closed loop reopens; bit 6: set with bit 7; read by O2DownEnable
+        BSET    >O2Bank1Flags,Z,#$C0                     ; bit 7: bank 1 upstream trim reset: set with bit 6 by O2MemClearLeanBank1 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8500: $00-$07, bit 2) and O2Post71E bits 4 and 2, and clears bits 7-6 at the end of the pass; bit 6: bank 1 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post71E bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5)
         TZX
         LDX     #$803F
 L0A186:
@@ -14871,7 +14871,7 @@ L0A18C:
 ;---------------------------------------------------------------------------------------------------
 O2MemClearLeanBank2:
         PSHM    X,K
-        BSET    >O2Bank2Flags,Z,#$C0
+        BSET    >O2Bank2Flags,Z,#$C0                     ; bit 7: bank 2 upstream trim reset: set with bit 6 by O2MemClearLeanBank2 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8521: $00-$07, bit 2) and O2Post746 bits 4 and 2, and clears bits 7-6 at the end of the pass Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.; bit 6: bank 2 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5) Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.
         BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
         TZX
         LDX     #$8050
@@ -22002,7 +22002,7 @@ L0F150:
         BRA     L0F1AC
 L0F16C:
         LDAA    >PurgeLearnRate,Z
-        BRCLR   >O2Bank1Flags,Z,#$08,L0F17C              ; bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
+        BRCLR   >O2Bank1Flags,Z,#$08,L0F17C              ; bit 3: bank 1 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl and PurgeVaporLearn read it
         BSET    >PurgeLearnFlags,Z,#$10                  ; bit 4: purge vapour settle time reached (PurgeVaporSettleTime)
         BRA     L0F198
 L0F17C:
@@ -22198,9 +22198,9 @@ L0F38A:
         LBCS    L0F452
 L0F3AA:
         BRSET   >MonStatusEgrFlow,Z,#$04,L0F452          ; bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
-        BRSET   >O2Bank1Flags,Z,#$20,L0F452              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
+        BRSET   >O2Bank1Flags,Z,#$20,L0F452              ; bit 5: bank 1 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank1, O2SparkTrimCalc and PurgeVaporLearn skip their bank 1 work
         BRCLR   >Options031E,#$40,L0F3C2                 ; bit 6: Second upstream oxygen channel configuration gate
-        BRSET   >O2Bank2Flags,Z,#$20,L0F452
+        BRSET   >O2Bank2Flags,Z,#$20,L0F452              ; bit 5: bank 2 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank2, O2SparkTrimCalc and PurgeVaporLearn skip their bank 2 work Bank 2 runs only with Options031E bit 6 (clear on 04887050 and 05269854): ClosedLoopManager then sets bits 6-4 on every pass.
 L0F3C2:
         BRSET   >PurgeCellRichFlags,Z,#$40,L0F452        ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         BITB    >PurgeCellFlags,Z
@@ -22283,12 +22283,12 @@ L0F480:
         STAA    >PurgeTrimLatched,Z
         LDAA    >ShortTermTrim1,Z
         BRSET   >O2TestFlags,Z,#$08,L0F4B2               ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
-        BRCLR   >O2Bank1Flags,Z,#$08,L0F4F4              ; bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
+        BRCLR   >O2Bank1Flags,Z,#$08,L0F4F4              ; bit 3: bank 1 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl and PurgeVaporLearn read it
         BSET    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         INC     >PurgeTrimCount,Z
         BRA     L0F4F4
 L0F4B2:
-        BRSET   >O2Bank1Flags,Z,#$08,L0F4F4              ; bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
+        BRSET   >O2Bank1Flags,Z,#$08,L0F4F4              ; bit 3: bank 1 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl and PurgeVaporLearn read it
         BCLR    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         BRA     L0F4F4
 L0F4BE:
@@ -22300,12 +22300,12 @@ L0F4BE:
         STAA    >PurgeTrimLatched,Z
         LDAA    >ShortTermTrim2,Z
         BRSET   >O2TestFlags,Z,#$08,L0F4EA               ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
-        BRCLR   >O2Bank2Flags,Z,#$08,L0F4F4
+        BRCLR   >O2Bank2Flags,Z,#$08,L0F4F4              ; bit 3: bank 2 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl reads it
         BSET    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         INC     >PurgeTrimCount,Z
         BRA     L0F4F4
 L0F4EA:
-        BRSET   >O2Bank2Flags,Z,#$08,L0F4F4
+        BRSET   >O2Bank2Flags,Z,#$08,L0F4F4              ; bit 3: bank 2 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl reads it
         BCLR    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
 L0F4F4:
         STAA    >Scratch0,Z
