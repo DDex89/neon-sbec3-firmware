@@ -10042,10 +10042,10 @@ L16B84:
         CMPA    $0482
         BCC     L16BB6
         BCLR    >FanAfterRunFlags,Z,#$02
-        BRSET   >MonStatusCatBank1,Z,#$04,L16BB6
-        BRSET   >MonStatusCatBank2,Z,#$04,L16BB6
-        BRSET   >MonStatusO2Resp1,Z,#$04,L16BB6
-        BRSET   >MonStatusO2Resp2,Z,#$04,L16BB6
+        BRSET   >MonStatusCatBank1,Z,#$04,L16BB6         ; bit 2: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
+        BRSET   >MonStatusCatBank2,Z,#$04,L16BB6         ; bit 2: test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
+        BRSET   >MonStatusO2Resp1,Z,#$04,L16BB6          ; bit 2: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
+        BRSET   >MonStatusO2Resp2,Z,#$04,L16BB6          ; bit 2: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 L16BA6:
         TST     >FanAfterRunTimer,Z
         BEQ     L16BB6
@@ -10396,7 +10396,7 @@ L16FE6:
         CMPA    <MonRecordC0,Z
         BEQ     L1705E
         STAA    <MonRecordC0,Z
-        BSET    <MonStatusFuelSysTooRich1,Z,#$48
+        BSET    <MonStatusFuelSysTooRich1,Z,#$48         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich1Monitor when the passing count FuelSysRichPass1 reaches FuelSysRichFails, and with bit 3 when a failure is recorded; bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich1Monitor when a failure is recorded (bits 7 and 2 cleared with it)
         BCLR    <MonStatusFuelSysTooRich1,Z,#$80         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   <MonRecordC3,Z,#$08,L1705E
         BSET    <MonRecordC3,Z,#$08
@@ -10413,7 +10413,7 @@ L17030:
         STAA    >FuelSysRichPass1,Z
         CMPA    >FuelSysRichFails
         BCS     L1705E
-        BSET    <MonStatusFuelSysTooRich1,Z,#$40
+        BSET    <MonStatusFuelSysTooRich1,Z,#$40         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich1Monitor when the passing count FuelSysRichPass1 reaches FuelSysRichFails, and with bit 3 when a failure is recorded
         LDAA    <MonRecordC0,Z
         INCA
         BPL     L1705A
@@ -10523,7 +10523,7 @@ L17160:
         CMPA    <MonRecordC4,Z
         BEQ     L171D8
         STAA    <MonRecordC4,Z
-        BSET    <MonStatusFuelSysTooRich2,Z,#$48
+        BSET    <MonStatusFuelSysTooRich2,Z,#$48         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich2Monitor when the passing count FuelSysRichPass2 reaches FuelSysRichFails, and with bit 3 when a failure is recorded; bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich2Monitor when a failure is recorded (bits 7 and 2 cleared with it)
         BCLR    <MonStatusFuelSysTooRich2,Z,#$80         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   <MonRecordC7,Z,#$08,L171D8
         BSET    <MonRecordC7,Z,#$08
@@ -10540,7 +10540,7 @@ L171AA:
         STAA    >FuelSysRichPass2,Z
         CMPA    >FuelSysRichFails
         BCS     L171D8
-        BSET    <MonStatusFuelSysTooRich2,Z,#$40
+        BSET    <MonStatusFuelSysTooRich2,Z,#$40         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich2Monitor when the passing count FuelSysRichPass2 reaches FuelSysRichFails, and with bit 3 when a failure is recorded
         LDAA    <MonRecordC4,Z
         INCA
         BPL     L171D4
@@ -10641,7 +10641,7 @@ L172CC:
         STAA    >FuelSysLeanPass1,Z
         CMPA    >FuelSysLeanFails
         BCS     L172FA
-        BSET    <MonStatusFuelSysTooLean1,Z,#$40
+        BSET    <MonStatusFuelSysTooLean1,Z,#$40         ; bit 6: monitor complete this drive cycle: set by FuelSysTooLean1Monitor when the passing count FuelSysLeanPass1 reaches FuelSysLeanFails, and with bit 3 (failed; bits 7 and 2 cleared) when a failure is recorded
         LDAA    <MonRecordB8,Z
         INCA
         BPL     L172F6
@@ -10742,7 +10742,7 @@ L173EE:
         STAA    >FuelSysLeanPass2,Z
         CMPA    >FuelSysLeanFails
         BCS     L1741C
-        BSET    <MonStatusFuelSysTooLean2,Z,#$40
+        BSET    <MonStatusFuelSysTooLean2,Z,#$40         ; bit 6: monitor complete this drive cycle: set by FuelSysTooLean2Monitor when its passing count reaches FuelSysLeanFails, and with bit 3 (failed; bits 7 and 2 cleared) when a failure is recorded
         LDAA    <MonRecordBC,Z
         INCA
         BPL     L17418
@@ -10798,7 +10798,7 @@ L17442:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitor:
         BRCLR   >Options0329,#$02,L1756A                 ; bit 1: O2 heater monitor supported (O2HeaterMonitor)
-        BRCLR   >MonStatusO2Heaters,Z,#$80,L1756A
+        BRCLR   >MonStatusO2Heaters,Z,#$80,L1756A        ; bit 7: monitor enabled and not complete: O2HeaterMonitor runs only while it is set (and Options0329 bit 1); at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set
         CLRB
         TBYK
         LDY     #CondList2D7D
@@ -10880,7 +10880,7 @@ L17572:
         BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
         BSET    <O2HeaterWork,Z,#$80
-        BSET    <MonStatusO2Heaters,Z,#$04
+        BSET    <MonStatusO2Heaters,Z,#$04               ; bit 2: test running: set by O2HeaterMonitor when its key-off test starts; at the end, when O2HeaterFlags2 holds a result in bits 4-7, the status is stored with this bit cleared, bit 6 (complete) set and bit 3 (failed) set when bits 0-3 of O2HeaterFlags2 are also set
         BRCLR   >Options031E,#$80,L175F6                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, PurgeCellTrimFilter)
         BRSET   >FaultSet05,Z,#$01,L175F6                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L175F6                ; bit 6: P0132
@@ -11431,7 +11431,7 @@ PurgeFlowTest:
 L17B22:
         BRCLR   $032A,#$80,L17B46
         BRSET   >MonStatusLdp,Z,#$80,L17EC4              ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-        BRSET   >MonStatusLdp,Z,#$08,L17B3A
+        BRSET   >MonStatusLdp,Z,#$08,L17B3A              ; bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes; PurgeFlowTest tests it
         BRCLR   >LdpRunFlags,Z,#$80,L17B46
 L17B3A:
         BSET    >PurgeFlags,Z,#$08                       ; bit 3: purge trim counted for the current cell (PurgeRampControl)
@@ -12621,12 +12621,12 @@ L18844:
 ; checks the entry conditions, CatMonEnableTimer and CatMonO2Activity prepare them.
 ;---------------------------------------------------------------------------------------------------
 CatMonitorBank1:
-        BRCLR   >CatMonState1,Z,#$80,L18A00
+        BRCLR   >CatMonState1,Z,#$80,L18A00              ; bit 7: bank 1 catalyst test armed for this key cycle: set by Reset; CatMonitorBank1 runs only while it is set and clears it when the result is final, the option gate (Options0329 bit 4) is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult1
         BRCLR   >Options0329,#$10,L189EC                 ; bit 4: catalyst monitor bank 1 supported (CatMonitorBank1)
         BRCLR   >MonStatusCatBank1,Z,#$80,L189F0         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-        BRSET   >CatMonResult1,Z,#$80,L189EC
-        BRSET   >MonStatusCatBank1,Z,#$08,L189C0
-        BRSET   >MonStatusCatBank1,Z,#$40,L189E4
+        BRSET   >CatMonResult1,Z,#$80,L189EC             ; bit 7: bank 1 test passed and final: set with bit 6 by CatMonitorBank1 when a test passes and DiagStatusFlags bit 1 is clear; while set CatMonitorBank1 does not run; at Reset it is cleared, and if bits 3-4 are not zero they are counted down by one ($08)
+        BRSET   >MonStatusCatBank1,Z,#$08,L189C0         ; bit 3: monitor failed this drive cycle: set with bit 6 by CatMonitorBank1 when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank1 does not test again and records the failure in CatMonResult1 bits 3-4
+        BRSET   >MonStatusCatBank1,Z,#$40,L189E4         ; bit 6: monitor complete this drive cycle: set by CatMonitorBank1 when a test passes (CatMonRatio1 at or below $2608, or up to $2609 after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank1 does not test again
         JSR     CatMonConditions
         BSET    >CatMonFlags,Z,#$02                      ; bit 1: set by CatMonitorBank1, cleared and tested by CatMonitorBank2 (05293190AC: steady cruise long enough, CatMonCruiseTime, CatMonConditions)
         BRSET   >CatMonFlags,Z,#$04,L18A00               ; bit 2: conditions not ready this pass: engine stopped, O2 delays running, not warm or cruise time not reached (CatMonConditions); the bank monitors skip
@@ -12637,9 +12637,9 @@ CatMonitorBank1:
         LBRA    L189F4
 L18894:
         BRCLR   >CatMonFlags,Z,#$10,L189F4               ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
-        BSET    >CatMonState1,Z,#$20
-        BSET    >MonStatusCatBank1,Z,#$04
-        BRSET   >CatMonState1,Z,#$10,L188C4
+        BSET    >CatMonState1,Z,#$20                     ; bit 5: test sampling: set by CatMonitorBank1 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank1 bit 2), cleared when CatMonTestLength is reached or the test stops
+        BSET    >MonStatusCatBank1,Z,#$04                ; bit 2: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
+        BRSET   >CatMonState1,Z,#$10,L188C4              ; bit 4: sample timing started: set with bits 3 and 2 once CatMonDelay1 has counted CatMonSampleDelay passes (one main loop in two); while set CatMonitorBank1 counts CatMonTime1 up to CatMonTestLength; cleared when the test stops
         BRCLR   >MainLoopPhaseMask,Z,#$01,L18A00         ; bit 0: one pass in 2 (about 25 ms)
         LDAA    >CatMonDelay1,Z
         CMPA    >CatMonSampleDelay
@@ -12647,7 +12647,7 @@ L18894:
         INC     >CatMonDelay1,Z
         LBRA    L18A00
 L188C0:
-        BSET    >CatMonState1,Z,#$1C
+        BSET    >CatMonState1,Z,#$1C                     ; bit 4: sample timing started: set with bits 3 and 2 once CatMonDelay1 has counted CatMonSampleDelay passes (one main loop in two); while set CatMonitorBank1 counts CatMonTime1 up to CatMonTestLength; cleared when the test stops; bit 3: upstream O2 high state of the switch counter: set when O2Scaled1 rises above CatMonUpHigh1 (CatMonUpSwitches1 counts each rise), cleared when it falls below CatMonUpLow1 (ClosedLoop711 plus CatMonUpHighOffset / CatMonUpLowOffset); set when sampling starts (CatMonitorBank1); bit 2: downstream O2 high state of the switch counter: set when O2DownScaled1 rises above CatMonDownHigh (CatMonDownSwitches1 counts each rise), cleared when it falls below CatMonDownLow; set when sampling starts (CatMonitorBank1)
 L188C4:
         LDE     >CatMonTime1,Z
         CPE     >CatMonTestLength
@@ -12717,8 +12717,8 @@ L18960:
         STAB    >CatMonState1,Z
         LBRA    L18A00
 L18968:
-        BCLR    >CatMonState1,Z,#$20
-        BCLR    >MonStatusCatBank1,Z,#$04
+        BCLR    >CatMonState1,Z,#$20                     ; bit 5: test sampling: set by CatMonitorBank1 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank1 bit 2), cleared when CatMonTestLength is reached or the test stops
+        BCLR    >MonStatusCatBank1,Z,#$04                ; bit 2: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
         CLRD
         LDE     >CatMonDownSwitches1,Z
         BEQ     L18990
@@ -12751,11 +12751,11 @@ L189B0:
         ANDB    #$07
         CMPB    >CatMonTestsNeeded
         BCS     L189CE
-        BSET    >MonStatusCatBank1,Z,#$48
+        BSET    >MonStatusCatBank1,Z,#$48                ; bit 6: monitor complete this drive cycle: set by CatMonitorBank1 when a test passes (CatMonRatio1 at or below $2608, or up to $2609 after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank1 does not test again; bit 3: monitor failed this drive cycle: set with bit 6 by CatMonitorBank1 when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank1 does not test again and records the failure in CatMonResult1 bits 3-4
 L189C0:
         BRSET   <DiagStatusFlags,Z,#$02,L18A00           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
-        BRSET   <CatMonResult1,Z,#$40,L189EC
-        BSET    <CatMonResult1,Z,#$18
+        BRSET   <CatMonResult1,Z,#$40,L189EC             ; bit 6: set with bit 7 on a pass (CatMonitorBank1); at the failure end CatMonitorBank1 records no failure while it is set; Reset clears it when bit 7 is clear and failing tests were counted (bits 0-2)
+        BSET    <CatMonResult1,Z,#$18                    ; bit 4: high bit of the two-bit failure count in bits 3-4 (see bit 3); bit 3: low bit of the two-bit failure count in bits 3-4: set to 3 ($18) by CatMonitorBank1 when the failing tests (bits 0-2) reach CatMonTestsNeeded without a pass, and by CheckPowerDown at key-off when the test was armed and enabled, had failing tests and no result; Reset counts it down by one after a passing drive cycle (bit 7)
         BRA     L189EC
 L189CE:
         CLRW    >CatMonUpSwitches1,Z
@@ -12766,18 +12766,18 @@ L189DC:
         ORAB    #$20
 L189DE:
         STAB    <CatMonResult1,Z
-        BSET    >MonStatusCatBank1,Z,#$40
+        BSET    >MonStatusCatBank1,Z,#$40                ; bit 6: monitor complete this drive cycle: set by CatMonitorBank1 when a test passes (CatMonRatio1 at or below $2608, or up to $2609 after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank1 does not test again
 L189E4:
         BRSET   <DiagStatusFlags,Z,#$02,L18A00           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
-        BSET    <CatMonResult1,Z,#$C0
+        BSET    <CatMonResult1,Z,#$C0                    ; bit 7: bank 1 test passed and final: set with bit 6 by CatMonitorBank1 when a test passes and DiagStatusFlags bit 1 is clear; while set CatMonitorBank1 does not run; at Reset it is cleared, and if bits 3-4 are not zero they are counted down by one ($08); bit 6: set with bit 7 on a pass (CatMonitorBank1); at the failure end CatMonitorBank1 records no failure while it is set; Reset clears it when bit 7 is clear and failing tests were counted (bits 0-2)
 L189EC:
         BCLR    >MonStatusCatBank1,Z,#$80                ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 L189F0:
-        BCLR    >CatMonState1,Z,#$80
+        BCLR    >CatMonState1,Z,#$80                     ; bit 7: bank 1 catalyst test armed for this key cycle: set by Reset; CatMonitorBank1 runs only while it is set and clears it when the result is final, the option gate (Options0329 bit 4) is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult1
 L189F4:
         CLR     >CatMonDelay1,Z
-        BCLR    >CatMonState1,Z,#$70
-        BCLR    >MonStatusCatBank1,Z,#$04
+        BCLR    >CatMonState1,Z,#$70                     ; bit 6: never set here: cleared with bits 4 and 5 whenever the test stops (CatMonitorBank1); bit 5: test sampling: set by CatMonitorBank1 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank1 bit 2), cleared when CatMonTestLength is reached or the test stops; bit 4: sample timing started: set with bits 3 and 2 once CatMonDelay1 has counted CatMonSampleDelay passes (one main loop in two); while set CatMonitorBank1 counts CatMonTime1 up to CatMonTestLength; cleared when the test stops
+        BCLR    >MonStatusCatBank1,Z,#$04                ; bit 2: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
 L18A00:
         RTS
 
@@ -12786,12 +12786,12 @@ L18A00:
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
 CatMonitorBank2:
-        BRCLR   >CatMonState2,Z,#$80,L18BC2
+        BRCLR   >CatMonState2,Z,#$80,L18BC2              ; bit 7: bank 2 catalyst test armed for this key cycle: set by Reset when Options031E bit 6 (second upstream O2 channel) is set; CatMonitorBank2 runs only while it is set and clears it when the result is final, the option gate is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult2
         BRCLR   $032A,#$20,L18BAE
         BRCLR   >MonStatusCatBank2,Z,#$80,L18BB2         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-        BRSET   >CatMonResult2,Z,#$80,L18BAE
-        BRSET   >MonStatusCatBank2,Z,#$08,L18B82
-        BRSET   >MonStatusCatBank2,Z,#$40,L18BA6
+        BRSET   >CatMonResult2,Z,#$80,L18BAE             ; bit 7: bank 2 test passed and final: set with bit 6 by CatMonitorBank2 when a test passes and DiagStatusFlags bit 1 is clear; while set CatMonitorBank2 does not run; at Reset (Options031E bit 6) it is cleared, and if bits 3-4 are not zero they are counted down by one ($08)
+        BRSET   >MonStatusCatBank2,Z,#$08,L18B82         ; bit 3: monitor failed this drive cycle: set with bit 6 by CatMonitorBank2 when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank2 does not test again and records the failure in CatMonResult2 bits 3-4
+        BRSET   >MonStatusCatBank2,Z,#$40,L18BA6         ; bit 6: monitor complete this drive cycle: set by CatMonitorBank2 when a test passes (CatMonRatio2 at or below $2608, or up to $2609 after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank2 does not test again
         BRSET   >CatMonFlags,Z,#$02,L18A30               ; bit 1: set by CatMonitorBank1, cleared and tested by CatMonitorBank2 (05293190AC: steady cruise long enough, CatMonCruiseTime, CatMonConditions)
         JSR     CatMonConditions
 L18A30:
@@ -12804,9 +12804,9 @@ L18A30:
         LBRA    L18BB6
 L18A56:
         BRCLR   >CatMonFlags,Z,#$10,L18BB6               ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
-        BSET    >CatMonState2,Z,#$20
-        BSET    >MonStatusCatBank2,Z,#$04
-        BRSET   >CatMonState2,Z,#$10,L18A86
+        BSET    >CatMonState2,Z,#$20                     ; bit 5: test sampling: set by CatMonitorBank2 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank2 bit 2), cleared when CatMonTestLength is reached or the test stops
+        BSET    >MonStatusCatBank2,Z,#$04                ; bit 2: test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
+        BRSET   >CatMonState2,Z,#$10,L18A86              ; bit 4: sample timing started: set with bits 3 and 2 once CatMonDelay2 has counted CatMonSampleDelay passes; while set CatMonitorBank2 counts CatMonTime2 up to CatMonTestLength; cleared when the test stops
         BRCLR   >MainLoopPhaseMask,Z,#$01,L18BC2         ; bit 0: one pass in 2 (about 25 ms)
         LDAA    >CatMonDelay2,Z
         CMPA    >CatMonSampleDelay
@@ -12814,7 +12814,7 @@ L18A56:
         INC     >CatMonDelay2,Z
         LBRA    L18BC2
 L18A82:
-        BSET    >CatMonState2,Z,#$1C
+        BSET    >CatMonState2,Z,#$1C                     ; bit 4: sample timing started: set with bits 3 and 2 once CatMonDelay2 has counted CatMonSampleDelay passes; while set CatMonitorBank2 counts CatMonTime2 up to CatMonTestLength; cleared when the test stops; bit 3: upstream O2 high state of the bank 2 switch counter: set when O2Scaled2 rises above CatMonUpHigh2 (CatMonUpSwitches2 counts each rise), cleared when it falls below CatMonUpLow2 (ClosedLoop739 plus CatMonUpHighOffset / CatMonUpLowOffset); set when sampling starts (CatMonitorBank2); bit 2: downstream O2 high state of the bank 2 switch counter: set when O2DownScaled2 rises above CatMonDownHigh (CatMonDownSwitches2 counts each rise), cleared when it falls below CatMonDownLow; set when sampling starts (CatMonitorBank2)
 L18A86:
         LDE     >CatMonTime2,Z
         CPE     >CatMonTestLength
@@ -12884,8 +12884,8 @@ L18B22:
         STAB    >CatMonState2,Z
         LBRA    L18BC2
 L18B2A:
-        BCLR    >CatMonState2,Z,#$20
-        BCLR    >MonStatusCatBank2,Z,#$04
+        BCLR    >CatMonState2,Z,#$20                     ; bit 5: test sampling: set by CatMonitorBank2 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank2 bit 2), cleared when CatMonTestLength is reached or the test stops
+        BCLR    >MonStatusCatBank2,Z,#$04                ; bit 2: test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
         CLRD
         LDE     >CatMonDownSwitches2,Z
         BEQ     L18B52
@@ -12918,11 +12918,11 @@ L18B72:
         ANDB    #$07
         CMPB    >CatMonTestsNeeded
         BCS     L18B90
-        BSET    >MonStatusCatBank2,Z,#$48
+        BSET    >MonStatusCatBank2,Z,#$48                ; bit 6: monitor complete this drive cycle: set by CatMonitorBank2 when a test passes (CatMonRatio2 at or below $2608, or up to $2609 after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank2 does not test again; bit 3: monitor failed this drive cycle: set with bit 6 by CatMonitorBank2 when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank2 does not test again and records the failure in CatMonResult2 bits 3-4
 L18B82:
         BRSET   <DiagStatusFlags,Z,#$02,L18BC2           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
-        BRSET   <CatMonResult2,Z,#$40,L18BAE
-        BSET    <CatMonResult2,Z,#$18
+        BRSET   <CatMonResult2,Z,#$40,L18BAE             ; bit 6: set with bit 7 on a pass (CatMonitorBank2); at the failure end CatMonitorBank2 records no failure while it is set; Reset clears it when bit 7 is clear and failing tests were counted (bits 0-2)
+        BSET    <CatMonResult2,Z,#$18                    ; bit 4: high bit of the two-bit failure count in bits 3-4 (see bit 3); bit 3: low bit of the two-bit failure count in bits 3-4: set to 3 ($18) by CatMonitorBank2 when the failing tests (bits 0-2) reach CatMonTestsNeeded without a pass, and by CheckPowerDown at key-off when the test was armed and enabled, had failing tests and no result; Reset counts it down by one after a passing drive cycle (bit 7)
         BRA     L18BAE
 L18B90:
         CLRW    >CatMonUpSwitches2,Z
@@ -12933,18 +12933,18 @@ L18B9E:
         ORAB    #$20
 L18BA0:
         STAB    <CatMonResult2,Z
-        BSET    >MonStatusCatBank2,Z,#$40
+        BSET    >MonStatusCatBank2,Z,#$40                ; bit 6: monitor complete this drive cycle: set by CatMonitorBank2 when a test passes (CatMonRatio2 at or below $2608, or up to $2609 after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank2 does not test again
 L18BA6:
         BRSET   <DiagStatusFlags,Z,#$02,L18BC2           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
-        BSET    <CatMonResult2,Z,#$C0
+        BSET    <CatMonResult2,Z,#$C0                    ; bit 7: bank 2 test passed and final: set with bit 6 by CatMonitorBank2 when a test passes and DiagStatusFlags bit 1 is clear; while set CatMonitorBank2 does not run; at Reset (Options031E bit 6) it is cleared, and if bits 3-4 are not zero they are counted down by one ($08); bit 6: set with bit 7 on a pass (CatMonitorBank2); at the failure end CatMonitorBank2 records no failure while it is set; Reset clears it when bit 7 is clear and failing tests were counted (bits 0-2)
 L18BAE:
         BCLR    >MonStatusCatBank2,Z,#$80                ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 L18BB2:
-        BCLR    >CatMonState2,Z,#$80
+        BCLR    >CatMonState2,Z,#$80                     ; bit 7: bank 2 catalyst test armed for this key cycle: set by Reset when Options031E bit 6 (second upstream O2 channel) is set; CatMonitorBank2 runs only while it is set and clears it when the result is final, the option gate is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult2
 L18BB6:
         CLR     >CatMonDelay2,Z
-        BCLR    >CatMonState2,Z,#$70
-        BCLR    >MonStatusCatBank2,Z,#$04
+        BCLR    >CatMonState2,Z,#$70                     ; bit 6: never set here: cleared with bits 4 and 5 whenever the test stops (CatMonitorBank2); bit 5: test sampling: set by CatMonitorBank2 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank2 bit 2), cleared when CatMonTestLength is reached or the test stops; bit 4: sample timing started: set with bits 3 and 2 once CatMonDelay2 has counted CatMonSampleDelay passes; while set CatMonitorBank2 counts CatMonTime2 up to CatMonTestLength; cleared when the test stops
+        BCLR    >MonStatusCatBank2,Z,#$04                ; bit 2: test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
 L18BC2:
         RTS
 
@@ -13381,7 +13381,7 @@ L1902A:
         BRCLR   >MisfireFlags4,Z,#$02,L1908E             ; bit 1: set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
         BCLR    >MisfireFlags4,Z,#$04                    ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
         BSET    >MisfireFlags,Z,#$40                     ; bit 6: misfire record active, probably: set, cleared and tested by MisfireDeviation; ObdFaultCondition reads it
-        BSET    <MonStatusMisfire,Z,#$59
+        BSET    <MonStatusMisfire,Z,#$59                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 4, 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 4: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0; bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bits 4 and 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5); bit 0: set with bits 6, 4 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is already set
         LDAB    #$80
         STAB    <MonRecordB4,Z
         BRA     L1908E
@@ -13407,7 +13407,7 @@ L19068:
 L19074:
         ORAB    #$80
         STAB    <MonRecordB4,Z
-        BSET    <MonStatusMisfire,Z,#$40
+        BSET    <MonStatusMisfire,Z,#$40                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 4, 3 and 0) and when a misfire window ends (MonRecordB4 loaded)
         BRA     L1908E
 L1907E:
         BRSET   >MisfireFlags,Z,#$80,L19092              ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
@@ -13440,7 +13440,7 @@ L19098:
 ;---------------------------------------------------------------------------------------------------
 MisfireEnableCheck:
         BRCLR   >Options0329,#$04,L19100                 ; bit 2: misfire monitor variant (MisfireEnableCheck)
-        BRCLR   >MonStatusMisfire,Z,#$80,L19100          ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 15) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BRCLR   >MonStatusMisfire,Z,#$80,L19100
         BRCLR   >MisfireFlags2,Z,#$04,L19100             ; bit 2: misfire transient hold running (MisfireSegmentTime)
         LDAA    >CoolantTemp,Z
         LDAB    >StartCoolantTemp2,Z
@@ -13675,7 +13675,7 @@ L192EE:
         BLS     L1934A
         BSET    >MisfireCylFailA,Z,#$80                  ; bit 7: window A failed: weighted misfire total minus the recent counts above $26E6 (MisfireCount)
         BSET    >MisfireFlags2,Z,#$10                    ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
-        BSET    <MonStatusMisfire,Z,#$59
+        BSET    <MonStatusMisfire,Z,#$59                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 4, 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 4: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0; bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bits 4 and 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5); bit 0: set with bits 6, 4 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is already set
         BSET    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount sets and clears it); ObdMonitorRecords reads and clears it, ObdResetInit and MonitorFlagsClear clear it
         BSET    <MonRecordB7,Z,#$08
         LDAA    #$80
@@ -13740,9 +13740,9 @@ L193AC:
         STAA    <MonRecordB4,Z
         BRSET   >MisfireFlags2,Z,#$20,L1940E
         BSET    >MisfireFlags2,Z,#$20
-        BSET    <MonStatusMisfire,Z,#$48
-        BRCLR   <MonStatusMisfire,Z,#$10,L193E8
-        BSET    <MonStatusMisfire,Z,#$01
+        BSET    <MonStatusMisfire,Z,#$48                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 4, 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bits 4 and 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5)
+        BRCLR   <MonStatusMisfire,Z,#$10,L193E8          ; bit 4: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0
+        BSET    <MonStatusMisfire,Z,#$01                 ; bit 0: set with bits 6, 4 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is already set
 L193E8:
         TZX
         LDX     #$822E
@@ -13815,7 +13815,7 @@ L1949A:
         ORAB    #$80
 L1949C:
         STAB    <MonRecordB4,Z
-        BSET    <MonStatusMisfire,Z,#$40
+        BSET    <MonStatusMisfire,Z,#$40                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 4, 3 and 0) and when a misfire window ends (MonRecordB4 loaded)
 L194A2:
         CLR     >MisfireWindowsD,Z
         CLR     >MisfireTotalD,Z
@@ -14737,7 +14737,7 @@ L19E1E:
 L19E46:
         LBRA    L1A19C
 L19E4A:
-        BSET    >MonStatusLdp,Z,#$04
+        BSET    >MonStatusLdp,Z,#$04                     ; bit 2: test running: set by LdpMonitor when it starts the leak test, cleared by LdpCircuitCheck when the LDP state machine reaches state 9
         TST     >PurgeDelay,Z
         BNE     L19E60
         BSET    >LdpRunFlags,Z,#$80
@@ -15035,15 +15035,15 @@ L1A16C:
 L1A16E:
         BRCLR   >LdpFlags2,Z,#$E0,L1A188                 ; bit 7: stroke time average between LdpLargeLeakStrokeTime and the small-leak limit at $2965 (LdpSmallLeakStrokeTime on 05293013AC): small leak (LdpMonitor); ObdFaultCondition reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor); bit 5: leak test window counting (LDP state machine)
         BRCLR   >LdpFlags2,Z,#$04,L1A188                 ; bit 2: stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)
-        BSET    >MonStatusLdp,Z,#$48
+        BSET    >MonStatusLdp,Z,#$48                     ; bit 6: monitor complete this drive cycle: set by LdpMonitor when the test ends sealed (bit 7 cleared) or, with bit 3, failed; bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes; PurgeFlowTest tests it
         BRSET   <DiagStatusFlags,Z,#$02,L1A19A           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
         BCLR    >MonStatusLdp,Z,#$80                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRA     L1A19A
 L1A188:
         BCLR    >LdpFlags2,Z,#$E0                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and the small-leak limit at $2965 (LdpSmallLeakStrokeTime on 05293013AC): small leak (LdpMonitor); ObdFaultCondition reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor); bit 5: leak test window counting (LDP state machine)
-        BCLR    >MonStatusLdp,Z,#$88                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BCLR    >MonStatusLdp,Z,#$88                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes; PurgeFlowTest tests it
         BRSET   >LdpRunFlags,Z,#$80,L1A19A
-        BSET    >MonStatusLdp,Z,#$40
+        BSET    >MonStatusLdp,Z,#$40                     ; bit 6: monitor complete this drive cycle: set by LdpMonitor when the test ends sealed (bit 7 cleared) or, with bit 3, failed
 L1A19A:
         BRA     L1A19C
 L1A19C:
@@ -15249,7 +15249,7 @@ L1A390:
         ANDA    #$0F
         CMPA    #$09
         LBNE    L1A41C
-        BCLR    >MonStatusLdp,Z,#$04
+        BCLR    >MonStatusLdp,Z,#$04                     ; bit 2: test running: set by LdpMonitor when it starts the leak test, cleared by LdpCircuitCheck when the LDP state machine reaches state 9
         BRSET   >FaultSet17,Z,#$80,L1A3B2                ; bit 7: P1495
         BRSET   >FaultSet16,Z,#$01,L1A3B2                ; bit 0: P1494
         BRSET   >MonStatusPurge,Z,#$04,L1A40E            ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
@@ -22275,30 +22275,30 @@ L1F6EA:
         BITB    #$04
         BEQ     L1F6FC
 L1F6F6:
-        BSET    >MonStatusBits1,Z,#$01
+        BSET    >MonStatusBits1,Z,#$01                   ; bit 0: fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise
         BRA     L1F700
 L1F6FC:
-        BCLR    >MonStatusBits1,Z,#$01
+        BCLR    >MonStatusBits1,Z,#$01                   ; bit 0: fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise
 L1F700:
         BITA    #$80
         BNE     L1F708
         BITB    #$80
         BEQ     L1F70E
 L1F708:
-        BSET    >MonStatusBits2,Z,#$01
+        BSET    >MonStatusBits2,Z,#$01                   ; bit 0: fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise
         BRA     L1F712
 L1F70E:
-        BCLR    >MonStatusBits2,Z,#$01
+        BCLR    >MonStatusBits2,Z,#$01                   ; bit 0: fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise
 L1F712:
         BITA    #$10
         BNE     L1F71A
         BITB    #$10
         BEQ     L1F722
 L1F71A:
-        BSET    >MonStatusBits3,Z,#$01
+        BSET    >MonStatusBits3,Z,#$01                   ; bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
         LBRA    L1F852
 L1F722:
-        BCLR    >MonStatusBits3,Z,#$01
+        BCLR    >MonStatusBits3,Z,#$01                   ; bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
         LBRA    L1F852
 L1F72A:
         CPX     #$F0A0
@@ -22313,30 +22313,30 @@ L1F736:
         BITB    #$04
         BEQ     L1F748
 L1F742:
-        BSET    >MonStatusBits1,Z,#$08
+        BSET    >MonStatusBits1,Z,#$08                   ; bit 3: fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise
         BRA     L1F74C
 L1F748:
-        BCLR    >MonStatusBits1,Z,#$08
+        BCLR    >MonStatusBits1,Z,#$08                   ; bit 3: fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise
 L1F74C:
         BITA    #$80
         BNE     L1F754
         BITB    #$80
         BEQ     L1F75A
 L1F754:
-        BSET    >MonStatusBits2,Z,#$08
+        BSET    >MonStatusBits2,Z,#$08                   ; bit 3: fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise
         BRA     L1F75E
 L1F75A:
-        BCLR    >MonStatusBits2,Z,#$08
+        BCLR    >MonStatusBits2,Z,#$08                   ; bit 3: fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise
 L1F75E:
         BITA    #$10
         BNE     L1F766
         BITB    #$10
         BEQ     L1F76E
 L1F766:
-        BSET    >MonStatusBits3,Z,#$08
+        BSET    >MonStatusBits3,Z,#$08                   ; bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise
         LBRA    L1F852
 L1F76E:
-        BCLR    >MonStatusBits3,Z,#$08
+        BCLR    >MonStatusBits3,Z,#$08                   ; bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise
         LBRA    L1F852
 L1F776:
         CPX     #$F000
@@ -22351,30 +22351,30 @@ L1F782:
         BITB    #$04
         BEQ     L1F794
 L1F78E:
-        BSET    >MonStatusBits1,Z,#$10
+        BSET    >MonStatusBits1,Z,#$10                   ; bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
         BRA     L1F798
 L1F794:
-        BCLR    >MonStatusBits1,Z,#$10
+        BCLR    >MonStatusBits1,Z,#$10                   ; bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
 L1F798:
         BITA    #$80
         BNE     L1F7A0
         BITB    #$80
         BEQ     L1F7A6
 L1F7A0:
-        BSET    >MonStatusBits2,Z,#$10
+        BSET    >MonStatusBits2,Z,#$10                   ; bit 4: catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise
         BRA     L1F7AA
 L1F7A6:
-        BCLR    >MonStatusBits2,Z,#$10
+        BCLR    >MonStatusBits2,Z,#$10                   ; bit 4: catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise
 L1F7AA:
         BITA    #$10
         BNE     L1F7B2
         BITB    #$10
         BEQ     L1F7BA
 L1F7B2:
-        BSET    >MonStatusBits3,Z,#$10
+        BSET    >MonStatusBits3,Z,#$10                   ; bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise
         LBRA    L1F852
 L1F7BA:
-        BCLR    >MonStatusBits3,Z,#$10
+        BCLR    >MonStatusBits3,Z,#$10                   ; bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise
         LBRA    L1F852
 L1F7C2:
         CPX     #$F028
@@ -22389,30 +22389,30 @@ L1F7CE:
         BITB    #$04
         BEQ     L1F7E0
 L1F7DA:
-        BSET    >MonStatusBits1,Z,#$04
+        BSET    >MonStatusBits1,Z,#$04                   ; bit 2: O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise
         BRA     L1F7E4
 L1F7E0:
-        BCLR    >MonStatusBits1,Z,#$04
+        BCLR    >MonStatusBits1,Z,#$04                   ; bit 2: O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise
 L1F7E4:
         BITA    #$80
         BNE     L1F7EC
         BITB    #$80
         BEQ     L1F7F2
 L1F7EC:
-        BSET    >MonStatusBits2,Z,#$04
+        BSET    >MonStatusBits2,Z,#$04                   ; bit 2: O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise
         BRA     L1F7F6
 L1F7F2:
-        BCLR    >MonStatusBits2,Z,#$04
+        BCLR    >MonStatusBits2,Z,#$04                   ; bit 2: O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise
 L1F7F6:
         BITA    #$10
         BNE     L1F7FE
         BITB    #$10
         BEQ     L1F804
 L1F7FE:
-        BSET    >MonStatusBits3,Z,#$04
+        BSET    >MonStatusBits3,Z,#$04                   ; bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise
         BRA     L1F852
 L1F804:
-        BCLR    >MonStatusBits3,Z,#$04
+        BCLR    >MonStatusBits3,Z,#$04                   ; bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise
         BRA     L1F852
 L1F80A:
         LDE     $0002,X

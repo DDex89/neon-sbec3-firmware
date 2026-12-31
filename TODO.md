@@ -210,7 +210,10 @@ cross-project documentation audit that stays there.
     flag_xref; the check runs in CI. Still open: bits used without a text (about 345 on A and
     05269854, more elsewhere; 2026-12-29 the after-start spark phase bits AfterStartSparkFlags 1-5
     and MisfireFlags4 bits 0-4 written for A and 05269854 from AfterStartSpark, EventCounters,
-    MisfireDeviation, MisfireDevCalc and EventCorrections: 335 left on 05269854); RAM descriptions,
+    MisfireDeviation, MisfireDevCalc and EventCorrections: 335 left on 05269854; 2026-12-31 the OBD monitor status
+    and catalyst bytes, MonStatusBits1-3, MonStatusCatBank1/2, the fuel system, LDP, misfire and O2 heater
+    status bits, CatMonState1/2 and CatMonResult1/2, written for A and 05269854: 280 left on 05269854, 277 on
+    04887050); RAM descriptions,
     table texts and the catalogue pages.
 - [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF
   addresses and addresses embedded in prose, table axes, data widths and scaling. Do not copy

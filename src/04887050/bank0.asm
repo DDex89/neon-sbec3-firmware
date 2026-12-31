@@ -6493,7 +6493,7 @@ CondList29D8:
         dc.b    $09                                      ; entries
         dc.b    $00,$B1,$00,$04                          ; MonStatusEgrFlow needs clear: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
         dc.b    $00,$B5,$00,$04                          ; MonStatusFuelSysTooRich1 needs clear: bit 2
-        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $03,$1F,$02,$80                          ; ThrottleState needs all set: throttle open: above the learned closed position plus a margin (hysteresis when set)
         dc.b    $03,$A0,$04,$E9                          ; RunTime needs above $E9
@@ -6589,7 +6589,7 @@ CondList2B6D:
 CondList2BD2:
         dc.b    $0A                                      ; entries
         dc.b    $00,$B5,$00,$04                          ; MonStatusFuelSysTooRich1 needs clear: bit 2
-        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$B0,$00,$04                          ; MonStatusPurge needs clear: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
         dc.b    $03,$A0,$04,$1C                          ; RunTime needs above $1C
@@ -6723,8 +6723,8 @@ CondList2E0B:
         dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
         dc.b    $00,$B5,$00,$14                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen (FaultStatusMap); no routine names the bit here; bit 2
         dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
-        dc.b    $00,$B2,$00,$14                          ; MonStatusMisfire needs clear: bit 4; bit 2
-        dc.b    $00,$AD,$00,$14                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here; bit 2
+        dc.b    $00,$B2,$00,$14                          ; MonStatusMisfire needs clear: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0; bit 2
+        dc.b    $00,$AD,$00,$14                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here; test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $00,$B7,$06,$03                          ; MonStatusLdp needs below $03
 
@@ -6743,7 +6743,7 @@ CondList2E70:
         dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$AD,$02,$02                          ; MonStatusO2Resp1 needs all set: bit 1
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
-        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0
         dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$B5,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen (FaultStatusMap); no routine names the bit here
 
@@ -6781,8 +6781,8 @@ CondList2EAD:
 CondList2F12:
         dc.b    $0C                                      ; entries
         dc.b    $00,$B5,$00,$04                          ; MonStatusFuelSysTooRich1 needs clear: bit 2
-        dc.b    $00,$AB,$00,$04                          ; MonStatusCatBank1 needs clear: bit 2
-        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$AB,$00,$04                          ; MonStatusCatBank1 needs clear: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
+        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0
         dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
@@ -6936,7 +6936,7 @@ CondList310E:
 ;---------------------------------------------------------------------------------------------------
 CondList315F:
         dc.b    $07                                      ; entries
-        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0
         dc.b    $00,$B0,$00,$10                          ; MonStatusPurge needs clear: P0441 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
@@ -7058,7 +7058,7 @@ CondList3333:
 ;---------------------------------------------------------------------------------------------------
 CondList3398:
         dc.b    $04                                      ; entries
-        dc.b    $00,$AD,$00,$04                          ; MonStatusO2Resp1 needs clear: bit 2
+        dc.b    $00,$AD,$00,$04                          ; MonStatusO2Resp1 needs clear: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         dc.b    $00,$B2,$00,$04                          ; MonStatusMisfire needs clear: bit 2
         dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $00,$0D,$04,$B5                          ; Baro needs above $B5
@@ -13872,7 +13872,7 @@ L08D66:
         JSR     Lookup2D
         PULM    K,X
         BRSET   >Options0325,#$40,L08D92                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BRCLR   >MonStatusO2Heaters,Z,#$20,L08D92
+        BRCLR   >MonStatusO2Heaters,Z,#$20,L08D92        ; bit 5: no instruction sets the bit by name here; while it is set O2StartDelays adds $2586 to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set
         ADDA    >O2ColdTrimHeaterAdder
         BCC     L08D92
         LDAA    #$FF
@@ -19739,9 +19739,9 @@ L0CDBA:
         ANDA    #$78
         STAA    <CatMonResult2,Z
 L0CDBE:
-        BSET    >CatMonState2,Z,#$80
+        BSET    >CatMonState2,Z,#$80                     ; bit 7: bank 2 catalyst test armed for this key cycle: set by Reset when Options031E bit 6 (second upstream O2 channel) is set; CatMonitorBank2 runs only while it is set and clears it when the result is final, the option gate is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult2
 L0CDC2:
-        BSET    >CatMonState1,Z,#$80
+        BSET    >CatMonState1,Z,#$80                     ; bit 7: bank 1 catalyst test armed for this key cycle: set by Reset; CatMonitorBank1 runs only while it is set and clears it when the result is final, the option gate (Options0329 bit 4) is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult1
         LDD     #$0097
         JSR     EepromReadByte
         CMPA    #$4A
@@ -20310,7 +20310,7 @@ L0D4A4:
         BCS     L0D4B4
         CLR     <EngineOffTime,Z
 L0D4B4:
-        BRCLR   >CatMonState1,Z,#$80,L0D4CC
+        BRCLR   >CatMonState1,Z,#$80,L0D4CC              ; bit 7: bank 1 catalyst test armed for this key cycle: set by Reset; CatMonitorBank1 runs only while it is set and clears it when the result is final, the option gate (Options0329 bit 4) is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult1
         LDAB    <CatMonResult1,Z
         BITB    #$C0
         BNE     L0D4CC
@@ -20321,7 +20321,7 @@ L0D4B4:
         STAB    <CatMonResult1,Z
 L0D4CC:
         BRCLR   >Options031E,#$40,L0D4EA                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        BRCLR   >CatMonState2,Z,#$80,L0D4EA
+        BRCLR   >CatMonState2,Z,#$80,L0D4EA              ; bit 7: bank 2 catalyst test armed for this key cycle: set by Reset when Options031E bit 6 (second upstream O2 channel) is set; CatMonitorBank2 runs only while it is set and clears it when the result is final, the option gate is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult2
         LDAA    <CatMonResult2,Z
         BITA    #$C0
         BNE     L0D4EA

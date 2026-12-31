@@ -112,7 +112,15 @@ FaultListInfo3   equ $0099        ; $F8099
 FaultListInfo2   equ $009A        ; $F809A
 FaultListInfo1   equ $009B        ; $F809B
 CatMonResult1    equ $009D        ; $F809D
+;                 bit 7: bank 1 test passed and final: set with bit 6 by CatMonitorBank1 when a test passes and DiagStatusFlags bit 1 is clear; while set CatMonitorBank1 does not run; at Reset it is cleared, and if bits 3-4 are not zero they are counted down by one ($08)
+;                 bit 6: set with bit 7 on a pass (CatMonitorBank1); at the failure end CatMonitorBank1 records no failure while it is set; Reset clears it when bit 7 is clear and failing tests were counted (bits 0-2)
+;                 bit 4: high bit of the two-bit failure count in bits 3-4 (see bit 3)
+;                 bit 3: low bit of the two-bit failure count in bits 3-4: set to 3 ($18) by CatMonitorBank1 when the failing tests (bits 0-2) reach CatMonTestsNeeded without a pass, and by CheckPowerDown at key-off when the test was armed and enabled, had failing tests and no result; Reset counts it down by one after a passing drive cycle (bit 7)
 CatMonResult2    equ $009E        ; $F809E
+;                 bit 7: bank 2 test passed and final: set with bit 6 by CatMonitorBank2 when a test passes and DiagStatusFlags bit 1 is clear; while set CatMonitorBank2 does not run; at Reset (Options031E bit 6) it is cleared, and if bits 3-4 are not zero they are counted down by one ($08)
+;                 bit 6: set with bit 7 on a pass (CatMonitorBank2); at the failure end CatMonitorBank2 records no failure while it is set; Reset clears it when bit 7 is clear and failing tests were counted (bits 0-2)
+;                 bit 4: high bit of the two-bit failure count in bits 3-4 (see bit 3)
+;                 bit 3: low bit of the two-bit failure count in bits 3-4: set to 3 ($18) by CatMonitorBank2 when the failing tests (bits 0-2) reach CatMonTestsNeeded without a pass, and by CheckPowerDown at key-off when the test was armed and enabled, had failing tests and no result; Reset counts it down by one after a passing drive cycle (bit 7)
 O2HtrStage1      equ $009F        ; $F809F
 O2HtrStage2      equ $00A0        ; $F80A0
 O2HtrStage3      equ $00A1        ; $F80A1
@@ -133,17 +141,28 @@ O2Heater10C      equ $00A8        ; $F80A8
 O2HeaterCount    equ $00AA        ; $F80AA
 MonStatusCatBank1 equ $00AB        ; $F80AB
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by CatMonitorBank1 when a test passes (CatMonRatio1 at or below $2608, or up to $2609 after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank1 does not test again
 ;                 bit 4: P0420 fault seen (FaultStatusMap); no routine names the bit here
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by CatMonitorBank1 when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank1 does not test again and records the failure in CatMonResult1 bits 3-4
+;                 bit 2: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
 MonStatusCatBank2 equ $00AC        ; $F80AC
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by CatMonitorBank2 when a test passes (CatMonRatio2 at or below $2608, or up to $2609 after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank2 does not test again
 ;                 bit 4: P0432 fault seen (FaultStatusMap); no routine names the bit here
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by CatMonitorBank2 when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank2 does not test again and records the failure in CatMonResult2 bits 3-4
+;                 bit 2: test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
 MonStatusO2Resp1 equ $00AD        ; $F80AD
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0133 fault seen (FaultStatusMap); no routine names the bit here
+;                 bit 2: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 MonStatusO2Resp2 equ $00AE        ; $F80AE
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0153 fault seen (FaultStatusMap); no routine names the bit here
+;                 bit 2: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 MonStatusO2Heaters equ $00AF        ; $F80AF
+;                 bit 7: monitor enabled and not complete: O2HeaterMonitor runs only while it is set (and Options0329 bit 1); at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set
+;                 bit 5: no instruction sets the bit by name here; while it is set O2StartDelays adds $2586 to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set
+;                 bit 2: test running: set by O2HeaterMonitor when its key-off test starts; at the end, when O2HeaterFlags2 holds a result in bits 4-7, the status is stored with this bit cleared, bit 6 (complete) set and bit 3 (failed) set when bits 0-3 of O2HeaterFlags2 are also set
 MonStatusPurge   equ $00B0        ; $F80B0
 ;                 bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 6: purge flow monitor complete this drive cycle
@@ -158,22 +177,34 @@ MonStatusEgrFlow equ $00B1        ; $F80B1
 ;                 bit 3: EGR flow failed: fail count $262B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly)
 ;                 bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 MonStatusMisfire equ $00B2        ; $F80B2
-;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 15) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 4, 3 and 0) and when a misfire window ends (MonRecordB4 loaded)
+;                 bit 4: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0
+;                 bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bits 4 and 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5)
+;                 bit 0: set with bits 6, 4 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is already set
 MonStatusFuelSysTooLean1 equ $00B3        ; $F80B3
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by FuelSysTooLean1Monitor when the passing count FuelSysLeanPass1 reaches FuelSysLeanFails, and with bit 3 (failed; bits 7 and 2 cleared) when a failure is recorded
 ;                 bit 4: P0171 fault seen (FaultStatusMap); no routine names the bit here
 MonStatusFuelSysTooLean2 equ $00B4        ; $F80B4
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by FuelSysTooLean2Monitor when its passing count reaches FuelSysLeanFails, and with bit 3 (failed; bits 7 and 2 cleared) when a failure is recorded
 ;                 bit 4: P0174 fault seen (FaultStatusMap); no routine names the bit here
 MonStatusFuelSysTooRich1 equ $00B5        ; $F80B5
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by FuelSysTooRich1Monitor when the passing count FuelSysRichPass1 reaches FuelSysRichFails, and with bit 3 when a failure is recorded
 ;                 bit 4: P0172 fault seen (FaultStatusMap); no routine names the bit here
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich1Monitor when a failure is recorded (bits 7 and 2 cleared with it)
 MonStatusFuelSysTooRich2 equ $00B6        ; $F80B6
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by FuelSysTooRich2Monitor when the passing count FuelSysRichPass2 reaches FuelSysRichFails, and with bit 3 when a failure is recorded
 ;                 bit 4: P0175 fault seen (FaultStatusMap); no routine names the bit here
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich2Monitor when a failure is recorded (bits 7 and 2 cleared with it)
 MonStatusLdp     equ $00B7        ; $F80B7
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 6: monitor complete this drive cycle: set by LdpMonitor when the test ends sealed (bit 7 cleared) or, with bit 3, failed
 ;                 bit 4: P0442 fault seen (FaultStatusMap); no routine names the bit here
+;                 bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes; PurgeFlowTest tests it
+;                 bit 2: test running: set by LdpMonitor when it starts the leak test, cleared by LdpCircuitCheck when the LDP state machine reaches state 9
 MonStatusO2Heater equ $00B8        ; $F80B8
 ;                 bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
 ;                 bit 0: heater primary condition group failed; start path exits (O2HeaterMonitor)
@@ -681,7 +712,19 @@ CatMonFlags      equ $01A5        ; $F81A5
 ;                 bit 1: set by CatMonitorBank1, cleared and tested by CatMonitorBank2 (05293190AC: steady cruise long enough, CatMonCruiseTime, CatMonConditions)
 ;                 bit 0: coolant at or above CatMonCoolantMin, probably (CatMonEnableTimer sets, clears and tests it; CatMonO2Activity reads it)
 CatMonState1     equ $01A6        ; $F81A6
+;                 bit 7: bank 1 catalyst test armed for this key cycle: set by Reset; CatMonitorBank1 runs only while it is set and clears it when the result is final, the option gate (Options0329 bit 4) is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult1
+;                 bit 6: never set here: cleared with bits 4 and 5 whenever the test stops (CatMonitorBank1)
+;                 bit 5: test sampling: set by CatMonitorBank1 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank1 bit 2), cleared when CatMonTestLength is reached or the test stops
+;                 bit 4: sample timing started: set with bits 3 and 2 once CatMonDelay1 has counted CatMonSampleDelay passes (one main loop in two); while set CatMonitorBank1 counts CatMonTime1 up to CatMonTestLength; cleared when the test stops
+;                 bit 3: upstream O2 high state of the switch counter: set when O2Scaled1 rises above CatMonUpHigh1 (CatMonUpSwitches1 counts each rise), cleared when it falls below CatMonUpLow1 (ClosedLoop711 plus CatMonUpHighOffset / CatMonUpLowOffset); set when sampling starts (CatMonitorBank1)
+;                 bit 2: downstream O2 high state of the switch counter: set when O2DownScaled1 rises above CatMonDownHigh (CatMonDownSwitches1 counts each rise), cleared when it falls below CatMonDownLow; set when sampling starts (CatMonitorBank1)
 CatMonState2     equ $01A7        ; $F81A7
+;                 bit 7: bank 2 catalyst test armed for this key cycle: set by Reset when Options031E bit 6 (second upstream O2 channel) is set; CatMonitorBank2 runs only while it is set and clears it when the result is final, the option gate is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult2
+;                 bit 6: never set here: cleared with bits 4 and 5 whenever the test stops (CatMonitorBank2)
+;                 bit 5: test sampling: set by CatMonitorBank2 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank2 bit 2), cleared when CatMonTestLength is reached or the test stops
+;                 bit 4: sample timing started: set with bits 3 and 2 once CatMonDelay2 has counted CatMonSampleDelay passes; while set CatMonitorBank2 counts CatMonTime2 up to CatMonTestLength; cleared when the test stops
+;                 bit 3: upstream O2 high state of the bank 2 switch counter: set when O2Scaled2 rises above CatMonUpHigh2 (CatMonUpSwitches2 counts each rise), cleared when it falls below CatMonUpLow2 (ClosedLoop739 plus CatMonUpHighOffset / CatMonUpLowOffset); set when sampling starts (CatMonitorBank2)
+;                 bit 2: downstream O2 high state of the bank 2 switch counter: set when O2DownScaled2 rises above CatMonDownHigh (CatMonDownSwitches2 counts each rise), cleared when it falls below CatMonDownLow; set when sampling starts (CatMonitorBank2)
 CatMonDelay1     equ $01A8        ; $F81A8
 CatMonDelay2     equ $01A9        ; $F81A9
 CatCruiseCount   equ $01AA        ; $F81AA
@@ -1263,8 +1306,20 @@ MisfireRecordHold equ $03E6        ; $F83E6
 FuelSystemStatusPid equ $03E7        ; $F83E7
 FuelSystem529    equ $03E8        ; $F83E8
 MonStatusBits1   equ $03E9        ; $F83E9
+;                 bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
+;                 bit 3: fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise
+;                 bit 2: O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise
+;                 bit 0: fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise
 MonStatusBits2   equ $03EB        ; $F83EB
+;                 bit 4: catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise
+;                 bit 3: fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise
+;                 bit 2: O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise
+;                 bit 0: fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise
 MonStatusBits3   equ $03ED        ; $F83ED
+;                 bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise
+;                 bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise
+;                 bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise
+;                 bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
 LoadValue        equ $03EF        ; $F83EF
 Ic4Flags         equ $0400        ; $F8400
 EventSparkFlags  equ $0401        ; $F8401
