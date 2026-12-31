@@ -21019,7 +21019,7 @@ L0E7DE:
         CLR     $00,X
 L0E7E6:
         BRCLR   >MainLoopPhaseMask,Z,#$04,L0E7F8         ; bit 2: one pass in 8 (about 100 ms)
-        BRCLR   >PurgeCellFlags,Z,#$04,L0E7F8
+        BRCLR   >PurgeCellFlags,Z,#$04,L0E7F8            ; bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count at $1396; PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
         LDX     #$82C6
         BSR     IncSaturate
 L0E7F8:
@@ -21578,7 +21578,7 @@ L0ECF4:
         RTS
 L0ECF6:
         BSET    <PurgeCellRichFlags,Z,#$C0               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it); bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
-        BSET    >PurgeCellFlags,Z,#$80
+        BSET    >PurgeCellFlags,Z,#$80                   ; bit 7: purge cell 1 learning requested: set by PurgeCellRefCheck (at reset and from CalcEngineRpm, with PurgeCellRichFlags bits 7-6); PurgeVaporLearn turns it into bit 5 at its next pass in cell 1 and clears it
         LDAB    $138B
         LDAA    >CoolantTemp,Z
         CMPA    >PurgeCoolantMin
@@ -21627,7 +21627,7 @@ L0ED72:
         LDAA    >CoolantTemp,Z
         CMPA    $139C
         BCC     L0ED80
-        BSET    >PurgeCellFlags,Z,#$40
+        BSET    >PurgeCellFlags,Z,#$40                   ; bit 6: cold at the cell check: set by PurgeCellRefCheck when CoolantTemp is below $139C; PurgeCellCheck does nothing while it is set; only the byte clear in DiagCmd23 (and the RAM clear at reset) clears it
 L0ED80:
         RTS
 
@@ -22208,11 +22208,11 @@ L0F3C2:
         ASLB
         ASLB
         ASLB
-        BRCLR   >PurgeCellFlags,Z,#$80,L0F3E8
+        BRCLR   >PurgeCellFlags,Z,#$80,L0F3E8            ; bit 7: purge cell 1 learning requested: set by PurgeCellRefCheck (at reset and from CalcEngineRpm, with PurgeCellRichFlags bits 7-6); PurgeVaporLearn turns it into bit 5 at its next pass in cell 1 and clears it
         CMPB    #$20
         BNE     L0F3E8
-        BSET    >PurgeCellFlags,Z,#$20
-        BCLR    >PurgeCellFlags,Z,#$80
+        BSET    >PurgeCellFlags,Z,#$20                   ; bit 5: learning allowed in purge cell 1 (bits 4 and 3 do the same for cells 2 and 3): O2CellSelect toggles the cell's bit (EORA) when it stores that purge cell in O2MemCell, and PurgeVaporLearn sets bit 5 from bit 7; PurgeVaporLearn learns in a cell only while its bit is set and its learned bit (bits 2-0) is clear
+        BCLR    >PurgeCellFlags,Z,#$80                   ; bit 7: purge cell 1 learning requested: set by PurgeCellRefCheck (at reset and from CalcEngineRpm, with PurgeCellRichFlags bits 7-6); PurgeVaporLearn turns it into bit 5 at its next pass in cell 1 and clears it
 L0F3E8:
         BITB    >PurgeCellFlags,Z
         BEQ     L0F452
@@ -22541,7 +22541,7 @@ L0F756:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 PurgeCellCheck:
-        BRSET   >PurgeCellFlags,Z,#$40,L0F846
+        BRSET   >PurgeCellFlags,Z,#$40,L0F846            ; bit 6: cold at the cell check: set by PurgeCellRefCheck when CoolantTemp is below $139C; PurgeCellCheck does nothing while it is set; only the byte clear in DiagCmd23 (and the RAM clear at reset) clears it
         TZX
         BRCLR   <PurgeCellRichFlags,Z,#$04,L0F7AE        ; bit 2: read by PurgeCellCheck
         LDX     #$803F

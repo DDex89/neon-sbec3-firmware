@@ -986,6 +986,10 @@ EgrMonTrimOff2   equ $0285        ; $F8285
 EgrMonTrimMax2   equ $0286        ; $F8286
 EgrMonTrimMin2   equ $0287        ; $F8287
 TccMapDropFlags  equ $028C        ; $F828C
+;                 bit 7: MAP drop at large throttle: at or above vehicle speed $0370, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0371, otherwise bit 6, and then checks the drop against $0372 (bit 7) or $0373 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample
+;                 bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0371); see bit 7
+;                 bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
+;                 bit 4: lock-up confirmed by TccMonitor: set (TccFailCount cleared) when RpmSpeedRatioFiltered has fallen by TccRatioDropMin or more from its peak since lock-up; cleared when TccTestDelay runs out without that drop (TccFailCount counts these, fault entry $3ACD); the test runs with RpmSpeedRatioFiltered below TccRatioMax, TccStableTimer at TccStableTimeMin and Tcc674 above TccThrottleMin; no instruction reads it here
 TccHoldCount     equ $028D        ; $F828D
 TccMapSample     equ $028E        ; $F828E
 BrakeOnTime      equ $028F        ; $F828F
@@ -1329,6 +1333,10 @@ PurgeFlags       equ $03B4        ; $F83B4
 ;                 bit 0: battery temperature between PurgeBattTempMin and PurgeBattTempMax: timer started (PurgeEnable)
 PurgeCellCount   equ $03B5        ; $F83B5
 PurgeCellFlags   equ $03B6        ; $F83B6
+;                 bit 7: purge cell 1 learning requested: set by PurgeCellRefCheck (at reset and from CalcEngineRpm, with PurgeCellRichFlags bits 7-6); PurgeVaporLearn turns it into bit 5 at its next pass in cell 1 and clears it
+;                 bit 6: cold at the cell check: set by PurgeCellRefCheck when CoolantTemp is below $139C; PurgeCellCheck does nothing while it is set; only the byte clear in DiagCmd23 (and the RAM clear at reset) clears it
+;                 bit 5: learning allowed in purge cell 1 (bits 4 and 3 do the same for cells 2 and 3): O2CellSelect toggles the cell's bit (EORA) when it stores that purge cell in O2MemCell, and PurgeVaporLearn sets bit 5 from bit 7; PurgeVaporLearn learns in a cell only while its bit is set and its learned bit (bits 2-0) is clear
+;                 bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count at $1396; PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
 PurgeDelay       equ $03B7        ; $F83B7
 PurgeDuty        equ $03B8        ; $F83B8
 PurgeRamp        equ $03B9        ; $F83B9

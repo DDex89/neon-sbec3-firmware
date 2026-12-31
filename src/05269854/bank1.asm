@@ -9703,24 +9703,24 @@ L167A2:
         BCS     L16804
 L167BC:
         BSET    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
-        BCLR    >TccMapDropFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0                  ; bit 7: MAP drop at large throttle: at or above vehicle speed $0370, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0371, otherwise bit 6, and then checks the drop against $0372 (bit 7) or $0373 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample; bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0371); see bit 7
         CLR     >TccHoldCount,Z
         JMP     L168A6
 L167CC:
         LDAA    >Scratch0,Z
         SUBA    >Map,Z
         BCS     L16804
-        BRSET   >TccMapDropFlags,Z,#$80,L167F0
-        BRSET   >TccMapDropFlags,Z,#$40,L167FA
+        BRSET   >TccMapDropFlags,Z,#$80,L167F0           ; bit 7: MAP drop at large throttle: at or above vehicle speed $0370, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0371, otherwise bit 6, and then checks the drop against $0372 (bit 7) or $0373 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample
+        BRSET   >TccMapDropFlags,Z,#$40,L167FA           ; bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0371); see bit 7
         LDAB    >ThrottleAboveClosed,Z
         CMPB    $0371
         BCS     L167F6
-        BSET    >TccMapDropFlags,Z,#$80
+        BSET    >TccMapDropFlags,Z,#$80                  ; bit 7: MAP drop at large throttle: at or above vehicle speed $0370, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0371, otherwise bit 6, and then checks the drop against $0372 (bit 7) or $0373 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample
 L167F0:
         LDAB    $0372
         BRA     L167FE
 L167F6:
-        BSET    >TccMapDropFlags,Z,#$40
+        BSET    >TccMapDropFlags,Z,#$40                  ; bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0371); see bit 7
 L167FA:
         LDAB    $0373
 L167FE:
@@ -9728,7 +9728,7 @@ L167FE:
         BCC     L167BC
         BRA     L16808
 L16804:
-        BCLR    >TccMapDropFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0                  ; bit 7: MAP drop at large throttle: at or above vehicle speed $0370, TccLockupControl compares Map with TccMapSample (taken every TccMapSampleMask passes); on the first pass with MAP below the sample it sets bit 7 if ThrottleAboveClosed is at or above $0371, otherwise bit 6, and then checks the drop against $0372 (bit 7) or $0373 (bit 6); a drop that large unlocks the converter (ControlFlags943 bit 5, TccHoldCount cleared); bits 7-6 are cleared then and when MAP is no longer below the sample; bit 6: MAP drop at small throttle (ThrottleAboveClosed below $0371); see bit 7
 L16808:
         LDAA    >TccHoldCount,Z
         BEQ     L1681A
@@ -9819,7 +9819,7 @@ TccMonitor:
         BRSET   >VacLeakFlags,Z,#$08,L16A36              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L16A36           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >ControlFlags943,Z,#$20,L169EE           ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
-        BRCLR   >TccMapDropFlags,Z,#$20,L1696A
+        BRCLR   >TccMapDropFlags,Z,#$20,L1696A           ; bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
         CLRB
         LDAA    >RpmSpeedRatio,Z
         CPD     >RpmSpeedRatioFiltered,Z
@@ -9830,7 +9830,7 @@ L16956:
         STD     >TccMonTimer,Z
         LDD     >TccThrottleAvg,Z
         STD     >Tcc674,Z
-        BCLR    >TccMapDropFlags,Z,#$20
+        BCLR    >TccMapDropFlags,Z,#$20                  ; bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
 L1696A:
         LDAA    >RpmSpeedRatioFiltered,Z
         CMPA    $2981
@@ -9856,7 +9856,7 @@ L169A6:
         LDAB    >TccTestTimer,Z
         CMPB    $2986
         BCS     L169E0
-        BCLR    >TccMapDropFlags,Z,#$10
+        BCLR    >TccMapDropFlags,Z,#$10                  ; bit 4: lock-up confirmed by TccMonitor: set (TccFailCount cleared) when RpmSpeedRatioFiltered has fallen by TccRatioDropMin or more from its peak since lock-up; cleared when TccTestDelay runs out without that drop (TccFailCount counts these, fault entry $3ACD); the test runs with RpmSpeedRatioFiltered below TccRatioMax, TccStableTimer at TccStableTimeMin and Tcc674 above TccThrottleMin; no instruction reads it here
         INC     >TccFailCount,Z
         LDAA    >TccFailCount,Z
         CMPA    $2985
@@ -9865,7 +9865,7 @@ L169A6:
         JSR     ReportFault
         BRA     L169DA
 L169D2:
-        BSET    >TccMapDropFlags,Z,#$10
+        BSET    >TccMapDropFlags,Z,#$10                  ; bit 4: lock-up confirmed by TccMonitor: set (TccFailCount cleared) when RpmSpeedRatioFiltered has fallen by TccRatioDropMin or more from its peak since lock-up; cleared when TccTestDelay runs out without that drop (TccFailCount counts these, fault entry $3ACD); the test runs with RpmSpeedRatioFiltered below TccRatioMax, TccStableTimer at TccStableTimeMin and Tcc674 above TccThrottleMin; no instruction reads it here
         CLR     >TccFailCount,Z
 L169DA:
         CLR     >TccStableTimer,Z
@@ -9877,9 +9877,9 @@ L169E0:
         STAA    >TccTestTimer,Z
         BRA     L16A3E
 L169EE:
-        BRSET   >TccMapDropFlags,Z,#$20,L169FC
+        BRSET   >TccMapDropFlags,Z,#$20,L169FC           ; bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
         CLR     >TccStableTimer,Z
-        BSET    >TccMapDropFlags,Z,#$20
+        BSET    >TccMapDropFlags,Z,#$20                  ; bit 5: converter unlocked, seen by TccMonitor: set while ControlFlags943 bit 5 is set (TccStableTimer cleared on the first such pass); on the first pass after lock-up TccMonitor restarts its slip reference (RpmSpeedRatioFiltered into TccMonTimer, TccThrottleAvg into Tcc674) and clears it
 L169FC:
         LDAA    >VehicleSpeed,Z
         CMPA    $297E
@@ -11423,7 +11423,7 @@ L17B46:
         LDAA    >StartCoolantTemp2,Z
         CMPA    >PurgeTestColdStartMax
         BCC     L17B84
-        BRCLR   >PurgeCellFlags,Z,#$04,L17EC4
+        BRCLR   >PurgeCellFlags,Z,#$04,L17EC4            ; bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count at $1396; PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
         LDAA    <PurgeCellRichFlags,Z
         BITA    #$38
         BEQ     L17B70
@@ -11866,7 +11866,7 @@ L180D2:
         LBCC    L1812C
         TST     >PurgeDelay,Z
         BNE     L180FC
-        BRCLR   >PurgeCellFlags,Z,#$04,L180F4
+        BRCLR   >PurgeCellFlags,Z,#$04,L180F4            ; bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count at $1396; PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
         LDAA    >O2MonPurgeOffTimer,Z
         CMPA    $252F
         LBCS    L1812C
