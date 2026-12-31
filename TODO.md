@@ -219,7 +219,11 @@ cross-project documentation audit that stays there.
     system monitor texts (rows 8-11 on A and 05269854, not 11-14) and the misfire row (12); bit 2 of
     MonStatusO2Resp1/2 is written by O2ResponseMonitorBank1/2 through their parameter blocks; bit 5 of the
     monitor status bytes is set by ObdFaultProcess (fault confirmed). FaultClearStep is the MIL flash code
-    step, not a fault clear; the name is kept for now); RAM descriptions,
+    step, not a fault clear; the name is kept for now; then O2HeaterFlags, O2HeaterWork and O2CrossFlags:
+    142 left on 05269854, 139 on 04887050. Next: O2Bank2Flags bits 3-0, O2Post71E/O2Post746 and
+    O2NoActivityFlags2 are written through the per-bank O2 blocks ($F8500/$F8521, offsets $1D/$1E) and
+    need those routines traced; the O2Bank1Flags texts (bit 6 'read by O2DownEnable', bit 5 'flex
+    learning') do not match the readers on A and 05269854 and need the same work); RAM descriptions,
     table texts and the catalogue pages.
 - [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF
   addresses and addresses embedded in prose, table axes, data widths and scaling. Do not copy

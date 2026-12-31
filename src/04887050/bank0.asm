@@ -13847,9 +13847,9 @@ L08D3E:
 L08D42:
         CMPA    #$28
         BLS     L08D4A
-        BCLR    >O2CrossFlags,Z,#$0C
+        BCLR    >O2CrossFlags,Z,#$0C                     ; bit 3: bank 1 disagreement carried from bit 5 by O2ResetStart; cleared there once O2Reset17E has counted past $28 resets; no other routine names it; bit 2: bank 2 disagreement carried from bit 4: as bit 3
 L08D4A:
-        BCLR    >O2CrossFlags,Z,#$F0
+        BCLR    >O2CrossFlags,Z,#$F0                     ; bit 7: bank 1 upstream/downstream disagreement: set with bit 5 by O2CrossCheck (Options0326 bit 5, engine turning, MonStatusO2Heaters bits 5-4 clear, both sensors of the bank active) when the upstream sensor ($F8501) reads at or below $1339 while the downstream one ($F850B) reads at or above $133A for $133C checks in a row (counter $F85E8; not counted with FuelModeFlags2 bits 7, 6 or 4, IdleFlareFlags bit 6 or RevLimitFlags bits 7-4); cleared after the upstream reads at or above $133B for $133D checks; while set ClosedLoopManager opens the loop on bank 1 ($F0); bit 6: bank 2 disagreement: as bit 7 for bank 2 (upstream $F8522, downstream $F852C, counter $F85E9), set with bit 4; bit 5: bank 1 disagreement seen: set with bit 7 and kept when bit 7 clears; at the next O2ResetStart it becomes bit 3 and O2Reset17E restarts from 0; O2ResetStart clears bits 7-4; bit 4: bank 2 disagreement seen: as bit 5 for bank 2; becomes bit 2
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -14534,10 +14534,10 @@ L094B0:
         CMPB    >O2ColdStartTimeDrive
 L094BE:
         BCC     L094C6
-        BSET    >O2CrossFlags,Z,#$02
+        BSET    >O2CrossFlags,Z,#$02                     ; bit 1: cold start O2 trim limit window: set by ClosedLoopTiming while StartCoolantTemp2 is below O2ColdStartCoolant and O2ColdStartTimer (counted in main loop phase 7) is below $11EC ($11EE in gear, DriveFlags bit 5), cleared otherwise; O2UpTrim limits the trim to O2ColdTrimMin (O2ColdTrimMinDrive in gear) while it is set
         BRA     L094CA
 L094C6:
-        BCLR    >O2CrossFlags,Z,#$02
+        BCLR    >O2CrossFlags,Z,#$02                     ; bit 1: cold start O2 trim limit window: set by ClosedLoopTiming while StartCoolantTemp2 is below O2ColdStartCoolant and O2ColdStartTimer (counted in main loop phase 7) is below $11EC ($11EE in gear, DriveFlags bit 5), cleared otherwise; O2UpTrim limits the trim to O2ColdTrimMin (O2ColdTrimMinDrive in gear) while it is set
 L094CA:
         LDAB    >StartCoolantTemp2,Z
         CMPB    >O2ColdStartCoolant
@@ -14546,14 +14546,14 @@ L094CA:
         BRCLR   >ThrottleState,Z,#$80,L09510             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    >PurgeRamp,Z
         LDAB    >O2ColdPurgeRampMin
-        BRCLR   >O2CrossFlags,Z,#$01,L094F6
+        BRCLR   >O2CrossFlags,Z,#$01,L094F6              ; bit 0: purge ramp high on a cold start: set by ClosedLoopTiming while PurgeRamp is at or above $11E9 (2 lower once set) with the throttle open (ThrottleState bit 7), and O2ColdPurgeCounter then counts up in main loop phase 2; cleared with the counter otherwise
         SUBB    #$02
         BCC     L094F6
         CLRB
 L094F6:
         CBA
         BCS     L09510
-        BSET    >O2CrossFlags,Z,#$01
+        BSET    >O2CrossFlags,Z,#$01                     ; bit 0: purge ramp high on a cold start: set by ClosedLoopTiming while PurgeRamp is at or above $11E9 (2 lower once set) with the throttle open (ThrottleState bit 7), and O2ColdPurgeCounter then counts up in main loop phase 2; cleared with the counter otherwise
         BRCLR   >MainLoopPhaseMask,Z,#$04,L09518         ; bit 2: one pass in 8 (about 100 ms)
         INC     >O2ColdPurgeCounter,Z
         BNE     L09518
@@ -14561,7 +14561,7 @@ L094F6:
         BRA     L09518
 L09510:
         CLR     >O2ColdPurgeCounter,Z
-        BCLR    >O2CrossFlags,Z,#$01
+        BCLR    >O2CrossFlags,Z,#$01                     ; bit 0: purge ramp high on a cold start: set by ClosedLoopTiming while PurgeRamp is at or above $11E9 (2 lower once set) with the throttle open (ThrottleState bit 7), and O2ColdPurgeCounter then counts up in main loop phase 2; cleared with the counter otherwise
 L09518:
         TST     >Count3s,Z
         BEQ     L0954C
@@ -15149,7 +15149,7 @@ L09A8E:
         LDD     #$FF80
 L09A98:
         BCLR    $1E,X,#$01
-        BRCLR   >O2CrossFlags,Z,#$02,L09ABA
+        BRCLR   >O2CrossFlags,Z,#$02,L09ABA              ; bit 1: cold start O2 trim limit window: set by ClosedLoopTiming while StartCoolantTemp2 is below O2ColdStartCoolant and O2ColdStartTimer (counted in main loop phase 7) is below $11EC ($11EE in gear, DriveFlags bit 5), cleared otherwise; O2UpTrim limits the trim to O2ColdTrimMin (O2ColdTrimMinDrive in gear) while it is set
         LDAA    >O2ColdTrimMin
         BRCLR   >DriveFlags,Z,#$20,L09AB0                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAA    >O2ColdTrimMinDrive
@@ -20199,10 +20199,10 @@ L0D358:
         LDAB    >CoolantTemp,Z
         CMPB    $3D2E
         BLS     L0D36C
-        BSET    >O2HeaterWork,Z,#$10
+        BSET    >O2HeaterWork,Z,#$10                     ; bit 4: engine warm at key-off: set by CheckPowerDown when CoolantTemp is above $3D2E at power-down, cleared otherwise; kept through the heater test start; O2NoActivityCold runs its cold-start sensor check only while it is set (with Options032B bit 0) and clears it when its window (Count191ms against $3D2C) has passed
         BRA     L0D370
 L0D36C:
-        BCLR    >O2HeaterWork,Z,#$10
+        BCLR    >O2HeaterWork,Z,#$10                     ; bit 4: engine warm at key-off: set by CheckPowerDown when CoolantTemp is above $3D2E at power-down, cleared otherwise; kept through the heater test start; O2NoActivityCold runs its cold-start sensor check only while it is set (with Options032B bit 0) and clears it when its window (Count191ms against $3D2C) has passed
 L0D370:
         BCLR    <FlexStartFlags,Z,#$04                   ; bit 2: power-down tasks running (CheckPowerDown)
         CLR     >FaultPending1,Z

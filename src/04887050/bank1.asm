@@ -10879,21 +10879,21 @@ L17572:
         BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: only word accesses reach it here (Reset, the GPT register checks, BCLRW in O2HeaterMonitor) (05293190AC: bus timer interrupt enable, word bit 11; PciTimeoutRestart sets it)
         BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
-        BSET    <O2HeaterWork,Z,#$80
+        BSET    <O2HeaterWork,Z,#$80                     ; bit 7: key-off heater test started: set by O2HeaterMonitor when it starts the test (the start keeps only bit 4 of the byte); no instruction reads it by name here
         BSET    <MonStatusO2Heaters,Z,#$04               ; bit 2: test running: set by O2HeaterMonitor when its key-off test starts; at the end, when O2HeaterFlags2 holds a result in bits 4-7, the status is stored with this bit cleared, bit 6 (complete) set and bit 3 (failed) set when bits 0-3 of O2HeaterFlags2 are also set
         BRCLR   >Options031E,#$80,L175F6                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, PurgeCellTrimFilter)
         BRSET   >FaultSet05,Z,#$01,L175F6                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L175F6                ; bit 6: P0132
         BRSET   >FaultSet0D,Z,#$40,L175F6                ; bit 6: P0133
         BRSET   >FaultSet12,Z,#$08,L175F6                ; bit 3: P0131
-        BSET    <O2HeaterFlags,Z,#$80
+        BSET    <O2HeaterFlags,Z,#$80                    ; bit 7: sensor 1 (descriptor at $17456) in the key-off heater test: set by O2HeaterMonitor when the test starts, with Options031E bit 7 and the sensor's faults clear (FaultSet05 bit 0, FaultSet06 bit 6, FaultSet0D bit 6, FaultSet12 bit 3); cleared when the sensor leaves the test (its reading passes the descriptor limit in O2HeaterSampleStep, it is dropped in O2HeaterTest or finished in O2HeaterResult), and its stage byte then gets O2HeaterSample; with bits 7-4 all clear the test ends (O2HeaterWork bit 6)
 L175F6:
         BRCLR   >Options031E,#$40,L17618                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BRSET   >FaultSet11,Z,#$02,L17618                ; bit 1: P0140
         BRSET   >FaultSet0E,Z,#$40,L17618                ; bit 6: P0138
         BRSET   >FaultSet0C,Z,#$01,L17618                ; bit 0: P0139
         BRSET   >FaultSet12,Z,#$10,L17618                ; bit 4: P0137
-        BSET    <O2HeaterFlags,Z,#$40
+        BSET    <O2HeaterFlags,Z,#$40                    ; bit 6: sensor 2 (descriptor at $17477) in the key-off heater test: as bit 7, with Options031E bit 6 and FaultSet11 bit 1, FaultSet0E bit 6, FaultSet0C bit 0 and FaultSet12 bit 4 clear
 L17618:
         BRCLR   >Options031E,#$20,L17636                 ; bit 5: downstream O2 sensor 2 fitted (ClosedLoopManager, O2HeaterMonitor, O2DownResponseMonitor, O2UpdateDownstream)
         LDAA    >FaultSet09,Z
@@ -10901,7 +10901,7 @@ L17618:
         BNE     L17636
         BRSET   >FaultSet0E,Z,#$04,L17636                ; bit 2: P0153
         BRSET   >FaultSet17,Z,#$20,L17636                ; bit 5: P0151
-        BSET    <O2HeaterFlags,Z,#$20
+        BSET    <O2HeaterFlags,Z,#$20                    ; bit 5: sensor 3 (descriptor at $17498) in the key-off heater test: as bit 7, with Options031E bit 5 and FaultSet09 bits 2-1, FaultSet0E bit 2 and FaultSet17 bit 5 clear
 L17636:
         BRCLR   >Options031E,#$10,L17654                 ; bit 4: downstream O2 sensor 1 fitted (ClosedLoopManager, O2HeaterMonitor, O2UpdateDownstream)
         LDAA    >FaultSet0E,Z
@@ -10909,7 +10909,7 @@ L17636:
         BNE     L17654
         BRSET   >FaultSet11,Z,#$04,L17654                ; bit 2: P0160
         BRSET   >FaultSet17,Z,#$40,L17654                ; bit 6: P0157
-        BSET    <O2HeaterFlags,Z,#$10
+        BSET    <O2HeaterFlags,Z,#$10                    ; bit 4: sensor 4 (descriptor at $174B9) in the key-off heater test: as bit 7, with Options031E bit 4 and FaultSet0E bits 7 and 3, FaultSet11 bit 2 and FaultSet17 bit 6 clear
 L17654:
         BSETW   >IoCtl12,Z,#$4000
         BCLRW   >IoCtl12,Z,#$2000
@@ -10922,7 +10922,7 @@ L1766E:
         STAB    >O2HeaterSample,Z
 L17674:
         JSR     KickWatchdogsLong
-        BCLR    <O2HeaterWork,Z,#$40
+        BCLR    <O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
         LDD     >TCNT,Z
         STD     >IacReset54E,Z
         INCW    >O2HeaterTimer,Z
@@ -10962,7 +10962,7 @@ L176D8:
         AIY     #$21
         CPY     #$74B9
         BLS     L176CE
-        BSET    <O2HeaterWork,Z,#$60
+        BSET    <O2HeaterWork,Z,#$60                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte); bit 5: heater test stopped early: set with bit 6 in the IoInputs0 bit 2 case; with it set the end of the test does not mark sensors still in stage 4 as failed (O2HeaterFlags2)
         BRA     L17700
 L176E6:
         LDAB    >O2HeaterSample,Z
@@ -10976,7 +10976,7 @@ L176F4:
         BNE     L17722
         LBSR    O2HeaterResult
 L17700:
-        BRSET   >O2HeaterWork,Z,#$40,L17722
+        BRSET   >O2HeaterWork,Z,#$40,L17722              ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
 L17706:
         LDD     >TCNT,Z
         SUBD    >IacReset54E,Z
@@ -10987,7 +10987,7 @@ L17706:
         BNE     L17706
         JSR     KickWatchdogsLong
 L17722:
-        BRSET   >O2HeaterWork,Z,#$20,L17750
+        BRSET   >O2HeaterWork,Z,#$20,L17750              ; bit 5: heater test stopped early: set with bit 6 in the IoInputs0 bit 2 case; with it set the end of the test does not mark sensors still in stage 4 as failed (O2HeaterFlags2)
         LDD     <O2HeaterTimer,Z
         CPD     >O2HeaterTestTime
         LBLS    L17750
@@ -11142,7 +11142,7 @@ L17898:
         LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L178AC
-        BSET    <O2HeaterWork,Z,#$40
+        BSET    <O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
         BRA     L178B2
 L178AC:
         LDAB    #$03
@@ -11255,7 +11255,7 @@ L1799E:
         LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L179B2
-        BSET    <O2HeaterWork,Z,#$40
+        BSET    <O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
         BRA     L179D6
 L179B2:
         LDE     >O2HeaterTimer,Z
@@ -11406,7 +11406,7 @@ L17ADE:
         BITB    #$F0
         BNE     L17AE8
 L17AE4:
-        BSET    <O2HeaterWork,Z,#$40
+        BSET    <O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
 L17AE8:
         RTS
 
@@ -16863,7 +16863,7 @@ O2NoActivityCold:
 L1B628:
         BRSET   >O2TestFlags,Z,#$02,L1B6F6               ; bit 1: O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         BRCLR   >Options032B,#$01,L1B6F6                 ; bit 0: O2 activity check variant (O2NoActivityCold)
-        BRCLR   >O2HeaterWork,Z,#$10,L1B6F6
+        BRCLR   >O2HeaterWork,Z,#$10,L1B6F6              ; bit 4: engine warm at key-off: set by CheckPowerDown when CoolantTemp is above $3D2E at power-down, cleared otherwise; kept through the heater test start; O2NoActivityCold runs its cold-start sensor check only while it is set (with Options032B bit 0) and clears it when its window (Count191ms against $3D2C) has passed
         LDAA    >Count191ms,Z
         CMPA    >O2NoActivityTime
         LBCC    L1B6A6
@@ -16908,7 +16908,7 @@ L1B69C:
         BCS     L1B66A
         BRA     L1B6FE
 L1B6A6:
-        BCLR    <O2HeaterWork,Z,#$10
+        BCLR    <O2HeaterWork,Z,#$10                     ; bit 4: engine warm at key-off: set by CheckPowerDown when CoolantTemp is above $3D2E at power-down, cleared otherwise; kept through the heater test start; O2NoActivityCold runs its cold-start sensor check only while it is set (with Options032B bit 0) and clears it when its window (Count191ms against $3D2C) has passed
         LDAB    #$01
         TBXK
         LDX     #$B5D6
@@ -16941,7 +16941,7 @@ L1B6EE:
         BCS     L1B6B2
 L1B6F6:
         BSET    >O2TestFlags,Z,#$02                      ; bit 1: O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
-        BCLR    <O2HeaterWork,Z,#$0F
+        BCLR    <O2HeaterWork,Z,#$0F                     ; bit 3: sensor 1 reading below O2NoActivityLowRaw during the heater test: ORed in by O2HeaterTest (descriptor byte $1D) for a sensor enabled in Options031E; O2NoActivityCold uses it at the next cold start (descriptor byte $0D) and clears bits 3-0 when it is done; bit 2: as bit 3 for sensor 2; bit 1: as bit 3 for sensor 3; bit 0: as bit 3 for sensor 4
 L1B6FE:
         RTS
 
