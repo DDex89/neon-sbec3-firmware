@@ -507,7 +507,13 @@
   "0": "idle rpm monitor: stable-idle check at the fixed IAC target (IdleRpmStableCount, IdleMonStableCount)"
  },
  "VacLeakFlags": {
-  "3": "fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set"
+  "7": "LDP switch input seen with the pump solenoid off: LdpCircuitCheck sets it (clearing bit 6 and LdpCircuitCount) while IoInputs0 bit 1 is set and the LDP output is not driven, and clears it while the input is clear; LdpMonitor reads it with bit 6 at its test start (LdpFlags2 bit 5 when the input is clear, bit 7 clear and bit 6 set)",
+  "6": "LDP switch input stayed clear while purging: LdpCircuitCheck counts LdpCircuitCount up on MainLoopPhaseMask bit 3 passes with PurgeDuty at or above LdpCircuitDutyMin (down below it) while IoInputs0 bit 1 is clear, and sets it at LdpCircuitCountMax; cleared when the input is seen (bit 7) and when the circuit check drives the LDP output (IoDriver62 bit 13, MonStatusPurge bit 2)",
+  "5": "downstream O2 response result ready: O2DownResponseMonitor sets it when it has measured O2DownResponseTime (with O2TestFlags bit 0) or after a failed test (O2DownResponseTime $FF, fault entry $3915 unless bit 3 is set); ObdRequest reports the downstream response test only while it is set; no instruction clears it here",
+  "4": "vacuum leak confirmed (set with LimpFlags bit 7)",
+  "3": "fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set",
+  "1": "cam/crank offset to be stored, second kind (CamCrankRelation)",
+  "0": "cam/crank offset to be stored, first kind (CamCrankRelation)"
  },
  "AcFlags": {
   "7": "A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear",
@@ -1134,5 +1140,15 @@
   "6": "cold at the cell check: set by PurgeCellRefCheck when CoolantTemp is below $139C; PurgeCellCheck does nothing while it is set; only the byte clear in DiagCmd23 (and the RAM clear at reset) clears it",
   "5": "learning allowed in purge cell 1 (bits 4 and 3 do the same for cells 2 and 3): O2CellSelect toggles the cell's bit (EORA) when it stores that purge cell in O2MemCell, and PurgeVaporLearn sets bit 5 from bit 7; PurgeVaporLearn learns in a cell only while its bit is set and its learned bit (bits 2-0) is clear",
   "2": "purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count at $1396; PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte"
+ },
+ "O2NoActivityFlags2": {
+  "7": "upstream bank 1 sensor low after a cold start: within $3D2C Count191ms ticks of a start with StartCoolantTemp2 below $3D2A and within $3D2B of BatteryTemp (Options032B bit 0, O2HeaterWork bit 4, and Options031E bit 7 for this sensor), O2NoActivityCold counts the passes with O2UpBank1Raw below O2NoActivityLowRaw and sets the bit at $28 (the bits are set through its record mask, not by name); at the end of the window it reports fault entry $3B13 if the bit is set with O2HeaterWork bit 3, unless FaultSet12 bit 3 is set",
+  "6": "upstream bank 2 sensor low after a cold start: as bit 7 (Options031E bit 6, O2HeaterWork bit 2, fault entry $3C17 unless FaultSet17 bit 5)",
+  "5": "downstream bank 1 sensor low after a cold start: as bit 7 (Options031E bit 5, O2HeaterWork bit 1, fault entry $3B1D unless FaultSet12 bit 4, and not while VacLeakFlags bit 3 is set)",
+  "4": "downstream bank 2 sensor low after a cold start: as bit 7 (Options031E bit 4, O2HeaterWork bit 0, fault entry $3C21 unless FaultSet17 bit 6, and not while VacLeakFlags bit 3 is set)",
+  "3": "downstream bank 2 sensor (O2DownBank2Raw) held for the no-activity test: as bit 2 with record 4 (Options031E bit 4, FaultSet11 bit 2, O2NoActTimerDown2, fault entry $3A19)",
+  "2": "downstream bank 1 sensor (O2DownBank1Raw) held for the no-activity test: as bit 0 with record 3 (Options031E bit 5, FaultSet11 bit 1, O2NoActTimerDown1, fault entry $3A0F); the voltage checks need VehicleSpeed at least $50",
+  "1": "upstream bank 2 sensor (O2UpBank2Raw) held for the no-activity test: as bit 0 with record 2 (Options031E bit 6, FaultSet09 bit 1, O2NoActTimerUp2, O2ActiveFlags bit 2, fault entry $378F)",
+  "0": "upstream bank 1 sensor (O2UpBank1Raw) held for the no-activity test (record 1 of O2NoActivityDescriptors): with the engine running and warm (EngineStateFlags bit 7, DecelLeanFlags bit 7 clear, Count3s at least $2C, CoolantTemp at least $CD), Options031E bit 7 and no FaultSet05 bit 0, O2ActivityWarm counts O2NoActTimerUp1 once per 128 passes while the voltage sits between BusDataO2Mid and BusDataO2High (O2ActiveFlags bit 3 cleared at 5) and at $15 sets this bit with O2TestFlags bit 2 and the O2 test output (IoCtl12 bit 6); after O2NoActBiasSettle passes a voltage at or above O2NoActBiasHighMin for $2A more counts reports fault entry $3645, a lower one clears the bit; the bit is also cleared when the voltage leaves the band, and bits 3-0 with the timers when the run conditions fail"
  }
 }

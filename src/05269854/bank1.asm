@@ -12327,7 +12327,7 @@ L1852C:
 L18562:
         LDAA    #$FF
         STAA    >O2DownResponseTime,Z
-        BSET    <VacLeakFlags,Z,#$20
+        BSET    <VacLeakFlags,Z,#$20                     ; bit 5: downstream O2 response result ready: O2DownResponseMonitor sets it when it has measured O2DownResponseTime (with O2TestFlags bit 0) or after a failed test (O2DownResponseTime $FF, fault entry $3915 unless bit 3 is set); ObdRequest reports the downstream response test only while it is set; no instruction clears it here
 L1856C:
         CLR     >O2DownRichTime,Z
 L18570:
@@ -12366,7 +12366,7 @@ L185A2:
 L185D6:
         LDAA    #$FF
         STAA    >O2DownResponseTime,Z
-        BSET    <VacLeakFlags,Z,#$20
+        BSET    <VacLeakFlags,Z,#$20                     ; bit 5: downstream O2 response result ready: O2DownResponseMonitor sets it when it has measured O2DownResponseTime (with O2TestFlags bit 0) or after a failed test (O2DownResponseTime $FF, fault entry $3915 unless bit 3 is set); ObdRequest reports the downstream response test only while it is set; no instruction clears it here
 L185E0:
         CLR     >O2DownLeanTime,Z
         BRA     L18608
@@ -12379,7 +12379,7 @@ L185F0:
         STAA    >O2DownResponseTime,Z
 L185F8:
         BSET    >O2TestFlags,Z,#$01                      ; bit 0: downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps $02B4/$02B6 while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
-        BSET    <VacLeakFlags,Z,#$20
+        BSET    <VacLeakFlags,Z,#$20                     ; bit 5: downstream O2 response result ready: O2DownResponseMonitor sets it when it has measured O2DownResponseTime (with O2TestFlags bit 0) or after a failed test (O2DownResponseTime $FF, fault entry $3915 unless bit 3 is set); ObdRequest reports the downstream response test only while it is set; no instruction clears it here
         CLR     >O2DownRichTime,Z
         CLR     >O2DownLeanTime,Z
 L18608:
@@ -14623,8 +14623,8 @@ L19D40:
 L19D44:
         BCLR    >LdpFlags2,Z,#$07                        ; bit 2: stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine); bit 1: leak test step started (LDP state machine); bit 0: soak difference under LdpSoakDiffMax (LDP state machine); PurgeRampControl reads it
         BRSET   >IoInputs0,Z,#$02,L19D66                 ; bit 1: leak detection pump switch (LdpPumpStroke, LdpMonitor, LdpCircuitCheck)
-        BRSET   <VacLeakFlags,Z,#$80,L19D5A
-        BRCLR   <VacLeakFlags,Z,#$40,L19D5A
+        BRSET   <VacLeakFlags,Z,#$80,L19D5A              ; bit 7: LDP switch input seen with the pump solenoid off: LdpCircuitCheck sets it (clearing bit 6 and LdpCircuitCount) while IoInputs0 bit 1 is set and the LDP output is not driven, and clears it while the input is clear; LdpMonitor reads it with bit 6 at its test start (LdpFlags2 bit 5 when the input is clear, bit 7 clear and bit 6 set)
+        BRCLR   <VacLeakFlags,Z,#$40,L19D5A              ; bit 6: LDP switch input stayed clear while purging: LdpCircuitCheck counts LdpCircuitCount up on MainLoopPhaseMask bit 3 passes with PurgeDuty at or above LdpCircuitDutyMin (down below it) while IoInputs0 bit 1 is clear, and sets it at LdpCircuitCountMax; cleared when the input is seen (bit 7) and when the circuit check drives the LDP output (IoDriver62 bit 13, MonStatusPurge bit 2)
         BSET    >LdpFlags2,Z,#$20                        ; bit 5: leak test window counting (LDP state machine)
 L19D5A:
         BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
@@ -15229,13 +15229,13 @@ L1A390:
 L1A3B2:
         BCLRW   >IoDriver62,Z,#$2000                     ; IoDriver62.5: leak detection pump solenoid on (word bit 13)
         BRCLR   >IoInputs0,Z,#$02,L1A3CC                 ; bit 1: leak detection pump switch (LdpPumpStroke, LdpMonitor, LdpCircuitCheck)
-        BSET    <VacLeakFlags,Z,#$80
-        BCLR    <VacLeakFlags,Z,#$40
+        BSET    <VacLeakFlags,Z,#$80                     ; bit 7: LDP switch input seen with the pump solenoid off: LdpCircuitCheck sets it (clearing bit 6 and LdpCircuitCount) while IoInputs0 bit 1 is set and the LDP output is not driven, and clears it while the input is clear; LdpMonitor reads it with bit 6 at its test start (LdpFlags2 bit 5 when the input is clear, bit 7 clear and bit 6 set)
+        BCLR    <VacLeakFlags,Z,#$40                     ; bit 6: LDP switch input stayed clear while purging: LdpCircuitCheck counts LdpCircuitCount up on MainLoopPhaseMask bit 3 passes with PurgeDuty at or above LdpCircuitDutyMin (down below it) while IoInputs0 bit 1 is clear, and sets it at LdpCircuitCountMax; cleared when the input is seen (bit 7) and when the circuit check drives the LDP output (IoDriver62 bit 13, MonStatusPurge bit 2)
         CLR     >LdpCircuitCount,Z
         BRA     L1A41C
 L1A3CC:
-        BCLR    <VacLeakFlags,Z,#$80
-        BRSET   >VacLeakFlags,Z,#$40,L1A41C
+        BCLR    <VacLeakFlags,Z,#$80                     ; bit 7: LDP switch input seen with the pump solenoid off: LdpCircuitCheck sets it (clearing bit 6 and LdpCircuitCount) while IoInputs0 bit 1 is set and the LDP output is not driven, and clears it while the input is clear; LdpMonitor reads it with bit 6 at its test start (LdpFlags2 bit 5 when the input is clear, bit 7 clear and bit 6 set)
+        BRSET   >VacLeakFlags,Z,#$40,L1A41C              ; bit 6: LDP switch input stayed clear while purging: LdpCircuitCheck counts LdpCircuitCount up on MainLoopPhaseMask bit 3 passes with PurgeDuty at or above LdpCircuitDutyMin (down below it) while IoInputs0 bit 1 is clear, and sets it at LdpCircuitCountMax; cleared when the input is seen (bit 7) and when the circuit check drives the LDP output (IoDriver62 bit 13, MonStatusPurge bit 2)
         BRCLR   >MainLoopPhaseMask,Z,#$08,L1A41C         ; bit 3: one pass in 16 (about 201 ms)
         LDAA    >PurgeDuty,Z
         CMPA    >LdpCircuitDutyMin
@@ -15255,12 +15255,12 @@ L1A400:
         BCC     L1A408
         BRA     L1A41C
 L1A408:
-        BSET    <VacLeakFlags,Z,#$40
+        BSET    <VacLeakFlags,Z,#$40                     ; bit 6: LDP switch input stayed clear while purging: LdpCircuitCheck counts LdpCircuitCount up on MainLoopPhaseMask bit 3 passes with PurgeDuty at or above LdpCircuitDutyMin (down below it) while IoInputs0 bit 1 is clear, and sets it at LdpCircuitCountMax; cleared when the input is seen (bit 7) and when the circuit check drives the LDP output (IoDriver62 bit 13, MonStatusPurge bit 2)
         BRA     L1A41C
 L1A40E:
         BSETW   >IoDriver62,Z,#$2000                     ; IoDriver62.5: leak detection pump solenoid on (word bit 13)
         CLR     >LdpCircuitCount,Z
-        BCLR    <VacLeakFlags,Z,#$40
+        BCLR    <VacLeakFlags,Z,#$40                     ; bit 6: LDP switch input stayed clear while purging: LdpCircuitCheck counts LdpCircuitCount up on MainLoopPhaseMask bit 3 passes with PurgeDuty at or above LdpCircuitDutyMin (down below it) while IoInputs0 bit 1 is clear, and sets it at LdpCircuitCountMax; cleared when the input is seen (bit 7) and when the circuit check drives the LDP output (IoDriver62 bit 13, MonStatusPurge bit 2)
 L1A41C:
         RTS
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -15322,7 +15322,7 @@ VacuumLeakMonitor:
         MUL
         ADCA    #$00
         STAA    >Scratch0,Z
-        BRSET   >VacLeakFlags,Z,#$10,L1A564
+        BRSET   >VacLeakFlags,Z,#$10,L1A564              ; bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
         LDAA    #$FF
         STAA    >Scratch4,Z
 L1A564:
@@ -15412,7 +15412,7 @@ L1A666:
         BRA     L1A6A4
 L1A67C:
         BSET    >LimpFlags,Z,#$80                        ; bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
-        BSET    <VacLeakFlags,Z,#$10
+        BSET    <VacLeakFlags,Z,#$10                     ; bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
         LDAA    >ThrottleAboveClosed,Z
         LDX     #LimpRpmThrottle
         JSR     Lookup2D
@@ -15423,7 +15423,7 @@ L1A67C:
 L1A6A0:
         CLR     >VacLeakCounter,Z
 L1A6A4:
-        BRSET   >VacLeakFlags,Z,#$10,L1A6AE
+        BRSET   >VacLeakFlags,Z,#$10,L1A6AE              ; bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
         LBRA    L1A73E
 L1A6AE:
         LDAA    >ThrottleAboveClosed,Z
@@ -15441,7 +15441,7 @@ L1A6AE:
         BRA     L1A73E
 L1A6DE:
         BCLR    >LimpFlags,Z,#$80                        ; bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
-        BCLR    <VacLeakFlags,Z,#$10
+        BCLR    <VacLeakFlags,Z,#$10                     ; bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
         LDAA    #$FF
         STAA    >Scratch4,Z
         CLR     >VacLeakRecoverCounter,Z
@@ -15483,7 +15483,7 @@ L1A756:
         BRA     L1A76A
 L1A75C:
         BCLR    >LimpFlags,Z,#$E0                        ; bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor); bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor); bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor sets and clears it; EventCorrections reads it)
-        BCLR    <VacLeakFlags,Z,#$10
+        BCLR    <VacLeakFlags,Z,#$10                     ; bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
 L1A764:
         LDAA    #$FF
         STAA    >LimpRpmLimit,Z
@@ -16095,7 +16095,7 @@ L1ADE4:
         LBCS    L1AD56
         BRA     L1AE08
 L1ADF0:
-        BCLR    >O2NoActivityFlags2,Z,#$0F
+        BCLR    >O2NoActivityFlags2,Z,#$0F               ; bit 3: downstream bank 2 sensor (O2DownBank2Raw) held for the no-activity test: as bit 2 with record 4 (Options031E bit 4, FaultSet11 bit 2, O2NoActTimerDown2, fault entry $3A19); bit 2: downstream bank 1 sensor (O2DownBank1Raw) held for the no-activity test: as bit 0 with record 3 (Options031E bit 5, FaultSet11 bit 1, O2NoActTimerDown1, fault entry $3A0F); the voltage checks need VehicleSpeed at least $50; bit 1: upstream bank 2 sensor (O2UpBank2Raw) held for the no-activity test: as bit 0 with record 2 (Options031E bit 6, FaultSet09 bit 1, O2NoActTimerUp2, O2ActiveFlags bit 2, fault entry $378F); bit 0: upstream bank 1 sensor (O2UpBank1Raw) held for the no-activity test (record 1 of O2NoActivityDescriptors): with the engine running and warm (EngineStateFlags bit 7, DecelLeanFlags bit 7 clear, Count3s at least $2C, CoolantTemp at least $CD), Options031E bit 7 and no FaultSet05 bit 0, O2ActivityWarm counts O2NoActTimerUp1 once per 128 passes while the voltage sits between BusDataO2Mid and BusDataO2High (O2ActiveFlags bit 3 cleared at 5) and at $15 sets this bit with O2TestFlags bit 2 and the O2 test output (IoCtl12 bit 6); after O2NoActBiasSettle passes a voltage at or above O2NoActBiasHighMin for $2A more counts reports fault entry $3645, a lower one clears the bit; the bit is also cleared when the voltage leaves the band, and bits 3-0 with the timers when the run conditions fail
         BCLR    >O2TestFlags,Z,#$04                      ; bit 2: warm O2 no-activity test in its confirmation phase (P0134/P0154/P0140/P0160): O2ActivityWarm sets it when an O2 sensor has stayed between BusDataO2Mid and BusDataO2High for $15 counts (sensor marked in O2NoActivityFlags2, IoCtl12 bit 14 driven, O2InactiveTimer restarted); once O2InactiveTimer reaches $3D25 a marked sensor at or above $3D26 for $2A counts is reported; cleared on that report, when no sensor stays marked and when the conditions fail (key off, engine stopped, DecelLeanFlags bit 7, early or cold); O2HighVoltMonitor skips its check while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         CLR     >O2NoActTimerUp1,Z
         CLR     >O2NoActTimerUp2,Z
@@ -16570,12 +16570,12 @@ L1B33A:
         BCC     L1B382
         BRSET   >CamCrankFlags,Z,#$04,L1B386             ; bit 2: cam/crank relation measured: offset under $0320 (CamCrankRelation)
         BSET    >CamCrankFlags,Z,#$04                    ; bit 2: cam/crank relation measured: offset under $0320 (CamCrankRelation)
-        BRSET   >VacLeakFlags,Z,#$02,L1B36C
-        BRSET   >VacLeakFlags,Z,#$01,L1B366
-        BSET    <VacLeakFlags,Z,#$01
+        BRSET   >VacLeakFlags,Z,#$02,L1B36C              ; bit 1: cam/crank offset to be stored, second kind (CamCrankRelation)
+        BRSET   >VacLeakFlags,Z,#$01,L1B366              ; bit 0: cam/crank offset to be stored, first kind (CamCrankRelation)
+        BSET    <VacLeakFlags,Z,#$01                     ; bit 0: cam/crank offset to be stored, first kind (CamCrankRelation)
         BRA     L1B386
 L1B366:
-        BSET    <VacLeakFlags,Z,#$02
+        BSET    <VacLeakFlags,Z,#$02                     ; bit 1: cam/crank offset to be stored, second kind (CamCrankRelation)
         BRA     L1B386
 L1B36C:
         BRSET   >EepromFlags,Z,#$80,L1B386               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
@@ -16584,7 +16584,7 @@ L1B36C:
         STY     >EepromAddr,Z
         CLR     >EepromData,Z
 L1B382:
-        BCLR    <VacLeakFlags,Z,#$03
+        BCLR    <VacLeakFlags,Z,#$03                     ; bit 1: cam/crank offset to be stored, second kind (CamCrankRelation); bit 0: cam/crank offset to be stored, first kind (CamCrankRelation)
 L1B386:
         RTS
 
@@ -21157,7 +21157,7 @@ L1E1E6:
 L1E1F8:
         BITA    #$22
         LBEQ    L1E3E8
-        BRCLR   <VacLeakFlags,Z,#$20,L1E23C
+        BRCLR   <VacLeakFlags,Z,#$20,L1E23C              ; bit 5: downstream O2 response result ready: O2DownResponseMonitor sets it when it has measured O2DownResponseTime (with O2TestFlags bit 0) or after a failed test (O2DownResponseTime $FF, fault entry $3915 unless bit 3 is set); ObdRequest reports the downstream response test only while it is set; no instruction clears it here
         BITA    #$02
         BEQ     L1E21E
         LDAA    >O2DownTestTimeMin
