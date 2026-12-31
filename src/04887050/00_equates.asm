@@ -382,6 +382,9 @@ SpeedCtlState    equ $0119        ; $F8119
 ;                 bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
 ;                 bit 5: set at reset, on cancel and on engage; meaning not settled
 ;                 bit 4: coast hold, probably (after SpeedCtlCoastHoldTime)
+;                 bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time (SpeedCtlAccelHoldTime) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus SpeedCtlAccelLead, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel
+;                 bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel
+;                 bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel
 ;                 bit 0: set or resume engaged, probably
 SpeedCtlState2   equ $011A        ; $F811A
 ;                 bit 3: speed control accelerate hold reached (SpeedCtlAccelHoldTime)
@@ -413,6 +416,7 @@ SpeedCtlFlags2   equ $011E        ; $F811E
 ;                 bit 0: not used in family A: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))
 SpeedCtlSetSpeed equ $011F        ; $F811F
 SpeedCtlTimer2   equ $0120        ; $F8120
+;                 bit 7: SpeedCtlTimer2 counts SpeedCtlControl passes (it stops at $FF) while the set switch input SwitchInputs2 bit 2 is clear and is cleared while that input is set; on cancel it is loaded with $80, so bit 7 stops a new set (SpeedCtlState bits 5 and 0) until the input has been set again
 SpeedCtlResumeSpeed equ $0121        ; $F8121
 SpeedCtlTimer    equ $0122        ; $F8122
 SpeedCtlCancelTimer equ $0123        ; $F8123
@@ -1112,6 +1116,8 @@ VehicleSpeedRaw  equ $030A        ; $F830A
 VehicleSpeed     equ $030C        ; $F830C
 VehicleSpeedCoarse equ $030D        ; $F830D
 VssEdgeState     equ $030E        ; $F830E
+;                 bit 4: low speed or no speed edges, probably: set at reset, by CalcVehicleSpeed when the PeriodChangeTrack peak count at $8357 reaches $20, and by Isr_GPT_IC3 on a speed edge with VehicleSpeedRaw below $0500; while it is set CalcVehicleSpeed lowers VehicleSpeedRaw by 1/32 plus 1 each pass and SpeedCtlControl skips its servo control, and an edge below $0500 clears bits 7-5 and VssCountAC and adds $50 (plus $4C with Options031D bit 3 or 1) to VehicleSpeedRaw; Isr_GPT_IC3 clears it on an edge with VehicleSpeedRaw at $0500 or above (reloading VssPulsesPerPeriod and VssTimeAE); bits 7-5 are an edge counter in Isr_GPT_IC3
+;                 bit 2: mileage step due: Isr_GPT_IC3 sets it when VssQualifiedEventCounter wraps to 0 (Options031D bits 3 and 1 clear) or passes $8333 and is cleared (either bit set); SriMileageStore, unless an EEPROM write is pending (EepromFlags bit 7), counts FuelSenderFuelUsed (with SystemFlags00A bit 3) and FuelLowMileCount (with VacLeakFlags bit 3), writes the next mileage word of the ring at $FD18-$FD1E to the EEPROM and clears the bit (it also clears it with FaultSet07 bit 0)
 O2IdleA4E        equ $030F        ; $F830F
 O2SensorReady2   equ $0310        ; $F8310
 AirTemp          equ $0311        ; $F8311
