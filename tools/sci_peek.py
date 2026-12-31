@@ -23,6 +23,9 @@ Modes:
                      coolant and intake air terms (spark_coolant, spark_iat), knock retard
                      (knock_retard, negative = retard), EGR output bit (egr_flags bit 2), throttle,
                      intake air temperature. Degrees = signed byte / 2, in the *_deg columns.
+           wot       not in the default: rpm, MAP, FuelModeFlags (bit 5 = WOT mode), throttle and the
+                     adaptive trim, five single-byte reads, for full-throttle pulls logged beside a
+                     wideband (about 0.55 s a row at 110 ms a read).
          16-bit values are read high, low, high and read again if the high byte changed in between,
          so a row never holds a torn word. --params fuel alone gives faster rows.
   selftest  run the packet code against a simulated scanner whose PCM is the stock firmware in the
@@ -50,6 +53,7 @@ other serial devices attached, give --port.
   python3 tools/sci_peek.py dump --port COM5 --out pcm_dump.bin
   python3 tools/sci_peek.py peek --port COM5 --debug 00000 F85F2      # first contact: raw frames
   python3 tools/sci_peek.py log --list --pn 05269854
+  python3 tools/sci_peek.py log --pn 05269854 --params wot --scenario wot --csv wot.csv   # beside a wideband
   python3 tools/sci_peek.py selftest
 """
 import argparse
@@ -393,10 +397,12 @@ LOG_PARAMS = {
     "knock_threshold": ("KnockThresholdNow", 1, False, None, "raw", "knock threshold now: learned noise plus the KnockThreshold table"),
 }
 # Named sets for --params: "fuel" is the fuel set alone (faster sweeps, the columns compare_logs needs),
-# "ignition" the spark, knock, EGR and temperature columns. The default is both.
+# "ignition" the spark, knock, EGR and temperature columns. The default is both. "wot" is the short set
+# for full-throttle pulls beside a wideband (five byte reads).
 LOG_SETS = {
     "fuel": "rpm,map,fuel_mode,wot_enrich,baro_adder,fuel_pulse,stft,ltft,o2,coolant",
     "ignition": "rpm,map,tps,coolant,iat,spark,spark_base,spark_egr,spark_coolant,spark_iat,knock_retard,egr_flags",
+    "wot": "rpm,map,fuel_mode,tps,ltft",
 }
 LOG_DEFAULT = "fuel,ignition"
 
@@ -704,6 +710,8 @@ def cmd_selftest(a):
                                           quiet=True)
                 names = log_names(LOG_DEFAULT)
                 assert names[:10] == LOG_SETS["fuel"].split(",") and len(names) == 19, names
+                wot = log_plan(src, log_names("wot"))
+                assert [x[0] for x in wot] == ["rpm", "map", "fuel_mode", "tps", "ltft"] and all(x[2] == 1 for x in wot), wot
                 cmd_log(sc, args, log_plan(src, names))
                 with open(out, newline="") as f:
                     rows = list(csv.DictReader(f))

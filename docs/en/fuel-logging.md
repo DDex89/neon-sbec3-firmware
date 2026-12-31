@@ -15,6 +15,10 @@ The default parameter set has two named parts, `fuel` and `ignition` (`--params 
   with a warm engine (base table, EGR adder, coolant and intake air terms, knock retard), the EGR
   output bit, throttle and intake air temperature.
 
+A third named set, `wot` (`--params wot`, not in the default), is for full-throttle pulls logged
+beside a wideband: `rpm`, `map`, `fuel_mode` (bit 5 = WOT mode), `tps` and `ltft`, five single-byte
+reads.
+
 With these, a log can be checked against the CPU16 model row by row: the ReCore script
 `patches/dinofuel/v2/compare_logs.py` does that, on branch port/05269854.
 
@@ -81,7 +85,9 @@ result feeds `FinishFuelPulse`, which multiplies `FuelPulse` into `FuelPulseBank
 - **Speed.** The default set (`fuel,ignition`, 19 names) is 23 reads; `--params fuel` alone is 14.
   On the first real run (stock 05269854 in the owner's car, ChryslerScanner V2, 2026-12-26) a
   default row took about 2.5 s, about 110 ms per read, so `--params fuel` gives about 1.5 s. That
-  is enough for steady states (idle, cruise), not for transients.
+  is enough for steady states (idle, cruise), not for transients. `--params wot` is 5 reads,
+  about 0.55 s a row: a pull from 2000 rpm to the cut gives a handful of rows, so several pulls are
+  needed to cover the rpm columns.
 - **Row timing.** The values of one row are read over that time, not at one instant. For an exact
   comparison, use rows whose inputs did not change since the previous row (`compare_logs.py` calls
   them steady).
