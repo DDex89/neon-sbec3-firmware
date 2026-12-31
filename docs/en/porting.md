@@ -114,7 +114,10 @@ program.
 - In family B 56 routines have no name yet (most of them the OBD monitors that A also has: the
   names of A could be chained to B the same way).
 - Bit texts in the 128 KB images come from the reference by RAM name; where a byte is used
-  differently in the older program the text can be wrong. The option bytes are the worst case:
+  differently in the older program the text can be wrong. Since 2027-01-01 every bit that the code
+  of 04887050, 05269854, 05293013AC, 05007038 and 05293148AA uses has a family text read from its
+  routines (`tools/flag_xref.py --all`: 0 used without a text; `tools/bit_text_routines.py` checks
+  the routines each text cites); reference texts are left only on bits no instruction there uses. The option bytes are the worst case:
   their bit layout changed between the generations, so carrying the reference text by byte gives
   the wrong meaning. For families A, B and C every tested option bit and EquipmentFlags have hand
   texts read from the routines that test them (`annotations/hand/04887050/bits.json`,
