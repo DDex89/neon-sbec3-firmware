@@ -8192,7 +8192,7 @@ BitCollectMaps:
         dc.b    $08,$02,$10,$08                          ; out bit 3 <- IoStatus2 & $10 (bit 4)
         dc.b    $05,$28,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (charge lamp output (QSPI driver bit, active low, lamp on when clear): ChargeLampRequest clears it when ChargeMonFlags bit 2 or bit 0 is set and sets it otherwise)
         dc.b    $05,$28,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp)
-        dc.b    $05,$27,$02,$01                          ; out bit 0 <- ControlFlags943 & $02 (bit 1)
+        dc.b    $05,$27,$02,$01                          ; out bit 0 <- ControlFlags943 & $02 (output driver bit (active low, off when set) toggled by an actuator test step (ActuatorTestMain, with MainLoopCounter bit 7); no other instruction names it here)
 ; map 6 ($43FB): used by DiagCmd1A
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$00,$00,$40                          ; unused
@@ -8263,7 +8263,7 @@ BitCollectMaps:
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $05,$27,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $05,$27,$04,$04                          ; out bit 2 <- ControlFlags943 & $04 (output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set)
-        dc.b    $05,$27,$02,$02                          ; out bit 1 <- ControlFlags943 & $02 (bit 1)
+        dc.b    $05,$27,$02,$02                          ; out bit 1 <- ControlFlags943 & $02 (output driver bit (active low, off when set) toggled by an actuator test step (ActuatorTestMain, with MainLoopCounter bit 7); no other instruction names it here)
         dc.b    $05,$27,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
 ; map 14 ($44FB): used by SwitchBitsCollect
         dc.b    $05,$28,$80,$80                          ; out bit 7 <- ControlFlags944 & $80 (not used in family C: no instruction sets, clears or tests it)
@@ -8281,7 +8281,7 @@ BitCollectMaps:
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $05,$27,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $05,$27,$04,$04                          ; out bit 2 <- ControlFlags943 & $04 (output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set)
-        dc.b    $05,$27,$02,$02                          ; out bit 1 <- ControlFlags943 & $02 (bit 1)
+        dc.b    $05,$27,$02,$02                          ; out bit 1 <- ControlFlags943 & $02 (output driver bit (active low, off when set) toggled by an actuator test step (ActuatorTestMain, with MainLoopCounter bit 7); no other instruction names it here)
         dc.b    $05,$27,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
 ; map 16 ($453B): used by SwitchBitsCollect
         dc.b    $05,$28,$80,$80                          ; out bit 7 <- ControlFlags944 & $80 (not used in family C: no instruction sets, clears or tests it)
@@ -8299,7 +8299,7 @@ BitCollectMaps:
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $05,$27,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $05,$27,$04,$04                          ; out bit 2 <- ControlFlags943 & $04 (output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set)
-        dc.b    $05,$27,$02,$02                          ; out bit 1 <- ControlFlags943 & $02 (bit 1)
+        dc.b    $05,$27,$02,$02                          ; out bit 1 <- ControlFlags943 & $02 (output driver bit (active low, off when set) toggled by an actuator test step (ActuatorTestMain, with MainLoopCounter bit 7); no other instruction names it here)
         dc.b    $05,$27,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
 ; map 18 ($457B): used by SwitchBitsCollect
         dc.b    $05,$28,$80,$80                          ; out bit 7 <- ControlFlags944 & $80 (not used in family C: no instruction sets, clears or tests it)
@@ -13609,7 +13609,7 @@ L08032:
         CMPA    $1623
         LBCC    L0816A
         LDAA    <EngineRpm,Z
-        BCLR    >RevLimitFlags,Z,#$80
+        BCLR    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1624 and VehicleSpeedCoarse at or above $1622; cleared when EngineRpm falls below $1625 or VehicleSpeedCoarse below $1623; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
 L08052:
         BRCLR   <DriveFlags,Z,#$20,L08060                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         CMPA    >RevLimit
@@ -13619,7 +13619,7 @@ L08060:
         CMPA    >RevLimitAlt
         LBCC    L0816A
 L08068:
-        BCLR    >RevLimitFlags,Z,#$40
+        BCLR    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
         ANDB    #$BF
         LBRA    L0816A
 L08072:
@@ -13631,7 +13631,7 @@ L0807E:
         CMPA    >RevLimitActive
 L08082:
         LBHI    L0814C
-        BCLR    >RevLimitFlags,Z,#$40
+        BCLR    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
         BRCLR   >Options032E,#$20,L080A2                 ; bit 5: speed limiter on (SpeedLimitOn, FuelCutControl)
         CMPA    $1624
         BCS     L080A2
@@ -13639,7 +13639,7 @@ L08082:
         CMPA    $1622
         LBCC    L08154
 L080A2:
-        BCLR    >RevLimitFlags,Z,#$80
+        BCLR    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1624 and VehicleSpeedCoarse at or above $1622; cleared when EngineRpm falls below $1625 or VehicleSpeedCoarse below $1623; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
         BRSET   <ThrottleState,Z,#$01,L080B0             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         ANDB    #$7F
         LBRA    L0816A
@@ -13702,11 +13702,11 @@ L0813E:
         BRA     L0816A
 L0814C:
         ANDB    #$7F
-        BSET    >RevLimitFlags,Z,#$40
+        BSET    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
         BRA     L08168
 L08154:
         ANDB    #$7F
-        BSET    >RevLimitFlags,Z,#$80
+        BSET    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1624 and VehicleSpeedCoarse at or above $1622; cleared when EngineRpm falls below $1625 or VehicleSpeedCoarse below $1623; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
         BRA     L08168
 L0815C:
         BITB    #$80
@@ -19718,7 +19718,7 @@ L0BADA:
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BSET    >O2ResetFlags,Z,#$03                     ; bit 1: restart closed-loop learning, bank 1 (O2LearnEnable); bit 0: restart closed-loop learning, bank 2 (O2LearnEnable)
 L0BAF0:
-        BRCLR   >RevLimitFlags,Z,#$C0,L0BAFA
+        BRCLR   >RevLimitFlags,Z,#$C0,L0BAFA             ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1624 and VehicleSpeedCoarse at or above $1622; cleared when EngineRpm falls below $1625 or VehicleSpeedCoarse below $1623; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
         BSET    >O2ResetFlags,Z,#$03                     ; bit 1: restart closed-loop learning, bank 1 (O2LearnEnable); bit 0: restart closed-loop learning, bank 2 (O2LearnEnable)
 L0BAFA:
         LDAA    >O2ResetFlags2,Z
@@ -19920,7 +19920,7 @@ L0BD14:
         BCLR    >O2Bank2Flags,Z,#$C0
         BCLR    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BCLR    >O2ResetFlags2,Z,#$3C                    ; bit 5: bank 1 short-term trim reset, memory change hold started (O2CellSelect, FuelCutControl); bit 4: bank 2 short-term trim reset (O2CellSelect, FuelCutControl); bit 3: bank 1 trim at or below PurgeLearnTrimMin during vapour learning (PurgeVaporLearn); bit 2: bank 2 trim at or below PurgeLearnTrimMin (PurgeVaporLearn)
-        BCLR    >O2ResetFlags,Z,#$C0
+        BCLR    >O2ResetFlags,Z,#$C0                     ; bit 7: trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4; bit 6: trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$34), as bit 7 for the Y trim block (the block bit 4 restores)
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -20118,14 +20118,14 @@ L0BF44:
         BCS     L0BF72
         TST     >O2ColdTrim1,Z
         BNE     L0BF5E
-        BSET    >ClosedLoop7B4,Z,#$80
+        BSET    >ClosedLoop7B4,Z,#$80                    ; bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set
         BRA     L0BF62
 L0BF5E:
         DEC     >O2ColdTrim1,Z
 L0BF62:
         TST     >O2ColdTrim2,Z
         BNE     L0BF6E
-        BSET    >ClosedLoop7B4,Z,#$80
+        BSET    >ClosedLoop7B4,Z,#$80                    ; bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set
         BRA     L0BF72
 L0BF6E:
         DEC     >O2ColdTrim2,Z
@@ -22885,8 +22885,8 @@ L0DA60:
         BCC     L0DA8E
         BRSET   >FuelModeFlags2,Z,#$80,L0DA88            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
         BRCLR   >FuelModeFlags2,Z,#$40,L0DA8E            ; bit 6: byte writes only; read by tip-in fuel, event corrections and purge
-        BRSET   >RevLimitFlags,Z,#$40,L0DA88
-        BRSET   >RevLimitFlags,Z,#$80,L0DA88
+        BRSET   >RevLimitFlags,Z,#$40,L0DA88             ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
+        BRSET   >RevLimitFlags,Z,#$80,L0DA88             ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1624 and VehicleSpeedCoarse at or above $1622; cleared when EngineRpm falls below $1625 or VehicleSpeedCoarse below $1623; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
         BRCLR   >PurgeFlags,Z,#$20,L0DA8E                ; bit 5: per-event correction asked for purge to stop (EventCorrections)
 L0DA88:
         BSET    >PurgeFlags,Z,#$10                       ; bit 4: purge held off: rev limit or bit 5 (PurgeEnable)

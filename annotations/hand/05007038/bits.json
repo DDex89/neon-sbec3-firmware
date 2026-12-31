@@ -177,6 +177,7 @@
   "4": "ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip",
   "3": "fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)",
   "2": "output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set",
+  "1": "output driver bit (active low, off when set) toggled by an actuator test step (ActuatorTestMain, with MainLoopCounter bit 7); no other instruction names it here",
   "0": "A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it"
  },
  "ControlFlagsC39": {
@@ -759,7 +760,8 @@
  },
  "TransMilState": {
   "7": "CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte",
-  "4": "transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set"
+  "4": "transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set",
+  "3": "MIL requested by the transmission: TransMilRequest (electronic transmission, EquipmentFlags bit 5, with bit 4 set) sets it with bit 0 when the bus status (TransBusStatus bits 1-0 = 3) is reported as fault entry $3DB9, copies TransBusStatus bit 3 into it for status 1, and clears it (bit 2 set, freeze frame and FaultSet10 bit 1 cleared) when the status returns to 0; while it is set MilRequestControl keeps the MIL on, ObdRequest does not report the MIL from ControlFlagsC39 bit 4, and ObdMonitorMain and MisfireFaultRecord treat it like DiagStatusFlags bit 7; ClearMilRequestState clears it"
  },
  "HwErrorFlags": {
   "7": "IAC stepper drive feedback wrong: set by IacStepperDrive when the driver feedback in IoInputs0 bits 7-4 does not match the pattern for the stepper phase ($4243 table) with BatteryVolts2 at or above $A0 and the engine turning (EngineStateFlags bit 7); OutputFaultReport reports it as P0505 (FaultSet02 bit 1) and clears it",
@@ -1066,5 +1068,26 @@
   "6": "with IacAcBusTimer running BusRpmHold sets IacAcFlags bit 1 while it is set (see bit 7)",
   "1": "with an electronic transmission (EquipmentFlags bit 5) IdleRpmTarget raises the idle target to at least IdleAtxTargetMin while it is set (see bit 7)",
   "0": "with an electronic transmission and no bus fault (FaultSet0D bit 0) SpeedDampControl skips its damping while it is set (see bit 7)"
+ },
+ "DiagParam1": {
+  "7": "MIL flash code readout (DiagCommand $0A): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (MilFlashState $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive)",
+  "6": "MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (MilFlashState $8A); when that digit ends the command ends (DiagCommand cleared)"
+ },
+ "MilFlashState": {
+  "4": "ones digit being flashed: for each code MilFlashCodes loads the state with $E0 plus twice the tens digit, then with $90 plus twice the ones digit (bit 4 set); bits 3-0 count the half-flashes (the MIL toggles with each, ControlFlagsC39 bit 4), bits 7-5 the pause steps of 54 passes ($36 in DiagModeFlags); when a digit ends with bit 4 clear the ones digit follows, with it set the next code (DiagParam1 counts them)"
+ },
+ "DiagModeFlags": {
+  "7": "MIL blink phase (DiagModeTimer, run by MilRequestControl while MilRequestFlags bit 0 is set): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while DiagTimer527 (raised from DiagTimerRpm against EngineRpm when DiagStatusFlags bit 4 reports a new event) is still counting down, clear otherwise; with it set the MIL is off (ControlFlagsC39 bit 4 cleared), with it clear on; MilFlashCodes uses the byte as a 54-pass ($36) step divider for the flash code readout; Reset loads $36; cleared by ObdResetInit"
+ },
+ "ClosedLoop7B4": {
+  "7": "warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set"
+ },
+ "RevLimitFlags": {
+  "7": "vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1624 and VehicleSpeedCoarse at or above $1622; cleared when EngineRpm falls below $1625 or VehicleSpeedCoarse below $1623; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it",
+  "6": "rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it"
+ },
+ "O2ResetFlags": {
+  "7": "trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4",
+  "6": "trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$34), as bit 7 for the Y trim block (the block bit 4 restores)"
  }
 }

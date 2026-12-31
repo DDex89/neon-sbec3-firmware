@@ -8904,7 +8904,7 @@ L15CAC:
 ;---------------------------------------------------------------------------------------------------
 FuelSystemStatus:
         LDAA    #$01
-        BRCLR   >ClosedLoop7B4,Z,#$80,L15CE2
+        BRCLR   >ClosedLoop7B4,Z,#$80,L15CE2             ; bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set
         LDAA    #$08
         BRCLR   >MisfireOptions,#$80,L15CC4              ; bit 7: MisfireFlags2 bit 4 handling in ClosedLoopManager and FuelSystemStatus
         BRSET   >MisfireFlags2,Z,#$10,L15CE2             ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
@@ -14882,7 +14882,7 @@ MonitorFlagsClear:
 ClearMilRequestState:
         BCLR    >DiagStatusFlags,Z,#$08                  ; bit 3: misfire record taken (MisfireCount), cleared by ClearMilRequestState and DiagModeTimer
         BCLR    >DiagStatusFlags,Z,#$80                  ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
-        BCLR    >TransMilState,Z,#$08
+        BCLR    >TransMilState,Z,#$08                    ; bit 3: MIL requested by the transmission: TransMilRequest (electronic transmission, EquipmentFlags bit 5, with bit 4 set) sets it with bit 0 when the bus status (TransBusStatus bits 1-0 = 3) is reported as fault entry $3DB9, copies TransBusStatus bit 3 into it for status 1, and clears it (bit 2 set, freeze frame and FaultSet10 bit 1 cleared) when the status returns to 0; while it is set MilRequestControl keeps the MIL on, ObdRequest does not report the MIL from ControlFlagsC39 bit 4, and ObdMonitorMain and MisfireFaultRecord treat it like DiagStatusFlags bit 7; ClearMilRequestState clears it
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         RTS
 
@@ -14917,9 +14917,9 @@ MilFlashCodes:
         ORAA    #$20
         BRA     L19D38
 L19CF8:
-        BRSET   >DiagParam1,Z,#$40,L19DA0
-        BRSET   >DiagParam1,Z,#$80,L19D98
-        BRSET   >MilFlashState,Z,#$10,L19D3E
+        BRSET   >DiagParam1,Z,#$40,L19DA0                ; bit 6: MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (MilFlashState $8A); when that digit ends the command ends (DiagCommand cleared)
+        BRSET   >DiagParam1,Z,#$80,L19D98                ; bit 7: MIL flash code readout (DiagCommand $0A): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (MilFlashState $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive)
+        BRSET   >MilFlashState,Z,#$10,L19D3E             ; bit 4: ones digit being flashed: for each code MilFlashCodes loads the state with $E0 plus twice the tens digit, then with $90 plus twice the ones digit (bit 4 set); bits 3-0 count the half-flashes (the MIL toggles with each, ControlFlagsC39 bit 4), bits 7-5 the pause steps of 54 passes ($36 in DiagModeFlags); when a digit ends with bit 4 clear the ones digit follows, with it set the next code (DiagParam1 counts them)
         LDAB    >DiagParam1,Z
         DECB
         BEQ     L19D20
@@ -14984,11 +14984,11 @@ L19D8A:
         STAA    >MilFlashState,Z
         BRA     L19DA4
 L19D90:
-        BSET    >DiagParam1,Z,#$80
+        BSET    >DiagParam1,Z,#$80                       ; bit 7: MIL flash code readout (DiagCommand $0A): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (MilFlashState $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive)
         LDAA    #$EA
         BRA     L19D8A
 L19D98:
-        BSET    >DiagParam1,Z,#$40
+        BSET    >DiagParam1,Z,#$40                       ; bit 6: MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (MilFlashState $8A); when that digit ends the command ends (DiagCommand cleared)
         LDAA    #$8A
         BRA     L19D8A
 L19DA0:
@@ -15028,7 +15028,7 @@ L19DDA:
         BEQ     L19DFC
         BRSET   >DiagStatusFlags,Z,#$80,L19E02           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
         BRCLR   >EquipmentFlags,Z,#$20,L19DFC            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        BRSET   >TransMilState,Z,#$08,L19E02
+        BRSET   >TransMilState,Z,#$08,L19E02             ; bit 3: MIL requested by the transmission: TransMilRequest (electronic transmission, EquipmentFlags bit 5, with bit 4 set) sets it with bit 0 when the bus status (TransBusStatus bits 1-0 = 3) is reported as fault entry $3DB9, copies TransBusStatus bit 3 into it for status 1, and clears it (bit 2 set, freeze frame and FaultSet10 bit 1 cleared) when the status returns to 0; while it is set MilRequestControl keeps the MIL on, ObdRequest does not report the MIL from ControlFlagsC39 bit 4, and ObdMonitorMain and MisfireFaultRecord treat it like DiagStatusFlags bit 7; ClearMilRequestState clears it
 L19DFC:
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRA     L19E26
@@ -15064,7 +15064,7 @@ DiagModeTimer:
         DECA
         BRA     L19E7E
 L19E3C:
-        BRSET   >DiagModeFlags,Z,#$80,L19E76
+        BRSET   >DiagModeFlags,Z,#$80,L19E76             ; bit 7: MIL blink phase (DiagModeTimer, run by MilRequestControl while MilRequestFlags bit 0 is set): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while DiagTimer527 (raised from DiagTimerRpm against EngineRpm when DiagStatusFlags bit 4 reports a new event) is still counting down, clear otherwise; with it set the MIL is off (ControlFlagsC39 bit 4 cleared), with it clear on; MilFlashCodes uses the byte as a 54-pass ($36) step divider for the flash code readout; Reset loads $36; cleared by ObdResetInit
         BRCLR   >DiagStatusFlags,Z,#$10,L19E60           ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
         BCLR    >DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
         LDAA    <EngineRpm,Z
@@ -15090,7 +15090,7 @@ L19E7E:
         STAA    >DiagModeFlags,Z
         ORAB    >DiagModeFlags,Z
         STAB    >DiagModeFlags,Z
-        BRCLR   >DiagModeFlags,Z,#$80,L19E96
+        BRCLR   >DiagModeFlags,Z,#$80,L19E96             ; bit 7: MIL blink phase (DiagModeTimer, run by MilRequestControl while MilRequestFlags bit 0 is set): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while DiagTimer527 (raised from DiagTimerRpm against EngineRpm when DiagStatusFlags bit 4 reports a new event) is still counting down, clear otherwise; with it set the MIL is off (ControlFlagsC39 bit 4 cleared), with it clear on; MilFlashCodes uses the byte as a 54-pass ($36) step divider for the flash code readout; Reset loads $36; cleared by ObdResetInit
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRA     MilLampRefresh
 L19E96:
@@ -16601,7 +16601,7 @@ L1ADB6:
 ;---------------------------------------------------------------------------------------------------
 DiagCmd11:
         LDAA    >FaultPending1,Z
-        BRCLR   >DiagParam1,Z,#$FF,L1ADDC
+        BRCLR   >DiagParam1,Z,#$FF,L1ADDC                ; bit 7: MIL flash code readout (DiagCommand $0A): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (MilFlashState $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive); bit 6: MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (MilFlashState $8A); when that digit ends the command ends (DiagCommand cleared)
         LDAA    >FaultPending2,Z
         CLR     >DiagCommand,Z
 L1ADDC:
@@ -17490,9 +17490,9 @@ L1B58A:
 L1B59C:
         RTS
 L1B59E:
-        BSET    >ControlFlags943,Z,#$02
+        BSET    >ControlFlags943,Z,#$02                  ; bit 1: output driver bit (active low, off when set) toggled by an actuator test step (ActuatorTestMain, with MainLoopCounter bit 7); no other instruction names it here
         BRSET   >MainLoopCounter,Z,#$80,L1B5AC           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, IacTestToggle), of ChargeControl and TccLockupControl in those tests, and of SciLogReceive
-        BCLR    >ControlFlags943,Z,#$02
+        BCLR    >ControlFlags943,Z,#$02                  ; bit 1: output driver bit (active low, off when set) toggled by an actuator test step (ActuatorTestMain, with MainLoopCounter bit 7); no other instruction names it here
 L1B5AC:
         RTS
 L1B5AE:
@@ -18727,7 +18727,7 @@ L1C2B4:
         STAA    >MilFaultCount,Z
 L1C2C0:
         BRCLR   >ControlFlagsC39,Z,#$10,L1C2CE           ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-        BRSET   >TransMilState,Z,#$08,L1C2CE
+        BRSET   >TransMilState,Z,#$08,L1C2CE             ; bit 3: MIL requested by the transmission: TransMilRequest (electronic transmission, EquipmentFlags bit 5, with bit 4 set) sets it with bit 0 when the bus status (TransBusStatus bits 1-0 = 3) is reported as fault entry $3DB9, copies TransBusStatus bit 3 into it for status 1, and clears it (bit 2 set, freeze frame and FaultSet10 bit 1 cleared) when the status returns to 0; while it is set MilRequestControl keeps the MIL on, ObdRequest does not report the MIL from ControlFlagsC39 bit 4, and ObdMonitorMain and MisfireFaultRecord treat it like DiagStatusFlags bit 7; ClearMilRequestState clears it
         ORAA    #$80
 L1C2CE:
         STAA    >ObdResponse,Z
@@ -22829,7 +22829,7 @@ L1EFCA:
         CPX     #$EF64
         BCS     L1F072
 L1F010:
-        BRSET   >TransMilState,Z,#$08,L1F022
+        BRSET   >TransMilState,Z,#$08,L1F022             ; bit 3: MIL requested by the transmission: TransMilRequest (electronic transmission, EquipmentFlags bit 5, with bit 4 set) sets it with bit 0 when the bus status (TransBusStatus bits 1-0 = 3) is reported as fault entry $3DB9, copies TransBusStatus bit 3 into it for status 1, and clears it (bit 2 set, freeze frame and FaultSet10 bit 1 cleared) when the status returns to 0; while it is set MilRequestControl keeps the MIL on, ObdRequest does not report the MIL from ControlFlagsC39 bit 4, and ObdMonitorMain and MisfireFaultRecord treat it like DiagStatusFlags bit 7; ClearMilRequestState clears it
         BRCLR   >DiagStatusFlags,Z,#$80,L1F03C           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
         LDAA    <FreezeFrameCount,Z
         CMPA    #$03
@@ -23135,7 +23135,7 @@ MisfireFaultRecord:
         TST     <FreezeFrameFault,Z
         LBEQ    L1F36C
         BRSET   >DiagStatusFlags,Z,#$80,L1F2EE           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
-        BRCLR   >TransMilState,Z,#$08,L1F2F8
+        BRCLR   >TransMilState,Z,#$08,L1F2F8             ; bit 3: MIL requested by the transmission: TransMilRequest (electronic transmission, EquipmentFlags bit 5, with bit 4 set) sets it with bit 0 when the bus status (TransBusStatus bits 1-0 = 3) is reported as fault entry $3DB9, copies TransBusStatus bit 3 into it for status 1, and clears it (bit 2 set, freeze frame and FaultSet10 bit 1 cleared) when the status returns to 0; while it is set MilRequestControl keeps the MIL on, ObdRequest does not report the MIL from ControlFlagsC39 bit 4, and ObdMonitorMain and MisfireFaultRecord treat it like DiagStatusFlags bit 7; ClearMilRequestState clears it
 L1F2EE:
         LDAB    #$80
         STAB    >MisfireRecordD9,Z
@@ -24178,7 +24178,7 @@ L1FBE6:
         BCLR    <MonRecordBF,Z,#$04
         BCLR    <MonRecordC7,Z,#$04
         BCLR    >MisfireRecordD9,Z,#$80                  ; bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by ObdClearCodes
-        BCLR    >DiagModeFlags,Z,#$80
+        BCLR    >DiagModeFlags,Z,#$80                    ; bit 7: MIL blink phase (DiagModeTimer, run by MilRequestControl while MilRequestFlags bit 0 is set): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while DiagTimer527 (raised from DiagTimerRpm against EngineRpm when DiagStatusFlags bit 4 reports a new event) is still counting down, clear otherwise; with it set the MIL is off (ControlFlagsC39 bit 4 cleared), with it clear on; MilFlashCodes uses the byte as a 54-pass ($36) step divider for the flash code readout; Reset loads $36; cleared by ObdResetInit
         CLR     <MonStatusO2Heater,Z
         RTS
         dc.b    $EE,$60,$03,$35,$00,$B8,$00,$10,$00,$01,$00,$01,$EE,$74,$03,$35

@@ -960,6 +960,7 @@ HwErrorFlags     equ $020E        ; $F820E
 ;                 bit 4: fan output feedback wrong: set by FanPwmOutputCheck, unless FaultSet00 bit 6 is already set, when the fan driver feedback (IoInputs1) does not follow the command; OutputFaultReport reports it as P1491 (FaultSet00 bit 6) and clears it
 ;                 bit 3: generator field circuit wrong: set by ChargeControl, with IoInputs0 bit 2 set and FaultSet00 bit 3 not yet set, when the field read-back (IoDriver6E bit 5) does not follow the command (IoCtl13 bit 5); OutputFaultReport reports it as fault row $0B (FaultSet00 bit 3) and clears it
 MilFlashState    equ $020F        ; $F820F
+;                 bit 4: ones digit being flashed: for each code MilFlashCodes loads the state with $E0 plus twice the tens digit, then with $90 plus twice the ones digit (bit 4 set); bits 3-0 count the half-flashes (the MIL toggles with each, ControlFlagsC39 bit 4), bits 7-5 the pause steps of 54 passes ($36 in DiagModeFlags); when a digit ends with bit 4 clear the ones digit follows, with it set the next code (DiagParam1 counts them)
 MapInRangeCount  equ $0210        ; $F8210
 FuelLevelFlags2  equ $0211        ; $F8211
 ;                 bit 7: fuel sender fault reported this drive cycle (FuelSenderMonitor)
@@ -1531,6 +1532,7 @@ MonData63C       equ $030D        ; $F830D
 TransMilState    equ $030F        ; $F830F
 ;                 bit 7: CCD bus message received: set by CcdReceive for the messages $A1, $DC, $7C, $52 and $41 (with BusMsgSilentCount cleared); with it set a $02 message marks the transmission as bus-controlled (EquipmentFlags bit 5, TransmissionType 4); ClearFaultHistoryAndCurrentState clears the byte
 ;                 bit 4: transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set
+;                 bit 3: MIL requested by the transmission: TransMilRequest (electronic transmission, EquipmentFlags bit 5, with bit 4 set) sets it with bit 0 when the bus status (TransBusStatus bits 1-0 = 3) is reported as fault entry $3DB9, copies TransBusStatus bit 3 into it for status 1, and clears it (bit 2 set, freeze frame and FaultSet10 bit 1 cleared) when the status returns to 0; while it is set MilRequestControl keeps the MIL on, ObdRequest does not report the MIL from ControlFlagsC39 bit 4, and ObdMonitorMain and MisfireFaultRecord treat it like DiagStatusFlags bit 7; ClearMilRequestState clears it
 LimpFlags        equ $0310        ; $F8310
 ;                 bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
 ;                 bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)
@@ -1652,6 +1654,7 @@ EgrFlow587       equ $037E        ; $F837E
 EgrFlow588       equ $037F        ; $F837F
 EgrFlow589       equ $0380        ; $F8380
 DiagModeFlags    equ $0381        ; $F8381
+;                 bit 7: MIL blink phase (DiagModeTimer, run by MilRequestControl while MilRequestFlags bit 0 is set): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while DiagTimer527 (raised from DiagTimerRpm against EngineRpm when DiagStatusFlags bit 4 reports a new event) is still counting down, clear otherwise; with it set the MIL is off (ControlFlagsC39 bit 4 cleared), with it clear on; MilFlashCodes uses the byte as a 54-pass ($36) step divider for the flash code readout; Reset loads $36; cleared by ObdResetInit
 DiagTimer527     equ $0382        ; $F8382
 FuelSystemStatusPid equ $0383        ; $F8383
 FuelSystem529    equ $0384        ; $F8384
@@ -1778,6 +1781,8 @@ O2ResetFlags2    equ $040F        ; $F840F
 ;                 bit 1: bank 1 cold trim reset (ClosedLoopTiming)
 ;                 bit 0: bank 2 cold trim reset (ClosedLoopTiming)
 O2ResetFlags     equ $0410        ; $F8410
+;                 bit 7: trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4
+;                 bit 6: trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$34), as bit 7 for the Y trim block (the block bit 4 restores)
 ;                 bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)
 ;                 bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
 ;                 bit 3: cold enrichment active when closed loop started (ClosedLoopManager)
@@ -1828,6 +1833,8 @@ IdleFlareFlags   equ $0428        ; $F8428
 ;                 bit 4: bank 2 fuel pulse below O2PulseWidthMin (O2LearnEnable)
 ;                 bit 3: throttle opened since the last flare check (IdleFlareCheck)
 RevLimitFlags    equ $0429        ; $F8429
+;                 bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1624 and VehicleSpeedCoarse at or above $1622; cleared when EngineRpm falls below $1625 or VehicleSpeedCoarse below $1623; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
+;                 bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it; PurgeEnable reads it
 FuelEventFlags   equ $042A        ; $F842A
 ;                 bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule)
 ;                 bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends
@@ -1871,6 +1878,7 @@ O2AdaptValue2    equ $0459        ; $F8459
 O2CellWork       equ $045A        ; $F845A
 O2LearnTimer2    equ $045B        ; $F845B
 ClosedLoop7B4    equ $045C        ; $F845C
+;                 bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set
 O2ColdTrim1      equ $045D        ; $F845D
 O2ColdTrim2      equ $045E        ; $F845E
 O2ColdStartTimer equ $045F        ; $F845F
@@ -1978,6 +1986,8 @@ FanBusTempSteps  equ $04DF        ; $F84DF
 FanBusTempSlope  equ $04E0        ; $F84E0
 DiagCommand      equ $04E2        ; $F84E2
 DiagParam1       equ $04E3        ; $F84E3
+;                 bit 7: MIL flash code readout (DiagCommand $0A): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (MilFlashState $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive)
+;                 bit 6: MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (MilFlashState $8A); when that digit ends the command ends (DiagCommand cleared)
 DiagParam2       equ $04E4        ; $F84E4
 DiagParam3       equ $04E5        ; $F84E5
 DiagFlags        equ $04E6        ; $F84E6
@@ -2041,6 +2051,7 @@ ControlFlags943  equ $0527        ; $F8527
 ;                 bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 ;                 bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
 ;                 bit 2: output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set
+;                 bit 1: output driver bit (active low, off when set) toggled by an actuator test step (ActuatorTestMain, with MainLoopCounter bit 7); no other instruction names it here
 ;                 bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 ControlFlags944  equ $0528        ; $F8528
 ;                 bit 7: not used in family C: no instruction sets, clears or tests it
