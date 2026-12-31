@@ -238,6 +238,12 @@ cross-project documentation audit that stays there.
     purge and leak (PurgeCellFlags, PurgeFlags2, VacLeakFlags), O2 per-bank blocks (O2Bank2Flags, O2Post71E/746,
     O2NoActivityFlags2), bus/SCI/IO (BusFlags9CE, BusIdleByte, BusMsg91Byte1, EepromAddrLow, Ic4Flags, IoCfg18,
     IoCtl12, IoCtl13, IoDriver6E, IoIrqStatus, IoStatus2, SwitchPolarity, SystemFlags00A, ControlFlagsC33));
+    after the fuel event batch 66 left on 05269854, 63 on 04887050. Families B and C (2026-12-31): the A/854
+    texts carried where the bit is used by the same routines with the same instructions in every image of the
+    family, the cited routines exist, every other byte/bit a text names is used the same way in those
+    routines, its hex operands occur in the code, it names no image, fault code or table row, and the whole
+    byte goes over (with "see bit N" targets); reference texts of the same bytes replaced the same way: B 61
+    texts (298 -> 242 untexted), C 37 (332 -> 300). The rest is family code to read separately;
     RAM descriptions,
     table texts and the catalogue pages.
 - [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF

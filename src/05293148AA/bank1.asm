@@ -6206,7 +6206,7 @@ L14004:
 L1401A:
         STAB    >RpmCurveValue,Z
         BRCLR   >ControlFlags943,Z,#$10,L14140           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BCLR    <EngineStateFlags,Z,#$8E                 ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm); bit 3: cleared at stall only, never set in 05293190AC; bit 2: cleared at stall only, never set in 05293190AC; bit 1: cleared at stall only, never set in 05293190AC
+        BCLR    <EngineStateFlags,Z,#$8E                 ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm); bit 3: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here; bit 2: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here; bit 1: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here
         BCLR    <SparkFlags,Z,#$20                       ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
         LDAA    >RefPeriod,Z
         CMPA    #$20
@@ -15822,10 +15822,10 @@ L1A608:
         BEQ     L1A622
 L1A60C:
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         CMPB    #$1B
         LBNE    L1A6FE
-        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         JMP     L1A6FE
 L1A622:
         LDAA    >SciSecurityState,Z
@@ -15836,7 +15836,7 @@ L1A622:
         BCS     L1A642
 L1A634:
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         LDAB    #$17
         JMP     L1A6FE
 L1A642:
@@ -15866,7 +15866,7 @@ L1A66E:
         LDAB    $00,Y
 L1A676:
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         ANDP    #$FF1F
         JMP     L1A6FE
 L1A686:
@@ -15885,12 +15885,12 @@ L1A692:
         DECW    >SciSecurityC59,Z
         BNE     L1A6B4
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         BRA     L1A70A
 L1A6B4:
         CBA
         BEQ     L1A70A
-        BCLR    >SciSecurityState,Z,#$80
+        BCLR    >SciSecurityState,Z,#$80                 ; bit 7: progress bit of the SCI memory exchange (SciSecurityReceive): set by the first header byte $F8 ($80; $F9 then makes $C0 and $FB $E0, after which the mode byte replaces the byte with its mode value), set again as a field marker in the data phase (in the block mode after $FD), and cleared alone when a received byte differs from the one compared with it; the whole byte is cleared at the end of an exchange and on a wrong byte
         BRA     L1A70A
 L1A6BE:
         ASLA
@@ -16191,7 +16191,7 @@ SciRequestReceive:
         BRSET   >DiagBusFlags,Z,#$40,L1AAFE              ; bit 6: OBD request of $33 bytes taken: reply pending (ObdRequest sets, clears and tests it; HardwareCheck and SciRequestReceive read it)
         LDE     >SCCR0,Z
         BRSET   >DiagFlags,Z,#$80,L1AA36                 ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
-        BRCLR   >DiagFlags,Z,#$40,L1AA36                 ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BRCLR   >DiagFlags,Z,#$40,L1AA36                 ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         JSR     SciSecurityReceive
         LBCS    L1AAFE
         LDE     >SCCR0,Z
@@ -16201,7 +16201,7 @@ SciRequestReceive:
         LDAA    >SCSR_L,Z
         BITA    #$40
         BNE     L1AA32
-        BRCLR   >SciUnlockState,Z,#$E0,L1AA36
+        BRCLR   >SciUnlockState,Z,#$E0,L1AA36            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5); bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         JMP     L1ABD8
 L1AA32:
         JMP     L1AB00
@@ -16231,7 +16231,7 @@ L1AA5A:
 L1AA7A:
         BITA    #$40
         BNE     L1AA98
-        BRSET   >DiagFlags,Z,#$0F,L1AA88
+        BRSET   >DiagFlags,Z,#$0F,L1AA88                 ; bit 3: high bit of the receive gap count in bits 3-0 (see bit 0); bit 2: receive gap count bit (see bit 0); bit 1: receive gap count bit (see bit 0); bit 0: low bit of the receive gap count in bits 3-0: SciRequestReceive counts it up on each call with no byte received, up to 15, and clears it with each byte; at 15 a command still waiting for parameter bytes (bits 5-4) is dropped (DiagCommand cleared)
         INCB
         BRA     L1AAFA
 L1AA88:
@@ -16284,15 +16284,15 @@ L1AAFE:
 L1AB00:
         BITA    #$0E
         LBNE    L1ABEA
-        BRSET   >SciUnlockState,Z,#$E0,L1AB68
+        BRSET   >SciUnlockState,Z,#$E0,L1AB68            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5); bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         LDAA    #$F8
-        BRSET   >SciUnlockState,Z,#$80,L1AB2E
+        BRSET   >SciUnlockState,Z,#$80,L1AB2E            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5)
         DECA
-        BRSET   >SciUnlockState,Z,#$60,L1AB2E
+        BRSET   >SciUnlockState,Z,#$60,L1AB2E            ; bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         LDAA    #$F5
-        BRSET   >SciUnlockState,Z,#$40,L1AB2E
+        BRSET   >SciUnlockState,Z,#$40,L1AB2E            ; bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5)
         LDAA    #$F3
-        BRSET   >SciUnlockState,Z,#$20,L1AB2E
+        BRSET   >SciUnlockState,Z,#$20,L1AB2E            ; bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         LDAA    #$14
 L1AB2E:
         CBA
@@ -16359,7 +16359,7 @@ L1ABCC:
         BCLR    >SciUnlockState,Z,#$1F                   ; bit 4: unlock sequence step: $12 seen (SciRequestReceive); bit 3: unlock sequence broken: wrong byte (SciRequestReceive); bit 2: unlock sequence step counter bit (SciRequestReceive); bit 1: unlock sequence step counter bit (SciRequestReceive); bit 0: unlock sequence step counter bit (SciRequestReceive)
         BRA     L1ABF8
 L1ABD8:
-        BRSET   >SciUnlockState,Z,#$E0,L1ABE0
+        BRSET   >SciUnlockState,Z,#$E0,L1ABE0            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5); bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         BRA     L1ABF8
 L1ABE0:
         LDAA    >DiagCommand,Z
@@ -16927,7 +16927,7 @@ L1B0AC:
 ; (command - $10) x 4; commands $10-$2D).
 ;---------------------------------------------------------------------------------------------------
 DiagCmd1B:
-        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         CLR     >DiagCommand,Z
         RTS
 DiagWriteRamByte:
@@ -20485,7 +20485,7 @@ L1D61E:
 L1D626:
         TBA
         STAA    >SparkAdvanceSum,Z
-        BRCLR   >FuelPulseOptFlags,Z,#$02,L1D638
+        BRCLR   >FuelPulseOptFlags,Z,#$02,L1D638         ; bit 1: spark override: CalcSpark takes CalcSparkC51 as the advance, and SparkEventCalc skips the A/C, event and O2 spark terms; no writer here (see bit 3)
         LDAA    >CalcSparkC51,Z
         BRA     L1D656
 L1D638:
@@ -20788,7 +20788,7 @@ L1D8EA:
 ;---------------------------------------------------------------------------------------------------
 AfterStartSpark:
         BRCLR   >SparkFlags,Z,#$20,L1DA30                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
-        BRSET   >AfterStartSparkFlags,Z,#$20,L1DA30
+        BRSET   >AfterStartSparkFlags,Z,#$20,L1DA30      ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting
         LDAA    >AfterStartSparkStart,Z
         BEQ     L1D95C
         BRSET   <DriveFlags,Z,#$20,L1D934                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
@@ -20807,23 +20807,23 @@ L1D914:
         LDAA    >SparkTermAfterStart,Z
         LBRA    L1DA34
 L1D92C:
-        BSET    >AfterStartSparkFlags,Z,#$20
+        BSET    >AfterStartSparkFlags,Z,#$20             ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting
         LBRA    L1DA30
 L1D934:
         BRSET   >ThrottleState,Z,#$40,L1DA30             ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
         LDAA    <Baro,Z
         CMPA    >AfterStartRetardBaroMin
         LBCS    L1DA30
-        BRSET   >AfterStartSparkFlags,Z,#$10,L1DA00
-        BRSET   >AfterStartSparkFlags,Z,#$08,L1D9E6
-        BRSET   >AfterStartSparkFlags,Z,#$04,L1D986
-        BRSET   >AfterStartSparkFlags,Z,#$02,L1D972
+        BRSET   >AfterStartSparkFlags,Z,#$10,L1DA00      ; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass
+        BRSET   >AfterStartSparkFlags,Z,#$08,L1D9E6      ; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes
+        BRSET   >AfterStartSparkFlags,Z,#$04,L1D986      ; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
+        BRSET   >AfterStartSparkFlags,Z,#$02,L1D972      ; bit 1: after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2
 L1D95C:
         LDX     #AfterStartSparkCoolant
         LDAA    <StartCoolantTemp2,Z
         JSR     Lookup2D
         STAA    >AfterStartSparkStart,Z
-        BSET    >AfterStartSparkFlags,Z,#$02
+        BSET    >AfterStartSparkFlags,Z,#$02             ; bit 1: after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2
         LBRA    L1DA30
 L1D972:
         LDAA    >CrankEventCount,Z
@@ -20897,7 +20897,7 @@ L1DA30:
 L1DA32:
         NEGA
 L1DA34:
-        BRCLR   >AfterStartSparkFlags,Z,#$0C,L1DA4A
+        BRCLR   >AfterStartSparkFlags,Z,#$0C,L1DA4A      ; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         BRCLR   <MainLoopPhaseMask,Z,#$80,L1DA4A         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         LDAB    >AfterStartSparkStep,Z
         INCB
@@ -22054,7 +22054,7 @@ SparkEventCalc:
         LDAB    >SparkValueD0F,Z
         SXT
         TDE
-        BRSET   >FuelPulseOptFlags,Z,#$02,L1E602
+        BRSET   >FuelPulseOptFlags,Z,#$02,L1E602         ; bit 1: spark override: CalcSpark takes CalcSparkC51 as the advance, and SparkEventCalc skips the A/C, event and O2 spark terms; no writer here (see bit 3)
         BRSET   >SparkFaultFlags,Z,#$20,L1E602           ; bit 5: idle spark hold: cleared when the throttle closes, on a gear change or by a diagnostic command; read by the spark and idle code
         LDAB    >AcSpark,Z
         SXT
@@ -24295,30 +24295,30 @@ L1FD50:
         BITB    #$04
         BEQ     L1FD62
 L1FD5C:
-        BSET    >MonStatusBits1,Z,#$01
+        BSET    >MonStatusBits1,Z,#$01                   ; bit 0: fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise
         BRA     L1FD66
 L1FD62:
-        BCLR    >MonStatusBits1,Z,#$01
+        BCLR    >MonStatusBits1,Z,#$01                   ; bit 0: fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise
 L1FD66:
         BITA    #$80
         BNE     L1FD6E
         BITB    #$80
         BEQ     L1FD74
 L1FD6E:
-        BSET    >MonStatusBits2,Z,#$01
+        BSET    >MonStatusBits2,Z,#$01                   ; bit 0: fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise
         BRA     L1FD78
 L1FD74:
-        BCLR    >MonStatusBits2,Z,#$01
+        BCLR    >MonStatusBits2,Z,#$01                   ; bit 0: fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise
 L1FD78:
         BITA    #$10
         BNE     L1FD80
         BITB    #$10
         BEQ     L1FD88
 L1FD80:
-        BSET    >MonStatusBits3,Z,#$01
+        BSET    >MonStatusBits3,Z,#$01                   ; bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
         LBRA    L1FEB8
 L1FD88:
-        BCLR    >MonStatusBits3,Z,#$01
+        BCLR    >MonStatusBits3,Z,#$01                   ; bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
         LBRA    L1FEB8
 L1FD90:
         CPX     #$EF00
@@ -24333,30 +24333,30 @@ L1FD9C:
         BITB    #$04
         BEQ     L1FDAE
 L1FDA8:
-        BSET    >MonStatusBits1,Z,#$08
+        BSET    >MonStatusBits1,Z,#$08                   ; bit 3: fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise
         BRA     L1FDB2
 L1FDAE:
-        BCLR    >MonStatusBits1,Z,#$08
+        BCLR    >MonStatusBits1,Z,#$08                   ; bit 3: fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise
 L1FDB2:
         BITA    #$80
         BNE     L1FDBA
         BITB    #$80
         BEQ     L1FDC0
 L1FDBA:
-        BSET    >MonStatusBits2,Z,#$08
+        BSET    >MonStatusBits2,Z,#$08                   ; bit 3: fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise
         BRA     L1FDC4
 L1FDC0:
-        BCLR    >MonStatusBits2,Z,#$08
+        BCLR    >MonStatusBits2,Z,#$08                   ; bit 3: fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise
 L1FDC4:
         BITA    #$10
         BNE     L1FDCC
         BITB    #$10
         BEQ     L1FDD4
 L1FDCC:
-        BSET    >MonStatusBits3,Z,#$08
+        BSET    >MonStatusBits3,Z,#$08                   ; bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise
         LBRA    L1FEB8
 L1FDD4:
-        BCLR    >MonStatusBits3,Z,#$08
+        BCLR    >MonStatusBits3,Z,#$08                   ; bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise
         LBRA    L1FEB8
 L1FDDC:
         CPX     #$EE60
@@ -24371,30 +24371,30 @@ L1FDE8:
         BITB    #$04
         BEQ     L1FDFA
 L1FDF4:
-        BSET    >MonStatusBits1,Z,#$10
+        BSET    >MonStatusBits1,Z,#$10                   ; bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
         BRA     L1FDFE
 L1FDFA:
-        BCLR    >MonStatusBits1,Z,#$10
+        BCLR    >MonStatusBits1,Z,#$10                   ; bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
 L1FDFE:
         BITA    #$80
         BNE     L1FE06
         BITB    #$80
         BEQ     L1FE0C
 L1FE06:
-        BSET    >MonStatusBits2,Z,#$10
+        BSET    >MonStatusBits2,Z,#$10                   ; bit 4: catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise
         BRA     L1FE10
 L1FE0C:
-        BCLR    >MonStatusBits2,Z,#$10
+        BCLR    >MonStatusBits2,Z,#$10                   ; bit 4: catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise
 L1FE10:
         BITA    #$10
         BNE     L1FE18
         BITB    #$10
         BEQ     L1FE20
 L1FE18:
-        BSET    >MonStatusBits3,Z,#$10
+        BSET    >MonStatusBits3,Z,#$10                   ; bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise
         LBRA    L1FEB8
 L1FE20:
-        BCLR    >MonStatusBits3,Z,#$10
+        BCLR    >MonStatusBits3,Z,#$10                   ; bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise
         LBRA    L1FEB8
 L1FE28:
         CPX     #$EE88
@@ -24409,30 +24409,30 @@ L1FE34:
         BITB    #$04
         BEQ     L1FE46
 L1FE40:
-        BSET    >MonStatusBits1,Z,#$04
+        BSET    >MonStatusBits1,Z,#$04                   ; bit 2: O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise
         BRA     L1FE4A
 L1FE46:
-        BCLR    >MonStatusBits1,Z,#$04
+        BCLR    >MonStatusBits1,Z,#$04                   ; bit 2: O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise
 L1FE4A:
         BITA    #$80
         BNE     L1FE52
         BITB    #$80
         BEQ     L1FE58
 L1FE52:
-        BSET    >MonStatusBits2,Z,#$04
+        BSET    >MonStatusBits2,Z,#$04                   ; bit 2: O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise
         BRA     L1FE5C
 L1FE58:
-        BCLR    >MonStatusBits2,Z,#$04
+        BCLR    >MonStatusBits2,Z,#$04                   ; bit 2: O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise
 L1FE5C:
         BITA    #$10
         BNE     L1FE64
         BITB    #$10
         BEQ     L1FE6A
 L1FE64:
-        BSET    >MonStatusBits3,Z,#$04
+        BSET    >MonStatusBits3,Z,#$04                   ; bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise
         BRA     L1FEB8
 L1FE6A:
-        BCLR    >MonStatusBits3,Z,#$04
+        BCLR    >MonStatusBits3,Z,#$04                   ; bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise
         BRA     L1FEB8
 L1FE70:
         LDE     $0002,X

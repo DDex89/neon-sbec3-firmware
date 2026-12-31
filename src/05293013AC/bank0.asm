@@ -7859,7 +7859,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$10                          ; unused
         dc.b    $00,$00,$00,$08                          ; unused
         dc.b    $00,$00,$00,$04                          ; unused
-        dc.b    $04,$A8,$01,$02                          ; out bit 1 <- SecurityStatus & $01 (bit 0)
+        dc.b    $04,$A8,$01,$02                          ; out bit 1 <- SecurityStatus & $01 (kept in EEPROM ($0008, copied at reset by the EEPROM readback list): while it is set CcdReceive only counts SecurityMsgTimer up to $80 (then SecurityFlags bit 4) instead of qualifying bit 1, and a security message received makes SecurityTimeoutStore write the byte to EEPROM with this bit cleared; CcdA4StatusBytes sets bit 1 of its status byte while it is clear. Erased EEPROM reads $FF, so it is probably set on a new unit)
         dc.b    $04,$73,$01,$01                          ; out bit 0 <- SecurityFlags & $01 (security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it))
 ; map 7 ($422E): used by CcdA4StatusBytes
         dc.b    $00,$00,$00,$80                          ; unused
@@ -9179,7 +9179,7 @@ L0547C:
         JSR     CcdTransmit
         ANDP    #$FF7F
 L05494:
-        BRSET   >PitTickCounter,Z,#$01,L054AE
+        BRSET   >PitTickCounter,Z,#$01,L054AE            ; bit 0: PIT tick parity: with it clear (every second tick) Isr_PIT runs the manifold tuning valve timing (with Options0321 bit 4), the high-rpm PIT timer and the OBD request handler; with it set, the charge control as bit 1 says
         BRCLR   >Options0321,#$10,L054A4                 ; bit 4: output driver variant (QspiOutputStatus, Isr_PIT)
         JSR     MtvTiming
 L054A4:
@@ -9187,7 +9187,7 @@ L054A4:
         JSR     ObdRequest
         BRA     L054B8
 L054AE:
-        BRSET   >PitTickCounter,Z,#$02,L054B8
+        BRSET   >PitTickCounter,Z,#$02,L054B8            ; bit 1: the byte counts PIT ticks (Isr_PIT); with bit 0 set and bit 1 clear (one tick in four) Isr_PIT calls ChargeControl
         JSR     ChargeControl
 L054B8:
         BCLR    >PORTC,Z,#$07                            ; bit 2: port C pin 2 output level (chip-select pin used as output); bit 1: port C pin 1 output level (chip-select pin used as output); bit 0: port C pin 0 output level (chip-select pin used as output)
@@ -11827,7 +11827,7 @@ L0767E:
         BRA     L07688
 L07680:
         BSET    >FuelEventFlags,Z,#$80                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule)
-        BCLR    >EngineStateFlags,Z,#$20
+        BCLR    >EngineStateFlags,Z,#$20                 ; bit 5: cleared by FuelEventSchedule at the first reference event of a start (with FuelEventFlags bit 7 set); no instruction sets it here
 L07688:
         LDAB    >FuelEventFlags,Z
         TBA
@@ -11933,7 +11933,7 @@ L0777A:
         STAA    >FuelEventFlags,Z
         BRA     L077BA
 L077B6:
-        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
+        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends; bit 5: middle bit of the start pulse hold step count (see bit 6); bit 4: low bit of the start pulse hold step count (see bit 6); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 L077BA:
         LDAA    >EngineRpm,Z
         LDX     #InjectionModeRpmFactor
@@ -11963,7 +11963,7 @@ L077F8:
         JSR     StartPulseCurrent
 L07800:
         BRCLR   >FuelEventFlags,Z,#$08,L0780A            ; bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
-        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
+        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends; bit 5: middle bit of the start pulse hold step count (see bit 6); bit 4: low bit of the start pulse hold step count (see bit 6); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 L0780A:
         RTS
 
@@ -12254,10 +12254,10 @@ L07AC2:
         EMUL
 L07ADA:
         STE     >FinishFuel6D4,Z
-        BRCLR   >FuelPulseOptFlags,Z,#$04,L07AFC
+        BRCLR   >FuelPulseOptFlags,Z,#$04,L07AFC         ; bit 2: fuel pulse override: FinishFuelPulse replaces the pulse with FinishFuelC52(:C53), and ClosedLoopManager resets the trims of both banks (bank flags bits 7-6); no writer here (see bit 3)
         LDAA    >FinishFuelC52,Z
         CLRB
-        BRSET   >FuelPulseOptFlags,Z,#$08,L07AF4
+        BRSET   >FuelPulseOptFlags,Z,#$08,L07AF4         ; bit 3: with bit 2: FinishFuelPulse takes the override pulse from FinishFuelC52 alone (low byte zero) instead of the word FinishFuelC52:C53; no instruction writes the byte here (RAM is cleared at reset; only an SCI RAM write can set it)
         LDAB    >FinishFuelC53,Z
 L07AF4:
         LSRD
@@ -19908,7 +19908,7 @@ L0CDE4:
         LDAA    <SystemFlags00A,Z
         ADDA    #$40
         STAA    <SystemFlags00A,Z
-        BSET    >ThrottleFilterState,Z,#$03
+        BSET    >ThrottleFilterState,Z,#$03              ; bit 1: the byte is a pass counter for lowering the learned closed-throttle position: ThrottleInputs counts it down while the engine runs (Count3s not zero, no DashpotTimer, throttle not open) and Throttle reads below ThrottleClosed; at 1 ThrottleClosed steps down by one (from ThrottleClosedDefault when it is 0) and ThrottleState bit 4 is cleared; otherwise it is reloaded from $0318 each pass. Reset sets bits 1-0 (BSET #$03); bit 0: low bit of the counter (see bit 1); set by Reset with bit 1
         LDAA    #$7F
         STAA    >SparkStartRamp,Z
         BSET    >SciLogFlags,Z,#$02                      ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
@@ -19973,7 +19973,7 @@ L0CEF0:
         ANDA    #$78
         STAA    <CatMonResult2,Z
 L0CEF4:
-        BSET    >CatMonState2,Z,#$80
+        BSET    >CatMonState2,Z,#$80                     ; bit 7: bank 2 catalyst test armed for this key cycle: set by Reset when Options031E bit 6 (second upstream O2 channel) is set; CatMonitorBank2 runs only while it is set and clears it when the result is final, the option gate is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult2
 L0CEF8:
         BSET    >CatMonState1,Z,#$80
         LDD     #$0097
@@ -20563,7 +20563,7 @@ L0D602:
         STAB    <CatMonResult1,Z
 L0D61A:
         BRCLR   >Options031E,#$40,L0D638                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        BRCLR   >CatMonState2,Z,#$80,L0D638
+        BRCLR   >CatMonState2,Z,#$80,L0D638              ; bit 7: bank 2 catalyst test armed for this key cycle: set by Reset when Options031E bit 6 (second upstream O2 channel) is set; CatMonitorBank2 runs only while it is set and clears it when the result is final, the option gate is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult2
         LDAA    <CatMonResult2,Z
         BITA    #$C0
         BNE     L0D638
@@ -22539,12 +22539,12 @@ L0EB50:
         STAA    >TipInSteps,Z
 L0EB6A:
         BRCLR   >EngineStateFlags,Z,#$80,L0EB7C          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRCLR   >AfterStartSparkFlags,Z,#$3C,L0EB78
+        BRCLR   >AfterStartSparkFlags,Z,#$3C,L0EB78      ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         BRA     L0EB7C
 L0EB78:
         INC     >CrankEventCount,Z
 L0EB7C:
-        BRCLR   >AfterStartSparkFlags,Z,#$14,L0EB86
+        BRCLR   >AfterStartSparkFlags,Z,#$14,L0EB86      ; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         INC     >AfterStartSparkPass,Z
 L0EB86:
         BRSET   >FuelModeFlags2,Z,#$80,L0EB90            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code

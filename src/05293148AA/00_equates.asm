@@ -72,10 +72,11 @@ EgrFlags         equ $001F        ; $F801F
 ;                 bit 0: EGR conditions not met (EgrEnable sets, clears and tests it); EgrFlowMonitor reads it
 EngineStateFlags equ $0020        ; $F8020
 ;                 bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
+;                 bit 5: cleared by FuelEventSchedule at the first reference event of a start (with FuelEventFlags bit 7 set); no instruction sets it here
 ;                 bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
-;                 bit 3: cleared at stall only, never set in 05293190AC
-;                 bit 2: cleared at stall only, never set in 05293190AC
-;                 bit 1: cleared at stall only, never set in 05293190AC
+;                 bit 3: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here
+;                 bit 2: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here
+;                 bit 1: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here
 ;                 bit 0: first reference pulse seen, start pulse still due (cleared by StartInjectorPulse)
 FuelModeFlags2   equ $0021        ; $F8021
 ;                 bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
@@ -1480,8 +1481,20 @@ DiagTimer527     equ $0382        ; $F8382
 FuelSystemStatusPid equ $0383        ; $F8383
 FuelSystem529    equ $0384        ; $F8384
 MonStatusBits1   equ $0385        ; $F8385
+;                 bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
+;                 bit 3: fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise
+;                 bit 2: O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise
+;                 bit 0: fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise
 MonStatusBits2   equ $0387        ; $F8387
+;                 bit 4: catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise
+;                 bit 3: fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise
+;                 bit 2: O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise
+;                 bit 0: fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise
 MonStatusBits3   equ $0389        ; $F8389
+;                 bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise
+;                 bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise
+;                 bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise
+;                 bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
 LoadValue        equ $038B        ; $F838B
 CatTempA65       equ $038C        ; $F838C
 CatTempFiltered  equ $038E        ; $F838E
@@ -1637,6 +1650,9 @@ IdleFlareFlags   equ $0428        ; $F8428
 RevLimitFlags    equ $0429        ; $F8429
 FuelEventFlags   equ $042A        ; $F842A
 ;                 bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule)
+;                 bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends
+;                 bit 5: middle bit of the start pulse hold step count (see bit 6)
+;                 bit 4: low bit of the start pulse hold step count (see bit 6)
 ;                 bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 ;                 bit 2: start pulse of the first kind done (FuelEventStart, FuelEventSchedule)
 ;                 bit 1: start pulse of the second kind done (FuelEventStart, FuelEventSchedule)
@@ -1784,9 +1800,13 @@ DiagParam2       equ $04E4        ; $F84E4
 DiagParam3       equ $04E5        ; $F84E5
 DiagFlags        equ $04E6        ; $F84E6
 ;                 bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
-;                 bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+;                 bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
 ;                 bit 5: SCI request state bit (SciRequestReceive)
 ;                 bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+;                 bit 3: high bit of the receive gap count in bits 3-0 (see bit 0)
+;                 bit 2: receive gap count bit (see bit 0)
+;                 bit 1: receive gap count bit (see bit 0)
+;                 bit 0: low bit of the receive gap count in bits 3-0: SciRequestReceive counts it up on each call with no byte received, up to 15, and clears it with each byte; at 15 a command still waiting for parameter bytes (bits 5-4) is dropped (DiagCommand cleared)
 ActuatorTest     equ $04E7        ; $F84E7
 InjectorKillCyl1 equ $04E8        ; $F84E8
 InjectorKillCyl2 equ $04E9        ; $F84E9
@@ -2085,10 +2105,16 @@ VssFlags         equ $0618        ; $F8618
 ;                 bit 0: first VSS pulse seen (Isr_GPT_IC3)
 OutputDriverFaults equ $0619        ; $F8619
 FuelPulseOptFlags equ $061A        ; $F861A
+;                 bit 3: with bit 2: FinishFuelPulse takes the override pulse from FinishFuelC52 alone (low byte zero) instead of the word FinishFuelC52:C53; no instruction writes the byte here (RAM is cleared at reset; only an SCI RAM write can set it)
+;                 bit 2: fuel pulse override: FinishFuelPulse replaces the pulse with FinishFuelC52(:C53), and ClosedLoopManager resets the trims of both banks (bank flags bits 7-6); no writer here (see bit 3)
+;                 bit 1: spark override: CalcSpark takes CalcSparkC51 as the advance, and SparkEventCalc skips the A/C, event and O2 spark terms; no writer here (see bit 3)
 CalcSparkC51     equ $061B        ; $F861B
 FinishFuelC52    equ $061C        ; $F861C
 FinishFuelC53    equ $061D        ; $F861D
 SciUnlockState   equ $061E        ; $F861E
+;                 bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5)
+;                 bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5)
+;                 bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
 ;                 bit 4: unlock sequence step: $12 seen (SciRequestReceive)
 ;                 bit 3: unlock sequence broken: wrong byte (SciRequestReceive)
 ;                 bit 2: unlock sequence step counter bit (SciRequestReceive)
@@ -2096,6 +2122,7 @@ SciUnlockState   equ $061E        ; $F861E
 ;                 bit 0: unlock sequence step counter bit (SciRequestReceive)
 Lookup2DC56      equ $0620        ; $F8620
 SciSecurityState equ $0622        ; $F8622
+;                 bit 7: progress bit of the SCI memory exchange (SciSecurityReceive): set by the first header byte $F8 ($80; $F9 then makes $C0 and $FB $E0, after which the mode byte replaces the byte with its mode value), set again as a field marker in the data phase (in the block mode after $FD), and cleared alone when a received byte differs from the one compared with it; the whole byte is cleared at the end of an exchange and on a wrong byte
 SciSecurityC59   equ $0623        ; $F8623
 SciSecurityC5A   equ $0624        ; $F8624
 SciSecurityPtr   equ $0625        ; $F8625
@@ -2192,6 +2219,12 @@ TipInSteps       equ $0666        ; $F8666
 ThrottleRise     equ $0667        ; $F8667
 AfterStartSparkPass equ $0668        ; $F8668
 AfterStartSparkFlags equ $0669        ; $F8669
+;                 bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting
+;                 bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass
+;                 bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes
+;                 bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
+;                 bit 1: after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2
+;                 bit 0: not used
 AfterStartSparkStart equ $066A        ; $F866A
 AfterStartSparkCount equ $066B        ; $F866B
 AfterStartSparkStep equ $066C        ; $F866C

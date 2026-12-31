@@ -654,5 +654,78 @@
   "3": "closed position taken from the calibration default, probably (ThrottleInputs)",
   "1": "set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark",
   "0": "idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)"
+ },
+ "AfterStartSparkFlags": {
+  "5": "after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting",
+  "4": "after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass",
+  "3": "after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes",
+  "2": "after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass",
+  "1": "after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2",
+  "0": "not used"
+ },
+ "DiagFlags": {
+  "7": "bus data request answered (BusDataRequest); cleared by the SCI receive code",
+  "6": "SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong",
+  "5": "SCI request state bit (SciRequestReceive)",
+  "4": "SCI request state bit (SciRequestReceive); IdleRpmTarget reads it",
+  "3": "high bit of the receive gap count in bits 3-0 (see bit 0)",
+  "2": "receive gap count bit (see bit 0)",
+  "1": "receive gap count bit (see bit 0)",
+  "0": "low bit of the receive gap count in bits 3-0: SciRequestReceive counts it up on each call with no byte received, up to 15, and clears it with each byte; at 15 a command still waiting for parameter bytes (bits 5-4) is dropped (DiagCommand cleared)"
+ },
+ "EngineStateFlags": {
+  "7": "engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)",
+  "5": "cleared by FuelEventSchedule at the first reference event of a start (with FuelEventFlags bit 7 set); no instruction sets it here",
+  "4": "start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel",
+  "3": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
+  "2": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
+  "1": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
+  "0": "first reference pulse seen, start pulse still due (cleared by StartInjectorPulse)"
+ },
+ "FuelEventFlags": {
+  "7": "first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule)",
+  "6": "high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends",
+  "5": "middle bit of the start pulse hold step count (see bit 6)",
+  "4": "low bit of the start pulse hold step count (see bit 6)",
+  "3": "start pulse hold running (FuelEventHold, FuelEventSchedule)",
+  "2": "start pulse of the first kind done (FuelEventStart, FuelEventSchedule)",
+  "1": "start pulse of the second kind done (FuelEventStart, FuelEventSchedule)",
+  "0": "start pulse of the third kind done (FuelEventStart, FuelEventSchedule)"
+ },
+ "FuelPulseOptFlags": {
+  "3": "with bit 2: FinishFuelPulse takes the override pulse from FinishFuelC52 alone (low byte zero) instead of the word FinishFuelC52:C53; no instruction writes the byte here (RAM is cleared at reset; only an SCI RAM write can set it)",
+  "2": "fuel pulse override: FinishFuelPulse replaces the pulse with FinishFuelC52(:C53), and ClosedLoopManager resets the trims of both banks (bank flags bits 7-6); no writer here (see bit 3)",
+  "1": "spark override: CalcSpark takes CalcSparkC51 as the advance, and SparkEventCalc skips the A/C, event and O2 spark terms; no writer here (see bit 3)"
+ },
+ "MonStatusBits1": {
+  "4": "catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)",
+  "3": "fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise",
+  "2": "O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise",
+  "0": "fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise"
+ },
+ "MonStatusBits2": {
+  "4": "catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise",
+  "3": "fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise",
+  "2": "O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise",
+  "0": "fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise"
+ },
+ "MonStatusBits3": {
+  "4": "catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise",
+  "3": "fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise",
+  "2": "O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise",
+  "0": "fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise"
+ },
+ "SciSecurityState": {
+  "7": "progress bit of the SCI memory exchange (SciSecurityReceive): set by the first header byte $F8 ($80; $F9 then makes $C0 and $FB $E0, after which the mode byte replaces the byte with its mode value), set again as a field marker in the data phase (in the block mode after $FD), and cleared alone when a received byte differs from the one compared with it; the whole byte is cleared at the end of an exchange and on a wrong byte"
+ },
+ "SciUnlockState": {
+  "7": "high bit of the three-bit unlock step count in bits 7-5 (see bit 5)",
+  "6": "middle bit of the unlock step count in bits 7-5 (see bit 5)",
+  "5": "low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate",
+  "4": "unlock sequence step: $12 seen (SciRequestReceive)",
+  "3": "unlock sequence broken: wrong byte (SciRequestReceive)",
+  "2": "unlock sequence step counter bit (SciRequestReceive)",
+  "1": "unlock sequence step counter bit (SciRequestReceive)",
+  "0": "unlock sequence step counter bit (SciRequestReceive)"
  }
 }

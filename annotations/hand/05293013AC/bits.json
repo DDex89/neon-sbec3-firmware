@@ -540,19 +540,25 @@
  },
  "MonStatusFuelSysTooLean1": {
   "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "6": "monitor complete this drive cycle: set by FuelSysTooLean1Monitor when the passing count FuelSysLeanPass1 reaches FuelSysLeanFails, and with bit 3 (failed; bits 7 and 2 cleared) when a failure is recorded",
   "4": "P0171 fault seen (FaultStatusMap); no routine names the bit here"
  },
  "MonStatusFuelSysTooLean2": {
   "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "6": "monitor complete this drive cycle: set by FuelSysTooLean2Monitor when its passing count reaches FuelSysLeanFails, and with bit 3 (failed; bits 7 and 2 cleared) when a failure is recorded",
   "4": "P0174 fault seen (FaultStatusMap); no routine names the bit here"
  },
  "MonStatusFuelSysTooRich1": {
   "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
-  "4": "P0172 fault seen (FaultStatusMap); no routine names the bit here"
+  "6": "monitor complete this drive cycle: set by FuelSysTooRich1Monitor when the passing count FuelSysRichPass1 reaches FuelSysRichFails, and with bit 3 when a failure is recorded",
+  "4": "P0172 fault seen (FaultStatusMap); no routine names the bit here",
+  "3": "monitor failed this drive cycle: set with bit 6 by FuelSysTooRich1Monitor when a failure is recorded (bits 7 and 2 cleared with it)"
  },
  "MonStatusFuelSysTooRich2": {
   "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
-  "4": "P0175 fault seen (FaultStatusMap); no routine names the bit here"
+  "6": "monitor complete this drive cycle: set by FuelSysTooRich2Monitor when the passing count FuelSysRichPass2 reaches FuelSysRichFails, and with bit 3 when a failure is recorded",
+  "4": "P0175 fault seen (FaultStatusMap); no routine names the bit here",
+  "3": "monitor failed this drive cycle: set with bit 6 by FuelSysTooRich2Monitor when a failure is recorded (bits 7 and 2 cleared with it)"
  },
  "MonStatusO2Resp1": {
   "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
@@ -666,5 +672,100 @@
   "3": "purge flow monitor failed (PurgeFlowFailCount reached)",
   "2": "purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)",
   "1": "ObdReadiness reads it (05293190AC: read by ObdReadiness and PurgeFlowTest)"
+ },
+ "AfterStartSparkFlags": {
+  "5": "after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting",
+  "4": "after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass",
+  "3": "after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes",
+  "2": "after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass",
+  "1": "after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2",
+  "0": "not used"
+ },
+ "CatMonResult1": {
+  "7": "bank 1 test passed and final: set with bit 6 by CatMonitorBank1 when a test passes and DiagStatusFlags bit 1 is clear; while set CatMonitorBank1 does not run; at Reset it is cleared, and if bits 3-4 are not zero they are counted down by one ($08)",
+  "6": "set with bit 7 on a pass (CatMonitorBank1); at the failure end CatMonitorBank1 records no failure while it is set; Reset clears it when bit 7 is clear and failing tests were counted (bits 0-2)",
+  "4": "high bit of the two-bit failure count in bits 3-4 (see bit 3)",
+  "3": "low bit of the two-bit failure count in bits 3-4: set to 3 ($18) by CatMonitorBank1 when the failing tests (bits 0-2) reach CatMonTestsNeeded without a pass, and by CheckPowerDown at key-off when the test was armed and enabled, had failing tests and no result; Reset counts it down by one after a passing drive cycle (bit 7)"
+ },
+ "CatMonResult2": {
+  "7": "bank 2 test passed and final: set with bit 6 by CatMonitorBank2 when a test passes and DiagStatusFlags bit 1 is clear; while set CatMonitorBank2 does not run; at Reset (Options031E bit 6) it is cleared, and if bits 3-4 are not zero they are counted down by one ($08)",
+  "6": "set with bit 7 on a pass (CatMonitorBank2); at the failure end CatMonitorBank2 records no failure while it is set; Reset clears it when bit 7 is clear and failing tests were counted (bits 0-2)",
+  "4": "high bit of the two-bit failure count in bits 3-4 (see bit 3)",
+  "3": "low bit of the two-bit failure count in bits 3-4: set to 3 ($18) by CatMonitorBank2 when the failing tests (bits 0-2) reach CatMonTestsNeeded without a pass, and by CheckPowerDown at key-off when the test was armed and enabled, had failing tests and no result; Reset counts it down by one after a passing drive cycle (bit 7)"
+ },
+ "CatMonState2": {
+  "7": "bank 2 catalyst test armed for this key cycle: set by Reset when Options031E bit 6 (second upstream O2 channel) is set; CatMonitorBank2 runs only while it is set and clears it when the result is final, the option gate is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult2",
+  "6": "never set here: cleared with bits 4 and 5 whenever the test stops (CatMonitorBank2)",
+  "5": "test sampling: set by CatMonitorBank2 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank2 bit 2), cleared when CatMonTestLength is reached or the test stops",
+  "4": "sample timing started: set with bits 3 and 2 once CatMonDelay2 has counted CatMonSampleDelay passes; while set CatMonitorBank2 counts CatMonTime2 up to CatMonTestLength; cleared when the test stops",
+  "3": "upstream O2 high state of the bank 2 switch counter: set when O2Scaled2 rises above CatMonUpHigh2 (CatMonUpSwitches2 counts each rise), cleared when it falls below CatMonUpLow2 (ClosedLoop739 plus CatMonUpHighOffset / CatMonUpLowOffset); set when sampling starts (CatMonitorBank2)",
+  "2": "downstream O2 high state of the bank 2 switch counter: set when O2DownScaled2 rises above CatMonDownHigh (CatMonDownSwitches2 counts each rise), cleared when it falls below CatMonDownLow; set when sampling starts (CatMonitorBank2)"
+ },
+ "CylinderIndex": {
+  "0": "odd cylinder: the byte is the cylinder counter, 0 to CylinderCount - 1, stepped at each reference by Isr_GPT_IC1 and set to 0 or 2 at the cam edge by Isr_GPT_PAI (PORTGP bit 0); with bit 0 set SparkEventCalc takes the bank 2 O2 spark trim (O2SparkTrim2) instead of O2SparkTrim1; FuelEventSchedule copies the count (or the next one) into InjectorIndex"
+ },
+ "DiagParam1": {
+  "7": "MIL flash code readout (DiagCommand $0A, ClearFaultHistoryAndCurrentState): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (FaultClearStep $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive)",
+  "6": "MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (FaultClearStep $8A); when that digit ends the command ends (DiagCommand cleared)"
+ },
+ "EngineStateFlags": {
+  "5": "cleared by FuelEventSchedule at the first reference event of a start (with FuelEventFlags bit 7 set); no instruction sets it here",
+  "3": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
+  "2": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
+  "1": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here"
+ },
+ "FaultClearStep": {
+  "4": "ones digit phase of the MIL flash code readout (DiagCommand $0A; the flash step inside ClearFaultHistoryAndCurrentState, which MilRequestControl runs every 54 passes): the byte holds a step timer in bits 7-5, counted down by $20 per step, and the lamp toggles left in bits 3-0, two per flash; a tens digit is loaded as $E0 + 2 x digit with this bit clear, a ones digit as $90 + 2 x digit with it set; when a digit ends with this bit clear the ones digit of the same code follows, with it set the next listed code (DiagParam1) or the end code 55. Despite the name, nothing here clears faults"
+ },
+ "FuelEventFlags": {
+  "6": "high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends",
+  "5": "middle bit of the start pulse hold step count (see bit 6)",
+  "4": "low bit of the start pulse hold step count (see bit 6)"
+ },
+ "FuelPulseOptFlags": {
+  "3": "with bit 2: FinishFuelPulse takes the override pulse from FinishFuelC52 alone (low byte zero) instead of the word FinishFuelC52:C53; no instruction writes the byte here (RAM is cleared at reset; only an SCI RAM write can set it)",
+  "2": "fuel pulse override: FinishFuelPulse replaces the pulse with FinishFuelC52(:C53), and ClosedLoopManager resets the trims of both banks (bank flags bits 7-6); no writer here (see bit 3)",
+  "1": "spark override: CalcSpark takes CalcSparkC51 as the advance, and SparkEventCalc skips the A/C, event and O2 spark terms; no writer here (see bit 3)"
+ },
+ "FuelSystemStatusPid": {
+  "2": "value 4, open loop for driving conditions: written by FuelSystemStatus at wide-open throttle (ThrottleState bit 6), in fuel cut (DecelFuelFactor), with Map below O2MapMin or while ColdEnrich is not zero; with it FuelSystemStatus clears ClosedLoop7B4 bit 6"
+ },
+ "MisfireRecordD9": {
+  "7": "warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by MonitorFlagsClear"
+ },
+ "MisfireWork628": {
+  "7": "new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset"
+ },
+ "MonStatusBits1": {
+  "4": "catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)",
+  "3": "fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise",
+  "2": "O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise",
+  "0": "fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise"
+ },
+ "MonStatusBits2": {
+  "4": "catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise",
+  "3": "fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise",
+  "2": "O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise",
+  "0": "fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise"
+ },
+ "PitTickCounter": {
+  "1": "the byte counts PIT ticks (Isr_PIT); with bit 0 set and bit 1 clear (one tick in four) Isr_PIT calls ChargeControl",
+  "0": "PIT tick parity: with it clear (every second tick) Isr_PIT runs the manifold tuning valve timing (with Options0321 bit 4), the high-rpm PIT timer and the OBD request handler; with it set, the charge control as bit 1 says"
+ },
+ "SciSecurityState": {
+  "7": "progress bit of the SCI memory exchange (SciSecurityReceive): set by the first header byte $F8 ($80; $F9 then makes $C0 and $FB $E0, after which the mode byte replaces the byte with its mode value), set again as a field marker in the data phase (in the block mode after $FD), and cleared alone when a received byte differs from the one compared with it; the whole byte is cleared at the end of an exchange and on a wrong byte"
+ },
+ "SciUnlockState": {
+  "7": "high bit of the three-bit unlock step count in bits 7-5 (see bit 5)",
+  "6": "middle bit of the unlock step count in bits 7-5 (see bit 5)",
+  "5": "low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate"
+ },
+ "SecurityStatus": {
+  "1": "security message missing state, kept in EEPROM: CcdReceive sets or clears it from the security message timeout (SecurityMsgTimer against $C9, SecurityFlags) and writes the changed byte to EEPROM address $0008",
+  "0": "kept in EEPROM ($0008, copied at reset by the EEPROM readback list): while it is set CcdReceive only counts SecurityMsgTimer up to $80 (then SecurityFlags bit 4) instead of qualifying bit 1, and a security message received makes SecurityTimeoutStore write the byte to EEPROM with this bit cleared; CcdA4StatusBytes sets bit 1 of its status byte while it is clear. Erased EEPROM reads $FF, so it is probably set on a new unit"
+ },
+ "ThrottleFilterState": {
+  "1": "the byte is a pass counter for lowering the learned closed-throttle position: ThrottleInputs counts it down while the engine runs (Count3s not zero, no DashpotTimer, throttle not open) and Throttle reads below ThrottleClosed; at 1 ThrottleClosed steps down by one (from ThrottleClosedDefault when it is 0) and ThrottleState bit 4 is cleared; otherwise it is reloaded from $0318 each pass. Reset sets bits 1-0 (BSET #$03)",
+  "0": "low bit of the counter (see bit 1); set by Reset with bit 1"
  }
 }

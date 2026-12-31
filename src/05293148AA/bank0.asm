@@ -15086,7 +15086,7 @@ L08E58:
         BRA     L08E62
 L08E5A:
         BSET    >FuelEventFlags,Z,#$80                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule)
-        BCLR    <EngineStateFlags,Z,#$20
+        BCLR    <EngineStateFlags,Z,#$20                 ; bit 5: cleared by FuelEventSchedule at the first reference event of a start (with FuelEventFlags bit 7 set); no instruction sets it here
 L08E62:
         LDAB    >FuelEventFlags,Z
         TBA
@@ -15192,7 +15192,7 @@ L08F48:
         STAA    >FuelEventFlags,Z
         BRA     L08F86
 L08F82:
-        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
+        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends; bit 5: middle bit of the start pulse hold step count (see bit 6); bit 4: low bit of the start pulse hold step count (see bit 6); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 L08F86:
         LDAA    <EngineRpm,Z
         LDX     #InjectionModeRpmFactor
@@ -15222,7 +15222,7 @@ L08FC2:
         JSR     StartPulseCurrent
 L08FCA:
         BRCLR   >FuelEventFlags,Z,#$08,L08FD4            ; bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
-        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
+        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends; bit 5: middle bit of the start pulse hold step count (see bit 6); bit 4: low bit of the start pulse hold step count (see bit 6); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 L08FD4:
         RTS
 
@@ -15598,10 +15598,10 @@ L09370:
         STE     >Temp4F4,Z
 L09374:
         STE     >FinishFuel6D4,Z
-        BRCLR   >FuelPulseOptFlags,Z,#$04,L09396
+        BRCLR   >FuelPulseOptFlags,Z,#$04,L09396         ; bit 2: fuel pulse override: FinishFuelPulse replaces the pulse with FinishFuelC52(:C53), and ClosedLoopManager resets the trims of both banks (bank flags bits 7-6); no writer here (see bit 3)
         LDAA    >FinishFuelC52,Z
         CLRB
-        BRSET   >FuelPulseOptFlags,Z,#$08,L0938E
+        BRSET   >FuelPulseOptFlags,Z,#$08,L0938E         ; bit 3: with bit 2: FinishFuelPulse takes the override pulse from FinishFuelC52 alone (low byte zero) instead of the word FinishFuelC52:C53; no instruction writes the byte here (RAM is cleared at reset; only an SCI RAM write can set it)
         LDAB    >FinishFuelC53,Z
 L0938E:
         LSRD
@@ -17535,12 +17535,12 @@ L0A4C4:
         STAA    >TipInSteps,Z
 L0A4DE:
         BRCLR   >EngineStateFlags,Z,#$80,L0A4F0          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRCLR   >AfterStartSparkFlags,Z,#$3C,L0A4EC
+        BRCLR   >AfterStartSparkFlags,Z,#$3C,L0A4EC      ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         BRA     L0A4F0
 L0A4EC:
         INC     >CrankEventCount,Z
 L0A4F0:
-        BRCLR   >AfterStartSparkFlags,Z,#$14,L0A4FA
+        BRCLR   >AfterStartSparkFlags,Z,#$14,L0A4FA      ; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         INC     >AfterStartSparkPass,Z
 L0A4FA:
         BRSET   <FuelModeFlags2,Z,#$80,L0A502            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
