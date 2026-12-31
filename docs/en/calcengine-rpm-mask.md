@@ -85,9 +85,10 @@ the composed images and the research detour (`sv2_overspeed_sweep.py --unmask`) 
 05269854 at 7800-8400 rpm loses no spark on either scheduler, where without the detour it loses
 sparks from 7900 rpm (private ReCore repository, `patches/spark/v2/SV2_LIFECYCLE_CHECK.md`).
 
-The shutdown audit (`tools/stock_05269854_shutdown_audit.py`) assumes a 2^24 Hz clock; with it an
-"8000 rpm" timeline reaches the ECU as 7629 rpm (RefPeriod $000F5C), below the threshold, so the
-key-off audit sets its own clock. The power-down sequence does not depend on that choice.
+The shutdown audit (`tools/stock_05269854_shutdown_audit.py`) assumed a 2^24 Hz clock until
+2026-12-31; with it an "8000 rpm" timeline reaches the ECU as 7629 rpm (RefPeriod $000F5C), below
+the threshold. Both audits now use 16.000 MHz; the shutdown audit's assertions hold on either clock
+(only the timing-dependent checksum words and output-compare flags differ).
 
 ## Fix, not applied
 

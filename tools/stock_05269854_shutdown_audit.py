@@ -17,7 +17,7 @@ PROFILE_SHA256 = frozenset((
     "fdb95a64bf9d476a5570b9234d0b7c9447ea5c4f5f608e997985487537f8556d",  # CRLF, historical checkout
     "86fc21fc7cf67406366552f23c18ba0fdd943200b98f192d51243c883f4012c5",  # LF, repository blob
 ))
-FSYS = 16_777_216
+FSYS = 16_000_000                 # SYNCR $7F80 = 512 x a 31.25 kHz reference (docs/en/architecture.md)
 RESET, MAIN = 0x0C760, 0x0D0AE
 ENTRY, QUALIFIED, RETURN = 0x0D328, 0x0D358, 0x0D534
 QUIESCE, HOLD_POLL, ADC_POLL, ADC_END = 0x0D3A2, 0x0E726, 0x0D40C, 0x0D432

@@ -43,11 +43,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 import crank_cam_fixture as ccf                                   # noqa: E402
 import stock_05269854_shutdown_audit as sd                         # noqa: E402
 
-# The system clock of docs/en/architecture.md (SYNCR $7F80, 16.000 MHz, TCNT 1 us). The shutdown
-# audit assumes 2^24 Hz; with that clock an "8000 rpm" timeline reaches the ECU as 7629 rpm
-# (RefPeriod $000F5C), below the 7812 rpm threshold, so this audit sets its own clock.
-PN, FSYS = sd.PN, int(ccf.FSYS)
-sd.FSYS = FSYS
+# The system clock of docs/en/architecture.md (SYNCR $7F80, 16.000 MHz, TCNT 1 us), as in the
+# shutdown audit since 2026-12-31 (it assumed 2^24 Hz before: an "8000 rpm" timeline then reached
+# the ECU as 7629 rpm, RefPeriod $000F5C, below the 7812 rpm threshold).
+PN, FSYS = sd.PN, sd.FSYS
+assert FSYS == int(ccf.FSYS)
 ORP_AT = 0x11D60                 # ORP #$00E0 in CalcEngineRpm
 CALC_SPAN = (0x11D60, 0x11DD0)   # a window opened inside CalcEngineRpm (the model names it by the next pc)
 JOIN, HELPER = 0x11DB0, 0x10E80
