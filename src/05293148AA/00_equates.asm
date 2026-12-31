@@ -186,6 +186,14 @@ SegmentTimePair3 equ $003B        ; $F803B
 MisfirePeriod15  equ $003D        ; $F803D
 CamCrankSyncCount equ $003F        ; $F803F
 ReadinessIncomplete equ $0040        ; $F8040
+;                 bit 7: EGR readiness incomplete (SAE readiness bit 7): row for MonStatusEgrFlow with Options0335 bit 0. ObdClearCodes sets the whole byte ($FF) and ObdReadiness only clears bits: a monitor row (table at $1FC1E, $0C bytes a row) clears its bit when the monitor is disabled by its option bits or has completed (status bit 1 set, bit 4 clear); paired rows clear it only when both do. DiagStatusFlags bit 5 is set while the byte is zero; ObdRequest sends it masked with ObdMonitorMask
+;                 bit 6: O2 heater readiness incomplete (SAE readiness bit 6): rows for MonStatusO2Heaters with Options0336 bits 7 and 5, and with bits 6 and 4 (a row counts as enabled only when both of its bits are set), checked as a pair
+;                 bit 5: O2 sensor readiness incomplete (SAE readiness bit 5): rows for MonStatusO2Resp1 (Options0335 bit 7) and MonStatusO2Resp2 (Options0335 bit 6), checked as a pair
+;                 bit 4: A/C refrigerant readiness (SAE readiness bit 4): no monitor row; ObdReadiness clears it on every pass (with bits 3 and 1) after ObdClearCodes has set the byte
+;                 bit 3: secondary air readiness (SAE readiness bit 3): as bit 4
+;                 bit 2: evaporative system readiness incomplete (SAE readiness bit 2): rows for MonStatusPurge (Options0335 bit 5) and MonStatusLdp (Options0335 bit 1), checked as a pair; ObdReadiness also clears it when FaultMem15 bit 1 or 0, FaultMem17 bit 7, FaultMem16 bit 0 or 3, FaultMem0F bit 1 or FaultMem03 bit 2 is set
+;                 bit 1: heated catalyst readiness (SAE readiness bit 1): as bit 4
+;                 bit 0: catalyst readiness incomplete (SAE readiness bit 0): rows for MonStatusCatBank1 (Options0335 bit 4) and MonStatusCatBank2 (Options0335 bit 3), checked as a pair
 IacStepFlags     equ $0041        ; $F8041
 ;                 bit 7: not used in family C: IacStepperDrive here has no phase toggle; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: stepper phase toggle (IacStepperDrive))
 ;                 bit 6: stepper hold requested by a diagnostic routine (JumpTable_35BB0), cleared by IacStepperDrive
@@ -281,6 +289,9 @@ O2HeaterFlags    equ $00AE        ; $F80AE
 ;                 bit 5: sensor 3 (descriptor at $17C4C) in the key-off heater test: as bit 7
 ;                 bit 4: sensor 4 (descriptor at $17C76) in the key-off heater test: as bit 7
 O2HeaterWork     equ $00AF        ; $F80AF
+;                 bit 7: key-off heater test started: set by O2HeaterMonitor when it starts the test (the start clears the whole byte first); no instruction reads it by name here
+;                 bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
+;                 bit 5: heater test stopped early: set with bit 6 in the IoInputs0 bit 2 case; with it set the end of the test does not mark sensors still in stage 4 as failed (O2HeaterFlags2) and skips the O2HeaterTestTime check
 O2HeaterTimer    equ $00B0        ; $F80B0
 O2Heater10C      equ $00B2        ; $F80B2
 O2HeaterCount    equ $00B4        ; $F80B4
@@ -1233,6 +1244,13 @@ PurgeFlowTestFlags equ $0256        ; $F8256
 ;                 bit 1: purge flow settle time set (PurgeFlowTest)
 ;                 bit 0: purge flow test not possible: no LDP (PurgeFlowTest)
 PurgeFlowTestResult equ $0257        ; $F8257
+;                 bit 7: purge flow test failed: set by PurgeFlowTest with MonStatusPurge bit 3 when PurgeFlowFails reaches PurgeFlowFailCount; the results of tests $51-$53 are then stored with the fail flag and their measured values; ObdFaultCondition reports the purge fault (row $EFB0) while it is set; no instruction clears it by name here
+;                 bit 5: purge flow seen by the rpm: set by PurgeFlowTest (only without the LDP, Options0335 bit 1 clear) once PurgeDutyTarget has risen from PurgeFlow5B7 by PurgeFlowDutyRise and EngineRpm has risen above PurgeFlow5B5 by PurgeFlowRpmRise or more (PurgeFlowRpmRiseAlt with IdleFlags bit 6); the test passes and the rise becomes the result of test $53 (ObdTid53Result); a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
+;                 bit 4: purge flow seen by the bank 2 trim: as bit 3 with ShortTermTrim2 and O2PurgeTestValue2 (only with Options0329 bit 6); its drop is the result of test $52 when bit 3 is clear
+;                 bit 3: purge flow seen by the bank 1 trim: set by PurgeFlowTest when ShortTermTrim1 has fallen from O2PurgeTestValue1 by PurgeFlowTrimDrop or more (PurgeFlowTrimDropAlt with IdleFlags bit 6); the test passes and the drop becomes the result of test $52 (ObdTid52Result)
+;                 bit 2: purge flow seen by the idle air: set by PurgeFlowTest (only without the LDP, Options0335 bit 1 clear) when IacPosition has fallen from PurgeFlow5B4 by PurgeFlowIacDrop or more (PurgeFlowIacDropAlt with IdleFlags bit 6); the test passes and the drop becomes the result of service $06 test $51 (ObdTid51Result; $FF without this bit unless bit 7 is set); a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
+;                 bit 1: no flow test needed: set by PurgeFlowTest at its start while purge vapour learning runs (PurgeLearnFlags bit 7) and bit 0 is not set; the test then ends; a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
+;                 bit 0: no flow test needed: set by PurgeFlowTest at its start when PurgeFlowTestFlags2 bit 0 is set (a purge cell rose past PurgeCellFaultRise); the test then ends; a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
 PurgeFlowTestFlags2 equ $0258        ; $F8258
 ;                 bit 7: O2 switch state reached the last cell row (O2SwitchState)
 ;                 bit 6: not used in family C: no instruction sets, clears or tests it (in 05293190AC: purge test restore delay running: closed loop waits (PurgeFlowTest, ClosedLoopManager))
@@ -1722,6 +1740,11 @@ O2UpBank2        equ $03D3        ; $F83D3
 ClosedLoop740    equ $03D7        ; $F83D7
 ClosedLoop741    equ $03D8        ; $F83D8
 O2Bank2Flags     equ $03DC        ; $F83DC
+;                 bit 7: bank 2 upstream trim reset: set with bit 6 by O2MemClearLeanBank2 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the bank 2 block ($F83BF: $00-$07), bit 2 of the byte and O2Post746 bits 4 and 2, clears O2DelayWork2 and ClosedLoop74C to ClosedLoop74E, sets O2ResetFlags bit 0 and PurgeCellRichFlags bit 6, and clears bits 7-6 at the end of the pass. Bank 2 runs only with Options0329 bit 6 (clear in both stock calibrations of this family): ClosedLoopManager then sets bits 6-4 on every pass and copies the bank 1 upstream trim cells into the bank 2 block.
+;                 bit 6: bank 2 downstream trim reset: set with bit 7, by ClosedLoopManager with bit 4 when the bank 2 downstream sensor (Options0329 bit 4) is not active or is faulted (FaultSet17 bit 6) and on a new vehicle (SriMileage below O2NewMileageOpenMax), and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, and with the downstream sensor option restarts the slow step timer and clears O2Post746 bit 1; cleared with bit 7 at the end of the pass. Bank 2 runs only with Options0329 bit 6 (clear in both stock calibrations of this family): ClosedLoopManager then sets bits 6-4 on every pass and copies the bank 1 upstream trim cells into the bank 2 block.
+;                 bit 5: bank 2 open loop: cleared at the start of each ClosedLoopManager pass (with bit 4) and set again there for every open-loop condition (upstream sensor not active or faulted, cold trim, system test, deceleration, misfire limit and the others that set it with bits 7-4 or 6-4); with Options0329 bit 6, PurgeVaporLearn, EgrFlowMonitor, O2SparkTrimCalc and O2LowVoltMonitor skip their bank 2 work while it is set. Bank 2 runs only with Options0329 bit 6 (clear in both stock calibrations of this family): ClosedLoopManager then sets bits 6-4 on every pass and copies the bank 1 upstream trim cells into the bank 2 block.
+;                 bit 4: bank 2 downstream trim held: cleared at the start of each ClosedLoopManager pass (with bit 5) and set again there with bit 6 when the bank 2 downstream sensor is not active or is faulted and with bits 6-5 for the open-loop conditions; O2SwitchState sets it with bit 6 while a monitor's switch point is in use; with Options0329 bit 6 ClosedLoopManager reloads O2ReopenTimer from O2ReopenHoldTime while it (or bit 6, or O2InactiveFlags bit 6) is set, and O2LowVoltMonitor skips the bank 2 check. Bank 2 runs only with Options0329 bit 6 (clear in both stock calibrations of this family): ClosedLoopManager then sets bits 6-4 on every pass and copies the bank 1 upstream trim cells into the bank 2 block.
+;                 bit 3: bank 2 upstream sensor rich: set by O2SwitchState (byte $1D of the block, through X) when the scaled upstream reading ($08 of the block) is above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0 and O2Post746 bits 7-6; O2CellSelect passes it on for the learning cells, and PurgeRampControl counts PurgeTrimCount on its changes and steps the purge duty down on it (with Options0329 bit 6)
 O2Post746        equ $03DD        ; $F83DD
 ;                 bit 7: bank 2 post-fuel hold: as O2Post71E bit 7, with O2ResetFlags bit 4
 ;                 bit 1: bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
@@ -2359,6 +2382,10 @@ PurgeFlags       equ $062B        ; $F862B
 ;                 bit 0: battery temperature between PurgeBattTempMin and PurgeBattTempMax: timer started (PurgeEnable)
 PurgeCellCount   equ $062C        ; $F862C
 PurgeCellFlags   equ $062D        ; $F862D
+;                 bit 7: purge cell 1 learning requested: set by PurgeReset (with PurgeCellRichFlags bits 7-6); PurgeVaporLearn turns it into bit 5 at its next pass in cell 1 and clears it
+;                 bit 6: cold at the purge reset: set by PurgeReset when CoolantTemp is below SoakStartCoolantMin; PurgeCellCheck does nothing while it is set; only the byte clear in DiagCmd23 (and the RAM clear at reset) clears it
+;                 bit 5: learning allowed in purge cell 1 (bits 4 and 3 do the same for cells 2 and 3): O2CellSelect toggles the cell's bit (EORA) when it stores that purge cell in O2MemCell, and PurgeVaporLearn sets bit 5 from bit 7; PurgeVaporLearn learns in a cell only while its bit is set and its learned bit (bits 2-0) is clear; O2PostFuelCheck tests bits 5-3
+;                 bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count ($1753 for cell 1, $1754 for cells 2 and 3); PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
 PurgeDelay       equ $062E        ; $F862E
 PurgeDuty        equ $062F        ; $F862F
 PurgeRamp        equ $0630        ; $F8630

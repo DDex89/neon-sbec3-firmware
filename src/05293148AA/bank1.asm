@@ -8059,9 +8059,9 @@ L153A4:
         BRA     L153FE
 L153E6:
         BRCLR   >Options0329,#$40,L15502                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
-        BRSET   >O2Bank2Flags,Z,#$10,L15502
-        BRSET   >O2Bank2Flags,Z,#$40,L15502
-        BRSET   >O2Bank2Flags,Z,#$20,L15502
+        BRSET   >O2Bank2Flags,Z,#$10,L15502              ; bit 4: bank 2 downstream trim held: cleared at the start of each ClosedLoopManager pass (with bit 5) and set again there with bit 6 when the bank 2 downstream sensor is not active or is faulted and with bits 6-5 for the open-loop conditions; O2SwitchState sets it with bit 6 while a monitor's switch point is in use; with Options0329 bit 6 ClosedLoopManager reloads O2ReopenTimer from O2ReopenHoldTime while it (or bit 6, or O2InactiveFlags bit 6) is set, and O2LowVoltMonitor skips the bank 2 check. Bank 2 runs only with Options0329 bit 6 (clear in both stock calibrations of this family): ClosedLoopManager then sets bits 6-4 on every pass and copies the bank 1 upstream trim cells into the bank 2 block.
+        BRSET   >O2Bank2Flags,Z,#$40,L15502              ; bit 6: bank 2 downstream trim reset: set with bit 7, by ClosedLoopManager with bit 4 when the bank 2 downstream sensor (Options0329 bit 4) is not active or is faulted (FaultSet17 bit 6) and on a new vehicle (SriMileage below O2NewMileageOpenMax), and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, and with the downstream sensor option restarts the slow step timer and clears O2Post746 bit 1; cleared with bit 7 at the end of the pass. Bank 2 runs only with Options0329 bit 6 (clear in both stock calibrations of this family): ClosedLoopManager then sets bits 6-4 on every pass and copies the bank 1 upstream trim cells into the bank 2 block.
+        BRSET   >O2Bank2Flags,Z,#$20,L15502              ; bit 5: bank 2 open loop: cleared at the start of each ClosedLoopManager pass (with bit 4) and set again there for every open-loop condition (upstream sensor not active or faulted, cold trim, system test, deceleration, misfire limit and the others that set it with bits 7-4 or 6-4); with Options0329 bit 6, PurgeVaporLearn, EgrFlowMonitor, O2SparkTrimCalc and O2LowVoltMonitor skip their bank 2 work while it is set. Bank 2 runs only with Options0329 bit 6 (clear in both stock calibrations of this family): ClosedLoopManager then sets bits 6-4 on every pass and copies the bank 1 upstream trim cells into the bank 2 block.
 L153FE:
         LDAB    >Options0329
         BITB    $0B,X
@@ -9240,7 +9240,7 @@ L1609A:
         BRSET   >O2Bank1Flags,Z,#$20,L162F6              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
         BRCLR   >Options0329,#$40,L160FA                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
         BRCLR   >O2ActiveFlags,Z,#$40,L162F6             ; bit 6: upstream O2 sensor 2 active (as bit 7)
-        BRSET   >O2Bank2Flags,Z,#$20,L162F6
+        BRSET   >O2Bank2Flags,Z,#$20,L162F6              ; bit 5: bank 2 open loop: cleared at the start of each ClosedLoopManager pass (with bit 4) and set again there for every open-loop condition (upstream sensor not active or faulted, cold trim, system test, deceleration, misfire limit and the others that set it with bits 7-4 or 6-4); with Options0329 bit 6, PurgeVaporLearn, EgrFlowMonitor, O2SparkTrimCalc and O2LowVoltMonitor skip their bank 2 work while it is set. Bank 2 runs only with Options0329 bit 6 (clear in both stock calibrations of this family): ClosedLoopManager then sets bits 6-4 on every pass and copies the bank 1 upstream trim cells into the bank 2 block.
 L160FA:
         BRSET   >EgrFlags,Z,#$01,L162F6                  ; bit 0: EGR conditions not met (EgrEnable sets, clears and tests it); EgrFlowMonitor reads it
         TST     >PurgeCellCount,Z
@@ -9428,11 +9428,11 @@ PurgeFlowTest:
 L1633E:
         BSET    >PurgeFlowTestFlags,Z,#$01               ; bit 0: purge flow test not possible: no LDP (PurgeFlowTest)
         BRCLR   >PurgeFlowTestFlags2,Z,#$01,L16350       ; bit 0: purge cell rose past PurgeCellFaultRise (PurgeCellCheck)
-        BSET    >PurgeFlowTestResult,Z,#$01
+        BSET    >PurgeFlowTestResult,Z,#$01              ; bit 0: no flow test needed: set by PurgeFlowTest at its start when PurgeFlowTestFlags2 bit 0 is set (a purge cell rose past PurgeCellFaultRise); the test then ends; a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
         JMP     L16784
 L16350:
         BRCLR   >PurgeLearnFlags,Z,#$80,L1635E           ; bit 7: purge vapour learning running (PurgeVaporLearn)
-        BSET    >PurgeFlowTestResult,Z,#$02
+        BSET    >PurgeFlowTestResult,Z,#$02              ; bit 1: no flow test needed: set by PurgeFlowTest at its start while purge vapour learning runs (PurgeLearnFlags bit 7) and bit 0 is not set; the test then ends; a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
         JMP     L16784
 L1635E:
         BRCLR   >DriveFlags,Z,#$01,L16784                ; bit 0: the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)
@@ -9459,7 +9459,7 @@ L1635E:
         STAB    >PurgeFlow5BC,Z
 L163A6:
         BRSET   >PurgeFlowTestFlags,Z,#$02,L163C8        ; bit 1: purge flow settle time set (PurgeFlowTest)
-        BRCLR   >PurgeCellFlags,Z,#$04,L16784
+        BRCLR   >PurgeCellFlags,Z,#$04,L16784            ; bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count ($1753 for cell 1, $1754 for cells 2 and 3); PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
         LDAA    >PurgeFlowSettleCount
         LDAB    >PurgeFlowSettleStart
         BEQ     L163C0
@@ -9637,7 +9637,7 @@ L16620:
         CMPA    >PurgeFlowIacDropAlt
 L16624:
         BCS     L1662E
-        BSET    >PurgeFlowTestResult,Z,#$04
+        BSET    >PurgeFlowTestResult,Z,#$04              ; bit 2: purge flow seen by the idle air: set by PurgeFlowTest (only without the LDP, Options0335 bit 1 clear) when IacPosition has fallen from PurgeFlow5B4 by PurgeFlowIacDrop or more (PurgeFlowIacDropAlt with IdleFlags bit 6); the test passes and the drop becomes the result of service $06 test $51 (ObdTid51Result; $FF without this bit unless bit 7 is set); a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
         LBRA    L166DA
 L1662E:
         CLRW    >Scratch4,Z
@@ -9652,7 +9652,7 @@ L1664A:
         CMPA    >PurgeFlowTrimDropAlt
 L1664E:
         BCS     L16658
-        BSET    >PurgeFlowTestResult,Z,#$08
+        BSET    >PurgeFlowTestResult,Z,#$08              ; bit 3: purge flow seen by the bank 1 trim: set by PurgeFlowTest when ShortTermTrim1 has fallen from O2PurgeTestValue1 by PurgeFlowTrimDrop or more (PurgeFlowTrimDropAlt with IdleFlags bit 6); the test passes and the drop becomes the result of test $52 (ObdTid52Result)
         LBRA    L166DA
 L16658:
         BRCLR   >Options0329,#$40,L16684                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
@@ -9667,7 +9667,7 @@ L16676:
         CMPA    >PurgeFlowTrimDropAlt
 L1667A:
         BCS     L16684
-        BSET    >PurgeFlowTestResult,Z,#$10
+        BSET    >PurgeFlowTestResult,Z,#$10              ; bit 4: purge flow seen by the bank 2 trim: as bit 3 with ShortTermTrim2 and O2PurgeTestValue2 (only with Options0329 bit 6); its drop is the result of test $52 when bit 3 is clear
         LBRA    L166DA
 L16684:
         LDAA    >PurgeDutyTarget,Z
@@ -9689,7 +9689,7 @@ L166B6:
         CPD     >PurgeFlowRpmRiseAlt
 L166BA:
         BCS     L166C2
-        BSET    >PurgeFlowTestResult,Z,#$20
+        BSET    >PurgeFlowTestResult,Z,#$20              ; bit 5: purge flow seen by the rpm: set by PurgeFlowTest (only without the LDP, Options0335 bit 1 clear) once PurgeDutyTarget has risen from PurgeFlow5B7 by PurgeFlowDutyRise and EngineRpm has risen above PurgeFlow5B5 by PurgeFlowRpmRise or more (PurgeFlowRpmRiseAlt with IdleFlags bit 6); the test passes and the rise becomes the result of test $53 (ObdTid53Result); a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
         BRA     L166DA
 L166C2:
         INC     >PurgeFlowFails,Z
@@ -9697,16 +9697,16 @@ L166C2:
         CMPA    >PurgeFlowFailCount
         LBCS    L16784
         BSET    <MonStatusPurge,Z,#$08                   ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
-        BSET    >PurgeFlowTestResult,Z,#$80
+        BSET    >PurgeFlowTestResult,Z,#$80              ; bit 7: purge flow test failed: set by PurgeFlowTest with MonStatusPurge bit 3 when PurgeFlowFails reaches PurgeFlowFailCount; the results of tests $51-$53 are then stored with the fail flag and their measured values; ObdFaultCondition reports the purge fault (row $EFB0) while it is set; no instruction clears it by name here
 L166DA:
         LDAB    <Scratch2,Z
         LDAA    >ObdTid51Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
-        BRSET   >PurgeFlowTestResult,Z,#$04,L166F8
+        BRSET   >PurgeFlowTestResult,Z,#$04,L166F8       ; bit 2: purge flow seen by the idle air: set by PurgeFlowTest (only without the LDP, Options0335 bit 1 clear) when IacPosition has fallen from PurgeFlow5B4 by PurgeFlowIacDrop or more (PurgeFlowIacDropAlt with IdleFlags bit 6); the test passes and the drop becomes the result of service $06 test $51 (ObdTid51Result; $FF without this bit unless bit 7 is set); a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
         LDAB    #$FF
-        BRCLR   >PurgeFlowTestResult,Z,#$80,L166F8
+        BRCLR   >PurgeFlowTestResult,Z,#$80,L166F8       ; bit 7: purge flow test failed: set by PurgeFlowTest with MonStatusPurge bit 3 when PurgeFlowFails reaches PurgeFlowFailCount; the results of tests $51-$53 are then stored with the fail flag and their measured values; ObdFaultCondition reports the purge fault (row $EFB0) while it is set; no instruction clears it by name here
         ORAA    #$20
         LDAB    <Scratch2,Z
 L166F8:
@@ -9720,13 +9720,13 @@ L16700:
         ANDA    #$20
         LSRA
         ORAA    #$C0
-        BRSET   >PurgeFlowTestResult,Z,#$08,L16734
+        BRSET   >PurgeFlowTestResult,Z,#$08,L16734       ; bit 3: purge flow seen by the bank 1 trim: set by PurgeFlowTest when ShortTermTrim1 has fallen from O2PurgeTestValue1 by PurgeFlowTrimDrop or more (PurgeFlowTrimDropAlt with IdleFlags bit 6); the test passes and the drop becomes the result of test $52 (ObdTid52Result)
         BRCLR   >Options0329,#$40,L16728                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
         LDAB    <Scratch5,Z
-        BRSET   >PurgeFlowTestResult,Z,#$10,L16734
+        BRSET   >PurgeFlowTestResult,Z,#$10,L16734       ; bit 4: purge flow seen by the bank 2 trim: as bit 3 with ShortTermTrim2 and O2PurgeTestValue2 (only with Options0329 bit 6); its drop is the result of test $52 when bit 3 is clear
 L16728:
         LDAB    #$FF
-        BRCLR   >PurgeFlowTestResult,Z,#$80,L16734
+        BRCLR   >PurgeFlowTestResult,Z,#$80,L16734       ; bit 7: purge flow test failed: set by PurgeFlowTest with MonStatusPurge bit 3 when PurgeFlowFails reaches PurgeFlowFailCount; the results of tests $51-$53 are then stored with the fail flag and their measured values; ObdFaultCondition reports the purge fault (row $EFB0) while it is set; no instruction clears it by name here
         ORAA    #$20
         LDAB    <Scratch4,Z
 L16734:
@@ -9740,9 +9740,9 @@ L1673C:
         ANDA    #$20
         LSRA
         ORAA    #$C0
-        BRSET   >PurgeFlowTestResult,Z,#$20,L16768
+        BRSET   >PurgeFlowTestResult,Z,#$20,L16768       ; bit 5: purge flow seen by the rpm: set by PurgeFlowTest (only without the LDP, Options0335 bit 1 clear) once PurgeDutyTarget has risen from PurgeFlow5B7 by PurgeFlowDutyRise and EngineRpm has risen above PurgeFlow5B5 by PurgeFlowRpmRise or more (PurgeFlowRpmRiseAlt with IdleFlags bit 6); the test passes and the rise becomes the result of test $53 (ObdTid53Result); a non-zero byte clears MonStatusPurge bit 7 at the end of PurgeFlowTest, and PurgeRampControl then clears PurgeFlowTestFlags bit 1 and sets bit 6
         LDE     #$FFFF
-        BRCLR   >PurgeFlowTestResult,Z,#$80,L16768
+        BRCLR   >PurgeFlowTestResult,Z,#$80,L16768       ; bit 7: purge flow test failed: set by PurgeFlowTest with MonStatusPurge bit 3 when PurgeFlowFails reaches PurgeFlowFailCount; the results of tests $51-$53 are then stored with the fail flag and their measured values; ObdFaultCondition reports the purge fault (row $EFB0) while it is set; no instruction clears it by name here
         ORAA    #$20
         LDE     >Scratch6,Z
 L16768:
@@ -11293,7 +11293,7 @@ L17830:
         LBCC    L1788A
         TST     >PurgeDelay,Z
         BNE     L1785A
-        BRCLR   >PurgeCellFlags,Z,#$04,L17852
+        BRCLR   >PurgeCellFlags,Z,#$04,L17852            ; bit 2: purge cell 1 learned (bits 1 and 0: cells 2 and 3): PurgeVaporLearn sets it, and the same bit in PurgeCellRichFlags, once PurgeCellCount reaches the cell's count ($1753 for cell 1, $1754 for cells 2 and 3); PurgeFlowTest and O2ResponseMonitorBank2 wait for it, and UpdateDriveFlags counts O2MonPurgeOffTimer while it is set; DiagCmd23 clears the byte
         LDAA    >O2MonPurgeOffTimer,Z
         CMPA    >O2MonPurgeOffTime
         LBCS    L1788A
@@ -11789,7 +11789,7 @@ L17D28:
         BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: only word accesses reach it here (Reset, GptRegisterCheck, O2HeaterMonitor) (05293190AC: bus timer interrupt enable, word bit 11; PciTimeoutRestart sets it)
         BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
-        BSET    <O2HeaterWork,Z,#$80
+        BSET    <O2HeaterWork,Z,#$80                     ; bit 7: key-off heater test started: set by O2HeaterMonitor when it starts the test (the start clears the whole byte first); no instruction reads it by name here
         BSET    <MonStatusO2Heaters,Z,#$04               ; bit 2: test running: set by O2HeaterMonitor when its key-off test starts; at the end, when O2HeaterFlags2 holds a result in bits 4-7, the status is stored with this bit cleared, bit 6 (complete) set and bit 3 (failed) set when bits 0-3 of O2HeaterFlags2 are also set
         BRCLR   >Options0329,#$80,L17DA8                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, O2HighVoltMonitor)
         BRSET   >FaultSet05,Z,#$01,L17DA8                ; bit 0: P0134
@@ -11832,7 +11832,7 @@ L17E20:
         STAB    >O2HeaterSample,Z
 L17E26:
         JSR     KickWatchdogsLong
-        BCLR    <O2HeaterWork,Z,#$40
+        BCLR    <O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
         LDD     >TCNT,Z
         STD     >IacReset54E,Z
         INCW    >O2HeaterTimer,Z
@@ -11872,7 +11872,7 @@ L17E8A:
         AIY     #$2A
         CPY     #$7C76
         BLS     L17E80
-        BSET    <O2HeaterWork,Z,#$60
+        BSET    <O2HeaterWork,Z,#$60                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte); bit 5: heater test stopped early: set with bit 6 in the IoInputs0 bit 2 case; with it set the end of the test does not mark sensors still in stage 4 as failed (O2HeaterFlags2) and skips the O2HeaterTestTime check
         BRA     L17EB2
 L17E98:
         LDAB    >O2HeaterSample,Z
@@ -11886,7 +11886,7 @@ L17EA6:
         BNE     L17ED4
         LBSR    O2HeaterResult
 L17EB2:
-        BRSET   >O2HeaterWork,Z,#$40,L17ED4
+        BRSET   >O2HeaterWork,Z,#$40,L17ED4              ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
 L17EB8:
         LDD     >TCNT,Z
         SUBD    >IacReset54E,Z
@@ -11897,7 +11897,7 @@ L17EB8:
         BNE     L17EB8
         JSR     KickWatchdogsLong
 L17ED4:
-        BRSET   >O2HeaterWork,Z,#$20,L17F32
+        BRSET   >O2HeaterWork,Z,#$20,L17F32              ; bit 5: heater test stopped early: set with bit 6 in the IoInputs0 bit 2 case; with it set the end of the test does not mark sensors still in stage 4 as failed (O2HeaterFlags2) and skips the O2HeaterTestTime check
         LDD     <O2HeaterTimer,Z
         CPD     >O2HeaterTestTime
         LBLS    L17F32
@@ -12073,7 +12073,7 @@ L1807E:
         LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L18092
-        BSET    <O2HeaterWork,Z,#$40
+        BSET    <O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
         BRA     L18098
 L18092:
         LDAB    #$03
@@ -12186,7 +12186,7 @@ L18174:
         LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L18188
-        BSET    <O2HeaterWork,Z,#$40
+        BSET    <O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
         BRA     L181B0
 L18188:
         LDE     >O2HeaterTimer,Z
@@ -12397,7 +12397,7 @@ L1834C:
         BITB    #$F0
         BNE     L18356
 L18352:
-        BSET    <O2HeaterWork,Z,#$40
+        BSET    <O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
 L18356:
         RTS
 
@@ -20736,7 +20736,7 @@ L1D832:
         BRSET   >O2Bank1Flags,Z,#$20,L1D88A              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
         BRCLR   >Options0329,#$50,L1D884                 ; bit 6: upstream O2 sensor 2 fitted (second bank); bit 4: downstream O2 sensor 2 fitted
         BRCLR   >O2ActiveFlags,Z,#$40,L1D88A             ; bit 6: upstream O2 sensor 2 active (as bit 7)
-        BRSET   >O2Bank2Flags,Z,#$20,L1D88A
+        BRSET   >O2Bank2Flags,Z,#$20,L1D88A              ; bit 5: bank 2 open loop: cleared at the start of each ClosedLoopManager pass (with bit 4) and set again there for every open-loop condition (upstream sensor not active or faulted, cold trim, system test, deceleration, misfire limit and the others that set it with bits 7-4 or 6-4); with Options0329 bit 6, PurgeVaporLearn, EgrFlowMonitor, O2SparkTrimCalc and O2LowVoltMonitor skip their bank 2 work while it is set. Bank 2 runs only with Options0329 bit 6 (clear in both stock calibrations of this family): ClosedLoopManager then sets bits 6-4 on every pass and copies the bank 1 upstream trim cells into the bank 2 block.
 L1D884:
         TST     >O2WarmDelay,Z
         BEQ     L1D890
@@ -23338,7 +23338,7 @@ L1F49A:
         TBYK
         BRSET   $0003,Y,#$80,L1F4D6
 L1F4B8:
-        BRCLR   >PurgeFlowTestResult,Z,#$80,L1F4D2
+        BRCLR   >PurgeFlowTestResult,Z,#$80,L1F4D2       ; bit 7: purge flow test failed: set by PurgeFlowTest with MonStatusPurge bit 3 when PurgeFlowFails reaches PurgeFlowFailCount; the results of tests $51-$53 are then stored with the fail flag and their measured values; ObdFaultCondition reports the purge fault (row $EFB0) while it is set; no instruction clears it by name here
         LDY     #$EFB0
         LDAB    #$01
         TBYK
@@ -24259,9 +24259,9 @@ L1FCF0:
         BRSET   >FaultMem0F,Z,#$02,L1FD1A                ; bit 1: P0441
         BRCLR   >FaultMem03,Z,#$04,L1FD1E                ; bit 2: P0443
 L1FD1A:
-        BCLR    <ReadinessIncomplete,Z,#$04
+        BCLR    <ReadinessIncomplete,Z,#$04              ; bit 2: evaporative system readiness incomplete (SAE readiness bit 2): rows for MonStatusPurge (Options0335 bit 5) and MonStatusLdp (Options0335 bit 1), checked as a pair; ObdReadiness also clears it when FaultMem15 bit 1 or 0, FaultMem17 bit 7, FaultMem16 bit 0 or 3, FaultMem0F bit 1 or FaultMem03 bit 2 is set
 L1FD1E:
-        BCLR    <ReadinessIncomplete,Z,#$1A
+        BCLR    <ReadinessIncomplete,Z,#$1A              ; bit 4: A/C refrigerant readiness (SAE readiness bit 4): no monitor row; ObdReadiness clears it on every pass (with bits 3 and 1) after ObdClearCodes has set the byte; bit 3: secondary air readiness (SAE readiness bit 3): as bit 4; bit 1: heated catalyst readiness (SAE readiness bit 1): as bit 4
         TST     <ReadinessIncomplete,Z
         BNE     L1FD2C
         BSET    >DiagStatusFlags,Z,#$20                  ; bit 5: readiness: every supported monitor complete (ObdReadiness)
