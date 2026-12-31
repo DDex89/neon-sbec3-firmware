@@ -25,7 +25,8 @@ files for 05293190AC) and reports:
 FaultMemNN, whose bit texts come from the fault table), the MonRecord bytes and the MCU registers
 (upper-case names, whose bit texts are the hardware definitions); there a bit
 without text is reported only when a bit instruction uses it (a whole-byte load or store does not
-count, since most such bytes are counters or values).
+count, since most such bytes are counters or values, and neither does a bit instruction with the
+mask #$FF, which tests or writes the whole byte: BRCLR #$FF is a zero test of a counter or a value).
 
 The flag accesses are the bit instructions (BSET, BCLR, BRSET, BRCLR) on the byte by name and
 any other instruction naming it (counted as touching every bit). Exit status 1 when anything is
@@ -74,14 +75,17 @@ def flag_bits(lines, flag):
     return bits
 
 
-def bit_users(R, flag):
-    """bit -> routines using it in a bit instruction (BSET, BCLR, BRSET, BRCLR)."""
+def bit_users(R, flag, whole=True):
+    """bit -> routines using it in a bit instruction (BSET, BCLR, BRSET, BRCLR); with whole=False
+    an instruction with the mask #$FF (a test or write of the whole byte) does not count."""
     out = {}
     for r, ls in R.items():
         for code in ls:
             m = re.search(r"\b(BRSET|BRCLR|BSET|BCLR)\s+[<>]?%s,Z,#\$([0-9A-F]+)" % flag, code)
             if m:
                 v = int(m.group(2), 16)
+                if v == 0xFF and not whole:
+                    continue
                 for b in range(8):
                     if v >> b & 1:
                         out.setdefault(b, set()).add(r)
@@ -144,7 +148,7 @@ def check(pn, src, flag, ref_R=None, R=None, bit_only=False):
     # as in gen_source.py: a port's text for the byte replaces the reference text as a whole
     texts = bitsj.get(flag) or json.load(open(os.path.join(ROOT, "annotations", "bits.json"),
                                                encoding="utf-8")).get(flag, {})
-    bitwise = set(bit_users(R, flag))
+    bitwise = set(bit_users(R, flag, whole=False))
     for b in range(8):
         t = texts.get(str(b))
         if b not in used and t and "not used" not in t:
@@ -180,6 +184,9 @@ def selftest():
     assert layout("X", ref, "Flags", texts, ref, texts) == []
     assert layout("X", moved, "Flags", dict(texts, **{"1": "family text"}), ref, texts) == []
     assert layout("X", ref, "Flags", texts, None, texts) == []
+    zero = {"Count": [" BRCLR >Flags,Z,#$FF,L1", " BSET >Flags,Z,#$01"]}
+    assert bit_users(zero, "Flags") == {b: {"Count"} for b in range(8)}
+    assert bit_users(zero, "Flags", whole=False) == {0: {"Count"}}
     print("selftest ok")
     return 0
 

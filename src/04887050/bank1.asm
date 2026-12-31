@@ -3768,8 +3768,8 @@ L128BC:
 SciRequestReceive:
         BRSET   >DiagBusFlags,Z,#$40,L12AC6              ; bit 6: OBD request of $33 bytes taken: reply pending (ObdRequest sets, clears and tests it; HardwareCheck and SciRequestReceive read it)
         LDE     >SCCR0,Z
-        BRSET   >DiagFlags,Z,#$80,L129FE                 ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
-        BRCLR   >DiagFlags,Z,#$40,L129FE                 ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BRSET   >DiagFlags,Z,#$80,L129FE                 ; bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE)
+        BRCLR   >DiagFlags,Z,#$40,L129FE                 ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         JSR     SciSecurityReceive
         LBCS    L12AC6
         LDE     >SCCR0,Z
@@ -3779,7 +3779,7 @@ SciRequestReceive:
         LDAA    >SCSR_L,Z
         BITA    #$40
         BNE     L129FA
-        BRCLR   >SciUnlockState,Z,#$E0,L129FE
+        BRCLR   >SciUnlockState,Z,#$E0,L129FE            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5); bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         JMP     L12BA0
 L129FA:
         JMP     L12AC8
@@ -3809,12 +3809,12 @@ L12A22:
 L12A42:
         BITA    #$40
         BNE     L12A60
-        BRSET   >DiagFlags,Z,#$0F,L12A50
+        BRSET   >DiagFlags,Z,#$0F,L12A50                 ; bit 3: high bit of the receive gap count in bits 3-0 (see bit 0); bit 2: receive gap count bit (see bit 0); bit 1: receive gap count bit (see bit 0); bit 0: low bit of the receive gap count in bits 3-0: SciRequestReceive counts it up on each call with no byte received, up to 15, and clears it with each byte; at 15 a command still waiting for parameter bytes (bits 5-4) is dropped (DiagCommand cleared)
         INCB
         BRA     L12AC2
 L12A50:
-        BRCLR   >DiagFlags,Z,#$30,L12AC6                 ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
-        BCLR    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BRCLR   >DiagFlags,Z,#$30,L12AC6                 ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $2976 (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
+        BCLR    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $2976 (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         CLR     >DiagCommand,Z
         BRA     L12AC6
 L12A60:
@@ -3862,15 +3862,15 @@ L12AC6:
 L12AC8:
         BITA    #$0E
         LBNE    L12BB2
-        BRSET   >SciUnlockState,Z,#$E0,L12B30
+        BRSET   >SciUnlockState,Z,#$E0,L12B30            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5); bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         LDAA    #$F8
-        BRSET   >SciUnlockState,Z,#$80,L12AF6
+        BRSET   >SciUnlockState,Z,#$80,L12AF6            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5)
         DECA
-        BRSET   >SciUnlockState,Z,#$60,L12AF6
+        BRSET   >SciUnlockState,Z,#$60,L12AF6            ; bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         LDAA    #$F5
-        BRSET   >SciUnlockState,Z,#$40,L12AF6
+        BRSET   >SciUnlockState,Z,#$40,L12AF6            ; bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5)
         LDAA    #$F3
-        BRSET   >SciUnlockState,Z,#$20,L12AF6
+        BRSET   >SciUnlockState,Z,#$20,L12AF6            ; bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         LDAA    #$14
 L12AF6:
         CBA
@@ -3937,7 +3937,7 @@ L12B94:
         BCLR    >SciUnlockState,Z,#$1F                   ; bit 4: unlock sequence step: $12 seen (SciRequestReceive); bit 3: unlock sequence broken: wrong byte (SciRequestReceive); bit 2: unlock sequence step counter bit (SciRequestReceive); bit 1: unlock sequence step counter bit (SciRequestReceive); bit 0: unlock sequence step counter bit (SciRequestReceive)
         BRA     L12BC0
 L12BA0:
-        BRSET   >SciUnlockState,Z,#$E0,L12BA8
+        BRSET   >SciUnlockState,Z,#$E0,L12BA8            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5); bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         BRA     L12BC0
 L12BA8:
         LDAA    >DiagCommand,Z
@@ -3964,7 +3964,7 @@ L12BCA:
         LDAB    >SciUnlockState,Z
         ADDB    #$20
         STAB    >SciUnlockState,Z
-        BSET    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BSET    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $2976 (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         LDD     >SCSR,Z
         LDD     >SCDR,Z
         LDAB    #$14
@@ -4136,7 +4136,7 @@ BusDataRequest:
         XGEX
         JMP     $12700,X
 L12D56:
-        BCLR    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BCLR    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $2976 (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         CLR     >DiagCommand,Z
 L12D5E:
         RTS
@@ -4179,7 +4179,7 @@ L12D8A:
 ;---------------------------------------------------------------------------------------------------
 DiagCmd11:
         LDAA    >FaultPending1,Z
-        BRCLR   >DiagParam1,Z,#$FF,L12DB0
+        BRCLR   >DiagParam1,Z,#$FF,L12DB0                ; bit 7: MIL flash code readout (DiagCommand $0A, ClearFaultHistoryAndCurrentState): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (FaultClearStep $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive); bit 6: MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (FaultClearStep $8A); when that digit ends the command ends (DiagCommand cleared)
         LDAA    >FaultPending2,Z
         CLR     >DiagCommand,Z
 L12DB0:
@@ -4193,7 +4193,7 @@ L12DB0:
 ; (command - $10) x 4; commands $10-$2D).
 ;---------------------------------------------------------------------------------------------------
 DiagCmd12:
-        BSET    >DiagFlags,Z,#$80                        ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
+        BSET    >DiagFlags,Z,#$80                        ; bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE)
         CLR     >DiagCommand,Z
 L12DC0:
         BRCLR   >SCSR_L,Z,#$80,L12DC0                    ; bit 7: TC: SCI transmit complete
@@ -4504,7 +4504,7 @@ L1302A:
 ; (command - $10) x 4; commands $10-$2D).
 ;---------------------------------------------------------------------------------------------------
 DiagCmd1B:
-        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         CLR     >DiagCommand,Z
         RTS
 DiagWriteRamByte:
@@ -5700,7 +5700,7 @@ ActuatorTestCancel:
         BNE     L13B3C
 L13B34:
         CLR     >DiagCommand,Z
-        BCLR    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BCLR    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $2976 (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
 L13B3C:
         RTS
         dc.b    $3B,$50,$3B,$7A,$3B,$8C,$3B,$B2,$3B,$B8,$3B,$BA,$3B,$D4,$3B,$E6
@@ -6449,10 +6449,10 @@ L143A4:
         BEQ     L143BE
 L143A8:
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         CMPB    #$1B
         LBNE    L1449A
-        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         JMP     L1449A
 L143BE:
         LDAA    >SciSecurityState,Z
@@ -6463,7 +6463,7 @@ L143BE:
         BCS     L143DE
 L143D0:
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         LDAB    #$17
         JMP     L1449A
 L143DE:
@@ -6493,7 +6493,7 @@ L1440A:
         LDAB    $00,Y
 L14412:
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         ANDP    #$FF1F
         JMP     L1449A
 L14422:
@@ -6512,12 +6512,12 @@ L1442E:
         DECW    >SciSecurityC59,Z
         BNE     L14450
         CLR     >SciSecurityState,Z
-        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
+        BCLR    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
         BRA     L144A6
 L14450:
         CBA
         BEQ     L144A6
-        BCLR    >SciSecurityState,Z,#$80
+        BCLR    >SciSecurityState,Z,#$80                 ; bit 7: progress bit of the SCI memory exchange (SciSecurityReceive): set by the first header byte $F8 ($80; $F9 then makes $C0 and $FB $E0, after which the mode byte replaces the byte with its mode value), set again as a field marker in the data phase (in the block mode after $FD), and cleared alone when a received byte differs from the one compared with it; the whole byte is cleared at the end of an exchange and on a wrong byte
         BRA     L144A6
 L1445A:
         ASLA
@@ -6666,7 +6666,7 @@ L14684:
         BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested there before the next step
 L14688:
         BSET    >SecurityFlags,Z,#$41                    ; bit 6: security/SKIM message received recently (CcdReceive sets, clears and tests it); bit 0: security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it)
-        BRCLR   >SecurityStatus,Z,#$01,L14850
+        BRCLR   >SecurityStatus,Z,#$01,L14850            ; bit 0: kept in EEPROM ($0008, copied at reset by the EEPROM readback list): while it is set CcdReceive only counts SecurityMsgTimer up to $80 (then SecurityFlags bit 4) instead of qualifying bit 1, and a security message received makes SecurityTimeoutStore write the byte to EEPROM with this bit cleared; CcdA4StatusBytes sets bit 1 of its status byte while it is clear. Erased EEPROM reads $FF, so it is probably set on a new unit
         LBSR    SecurityTimeoutStore
         LBRA    L14850
 L1469A:
@@ -6830,7 +6830,7 @@ L1483A:
         TSTW    >TransBusFaultCode,Z
         BEQ     L14850
 L1484A:
-        BSET    >TransMilState,Z,#$10
+        BSET    >TransMilState,Z,#$10                    ; bit 4: transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set
         BRA     L14850
 L14850:
         CLRW    $0000,Y
@@ -6842,7 +6842,7 @@ L14862:
         BCLR    >CcdBusFlags,Z,#$08                      ; bit 3: message sent with a receive copy (BusTxStart, CcdRxFlags bit 7)
 L1486C:
         BRCLR   >MainLoopPhaseMask,Z,#$04,L14986         ; bit 2: one pass in 8 (about 100 ms)
-        BRSET   >SecurityStatus,Z,#$01,L14908
+        BRSET   >SecurityStatus,Z,#$01,L14908            ; bit 0: kept in EEPROM ($0008, copied at reset by the EEPROM readback list): while it is set CcdReceive only counts SecurityMsgTimer up to $80 (then SecurityFlags bit 4) instead of qualifying bit 1, and a security message received makes SecurityTimeoutStore write the byte to EEPROM with this bit cleared; CcdA4StatusBytes sets bit 1 of its status byte while it is clear. Erased EEPROM reads $FF, so it is probably set on a new unit
         LDAA    >MonStartDelay,Z
         LBNE    L14920
         BRCLR   >EngineStateFlags,Z,#$80,L14920          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -6944,7 +6944,7 @@ L14986:
 ; Called from: CcdReceive (2 calls)
 ;---------------------------------------------------------------------------------------------------
 SecurityTimeoutStore:
-        BRCLR   >SecurityStatus,Z,#$01,L149C4
+        BRCLR   >SecurityStatus,Z,#$01,L149C4            ; bit 0: kept in EEPROM ($0008, copied at reset by the EEPROM readback list): while it is set CcdReceive only counts SecurityMsgTimer up to $80 (then SecurityFlags bit 4) instead of qualifying bit 1, and a security message received makes SecurityTimeoutStore write the byte to EEPROM with this bit cleared; CcdA4StatusBytes sets bit 1 of its status byte while it is clear. Erased EEPROM reads $FF, so it is probably set on a new unit
         BRSET   >EepromFlags,Z,#$80,L149C8               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BRSET   >FaultSet07,Z,#$02,L149C4                ; bit 1: P1696
         PSHM    CCR
@@ -7415,7 +7415,7 @@ L14E02:
 L14E0A:
         LDAB    $033A
         ANDB    #$FC
-        BRSET   >SecurityStatus,Z,#$01,L14E18
+        BRSET   >SecurityStatus,Z,#$01,L14E18            ; bit 0: kept in EEPROM ($0008, copied at reset by the EEPROM readback list): while it is set CcdReceive only counts SecurityMsgTimer up to $80 (then SecurityFlags bit 4) instead of qualifying bit 1, and a security message received makes SecurityTimeoutStore write the byte to EEPROM with this bit cleared; CcdA4StatusBytes sets bit 1 of its status byte while it is clear. Erased EEPROM reads $FF, so it is probably set on a new unit
         ORAB    #$02
 L14E18:
         BRCLR   >SecurityFlags,Z,#$01,L14E24             ; bit 0: security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it)
@@ -8427,7 +8427,7 @@ L15910:
         BRSET   >EgrMonFlags,Z,#$04,L15A20               ; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         BCLR    >EgrCtlFlags,Z,#$80                      ; bit 7: EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it
         BRSET   >Options0325,#$40,L15946                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BRCLR   >MonStatusEgrFlow,Z,#$20,L15946
+        BRCLR   >MonStatusEgrFlow,Z,#$20,L15946          ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it
         BRCLR   >ControlFlagsC39,Z,#$10,L15946           ; bit 4: MIL request: set at reset; MilRequestControl sets it while DiagStatusFlags bit 3, TransMilState bit 3 or CamCrankFlags bit 0 is set and clears it otherwise (not with DiagStatusFlags bit 7 pending); the clear-codes sequence toggles it (ClearFaultHistoryAndCurrentState); set and cleared by ObdMonitorRecords; EgrOutputControl, ObdRequest, ObdMonitorMain, MisfireFaultRecord and ObdFaultProcess read it
         BRCLR   >EgrMonFlags,Z,#$20,L15942               ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $262C reached (EgrFlowReport); EgrMonTest does not run while set
         BRCLR   >EgrMonFlags,Z,#$02,L15946               ; bit 1: EGR monitor failed this drive cycle: EgrMonitorTask sets it after EgrFlowReport when MonStatusEgrFlow bit 5, or bit 4 (P0401 seen) with bit 3 here, is set; no bit instruction clears it; after the monitor has finished (bit 5) EgrOutputControl still sets $0270 bit 7 while it is set, with Options0325 bit 6 clear, MonStatusEgrFlow bit 5 and ControlFlagsC39 bit 4 set and the descriptor conditions met (DiagStatusFlags bit 1 clear)
@@ -8734,7 +8734,7 @@ EgrMonitorTask:
         CMPB    >EgrMonDeltaMin
         BCC     L15C70
         JSR     EgrFlowReport
-        BRSET   <MonStatusEgrFlow,Z,#$20,L15C6A
+        BRSET   <MonStatusEgrFlow,Z,#$20,L15C6A          ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it
         BRCLR   <MonStatusEgrFlow,Z,#$10,L15C6E          ; bit 4: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
         BRCLR   >EgrMonFlags,Z,#$08,L15C6E               ; bit 3: EGR flow failed: fail count $262B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly
 L15C6A:
@@ -10044,8 +10044,8 @@ L16B84:
         BCLR    >FanAfterRunFlags,Z,#$02
         BRSET   >MonStatusCatBank1,Z,#$04,L16BB6         ; bit 2: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
         BRSET   >MonStatusCatBank2,Z,#$04,L16BB6         ; bit 2: test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
-        BRSET   >MonStatusO2Resp1,Z,#$04,L16BB6          ; bit 2: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
-        BRSET   >MonStatusO2Resp2,Z,#$04,L16BB6          ; bit 2: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
+        BRSET   >MonStatusO2Resp1,Z,#$04,L16BB6          ; bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $17F2C) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
+        BRSET   >MonStatusO2Resp2,Z,#$04,L16BB6          ; bit 2: test running: set by O2ResponseMonitorBank2 (through its parameter block at $17F62) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 L16BA6:
         TST     >FanAfterRunTimer,Z
         BEQ     L16BB6
@@ -10311,7 +10311,7 @@ FuelSysTooRich1Monitor:
         DEC     >O2MemChangeHold1,Z
         LBRA    L17066
 L16F0E:
-        BRCLR   <MonStatusFuelSysTooRich1,Z,#$80,L16F1E  ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BRCLR   <MonStatusFuelSysTooRich1,Z,#$80,L16F1E  ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRCLR   <DiagStatusFlags,Z,#$01,L16F26           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         LDAA    >FuelSysDelay
         STAA    >FuelSysRichDelay1,Z
@@ -10397,7 +10397,7 @@ L16FE6:
         BEQ     L1705E
         STAA    <MonRecordC0,Z
         BSET    <MonStatusFuelSysTooRich1,Z,#$48         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich1Monitor when the passing count FuelSysRichPass1 reaches FuelSysRichFails, and with bit 3 when a failure is recorded; bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich1Monitor when a failure is recorded (bits 7 and 2 cleared with it)
-        BCLR    <MonStatusFuelSysTooRich1,Z,#$80         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BCLR    <MonStatusFuelSysTooRich1,Z,#$80         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   <MonRecordC3,Z,#$08,L1705E
         BSET    <MonRecordC3,Z,#$08
         LDX     #$F0C8
@@ -10437,7 +10437,7 @@ FuelSysTooRich2Monitor:
         DEC     >O2MemChangeHold2,Z
         LBRA    L171E0
 L17076:
-        BRCLR   <MonStatusFuelSysTooRich2,Z,#$80,L17086  ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BRCLR   <MonStatusFuelSysTooRich2,Z,#$80,L17086  ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRCLR   <DiagStatusFlags,Z,#$01,L1708E           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         LDAA    >FuelSysDelay
         STAA    >FuelSysRichDelay2,Z
@@ -10524,7 +10524,7 @@ L17160:
         BEQ     L171D8
         STAA    <MonRecordC4,Z
         BSET    <MonStatusFuelSysTooRich2,Z,#$48         ; bit 6: monitor complete this drive cycle: set by FuelSysTooRich2Monitor when the passing count FuelSysRichPass2 reaches FuelSysRichFails, and with bit 3 when a failure is recorded; bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich2Monitor when a failure is recorded (bits 7 and 2 cleared with it)
-        BCLR    <MonStatusFuelSysTooRich2,Z,#$80         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BCLR    <MonStatusFuelSysTooRich2,Z,#$80         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   <MonRecordC7,Z,#$08,L171D8
         BSET    <MonRecordC7,Z,#$08
         LDX     #$F0DC
@@ -10798,7 +10798,7 @@ L17442:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitor:
         BRCLR   >Options0329,#$02,L1756A                 ; bit 1: O2 heater monitor supported (O2HeaterMonitor)
-        BRCLR   >MonStatusO2Heaters,Z,#$80,L1756A        ; bit 7: monitor enabled and not complete: O2HeaterMonitor runs only while it is set (and Options0329 bit 1); at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set
+        BRCLR   >MonStatusO2Heaters,Z,#$80,L1756A        ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7, Options0329 bit 1) by ObdRecordFlags at reset and on a code clear; O2HeaterMonitor runs only while it is set; at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set
         CLRB
         TBYK
         LDY     #CondList2D7D
@@ -11432,7 +11432,7 @@ L17B22:
         BRCLR   $032A,#$80,L17B46
         BRSET   >MonStatusLdp,Z,#$80,L17EC4              ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   >MonStatusLdp,Z,#$08,L17B3A              ; bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes; PurgeFlowTest tests it
-        BRCLR   >LdpRunFlags,Z,#$80,L17B46
+        BRCLR   >LdpRunFlags,Z,#$80,L17B46               ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
 L17B3A:
         BSET    >PurgeFlags,Z,#$08                       ; bit 3: purge trim counted for the current cell (PurgeRampControl)
         BCLR    <MonStatusPurge,Z,#$08                   ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
@@ -13440,7 +13440,7 @@ L19098:
 ;---------------------------------------------------------------------------------------------------
 MisfireEnableCheck:
         BRCLR   >Options0329,#$04,L19100                 ; bit 2: misfire monitor variant (MisfireEnableCheck)
-        BRCLR   >MonStatusMisfire,Z,#$80,L19100
+        BRCLR   >MonStatusMisfire,Z,#$80,L19100          ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12, Options0329 bit 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; MisfireEnableCheck tests it
         BRCLR   >MisfireFlags2,Z,#$04,L19100             ; bit 2: misfire transient hold running (MisfireSegmentTime)
         LDAA    >CoolantTemp,Z
         LDAB    >StartCoolantTemp2,Z
@@ -13557,7 +13557,7 @@ L19194:
 L191CC:
         LDE     >Temp4FC,Z
         STE     >MisfireThreshold5E4,Z
-        BSET    >MisfireWork628,Z,#$80
+        BSET    >MisfireWork628,Z,#$80                   ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
         LDE     >MisfireChangeFiltered,Z
         CPE     >MisfireNoiseLevel,Z
         BCC     L191FC
@@ -13738,8 +13738,8 @@ L193AC:
         CLR     >MisfireRecentD,Z
         LDAA    #$80
         STAA    <MonRecordB4,Z
-        BRSET   >MisfireFlags2,Z,#$20,L1940E
-        BSET    >MisfireFlags2,Z,#$20
+        BRSET   >MisfireFlags2,Z,#$20,L1940E             ; bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
+        BSET    >MisfireFlags2,Z,#$20                    ; bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
         BSET    <MonStatusMisfire,Z,#$48                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 4, 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bits 4 and 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5)
         BRCLR   <MonStatusMisfire,Z,#$10,L193E8          ; bit 4: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0
         BSET    <MonStatusMisfire,Z,#$01                 ; bit 0: set with bits 6, 4 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is already set
@@ -14386,10 +14386,10 @@ L19A8E:
         NEGD
         CPD     >MisfireRefChangeMin
         BLS     L19AC6
-        BRSET   >MisfireWork628,Z,#$80,L19AC2
+        BRSET   >MisfireWork628,Z,#$80,L19AC2            ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
         STD     >MisfireRef,Z
 L19AC2:
-        BCLR    >MisfireWork628,Z,#$80
+        BCLR    >MisfireWork628,Z,#$80                   ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
 L19AC6:
         SUBE    >MisfireRef,Z
         BPL     L19ACE
@@ -14611,7 +14611,7 @@ LdpMonitor:
         CMPA    >LdpVoltsMax
         BLS     L19D02
 L19CF8:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$09
         STAA    >LdpState,Z
 L19D02:
@@ -14652,7 +14652,7 @@ L19D44:
         BRCLR   <VacLeakFlags,Z,#$40,L19D5A
         BSET    >LdpFlags2,Z,#$20                        ; bit 5: leak test window counting (LDP state machine)
 L19D5A:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$09
         STAA    >LdpState,Z
         BRA     L19DB2
@@ -14688,7 +14688,7 @@ L19DB6:
         TST     >PurgeDelay,Z
         BNE     L19DC8
 L19DBC:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$19
         STAA    >LdpState,Z
         BRA     L19E46
@@ -14740,7 +14740,7 @@ L19E4A:
         BSET    >MonStatusLdp,Z,#$04                     ; bit 2: test running: set by LdpMonitor when it starts the leak test, cleared by LdpCircuitCheck when the LDP state machine reaches state 9
         TST     >PurgeDelay,Z
         BNE     L19E60
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$29
         STAA    >LdpState,Z
         BRA     L19EAE
@@ -14775,7 +14775,7 @@ L19EAE:
 L19EB2:
         TST     >PurgeDelay,Z
         BNE     L19EC6
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$39
         STAA    >LdpState,Z
         LBRA    L19F88
@@ -14849,7 +14849,7 @@ L19F88:
 L19F8C:
         TST     >PurgeDelay,Z
         BNE     L19F9E
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$49
         STAA    >LdpState,Z
         BRA     L1A000
@@ -14893,7 +14893,7 @@ L1A004:
         TST     >PurgeDelay,Z
         BNE     L1A016
 L1A00A:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$59
         STAA    >LdpState,Z
         BRA     L1A07C
@@ -14973,7 +14973,7 @@ L1A0D0:
         TST     >PurgeDelay,Z
         BNE     L1A0E4
 L1A0D6:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$89
         STAA    >LdpState,Z
         LBRA    L1A19A
@@ -15042,7 +15042,7 @@ L1A16E:
 L1A188:
         BCLR    >LdpFlags2,Z,#$E0                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and the small-leak limit at $2965 (LdpSmallLeakStrokeTime on 05293013AC): small leak (LdpMonitor); ObdFaultCondition reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor); bit 5: leak test window counting (LDP state machine)
         BCLR    >MonStatusLdp,Z,#$88                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes; PurgeFlowTest tests it
-        BRSET   >LdpRunFlags,Z,#$80,L1A19A
+        BRSET   >LdpRunFlags,Z,#$80,L1A19A               ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         BSET    >MonStatusLdp,Z,#$40                     ; bit 6: monitor complete this drive cycle: set by LdpMonitor when the test ends sealed (bit 7 cleared) or, with bit 3, failed
 L1A19A:
         BRA     L1A19C
@@ -15209,7 +15209,7 @@ L1A308:
         ORAA    #$09
         STAA    >LdpState,Z
         CLR     >LdpPumpOnCount,Z
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
 L1A332:
         LDAA    >ActuatorTest,Z
         CMPA    #$14
@@ -15242,7 +15242,7 @@ L1A370:
         ORAA    #$09
         STAA    >LdpState,Z
         CLR     >LdpPumpOnCount,Z
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LBRA    L1A41C
 L1A390:
         LDAA    >LdpState,Z
@@ -17025,7 +17025,7 @@ L1B7C8:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 FuelSystemStatus:
-        BRSET   >ClosedLoop7B4,Z,#$80,L1B7D6
+        BRSET   >ClosedLoop7B4,Z,#$80,L1B7D6             ; bit 7: coolant has reached ThermostatCoolant on this run: set by ClosedLoopTiming (main loop phase 7), which then also counts O2ColdTrim1 and 2 down; FuelSystemStatus reports open loop (value 1) until it is set; written back unchanged by FuelSystemStatus
         LDAA    #$01
         LBRA    L1B86C
 L1B7D6:
@@ -17093,7 +17093,7 @@ L1B894:
         ANDA    #$EF
 L1B896:
         BRCLR   >O2ActiveFlags,Z,#$0C,L1B8A6             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-        BRSET   >FuelSystemStatusPid,Z,#$04,L1B8A6
+        BRSET   >FuelSystemStatusPid,Z,#$04,L1B8A6       ; bit 2: value 4, open loop for driving conditions: written by FuelSystemStatus at wide-open throttle (ThrottleState bit 6), in fuel cut (DecelFuelFactor), with Map below O2MapMin or while ColdEnrich is not zero; with it FuelSystemStatus clears ClosedLoop7B4 bit 6
         ORAA    #$40
         BRA     L1B8A8
 L1B8A6:
@@ -17418,9 +17418,9 @@ L1BB72:
         ORAA    #$20
         BRA     L1BBE6
 L1BBA6:
-        BRSET   >DiagParam1,Z,#$40,L1BC4C
-        BRSET   >DiagParam1,Z,#$80,L1BC44
-        BRSET   >FaultClearStep,Z,#$10,L1BBEC
+        BRSET   >DiagParam1,Z,#$40,L1BC4C                ; bit 6: MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (FaultClearStep $8A); when that digit ends the command ends (DiagCommand cleared)
+        BRSET   >DiagParam1,Z,#$80,L1BC44                ; bit 7: MIL flash code readout (DiagCommand $0A, ClearFaultHistoryAndCurrentState): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (FaultClearStep $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive)
+        BRSET   >FaultClearStep,Z,#$10,L1BBEC            ; bit 4: ones digit phase of the MIL flash code readout (DiagCommand $0A; the step at L1BB72, run by MilRequestControl every 54 passes): the byte holds a step timer in bits 7-5, counted down by $20 per step, and the lamp toggles left in bits 3-0, two per flash; a tens digit is loaded as $E0 + 2 x digit with this bit clear, a ones digit as $90 + 2 x digit with it set; when a digit ends with this bit clear the ones digit of the same code follows, with it set the next listed code (DiagParam1) or the end code 55. Despite the name, nothing here clears faults
         LDAB    >DiagParam1,Z
         DECB
         BEQ     L1BBCE
@@ -17485,11 +17485,11 @@ L1BC36:
         STAA    >FaultClearStep,Z
         BRA     L1BC50
 L1BC3C:
-        BSET    >DiagParam1,Z,#$80
+        BSET    >DiagParam1,Z,#$80                       ; bit 7: MIL flash code readout (DiagCommand $0A, ClearFaultHistoryAndCurrentState): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (FaultClearStep $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive)
         LDAA    #$EA
         BRA     L1BC36
 L1BC44:
-        BSET    >DiagParam1,Z,#$40
+        BSET    >DiagParam1,Z,#$40                       ; bit 6: MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (FaultClearStep $8A); when that digit ends the command ends (DiagCommand cleared)
         LDAA    #$8A
         BRA     L1BC36
 L1BC4C:
@@ -17554,7 +17554,7 @@ L1BCD4:
         BRSET   <DiagStatusFlags,Z,#$80,L1BD32           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
         BRSET   <DiagStatusFlags,Z,#$08,L1BCF2           ; bit 3: MIL request held by the OBD records, probably: set and cleared by ObdMonitorRecords, cleared by ObdResetInit and MonitorFlagsClear; MilRequestControl keeps ControlFlagsC39 bit 4 (MIL request) set while it is set
 L1BCE2:
-        BRSET   >TransMilState,Z,#$08,L1BCF2
+        BRSET   >TransMilState,Z,#$08,L1BCF2             ; bit 3: MIL requested by the transmission: set with bit 0 by TransMilRequest when it reports the transmission fault (state 3); MilRequestControl does not take its MIL-off branch while it is set
         BRSET   >CamCrankFlags,Z,#$01,L1BCF2             ; bit 0: a fault that requests the MIL was reported (ReportFault sets it); MilRequestControl keeps the MIL request while it is set; cleared by ClearFaultHistoryAndCurrentState
 L1BCEE:
         ANDB    #$EF
@@ -18696,7 +18696,7 @@ L1C848:
         BRSET   >FaultSet03,Z,#$02,L1C8CC                ; bit 1: P0403
         BRA     L1C886
 L1C878:
-        BRCLR   >MonStatusEgrFlow,Z,#$20,L1C882
+        BRCLR   >MonStatusEgrFlow,Z,#$20,L1C882          ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it
         BITB    #$20
         BEQ     L1C8CC
 L1C882:
@@ -19972,7 +19972,7 @@ L1D4D2:
         BCC     L1D4F6
 L1D4EC:
         BRSET   >FaultSet06,Z,#$08,L1D4F6                ; bit 3: fault row $3B, no P-code
-        BSET    >HwErrorFlags,Z,#$40
+        BSET    >HwErrorFlags,Z,#$40                     ; bit 6: knock sensor signal out of range: set by KnockSample when the filtered channel 1 value is at or above KnockSignalMax or below KnockSensorSignalMin and FaultSet06 bit 3 is not set yet; OutputFaultReport reports it as fault row $3B (FaultSet06 bit 3) and clears it; with that fault set the knock retard slots are cleared
 L1D4F6:
         BRCLR   $031F,#$40,L1D520
         LDAB    >KnockChannel2Raw,Z
@@ -19985,7 +19985,7 @@ L1D4F6:
         BCC     L1D520
 L1D516:
         BRSET   >FaultSet0B,Z,#$08,L1D544                ; bit 3: fault row $53, no P-code
-        BSET    >HwErrorFlags,Z,#$20
+        BSET    >HwErrorFlags,Z,#$20                     ; bit 5: second knock channel signal out of range: as bit 6 for channel 2 (KnockSample, only with Options031F bit 6); reported as fault row $53 (FaultSet0B bit 3)
 L1D520:
         LDAB    >CoolantTemp,Z
         CMPB    >KnockCoolantMin
@@ -20922,7 +20922,7 @@ L1DF24:
         LDAA    <FreezeFrame00,Z
         CMPA    #$03
         BCS     L1DF54
-        BRCLR   >TransMilState,Z,#$01,L1DF36
+        BRCLR   >TransMilState,Z,#$01,L1DF36             ; bit 0: transmission fault reported (state 3): set with bit 3 by TransMilRequest after ReportFault (fault entry $3A5F) accepts the fault, bits 2 and 1 cleared; ObdRequest then returns TransBusFaultCode as the freeze frame fault code. The whole byte is cleared on a code clear (ClearFaultHistoryAndCurrentState)
         LDD     >TransBusFaultCode,Z
         BRA     L1DF4C
 L1DF36:
@@ -21158,7 +21158,7 @@ L1E178:
         LBNE    L1E3E8
         BITA    #$01
         BEQ     L1E1B0
-        BRSET   >ReadinessIncomplete,Z,#$20,L1E23C
+        BRSET   >ReadinessIncomplete,Z,#$20,L1E23C       ; bit 5: O2 sensor readiness incomplete (SAE readiness bit 5): as bit 7 for the O2 response monitors (MonStatusO2Resp1 and 2, Options0329 bits 7 and 6, checked as a pair); ObdRequest sends the byte in the readiness reply masked with ObdMonitorMask, and answers the O2 test result requests (TIDs $70 and $71) with zero values while this bit is set
         LDAA    >O2MonWindowMin
         LDAB    >O2MonWindowMax
         DECB
@@ -21171,7 +21171,7 @@ L1E178:
 L1E1B0:
         BITA    #$10
         LBEQ    L1E3E8
-        BRSET   >ReadinessIncomplete,Z,#$20,L1E23C
+        BRSET   >ReadinessIncomplete,Z,#$20,L1E23C       ; bit 5: O2 sensor readiness incomplete (SAE readiness bit 5): as bit 7 for the O2 response monitors (MonStatusO2Resp1 and 2, Options0329 bits 7 and 6, checked as a pair); ObdRequest sends the byte in the readiness reply masked with ObdMonitorMask, and answers the O2 test result requests (TIDs $70 and $71) with zero values while this bit is set
         LDE     #$00FF
         LDAB    >O2Tid70Bank2,Z
         LBRA    L1E244
@@ -21180,7 +21180,7 @@ L1E1C8:
         LBNE    L1E3E8
         BITA    #$01
         BEQ     L1E1E6
-        BRSET   <ReadinessIncomplete,Z,#$20,L1E23C
+        BRSET   <ReadinessIncomplete,Z,#$20,L1E23C       ; bit 5: O2 sensor readiness incomplete (SAE readiness bit 5): as bit 7 for the O2 response monitors (MonStatusO2Resp1 and 2, Options0329 bits 7 and 6, checked as a pair); ObdRequest sends the byte in the readiness reply masked with ObdMonitorMask, and answers the O2 test result requests (TIDs $70 and $71) with zero values while this bit is set
         CLRA
         LDAB    >O2MonWindowMax
         DECB
@@ -21190,7 +21190,7 @@ L1E1C8:
 L1E1E6:
         BITA    #$10
         BEQ     L1E1F8
-        BRSET   <ReadinessIncomplete,Z,#$20,L1E23C
+        BRSET   <ReadinessIncomplete,Z,#$20,L1E23C       ; bit 5: O2 sensor readiness incomplete (SAE readiness bit 5): as bit 7 for the O2 response monitors (MonStatusO2Resp1 and 2, Options0329 bits 7 and 6, checked as a pair); ObdRequest sends the byte in the readiness reply masked with ObdMonitorMask, and answers the O2 test result requests (TIDs $70 and $71) with zero values while this bit is set
         LDE     #$00FF
         LDAB    >O2Tid71Bank2,Z
         BRA     L1E244
@@ -21915,7 +21915,7 @@ L1F3C2:
         ANDB    #$7F
         CMPB    #$28
         BCC     L1F3F4
-        BRSET   >MisfireRecordD9,Z,#$80,L1F42C
+        BRSET   >MisfireRecordD9,Z,#$80,L1F42C           ; bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by MonitorFlagsClear
         LDAA    >CoolantTemp,Z
         LDAB    >StartCoolantTemp2,Z
         ADDB    #$16
@@ -22027,7 +22027,7 @@ ObdMonitorRecords:
         DECA
         BRA     L1F4E0
 L1F49E:
-        BRSET   >DiagModeFlags,Z,#$80,L1F4D8
+        BRSET   >DiagModeFlags,Z,#$80,L1F4D8             ; bit 7: misfire record hold for the MIL (ObdMonitorRecords): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while MisfireRecordHold (raised from MisfireRecordHoldRpm when DiagStatusFlags bit 4 reports a misfire record) is still counting down, clear otherwise; while it is set with DiagStatusFlags bit 7, ObdMonitorRecords clears DiagStatusFlags bit 3 and the MIL request (ControlFlagsC39 bit 4) and refreshes the lamp; cleared by ObdResetInit, and with the whole byte while MonRecordB7 bit 1 is clear. MilRequestControl uses the same byte as a 54-pass ($36) step divider for the MIL flash code readout (DiagCommand $0A), and Reset loads $36
         BRCLR   <DiagStatusFlags,Z,#$10,L1F4C2           ; bit 4: misfire record taken (MisfireCount sets and clears it); ObdMonitorRecords reads and clears it, ObdResetInit and MonitorFlagsClear clear it
         BCLR    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount sets and clears it); ObdMonitorRecords reads and clears it, ObdResetInit and MonitorFlagsClear clear it
         LDAA    >EngineRpm,Z
@@ -22058,7 +22058,7 @@ L1F4E0:
         STAB    >DiagModeFlags,Z
 L1F4EC:
         BRCLR   <DiagStatusFlags,Z,#$80,L1F54E           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
-        BRCLR   >DiagModeFlags,Z,#$80,L1F504
+        BRCLR   >DiagModeFlags,Z,#$80,L1F504             ; bit 7: misfire record hold for the MIL (ObdMonitorRecords): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while MisfireRecordHold (raised from MisfireRecordHoldRpm when DiagStatusFlags bit 4 reports a misfire record) is still counting down, clear otherwise; while it is set with DiagStatusFlags bit 7, ObdMonitorRecords clears DiagStatusFlags bit 3 and the MIL request (ControlFlagsC39 bit 4) and refreshes the lamp; cleared by ObdResetInit, and with the whole byte while MonRecordB7 bit 1 is clear. MilRequestControl uses the same byte as a 54-pass ($36) step divider for the MIL flash code readout (DiagCommand $0A), and Reset loads $36
         BCLR    <DiagStatusFlags,Z,#$08                  ; bit 3: MIL request held by the OBD records, probably: set and cleared by ObdMonitorRecords, cleared by ObdResetInit and MonitorFlagsClear; MilRequestControl keeps ControlFlagsC39 bit 4 (MIL request) set while it is set
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: MIL request: set at reset; MilRequestControl sets it while DiagStatusFlags bit 3, TransMilState bit 3 or CamCrankFlags bit 0 is set and clears it otherwise (not with DiagStatusFlags bit 7 pending); the clear-codes sequence toggles it (ClearFaultHistoryAndCurrentState); set and cleared by ObdMonitorRecords; EgrOutputControl, ObdRequest, ObdMonitorMain, MisfireFaultRecord and ObdFaultProcess read it
         JSR     MilLampRefresh
@@ -22859,8 +22859,8 @@ L1FBAE:
         BCLR    <MonRecordC3,Z,#$04
         BCLR    <MonRecordBF,Z,#$04
         BCLR    <MonRecordC7,Z,#$04
-        BCLR    <MisfireRecordD9,Z,#$80
-        BCLR    >DiagModeFlags,Z,#$80
+        BCLR    <MisfireRecordD9,Z,#$80                  ; bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by MonitorFlagsClear
+        BCLR    >DiagModeFlags,Z,#$80                    ; bit 7: misfire record hold for the MIL (ObdMonitorRecords): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while MisfireRecordHold (raised from MisfireRecordHoldRpm when DiagStatusFlags bit 4 reports a misfire record) is still counting down, clear otherwise; while it is set with DiagStatusFlags bit 7, ObdMonitorRecords clears DiagStatusFlags bit 3 and the MIL request (ControlFlagsC39 bit 4) and refreshes the lamp; cleared by ObdResetInit, and with the whole byte while MonRecordB7 bit 1 is clear. MilRequestControl uses the same byte as a 54-pass ($36) step divider for the MIL flash code readout (DiagCommand $0A), and Reset loads $36
         CLR     <MonStatusO2Heater,Z
         RTS
 

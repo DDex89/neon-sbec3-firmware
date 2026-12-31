@@ -6724,7 +6724,7 @@ CondList2E0B:
         dc.b    $00,$B5,$00,$14                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen (FaultStatusMap); no routine names the bit here; bit 2
         dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$B2,$00,$14                          ; MonStatusMisfire needs clear: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0; bit 2
-        dc.b    $00,$AD,$00,$14                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here; test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
+        dc.b    $00,$AD,$00,$14                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here; test running: set by O2ResponseMonitorBank1 (through its parameter block at $17F2C) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $00,$B7,$06,$03                          ; MonStatusLdp needs below $03
 
@@ -7058,7 +7058,7 @@ CondList3333:
 ;---------------------------------------------------------------------------------------------------
 CondList3398:
         dc.b    $04                                      ; entries
-        dc.b    $00,$AD,$00,$04                          ; MonStatusO2Resp1 needs clear: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
+        dc.b    $00,$AD,$00,$04                          ; MonStatusO2Resp1 needs clear: test running: set by O2ResponseMonitorBank1 (through its parameter block at $17F2C) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         dc.b    $00,$B2,$00,$04                          ; MonStatusMisfire needs clear: bit 2
         dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $00,$0D,$04,$B5                          ; Baro needs above $B5
@@ -7816,7 +7816,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$10                          ; unused
         dc.b    $00,$00,$00,$08                          ; unused
         dc.b    $00,$00,$00,$04                          ; unused
-        dc.b    $04,$8C,$01,$02                          ; out bit 1 <- SecurityStatus & $01 (bit 0)
+        dc.b    $04,$8C,$01,$02                          ; out bit 1 <- SecurityStatus & $01 (kept in EEPROM ($0008, copied at reset by the EEPROM readback list): while it is set CcdReceive only counts SecurityMsgTimer up to $80 (then SecurityFlags bit 4) instead of qualifying bit 1, and a security message received makes SecurityTimeoutStore write the byte to EEPROM with this bit cleared; CcdA4StatusBytes sets bit 1 of its status byte while it is clear. Erased EEPROM reads $FF, so it is probably set on a new unit)
         dc.b    $04,$59,$01,$01                          ; out bit 0 <- SecurityFlags & $01 (security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it))
 ; map 6 ($420E): used by CcdA4StatusBytes
         dc.b    $00,$00,$00,$80                          ; unused
@@ -8850,7 +8850,7 @@ L0519C:
         CMPA    #$0A
         BNE     L051C8
         CLR     >DiagCommand,Z
-        BCLR    >DiagFlags,Z,#$30                        ; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BCLR    >DiagFlags,Z,#$30                        ; bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $2976 (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
 L051C8:
         PULM    E,D
         RTI
@@ -9205,7 +9205,7 @@ L05516:
         CMPA    #$A0
         BCS     L05540
         BRCLR   >EngineStateFlags,Z,#$80,L05540          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BSET    >HwErrorFlags,Z,#$80
+        BSET    >HwErrorFlags,Z,#$80                     ; bit 7: IAC stepper drive feedback wrong: set by IacStepperDrive when the driver feedback in IoInputs0 bits 7-4 does not match the pattern for the stepper phase ($4020 table) with BatteryVolts2 at or above $A0 and the engine turning (EngineStateFlags bit 7); OutputFaultReport reports it as P0505 (FaultSet02 bit 1) and clears it
 L05540:
         PULM    D
         LDX     #$4020
@@ -9383,7 +9383,7 @@ L05714:
 ; Called from: Isr_PIT (2 calls)
 ;---------------------------------------------------------------------------------------------------
 SciLogReceive:
-        BRCLR   >DiagFlags,Z,#$80,L05850                 ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
+        BRCLR   >DiagFlags,Z,#$80,L05850                 ; bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE)
         LDD     >SCSR,Z
         BITB    #$0E
         BEQ     L0573C
@@ -9436,7 +9436,7 @@ L057AE:
         BNE     L057C2
 L057B2:
         CLR     >SciErrors,Z
-        BCLR    >DiagFlags,Z,#$B0                        ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BCLR    >DiagFlags,Z,#$B0                        ; bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE); bit 5: high bit of the two-bit count in bits 5-4 (see bit 4); bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $2976 (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         LBRA    L0584C
 L057C2:
@@ -11191,7 +11191,7 @@ L070A6:
         BRSET   >FaultSet03,Z,#$02,L0712A                ; bit 1: P0403
         BRA     L070E0
 L070D2:
-        BRCLR   >MonStatusEgrFlow,Z,#$20,L070DC
+        BRCLR   >MonStatusEgrFlow,Z,#$20,L070DC          ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it
         BITB    #$20
         BEQ     L0712A
 L070DC:
@@ -13872,7 +13872,7 @@ L08D66:
         JSR     Lookup2D
         PULM    K,X
         BRSET   >Options0325,#$40,L08D92                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BRCLR   >MonStatusO2Heaters,Z,#$20,L08D92        ; bit 5: no instruction sets the bit by name here; while it is set O2StartDelays adds $2586 to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set
+        BRCLR   >MonStatusO2Heaters,Z,#$20,L08D92        ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 7) when the heater fault is reported and the freeze frame is taken; while it is set O2StartDelays adds $2586 to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set
         ADDA    >O2ColdTrimHeaterAdder
         BCC     L08D92
         LDAA    #$FF
@@ -14647,7 +14647,7 @@ L09604:
         LDAA    >CoolantTemp,Z
         CMPA    >ThermostatCoolant
         BCS     L0962C
-        BSET    >ClosedLoop7B4,Z,#$80
+        BSET    >ClosedLoop7B4,Z,#$80                    ; bit 7: coolant has reached ThermostatCoolant on this run: set by ClosedLoopTiming (main loop phase 7), which then also counts O2ColdTrim1 and 2 down; FuelSystemStatus reports open loop (value 1) until it is set; written back unchanged by FuelSystemStatus
         TST     >O2ColdTrim1,Z
         BEQ     L09622
         DEC     >O2ColdTrim1,Z
@@ -18731,7 +18731,7 @@ L0C214:
         LDAA    >DiagCommand,Z
         CMPA    #$19
         BNE     L0C23C
-        BRSET   >DiagFlags,Z,#$10,L0C572                 ; bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+        BRSET   >DiagFlags,Z,#$10,L0C572                 ; bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $2976 (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
         CLR     >DiagCommand,Z
         BSET    <IacStepFlags,Z,#$04                     ; bit 2: diagnostic idle air command active (IdleRpmTarget, DiagCommand)
         LDAA    >DiagParam1,Z

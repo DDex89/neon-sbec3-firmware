@@ -41,6 +41,11 @@ SegmentTimePair3 equ $001A        ; $F801A
 MisfirePeriod15  equ $001C        ; $F801C
 SriMileage       equ $001E        ; $F801E
 ReadinessIncomplete equ $0020        ; $F8020
+;                 bit 7: EGR readiness incomplete (SAE readiness bit 7): set by ObdReadiness while the EGR monitor (row for MonStatusEgrFlow, Options0329 bit 0) is enabled and has not completed since the codes were cleared (status bit 1 clear) or has seen a fault (status bit 4), cleared otherwise
+;                 bit 6: O2 heater readiness incomplete (SAE readiness bit 6): as bit 7 for the O2 heater monitor (MonStatusO2Heaters, Options0329 bit 1)
+;                 bit 5: O2 sensor readiness incomplete (SAE readiness bit 5): as bit 7 for the O2 response monitors (MonStatusO2Resp1 and 2, Options0329 bits 7 and 6, checked as a pair); ObdRequest sends the byte in the readiness reply masked with ObdMonitorMask, and answers the O2 test result requests (TIDs $70 and $71) with zero values while this bit is set
+;                 bit 2: evaporative system readiness incomplete (SAE readiness bit 2): as bit 7 for the purge and LDP monitors (MonStatusPurge with Options0329 bits 5 and 3, MonStatusLdp with Options032A bit 7, checked as a pair)
+;                 bit 0: catalyst readiness incomplete (SAE readiness bit 0): as bit 7 for the catalyst monitors (MonStatusCatBank1 and 2, Options0329 bit 4 and Options032A bit 5, checked as a pair). ObdReadiness clears the whole byte first and sets DiagStatusFlags bit 5 when it stays zero
 IdleMapLearned   equ $0031        ; $F8031
 VssQualifiedEventCounter equ $0032        ; $F8032
 VssQualifiedEventCounterLow equ $0033        ; $F8033
@@ -154,14 +159,14 @@ MonStatusCatBank2 equ $00AC        ; $F80AC
 MonStatusO2Resp1 equ $00AD        ; $F80AD
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0133 fault seen (FaultStatusMap); no routine names the bit here
-;                 bit 2: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
+;                 bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $17F2C) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 MonStatusO2Resp2 equ $00AE        ; $F80AE
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0153 fault seen (FaultStatusMap); no routine names the bit here
-;                 bit 2: test running, as in the other monitor status bytes: no instruction sets or clears the bit by name here; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
+;                 bit 2: test running: set by O2ResponseMonitorBank2 (through its parameter block at $17F62) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 MonStatusO2Heaters equ $00AF        ; $F80AF
-;                 bit 7: monitor enabled and not complete: O2HeaterMonitor runs only while it is set (and Options0329 bit 1); at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set
-;                 bit 5: no instruction sets the bit by name here; while it is set O2StartDelays adds $2586 to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7, Options0329 bit 1) by ObdRecordFlags at reset and on a code clear; O2HeaterMonitor runs only while it is set; at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set
+;                 bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 7) when the heater fault is reported and the freeze frame is taken; while it is set O2StartDelays adds $2586 to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set
 ;                 bit 2: test running: set by O2HeaterMonitor when its key-off test starts; at the end, when O2HeaterFlags2 holds a result in bits 4-7, the status is stored with this bit cleared, bit 6 (complete) set and bit 3 (failed) set when bits 0-3 of O2HeaterFlags2 are also set
 MonStatusPurge   equ $00B0        ; $F80B0
 ;                 bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
@@ -173,29 +178,31 @@ MonStatusPurge   equ $00B0        ; $F80B0
 MonStatusEgrFlow equ $00B1        ; $F80B1
 ;                 bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2631 and on completion (EgrMonReset, EgrFlowReport)
 ;                 bit 6: EGR monitor complete this drive cycle (EgrMonReset, EgrFlowReport)
+;                 bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it
 ;                 bit 4: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
 ;                 bit 3: EGR flow failed: fail count $262B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly)
 ;                 bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 MonStatusMisfire equ $00B2        ; $F80B2
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12, Options0329 bit 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; MisfireEnableCheck tests it
 ;                 bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 4, 3 and 0) and when a misfire window ends (MonRecordB4 loaded)
 ;                 bit 4: misfire fault seen: set with bits 6, 3 and 0 when a misfire record is taken (MisfireDeviation, MisfireCount); MisfireCount tests it at the first window end of a drive cycle to set bit 0
 ;                 bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bits 4 and 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5)
 ;                 bit 0: set with bits 6, 4 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is already set
 MonStatusFuelSysTooLean1 equ $00B3        ; $F80B3
-;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 8) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 6: monitor complete this drive cycle: set by FuelSysTooLean1Monitor when the passing count FuelSysLeanPass1 reaches FuelSysLeanFails, and with bit 3 (failed; bits 7 and 2 cleared) when a failure is recorded
 ;                 bit 4: P0171 fault seen (FaultStatusMap); no routine names the bit here
 MonStatusFuelSysTooLean2 equ $00B4        ; $F80B4
-;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 9) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 6: monitor complete this drive cycle: set by FuelSysTooLean2Monitor when its passing count reaches FuelSysLeanFails, and with bit 3 (failed; bits 7 and 2 cleared) when a failure is recorded
 ;                 bit 4: P0174 fault seen (FaultStatusMap); no routine names the bit here
 MonStatusFuelSysTooRich1 equ $00B5        ; $F80B5
-;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 6: monitor complete this drive cycle: set by FuelSysTooRich1Monitor when the passing count FuelSysRichPass1 reaches FuelSysRichFails, and with bit 3 when a failure is recorded
 ;                 bit 4: P0172 fault seen (FaultStatusMap); no routine names the bit here
 ;                 bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich1Monitor when a failure is recorded (bits 7 and 2 cleared with it)
 MonStatusFuelSysTooRich2 equ $00B6        ; $F80B6
-;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 6: monitor complete this drive cycle: set by FuelSysTooRich2Monitor when the passing count FuelSysRichPass2 reaches FuelSysRichFails, and with bit 3 when a failure is recorded
 ;                 bit 4: P0175 fault seen (FaultStatusMap); no routine names the bit here
 ;                 bit 3: monitor failed this drive cycle: set with bit 6 by FuelSysTooRich2Monitor when a failure is recorded (bits 7 and 2 cleared with it)
@@ -254,6 +261,7 @@ DiagStatusFlags  equ $00DF        ; $F80DF
 ;                 bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 ;                 bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
 MisfireRecordD9  equ $00E0        ; $F80E0
+;                 bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by MonitorFlagsClear
 MisfireRpmDev    equ $00E1        ; $F80E1
 MisfireDeviation0E2 equ $00E3        ; $F80E3
 MisfireEventCount equ $00E5        ; $F80E5
@@ -612,7 +620,16 @@ KnockChannel2Filtered equ $0162        ; $F8162
 KnockSensorCheckCounter equ $0163        ; $F8163
 SpeedCtlSwitchStuck equ $0164        ; $F8164
 HwErrorFlags     equ $0165        ; $F8165
+;                 bit 7: IAC stepper drive feedback wrong: set by IacStepperDrive when the driver feedback in IoInputs0 bits 7-4 does not match the pattern for the stepper phase ($4020 table) with BatteryVolts2 at or above $A0 and the engine turning (EngineStateFlags bit 7); OutputFaultReport reports it as P0505 (FaultSet02 bit 1) and clears it
+;                 bit 6: knock sensor signal out of range: set by KnockSample when the filtered channel 1 value is at or above KnockSignalMax or below KnockSensorSignalMin and FaultSet06 bit 3 is not set yet; OutputFaultReport reports it as fault row $3B (FaultSet06 bit 3) and clears it; with that fault set the knock retard slots are cleared
+;                 bit 5: second knock channel signal out of range: as bit 6 for channel 2 (KnockSample, only with Options031F bit 6); reported as fault row $53 (FaultSet0B bit 3)
+;                 bit 4: no report record (the OutputFaultReport row for this bit is $FF); no instruction sets it here
+;                 bit 3: no report record (the OutputFaultReport row for this bit is $FF); no instruction sets it here
+;                 bit 2: coil fault, coil index 1: ORed in by Isr_GPT_IC1 from its table at $4EF4 when the coil feedback (IoIrqStatus bit 4) is missing at a reference event for the coil chosen by the cam pin state (CrankSyncFlags bit 5, inverted with Options031D bit 2), under steady low-rpm conditions; while running spark only after its missed-feedback count at $8065 has saturated and with BatteryVolts2 at or above $D2; reported as P0351 (FaultSet04 bit 3)
+;                 bit 1: coil fault for table entry $02 of Isr_GPT_IC1, not reached with the two coil indexes used here; reported as P0353 (FaultSet04 bit 1)
+;                 bit 0: coil fault, coil index 0: as bit 2 for the other coil; reported as P0352 (FaultSet04 bit 2). OutputFaultReport (at reset) walks bits 0-7, reports each set bit through its six-byte row at $1B994 unless the fault bit is already set, and clears it
 FaultClearStep   equ $0166        ; $F8166
+;                 bit 4: ones digit phase of the MIL flash code readout (DiagCommand $0A; the step at L1BB72, run by MilRequestControl every 54 passes): the byte holds a step timer in bits 7-5, counted down by $20 per step, and the lamp toggles left in bits 3-0, two per flash; a tens digit is loaded as $E0 + 2 x digit with this bit clear, a ones digit as $90 + 2 x digit with it set; when a digit ends with this bit clear the ones digit of the same code follows, with it set the next listed code (DiagParam1) or the end code 55. Despite the name, nothing here clears faults
 CamCrankCount689 equ $0167        ; $F8167
 SparkAdvanceSum  equ $0168        ; $F8168
 FinishFuel6D4    equ $0169        ; $F8169
@@ -823,6 +840,7 @@ MisfireTransientHold equ $0241        ; $F8241
 MisfireFilter    equ $0242        ; $F8242
 MisfireFlags2    equ $0243        ; $F8243
 ;                 bit 6: throttle open state seen by the misfire transient filter (MisfireTransient)
+;                 bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
 ;                 bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
 ;                 bit 3: crank period deviation negative (MisfireDeviation)
 ;                 bit 2: misfire transient hold running (MisfireSegmentTime)
@@ -847,6 +865,7 @@ MisfireFlags4    equ $0245        ; $F8245
 ;                 bit 1: set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
 ;                 bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2655, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
 MisfireWork628   equ $0246        ; $F8246
+;                 bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
 MisfireHold      equ $0247        ; $F8247
 MisfireEnableBaroValue equ $0248        ; $F8248
 MisfireNoiseTimer equ $0249        ; $F8249
@@ -883,6 +902,11 @@ ObdA2C           equ $0265        ; $F8265
 LoadValueObd     equ $0268        ; $F8268
 AdcSequence0Raw  equ $0269        ; $F8269
 TransMilState    equ $026A        ; $F826A
+;                 bit 4: transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set
+;                 bit 3: MIL requested by the transmission: set with bit 0 by TransMilRequest when it reports the transmission fault (state 3); MilRequestControl does not take its MIL-off branch while it is set
+;                 bit 2: transmission fault cleared (state 0): set by TransMilRequest, which also clears FaultSet10 bit 1, TransBusFaultCode and a freeze frame for that fault; bits 4, 3, 1 and 0 are cleared with it
+;                 bit 1: transmission fault pending (state 2): set by TransMilRequest with bits 3, 2 and 0 cleared
+;                 bit 0: transmission fault reported (state 3): set with bit 3 by TransMilRequest after ReportFault (fault entry $3A5F) accepts the fault, bits 2 and 1 cleared; ObdRequest then returns TransBusFaultCode as the freeze frame fault code. The whole byte is cleared on a code clear (ClearFaultHistoryAndCurrentState)
 LimpFlags        equ $026B        ; $F826B
 ;                 bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
 ;                 bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)
@@ -943,6 +967,7 @@ LdpFlags2        equ $029B        ; $F829B
 ;                 bit 1: leak test step started (LDP state machine)
 ;                 bit 0: soak difference under LdpSoakDiffMax (LDP state machine); PurgeRampControl reads it
 LdpRunFlags      equ $029C        ; $F829C
+;                 bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032A bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
 LdpState         equ $029D        ; $F829D
 LdpResumeState   equ $029E        ; $F829E
 LdpStateTime     equ $029F        ; $F829F
@@ -1191,12 +1216,16 @@ CalcSparkC51     equ $0396        ; $F8396
 FinishFuelC52    equ $0397        ; $F8397
 FinishFuelC53    equ $0398        ; $F8398
 SciUnlockState   equ $0399        ; $F8399
+;                 bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5)
+;                 bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5)
+;                 bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
 ;                 bit 4: unlock sequence step: $12 seen (SciRequestReceive)
 ;                 bit 3: unlock sequence broken: wrong byte (SciRequestReceive)
 ;                 bit 2: unlock sequence step counter bit (SciRequestReceive)
 ;                 bit 1: unlock sequence step counter bit (SciRequestReceive)
 ;                 bit 0: unlock sequence step counter bit (SciRequestReceive)
 SciSecurityState equ $039A        ; $F839A
+;                 bit 7: progress bit of the SCI memory exchange (SciSecurityReceive): set by the first header byte $F8 ($80; $F9 then makes $C0 and $FB $E0, after which the mode byte replaces the byte with its mode value), set again as a field marker in the data phase (in the block mode after $FD), and cleared alone when a received byte differs from the one compared with it; the whole byte is cleared at the end of an exchange and on a wrong byte
 LoopTickCounter  equ $039B        ; $F839B
 PitTickCounter   equ $039C        ; $F839C
 CrankEvents      equ $039D        ; $F839D
@@ -1302,8 +1331,14 @@ FanState         equ $03DD        ; $F83DD
 FanIdleTimer     equ $03E3        ; $F83E3
 FanWarmupCount   equ $03E4        ; $F83E4
 DiagModeFlags    equ $03E5        ; $F83E5
+;                 bit 7: misfire record hold for the MIL (ObdMonitorRecords): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while MisfireRecordHold (raised from MisfireRecordHoldRpm when DiagStatusFlags bit 4 reports a misfire record) is still counting down, clear otherwise; while it is set with DiagStatusFlags bit 7, ObdMonitorRecords clears DiagStatusFlags bit 3 and the MIL request (ControlFlagsC39 bit 4) and refreshes the lamp; cleared by ObdResetInit, and with the whole byte while MonRecordB7 bit 1 is clear. MilRequestControl uses the same byte as a 54-pass ($36) step divider for the MIL flash code readout (DiagCommand $0A), and Reset loads $36
 MisfireRecordHold equ $03E6        ; $F83E6
 FuelSystemStatusPid equ $03E7        ; $F83E7
+;                 bit 4: value $10, closed loop with a fault (SAE fuel system status 16): written by FuelSystemStatus when one of the listed faults is set (FaultSet01 bits 3-4, FaultSet05 bit 0, FaultSet06 bit 6, FaultSet12 bit 3)
+;                 bit 3: value 8, open loop for a fault: written by FuelSystemStatus while no upstream O2 sensor is active (O2ActiveFlags bits 3 and 2, the second only with Options031E bit 6) or MisfireFlags2 bit 4 is set (with $2644 bit 7)
+;                 bit 2: value 4, open loop for driving conditions: written by FuelSystemStatus at wide-open throttle (ThrottleState bit 6), in fuel cut (DecelFuelFactor), with Map below O2MapMin or while ColdEnrich is not zero; with it FuelSystemStatus clears ClosedLoop7B4 bit 6
+;                 bit 1: value 2, closed loop: written by FuelSystemStatus when none of the other cases holds; FuelSystem529 gets the same value with Options031E bit 6 (second bank)
+;                 bit 0: value 1, open loop, engine not warm: written by FuelSystemStatus while ClosedLoop7B4 bit 7 is clear. The byte holds one of these values at a time; ObdRequest returns it as PID 03 (with FuelSystem529 when $032D bit 0 is set)
 FuelSystem529    equ $03E8        ; $F83E8
 MonStatusBits1   equ $03E9        ; $F83E9
 ;                 bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
@@ -1443,13 +1478,19 @@ BusEngineOffTimeLow equ $0470        ; $F8470
 TransBusStatus   equ $0471        ; $F8471
 DiagCommand      equ $0472        ; $F8472
 DiagParam1       equ $0473        ; $F8473
+;                 bit 7: MIL flash code readout (DiagCommand $0A, ClearFaultHistoryAndCurrentState): set when the listed codes have been flashed and the tens digit 5 of the end code 55 starts (FaultClearStep $EA); during this command bits 5-0 count the codes flashed. Otherwise DiagParam1 is the first parameter byte of the SCI command (SciRequestReceive)
+;                 bit 6: MIL flash code readout (DiagCommand $0A): set when the ones digit 5 of the end code 55 starts (FaultClearStep $8A); when that digit ends the command ends (DiagCommand cleared)
 DiagParam2       equ $0474        ; $F8474
 DiagParam3       equ $0475        ; $F8475
 DiagFlags        equ $0476        ; $F8476
-;                 bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
-;                 bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
-;                 bit 5: SCI request state bit (SciRequestReceive)
-;                 bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+;                 bit 7: SCI log mode on: set by DiagCmd12 (command $12); SciLogReceive runs while it is set and SciRequestReceive leaves the received bytes to it; cleared with bits 5-4 by SciLogReceive when the log ends ($FE)
+;                 bit 6: SCI security exchange active: set by DiagCmd1B (command $1B) and again by SciSecurityReceive when it receives $1B; while it is set SciRequestReceive hands each received byte to SciSecurityReceive, which clears it when the exchange ends or a byte is wrong
+;                 bit 5: high bit of the two-bit count in bits 5-4 (see bit 4)
+;                 bit 4: low bit of the two-bit count of parameter bytes still expected for the SCI command in DiagCommand: SciRequestReceive loads it from the table at $2976 (command - $10) and counts it down as each parameter byte arrives (DiagParam1 moved to DiagParam2 and DiagParam3, the new byte stored in DiagParam1); while it is not zero the command routines wait (IdleRpmTarget for $19, BusDataRequest, DiagRamSession2, DiagCommandMain, AsdRelayControl, SciSecurityReceive); cleared, dropping the command, by the receive gap timeout (bits 3-0), BusDataRequest, ActuatorTestCancel, Isr_GPT_PAI for command $0A and SciLogReceive
+;                 bit 3: high bit of the receive gap count in bits 3-0 (see bit 0)
+;                 bit 2: receive gap count bit (see bit 0)
+;                 bit 1: receive gap count bit (see bit 0)
+;                 bit 0: low bit of the receive gap count in bits 3-0: SciRequestReceive counts it up on each call with no byte received, up to 15, and clears it with each byte; at 15 a command still waiting for parameter bytes (bits 5-4) is dropped (DiagCommand cleared)
 ActuatorTest     equ $0477        ; $F8477
 InjectorKillCyl1 equ $0478        ; $F8478
 InjectorKillCyl2 equ $0479        ; $F8479
@@ -1491,6 +1532,8 @@ EepromFlags      equ $048A        ; $F848A
 ;                 bit 0: unresolved; no single-bit 01 access found in reviewed A/B banks
 EepromReadbackTableOffset equ $048B        ; $F848B
 SecurityStatus   equ $048C        ; $F848C
+;                 bit 1: security message missing state, kept in EEPROM: CcdReceive sets or clears it from the security message timeout (SecurityMsgTimer against $C9, SecurityFlags) and writes the changed byte to EEPROM address $0008
+;                 bit 0: kept in EEPROM ($0008, copied at reset by the EEPROM readback list): while it is set CcdReceive only counts SecurityMsgTimer up to $80 (then SecurityFlags bit 4) instead of qualifying bit 1, and a security message received makes SecurityTimeoutStore write the byte to EEPROM with this bit cleared; CcdA4StatusBytes sets bit 1 of its status byte while it is clear. Erased EEPROM reads $FF, so it is probably set on a new unit
 OutputTest94D    equ $048D        ; $F848D
 Eeprom0DCopy     equ $048E        ; $F848E
 CamCrank950      equ $0490        ; $F8490
@@ -1714,6 +1757,10 @@ O2ColdPurgeCounter equ $059D        ; $F859D
 O2ColdLeanCount1 equ $059E        ; $F859E
 O2ColdLeanCount2 equ $059F        ; $F859F
 ClosedLoop7B4    equ $05A0        ; $F85A0
+;                 bit 7: coolant has reached ThermostatCoolant on this run: set by ClosedLoopTiming (main loop phase 7), which then also counts O2ColdTrim1 and 2 down; FuelSystemStatus reports open loop (value 1) until it is set; written back unchanged by FuelSystemStatus
+;                 bit 6: closed loop on an active O2 sensor: set by FuelSystemStatus while O2ActiveFlags bit 3 or 2 is set and FuelSystemStatusPid is not 4, cleared otherwise
+;                 bit 5: copy of O2ActiveFlags bit 3 (first upstream O2 sensor active), written by FuelSystemStatus
+;                 bit 4: copy of O2ActiveFlags bit 2 (second upstream O2 sensor active), written by FuelSystemStatus
 O2Cell78A        equ $05A1        ; $F85A1
 FinishFuel78C    equ $05A3        ; $F85A3
 O2Cell794        equ $05A8        ; $F85A8

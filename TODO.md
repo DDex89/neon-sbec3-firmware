@@ -213,7 +213,13 @@ cross-project documentation audit that stays there.
     MisfireDeviation, MisfireDevCalc and EventCorrections: 335 left on 05269854; 2026-12-31 the OBD monitor status
     and catalyst bytes, MonStatusBits1-3, MonStatusCatBank1/2, the fuel system, LDP, misfire and O2 heater
     status bits, CatMonState1/2 and CatMonResult1/2, written for A and 05269854: 280 left on 05269854, 277 on
-    04887050); RAM descriptions,
+    04887050; then the diagnostic, SCI, readiness, fuel system status, misfire record, transmission MIL and
+    security bytes: 162 left on 05269854, 159 on 04887050; flag_xref --all no longer counts a bit instruction
+    with the mask #$FF, a whole-byte test, as a bit use. Corrected on the way: the OBD row numbers in the fuel
+    system monitor texts (rows 8-11 on A and 05269854, not 11-14) and the misfire row (12); bit 2 of
+    MonStatusO2Resp1/2 is written by O2ResponseMonitorBank1/2 through their parameter blocks; bit 5 of the
+    monitor status bytes is set by ObdFaultProcess (fault confirmed). FaultClearStep is the MIL flash code
+    step, not a fault clear; the name is kept for now); RAM descriptions,
     table texts and the catalogue pages.
 - [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF
   addresses and addresses embedded in prose, table axes, data widths and scaling. Do not copy
