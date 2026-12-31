@@ -13733,8 +13733,8 @@ L190F0:
         CLR     >MisfireTotalD,Z
         LDAA    #$80
         STAA    <MonRecordB4,Z
-        BRSET   >MisfireFlags2,Z,#$20,L19150
-        BSET    >MisfireFlags2,Z,#$20
+        BRSET   >MisfireFlags2,Z,#$20,L19150             ; bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
+        BSET    >MisfireFlags2,Z,#$20                    ; bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
         BSET    <MonStatusMisfire,Z,#$48
         BRCLR   <MonStatusMisfire,Z,#$10,L19124
         BSET    <MonStatusMisfire,Z,#$01
@@ -20047,7 +20047,7 @@ MonTaskC:
         CLRB
         TBYK
         LDX     #$D128
-        BRSET   >MonData64C,Z,#$0F,L1D1B6
+        BRSET   >MonData64C,Z,#$0F,L1D1B6                ; bit 3: see bit 0; bit 2: see bit 0; bit 1: see bit 0; bit 0: stored list of the plant O2 test (EEPROM copy of MonData644, see there): MonDataReset copies it into MonData644, MonDataStore writes MonData644 back when it differs; MonTaskC does not set bits 3-0 of MonData644 again while bits 3-0 here are all set; MonTaskE asks for the MIL while the byte is not zero
 L1D198:
         LDAA    $05,X
         COMA
@@ -20196,7 +20196,7 @@ L1D31A:
         LDAB    >MonTaskDVoltsLow,Z
         CMPB    <BatteryVolts2,Z
         BHI     L1D34E
-        BCLR    >MonData647,Z,#$01
+        BCLR    >MonData647,Z,#$01                       ; bit 0: working copy of MonData64F bit 0 (MonDataReset keeps only this bit): MonTaskD clears it when BatteryVolts2 lies between MonTaskDVoltsLow and MonTaskDVoltsHigh in the first step of the idle test (charging check); the MIL request of the plant test follows the stored bit
         BRA     L1D34E
 L1D33A:
         TST     <MainLoopCounter,Z
@@ -20279,7 +20279,7 @@ L1D3F4:
         LDAA    >MonFlags64E,Z
         ANDA    #$18
         BNE     L1D44C
-        BRSET   >MonData64F,Z,#$01,L1D44C
+        BRSET   >MonData64F,Z,#$01,L1D44C                ; bit 0: stored copy of MonData647 bit 0 (charging check of the plant idle test, see there); MonTaskE asks for the MIL while it is set
 L1D40E:
         BRSET   >MonFlags64D,Z,#$40,L1D44C               ; bit 6: monitor data state bit read by MisfireCount and MonTaskE
         BRSET   >MonFlags64D,Z,#$80,L1D44C               ; bit 7: monitor data state bit read by MonTaskE

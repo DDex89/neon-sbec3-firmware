@@ -643,6 +643,7 @@ GearStateFlags   equ $0182        ; $F8182
 ;                 bit 2: set with bit 7 when the shift idle delay ends (GearStateUpdate)
 ;                 bit 1: gear idle step duration finished (GearStateUpdate)
 BusIdleByte      equ $0183        ; $F8183
+;                 bit 7: first data byte of the CCD bus message $A1, stored by CcdReceive (which also clears BusMsgSilentCount and FaultSet0D bit 0); IdleRpmTarget: with bit 7 set and a value in bits 6-0, and SwitchInputs bit 0 set, it sets the idle target from that value (IdleFlags7 bit 4); with bit 7 set it also skips the branch after its IdleLowVoltsTimer check
 IdleFlags        equ $0184        ; $F8184
 ;                 bit 7: closed throttle while rolling at or above IdleRollSpeed (coast), or IacStepFlags bit 0 (IdleStateUpdate)
 ;                 bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
@@ -1236,6 +1237,7 @@ MisfireTransientHold equ $02C3        ; $F82C3
 MisfireFilter    equ $02C4        ; $F82C4
 MisfireFlags2    equ $02C5        ; $F82C5
 ;                 bit 6: throttle open state seen by the misfire transient filter (MisfireTransient)
+;                 bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
 ;                 bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
 ;                 bit 3: crank period deviation negative (MisfireDeviation)
 ;                 bit 2: misfire transient hold running (MisfireSegmentTime)
@@ -1292,6 +1294,7 @@ MonData644       equ $02D8        ; $F82D8
 MonData645       equ $02D9        ; $F82D9
 MonData646       equ $02DA        ; $F82DA
 MonData647       equ $02DB        ; $F82DB
+;                 bit 0: working copy of MonData64F bit 0 (MonDataReset keeps only this bit): MonTaskD clears it when BatteryVolts2 lies between MonTaskDVoltsLow and MonTaskDVoltsHigh in the first step of the idle test (charging check); the MIL request of the plant test follows the stored bit
 MonData648       equ $02DC        ; $F82DC
 LdpFlags3        equ $02DD        ; $F82DD
 ;                 bit 7: MonData643Update first pass done (counter MonData643 cleared)
@@ -1306,6 +1309,10 @@ ClosedLoopMonFlags equ $02DE        ; $F82DE
 ;                 bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
 MilRequestFlags  equ $02DF        ; $F82DF
 MonData64C       equ $02E0        ; $F82E0
+;                 bit 3: see bit 0
+;                 bit 2: see bit 0
+;                 bit 1: see bit 0
+;                 bit 0: stored list of the plant O2 test (EEPROM copy of MonData644, see there): MonDataReset copies it into MonData644, MonDataStore writes MonData644 back when it differs; MonTaskC does not set bits 3-0 of MonData644 again while bits 3-0 here are all set; MonTaskE asks for the MIL while the byte is not zero
 MonFlags64D      equ $02E1        ; $F82E1
 ;                 bit 7: monitor data state bit read by MonTaskE
 ;                 bit 6: monitor data state bit read by MisfireCount and MonTaskE
@@ -1315,6 +1322,7 @@ MonFlags64D      equ $02E1        ; $F82E1
 ;                 bit 2: monitor data state bit read by MonData643Update, MonTaskC, MonTaskE
 MonFlags64E      equ $02E2        ; $F82E2
 MonData64F       equ $02E3        ; $F82E3
+;                 bit 0: stored copy of MonData647 bit 0 (charging check of the plant idle test, see there); MonTaskE asks for the MIL while it is set
 MonData650       equ $02E4        ; $F82E4
 MonTask652       equ $02E5        ; $F82E5
 MonTask653       equ $02E6        ; $F82E6
@@ -1658,6 +1666,7 @@ FuelEventFlags   equ $042A        ; $F842A
 ;                 bit 1: start pulse of the second kind done (FuelEventStart, FuelEventSchedule)
 ;                 bit 0: start pulse of the third kind done (FuelEventStart, FuelEventSchedule)
 DecelFlags       equ $042B        ; $F842B
+;                 bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
 DecelRampTimer   equ $042C        ; $F842C
 DecelFuelRamp    equ $042D        ; $F842D
 DecelRampValue   equ $042E        ; $F842E

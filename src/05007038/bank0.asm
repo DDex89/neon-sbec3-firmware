@@ -11454,7 +11454,7 @@ L067C4:
         LDAA    >IdleLowVoltsTimer,Z
         CMPA    >IdleLowVoltsTime
         LBHI    L0681A
-        BRSET   >BusIdleByte,Z,#$80,L0681A
+        BRSET   >BusIdleByte,Z,#$80,L0681A               ; bit 7: first data byte of the CCD bus message $A1, stored by CcdReceive (which also clears BusMsgSilentCount and FaultSet0D bit 0); IdleRpmTarget: with bit 7 set and a value in bits 6-0, and SwitchInputs bit 0 set, it sets the idle target from that value (IdleFlags7 bit 4); with bit 7 set it also skips the branch after its IdleLowVoltsTimer check
         BRSET   >Options0324,#$08,L067EA                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L0681A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L067EA:
@@ -13951,7 +13951,7 @@ L083AE:
         BCC     L083BE
         LDAA    #$FF
 L083BE:
-        BRCLR   >DecelFlags,Z,#$20,L083D0
+        BRCLR   >DecelFlags,Z,#$20,L083D0                ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >DecelRampStart
         SUBB    >DecelRampStartHyst
         CBA
@@ -13959,7 +13959,7 @@ L083BE:
 L083D0:
         ORP     #$00E0
 L083D4:
-        BCLR    >DecelFlags,Z,#$20
+        BCLR    >DecelFlags,Z,#$20                       ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >DecelRampTimer,Z
         SUBB    >DecelRampStepTimeDown
         BCS     L0840A
@@ -13983,7 +13983,7 @@ L0840A:
         CLRA
         LBRA    L08494
 L08414:
-        BSET    >DecelFlags,Z,#$20
+        BSET    >DecelFlags,Z,#$20                       ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    <EngineRpm,Z
         CMPB    >DecelRampRpmMin
         BCS     L08430
