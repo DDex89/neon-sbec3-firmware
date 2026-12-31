@@ -23,6 +23,8 @@ Evidence: **[code]** read in the stock image; **[model]** the stock routine run 
 | 14: the freeze frame of a pending fault stays when the monitor passes, because the compare reads the wrong byte | **Yes, for the leak detection record of family A** [code, model]; the same routine has two other errors (below) | A (dormant on 05269854) |
 | 14, other errors of the same routine | Family B erases the frame of any fault; 05269833AH erases at random (repaired in 05269833AI) [code, model] | B, 05269833AH |
 | 16: an OBD-II service `$03` routine returns with the register the timer interrupt uses as I/O base changed | No: the only base is Z, and it stays $F8000 [code] | all |
+| 17: the driveline shock retard is multiplied by what the map routine left in B, the lower row without interpolation (added 2026-12-31) | No: both lookup routines return the result in A and B, and the 3D lookup interpolates between the rows [code, model] | all |
+| 18: when the crank interrupt sets the spark time again, the time goes into the multiplication with its high byte only (added 2026-12-31) | No: both spark time calculations multiply the full 16-bit time; at most 0.02 and 0.19 degrees from the exact product [code, model] | all |
 
 ## Knock retard step lost
 
@@ -150,6 +152,32 @@ changes Z, with interrupts masked, after PSHM Y,Z,K and before PULM K,Z,Y; Reset
 HardwareCheck set it to $F8000. Interrupt handlers save D, E, X, Y and K. On the 128 KiB images the PIT calls
 ObdRequest and afterwards only writes PORTC and ADCTL1 through Z. [code] The FCC error has no place here.
 
+## Driveline shock retard and the lower map row (FCC finding 17)
+
+In the FCC the retard is multiplied by what its map routine happened to leave in B. In the SBEC3 both lookup routines end
+with TAB or TBA before they store LookupResult, so A and B hold the result on return, and Lookup3D interpolates along the
+columns in each of the two rows and then between the rows (three calls of Interpolate8). [code] SurgeControl reads 13
+tables (12 on 05032017AA): SurgeJerkGain, SurgeJerkLimit and SurgeDecay through Lookup3D, the rest through Lookup2D.
+Each was run through its lookup routine with a test pattern written into the table in the model memory: A equals B on
+every return, and half way between two rows the result is the mean of the two rows to within one count, on all nine
+images. [model] Stock maps: on 05269854 and 05032017AA all rows of the three 3D maps are equal (SurgeJerkGain and
+SurgeJerkLimit zero), so there is nothing between the rows to lose; on 05007038 and 05293148AA SurgeJerkLimit has equal
+rows (05293148AA: SurgeDecay zero); the other images have different rows, and they are interpolated. The FCC error has
+no place here.
+
+## Spark time set again (FCC finding 18)
+
+At the reference edge Isr_GPT_IC1 forms the delay to the spark as ($8A − SparkAdvanceD11) × $B6 (MUL, 16 bits) times
+RefPeriodLow (16 bits, the time of 180 degrees) with EMUL and keeps the high word, rounded by ADCE. It sets the spark time
+once more at a later edge: on families A, B and C while SparkFlags bit 5 is set and RefPeriodLow is at least $2710 counts
+(10 ms per 180 degrees, below 3000 rpm), on the 256 KiB images while SparkFlags bit 5 is set and SparkPeriod is at most
+$5DC0. There it multiplies the time of 80 degrees (RefPeriodLow × $1C71 × 4 / 65536, 16 bits in E) by the share
+($62 − SparkAdvanceD11) × $CD × 2, rounded to 8 bits and placed in the high byte of D (CLRB). The time keeps its 16 bits
+and the share has 8: the order the FCC meant, without the exchange. [code] Run in the model for periods of 4000 to 40000
+counts and every angle, the result is at most 0.02 degrees from the exact product at the reference edge and 0.19 degrees
+when set again (the rounding of the share), against 2.8 and 6.7 degrees if the time went in with its high byte only.
+The same code and figures on all nine images. [model]
+
 ## What follows
 
 - ReCore TODO: the knock retard race on the images ReCore builds on (04887050, 05293013AC), and the missing compare
@@ -163,6 +191,6 @@ ObdRequest and afterwards only writes PORTC and ADCTL1 through Z. [code] The FCC
 
 ```sh
 python3 tools/build.py
-python3 tools/fcc_bugfix_crosscheck.py                  # all nine images, about a second
+python3 tools/fcc_bugfix_crosscheck.py                  # all nine images, about five seconds
 python3 tools/fcc_bugfix_crosscheck.py 04887050 --json out.json
 ```

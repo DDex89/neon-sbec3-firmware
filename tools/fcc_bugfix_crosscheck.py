@@ -22,6 +22,14 @@ question is about behaviour, runs the stock routine in the CPU16 interpreter (to
   zbase     FCC finding 16: a routine of the timer interrupt returns with the register that the
             rest of the interrupt uses as I/O base changed. Here: every instruction that changes Z,
             the base of RAM and of all on-chip and external registers.
+  surge     FCC finding 17: the driveline shock retard multiplies by what the map routine left in
+            B, the lower row without interpolation between the rows. Here: every table SurgeControl
+            reads, run through its lookup routine in the model with a test pattern in the table (model
+            memory only): A and B on return, and the value half way between two rows.
+  spark     FCC finding 18: when the crank interrupt sets the spark time again, the time goes into
+            the multiplication with its high byte only. Here: the two spark time calculations of
+            Isr_GPT_IC1, run in the model for periods of 4000-40000 counts and every angle, against
+            the exact product.
 
 The second race of finding 4 (a start delay of the idle control set by the crank interrupt and
 counted down by the main loop) has no counterpart to run: see docs/en/fcc-bugfix-crosscheck.md.
@@ -332,8 +340,120 @@ def check_zbase(img, eq, src):
             "same_error_as_fcc": bool(unsaved)}
 
 
+# --- FCC finding 17: driveline shock retard from the lower map row --------------------------------
+
+def routine_text(src, name):
+    return re.split(r"\n; \w+ \(\$[0-9A-F]+\)", src.split("; %s (" % name)[1])[0]
+
+
+def check_surge(img, eq, src):
+    calls = re.findall(r"LDX\s+#(\$?\w+)\s*(?:;[^\n]*)?\n\s+JSR\s+(Lookup\w+)", routine_text(src, "SurgeControl"))
+    out, bad = {}, False
+    for name, rout in dict.fromkeys(calls):
+        tab = int(name[1:], 16) if name.startswith("$") else eq[name]
+        if rout == "Lookup3D":
+            rows, cols = img[tab], img[tab + 1]
+            axis = [10 + 30 * k for k in range(cols)]
+            data = tab + 3 + cols
+            stock = [list(img[data + i * cols:data + (i + 1) * cols]) for i in range(rows)]
+            off = differ = points = 0
+            for j in range(cols):
+                for r in range(rows - 1):
+                    for frac in (0, 0.5):
+                        a = round((r + frac) * 256 / (rows - 1))
+                        c = cpu(img)
+                        for k in range(cols):               # test pattern, model memory only
+                            c.mem[tab + 3 + k] = axis[k]
+                        for i in range(rows):
+                            for k in range(cols):
+                                c.mem[data + i * cols + k] = 40 * i + 3 * k
+                        c.a, c.b, c.ix = a, axis[j], tab & 0xFFFF
+                        c.call(eq[rout])
+                        points += 1
+                        differ += c.a != c.b
+                        off += abs(c.a - (40 * (r + frac) + 3 * j)) > 1
+            out[name] = {"routine": rout, "table": "$%04X" % tab, "rows_x_columns": "%dx%d" % (rows, cols),
+                         "points": points, "a_differs_from_b": differ, "not_interpolated_between_rows": off,
+                         "stock_rows_equal": all(row == stock[0] for row in stock),
+                         "stock_all_zero": not any(any(row) for row in stock)}
+            bad |= bool(off or differ)
+        else:
+            differ = 0
+            for a in range(0, 256, 5):
+                c = cpu(img)
+                c.a, c.ix = a, tab & 0xFFFF
+                c.call(eq[rout])
+                differ += c.a != c.b
+            out[name] = {"routine": rout, "table": "$%04X" % tab, "a_differs_from_b": differ}
+            bad |= bool(differ)
+    return {"tables": out, "same_error_as_fcc": bad}
+
+
+# --- FCC finding 18: spark time from the high byte of the period ------------------------------------
+
+def find_seq(img, src, line_re, mns, first_imm=None):
+    """Addresses of every instruction sequence `mns` that starts on a source line matching line_re."""
+    found, lines = [], src.splitlines()
+    for n, line in enumerate(lines):
+        if not re.match(line_re, line):
+            continue
+        for k in range(n, -1, -1):                       # the label before it gives the address
+            m = re.match(r"^(L[0-9A-F]{5}):", lines[k])
+            if m:
+                ins = walk(img, int(m.group(1)[1:], 16), 120)
+                break
+        for q in range(len(ins) - len(mns)):
+            if [i.mn for i in ins[q:q + len(mns)]] == mns and (first_imm is None or val(ins[q]) == first_imm):
+                found.append(ins[q:q + len(mns)])
+                break
+    return found
+
+
+def check_spark(img, eq, src):
+    ref = find_seq(img, src, r"^\s+LDAA\s+#\$8A\b", ["LDAA", "SUBA", "LDAB", "MUL", "LDE", "EMUL", "ADCE"], 0x8A)
+    again = find_seq(img, src, r"^\s+LDE\s+#\$1C71\b",
+                     ["LDD", "LDE", "EMUL", "ASLE", "ASLE", "LDAA", "SUBA", "LBLE", "LDAB", "MUL", "ASLD", "ASLB",
+                      "ADCA", "CLRB", "EMUL", "ADCE"])
+    res = {}
+    for kind, seqs, base_angle in (("reference edge", ref, 0x8A), ("set again", again, 0x62)):
+        if len(seqs) != 1:
+            res[kind] = {"found": len(seqs)}
+            continue
+        seq = seqs[0]
+        adv_off, period_off, add_off = val(seq[1 if kind == "reference edge" else 6]), \
+            val(seq[4] if kind == "reference edge" else seq[0]), val(seq[-1])
+        worst = worst_hi = 0.0
+        for p in range(4000, 40001, 997):
+            for adv in range(0, base_angle, 3):
+                c = cpu(img)
+                c.mem[RAM + adv_off] = adv
+                c.mem[RAM + period_off], c.mem[RAM + period_off + 1] = p >> 8, p & 0xFF
+                c.mem[RAM + add_off] = c.mem[RAM + add_off + 1] = 0
+                c.jump(seq[0].addr)
+                stop = seq[-1].addr + seq[-1].size
+                while (c.pk << 16) | c.pc != stop:
+                    c.step((c.pk << 16) | c.pc)
+                if kind == "reference edge":
+                    exact = (0x8A - adv) * 0xB6 * p / 65536
+                    hi = (0x8A - adv) * 0xB6 * (p & 0xFF00) / 65536
+                else:
+                    t16 = (p * 0x1C71 >> 16) << 2
+                    exact = p * 0x1C71 * 4 / 65536 * (0x62 - adv) * 0xCD * 2 / 65536
+                    hi = (t16 & 0xFF00) * (0x62 - adv) * 0xCD * 2 / 65536
+                # RefPeriodLow is the time of 180 degrees of crank
+                worst = max(worst, abs(c.e - exact) * 180 / p)
+                worst_hi = max(worst_hi, abs(hi - exact) * 180 / p)
+        res[kind] = {"at": "$%05X" % seq[0].addr, "time_operand_bits": 16,
+                     "share_operand_bits": 16 if kind == "reference edge" else 8,
+                     "exchange_before_multiply": any(i.mn.startswith("XG") for i in seq),
+                     "worst_error_deg": round(worst, 3), "with_time_high_byte_only_deg": round(worst_hi, 2)}
+    bad = any(r.get("found", 1) != 1 or r.get("exchange_before_multiply") or r.get("worst_error_deg", 0) > 0.3
+              for r in res.values())
+    return {"calculations": res, "same_error_as_fcc": bad}
+
+
 CHECKS = [("scan14", check_scan14), ("ccd_a4", check_ccd_a4), ("freeze", check_freeze),
-          ("knock", check_knock), ("zbase", check_zbase)]
+          ("knock", check_knock), ("zbase", check_zbase), ("surge", check_surge), ("spark", check_spark)]
 
 
 def main():
@@ -348,14 +468,17 @@ def main():
         r = res[pn]
         kept = r["freeze"]["pending_frame_kept_by"]
         print("%-10s $14: %s  $A4 byte 2 bit 7: %s  freeze frame: unrelated erased by %d records, own pending "
-              "kept by %d%s  knock: step %d lost at %d of %d boundaries  Z: %s" % (
+              "kept by %d%s  knock: step %d lost at %d of %d boundaries  Z: %s  surge maps: %s  spark time: %s" % (
                   pn, "ok" if not r["scan14"]["same_error_as_fcc"] else "ERROR",
                   "; ".join(sorted(set(r["ccd_a4"]["second_byte_bit7"]))),
                   len(r["freeze"]["unrelated_frame_erased_by"]), len(kept),
                   " (%s)" % ", ".join(sorted(kept)) if 0 < len(kept) <= 2 else "",
                   r["knock"]["step_of_knock_retard"], r["knock"]["boundaries_losing_the_step"],
                   r["knock"]["instructions_in_loop"],
-                  "ok" if not r["zbase"]["same_error_as_fcc"] else "ERROR"))
+                  "ok" if not r["zbase"]["same_error_as_fcc"] else "ERROR",
+                  "ok" if not r["surge"]["same_error_as_fcc"] else "ERROR",
+                  ", ".join("%s %s" % (k, "%.2f deg" % v["worst_error_deg"] if "worst_error_deg" in v
+                                       else "not found") for k, v in r["spark"]["calculations"].items())))
     if a.json:
         json.dump(res, open(a.json, "w"), indent=1)
 
