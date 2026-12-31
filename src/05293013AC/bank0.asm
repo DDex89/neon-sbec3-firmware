@@ -6531,7 +6531,7 @@ CondList2A03:
         dc.b    $09                                      ; entries
         dc.b    $00,$B9,$00,$04                          ; MonStatusEgrFlow needs clear: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
         dc.b    $00,$BD,$00,$04                          ; MonStatusFuelSysTooRich1 needs clear: bit 2
-        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte
         dc.b    $00,$B7,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $03,$36,$02,$80                          ; ThrottleState needs all set: throttle open: above the learned closed position plus a margin (hysteresis when set)
         dc.b    $03,$BA,$04,$E9                          ; RunTime needs above $E9
@@ -6626,7 +6626,7 @@ CondList2B98:
 CondList2BFD:
         dc.b    $0A                                      ; entries
         dc.b    $00,$BD,$00,$04                          ; MonStatusFuelSysTooRich1 needs clear: bit 2
-        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte
         dc.b    $00,$B7,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$B8,$00,$04                          ; MonStatusPurge needs clear: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
         dc.b    $03,$BA,$04,$1C                          ; RunTime needs above $1C
@@ -6760,7 +6760,7 @@ CondList2E36:
         dc.b    $00,$B9,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
         dc.b    $00,$BD,$00,$14                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen (FaultStatusMap); no routine names the bit here; bit 2
         dc.b    $00,$BB,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
-        dc.b    $00,$BA,$00,$14                          ; MonStatusMisfire needs clear: bit 4; bit 2
+        dc.b    $00,$BA,$00,$14                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte; bit 2
         dc.b    $00,$B5,$00,$14                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here; test running: set by O2ResponseMonitorBank1 (through its parameter block at $1ADA8) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         dc.b    $00,$37,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $00,$BF,$06,$03                          ; MonStatusLdp needs below $03
@@ -6780,7 +6780,7 @@ CondList2E9B:
         dc.b    $00,$B5,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$B5,$02,$02                          ; MonStatusO2Resp1 needs all set: bit 1
         dc.b    $00,$B7,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
-        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte
         dc.b    $00,$BB,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$BD,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen (FaultStatusMap); no routine names the bit here
 
@@ -6819,7 +6819,7 @@ CondList2F3D:
         dc.b    $0C                                      ; entries
         dc.b    $00,$BD,$00,$04                          ; MonStatusFuelSysTooRich1 needs clear: bit 2
         dc.b    $00,$B3,$00,$04                          ; MonStatusCatBank1 needs clear: bit 2
-        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte
         dc.b    $00,$B5,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$B7,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$BB,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
@@ -6973,7 +6973,7 @@ CondList3139:
 ;---------------------------------------------------------------------------------------------------
 CondList318A:
         dc.b    $07                                      ; entries
-        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte
         dc.b    $00,$B8,$00,$10                          ; MonStatusPurge needs clear: P0441 fault seen (FaultStatusMap); ObdReadiness reads it
         dc.b    $00,$B7,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$B9,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
@@ -9512,7 +9512,7 @@ L057FA:
         BRA     L05858
 L05812:
         LDAA    #$F0
-        BRCLR   >MainLoopCounter,Z,#$80,L0581C
+        BRCLR   >MainLoopCounter,Z,#$80,L0581C           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         LDAA    #$0F
 L0581C:
         BRA     L05858
@@ -10203,7 +10203,7 @@ L0657E:
         CMPA    $1173
         LBCC    L06706
         LDAA    >EngineRpm,Z
-        BCLR    >RevLimitFlags,Z,#$80
+        BCLR    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1174 and VehicleSpeedCoarse at or above $1172; cleared when EngineRpm falls below $1175 or VehicleSpeedCoarse below $1173; FuelModeFlags2 bit 7 goes with it
 L065A2:
         BRCLR   >DriveFlags,Z,#$20,L065B2                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         CMPA    >RevLimit
@@ -10213,7 +10213,7 @@ L065B2:
         CMPA    >RevLimitAlt
         LBCC    L06706
 L065BA:
-        BCLR    >RevLimitFlags,Z,#$40
+        BCLR    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it
         ANDB    #$BF
         LBRA    L06706
 L065C4:
@@ -10225,7 +10225,7 @@ L065D4:
         CMPA    >RevLimitActive
 L065D8:
         LBHI    L066C8
-        BCLR    >RevLimitFlags,Z,#$40
+        BCLR    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it
         BRCLR   >Options0323,#$08,L065F8                 ; bit 3: speed limiter on (FuelCutControl)
         CMPA    $1174
         BCS     L065F8
@@ -10233,7 +10233,7 @@ L065D8:
         CMPA    $1172
         LBCC    L066D0
 L065F8:
-        BCLR    >RevLimitFlags,Z,#$80
+        BCLR    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1174 and VehicleSpeedCoarse at or above $1172; cleared when EngineRpm falls below $1175 or VehicleSpeedCoarse below $1173; FuelModeFlags2 bit 7 goes with it
         BRSET   >ThrottleState,Z,#$01,L06608             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         ANDB    #$7F
         LBRA    L06706
@@ -10298,11 +10298,11 @@ L066BA:
         BRA     L06706
 L066C8:
         ANDB    #$7F
-        BSET    >RevLimitFlags,Z,#$40
+        BSET    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it
         BRA     L06704
 L066D0:
         ANDB    #$7F
-        BSET    >RevLimitFlags,Z,#$80
+        BSET    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1174 and VehicleSpeedCoarse at or above $1172; cleared when EngineRpm falls below $1175 or VehicleSpeedCoarse below $1173; FuelModeFlags2 bit 7 goes with it
         BRA     L06704
 L066D8:
         BITB    #$80
@@ -11278,7 +11278,7 @@ L070BE:
         BRSET   >FaultSet03,Z,#$02,L07142                ; bit 1: P0403
         BRA     L070F8
 L070EA:
-        BRCLR   >MonStatusEgrFlow,Z,#$20,L070F4
+        BRCLR   >MonStatusEgrFlow,Z,#$20,L070F4          ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it
         BITB    #$20
         BEQ     L07142
 L070F4:
@@ -11790,7 +11790,7 @@ L07614:
         BSET    >FuelEventFlags,Z,#$04                   ; bit 2: start pulse of the first kind done (FuelEventStart, FuelEventSchedule)
 L0761E:
         LDE     >FuelPulseBank1,Z
-        BRCLR   >InjectorIndex,Z,#$01,L0762C
+        BRCLR   >InjectorIndex,Z,#$01,L0762C             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte
         LDE     >FuelPulseBank2,Z
 L0762C:
         JSR     StartPulseCurrent
@@ -11939,7 +11939,7 @@ L077BA:
         LDX     #InjectionModeRpmFactor
         JSR     Lookup2D
         CLRB
-        BRCLR   >InjectorIndex,Z,#$01,L077DE
+        BRCLR   >InjectorIndex,Z,#$01,L077DE             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte
         LDE     >FuelPulseBank2,Z
         TSTA
         BEQ     L077D8
@@ -12070,7 +12070,7 @@ L078E6:
 ;---------------------------------------------------------------------------------------------------
 FinishFuelPulse:
         LDD     >FinishFuel78C,Z
-        BRCLR   >InjectorIndex,Z,#$01,L078F6
+        BRCLR   >InjectorIndex,Z,#$01,L078F6             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte
         LDD     >FinishFuel796,Z
 L078F6:
         CLRW    >Temp4F4,Z
@@ -12265,7 +12265,7 @@ L07AF4:
         LSRD
         TDE
 L07AFC:
-        BRCLR   >InjectorIndex,Z,#$01,L07B08
+        BRCLR   >InjectorIndex,Z,#$01,L07B08             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte
         STE     >FuelPulseBank2,Z
         BRA     L07B0C
 L07B08:
@@ -14062,7 +14062,7 @@ L08E54:
         JSR     Lookup2D
         PULM    K,X
         BRSET   >Options0325,#$40,L08E80                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
-        BRCLR   >MonStatusO2Heaters,Z,#$20,L08E80
+        BRCLR   >MonStatusO2Heaters,Z,#$20,L08E80        ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 7) when the heater fault is reported and the freeze frame is taken; while it is set O2StartDelays adds O2ColdTrimHeaterAdder to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set
         ADDA    >O2ColdTrimHeaterAdder
         BCC     L08E80
         LDAA    #$FF
@@ -14453,7 +14453,7 @@ L092D8:
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning); bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
 L092EE:
-        BRCLR   >RevLimitFlags,Z,#$C0,L092F8
+        BRCLR   >RevLimitFlags,Z,#$C0,L092F8             ; bit 7: vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1174 and VehicleSpeedCoarse at or above $1172; cleared when EngineRpm falls below $1175 or VehicleSpeedCoarse below $1173; FuelModeFlags2 bit 7 goes with it; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it
         BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning); bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
 L092F8:
         LDAA    >O2ResetFlags2,Z
@@ -14841,14 +14841,14 @@ L096F8:
         BCS     L09728
         TST     >O2ColdTrim1,Z
         BNE     L09714
-        BSET    >ClosedLoop7B4,Z,#$80
+        BSET    >ClosedLoop7B4,Z,#$80                    ; bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set, and writes the byte back with bits 6 and 5 changed
         BRA     L09718
 L09714:
         DEC     >O2ColdTrim1,Z
 L09718:
         TST     >O2ColdTrim2,Z
         BNE     L09724
-        BSET    >ClosedLoop7B4,Z,#$80
+        BSET    >ClosedLoop7B4,Z,#$80                    ; bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set, and writes the byte back with bits 6 and 5 changed
         BRA     L09728
 L09724:
         DEC     >O2ColdTrim2,Z

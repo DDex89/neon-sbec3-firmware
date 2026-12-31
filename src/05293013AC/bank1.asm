@@ -4141,7 +4141,7 @@ L12BEA:
         BRSET   >EgrMonFlags,Z,#$04,L12CFA               ; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         BCLR    >EgrCtlFlags,Z,#$80                      ; bit 7: EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it
         BRSET   >Options0325,#$40,L12C20                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
-        BRCLR   >MonStatusEgrFlow,Z,#$20,L12C20
+        BRCLR   >MonStatusEgrFlow,Z,#$20,L12C20          ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it
         BRCLR   >ControlFlagsC39,Z,#$10,L12C20           ; bit 4: MIL request: set at reset; MilRequestControl sets it while DiagStatusFlags bit 3, TransMilState bit 3 or CamCrankFlags bit 0 is set and clears it otherwise (not with DiagStatusFlags bit 7 pending); the clear-codes sequence toggles it (ClearFaultHistoryAndCurrentState); set and cleared by ObdMonitorRecords; EgrOutputControl, ObdRequest, ObdMonitorMain, MisfireFaultRecord and ObdFaultProcess read it
         BRCLR   >EgrMonFlags,Z,#$20,L12C1C               ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $264C reached (EgrFlowReport); EgrMonTest does not run while set
         BRCLR   >EgrMonFlags,Z,#$02,L12C20               ; bit 1: EGR monitor failed this drive cycle: EgrMonitorTask sets it after EgrFlowReport when MonStatusEgrFlow bit 5, or bit 4 (P0401 seen) with bit 3 here, is set; no bit instruction clears it; after the monitor has finished (bit 5) EgrOutputControl still sets $0270 bit 7 while it is set, with Options0325 bit 6 clear, MonStatusEgrFlow bit 5 and ControlFlagsC39 bit 4 set and the descriptor conditions met (DiagStatusFlags bit 1 clear)
@@ -4448,7 +4448,7 @@ EgrMonitorTask:
         CMPB    >EgrMonDeltaMin
         BCC     L12F4A
         JSR     EgrFlowReport
-        BRSET   <MonStatusEgrFlow,Z,#$20,L12F44
+        BRSET   <MonStatusEgrFlow,Z,#$20,L12F44          ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it
         BRCLR   <MonStatusEgrFlow,Z,#$10,L12F48          ; bit 4: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
         BRCLR   >EgrMonFlags,Z,#$08,L12F48               ; bit 3: EGR flow failed: fail count $264B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly
 L12F44:
@@ -6824,7 +6824,7 @@ L149AA:
         BRSET   >FaultSet03,Z,#$02,L14A2E                ; bit 1: P0403
         BRA     L149E8
 L149DA:
-        BRCLR   >MonStatusEgrFlow,Z,#$20,L149E4
+        BRCLR   >MonStatusEgrFlow,Z,#$20,L149E4          ; bit 5: fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it
         BITB    #$20
         BEQ     L14A2E
 L149E4:
@@ -9832,13 +9832,13 @@ L16724:
 L1672E:
         JSR     OcOutputsReset
         BSET    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BRSET   >MainLoopCounter,Z,#$80,L16740
+        BRSET   >MainLoopCounter,Z,#$80,L16740           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 L16740:
         RTS
 L16742:
         BSET    >ControlFlags943,Z,#$02                  ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
-        BRSET   >MainLoopCounter,Z,#$80,L16750
+        BRSET   >MainLoopCounter,Z,#$80,L16750           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$02                  ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
 L16750:
         RTS
@@ -9847,14 +9847,14 @@ L16752:
         BRCLR   >Options031D,#$94,L16760                 ; bit 7: engine/ignition variant (HardwareCheck, SparkEventCalc, StartInjectorPulse, KnockSample, InjectorFuelAccount); bit 4: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, KnockSample); bit 2: hardware variant bit (HardwareCheck, Isr_GPT_IC1, FinishFuelPulse, MisfireSegmentTime, QspiOutputStatus)
         ANDE    #$EFFB
 L16760:
-        BRSET   >MainLoopCounter,Z,#$80,L1676A
+        BRSET   >MainLoopCounter,Z,#$80,L1676A           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         ORE     #$0004
 L1676A:
         STE     >ControlFlags943,Z
         RTS
 L16770:
         BSET    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
-        BRSET   >MainLoopCounter,Z,#$80,L1677E
+        BRSET   >MainLoopCounter,Z,#$80,L1677E           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L1677E:
         RTS
@@ -10008,13 +10008,13 @@ L168C2:
         RTS
 L168C4:
         BCLRW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck (with IoCtl12 bit 0), ThrottleInputs, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
-        BRSET   >MainLoopCounter,Z,#$80,L168D6
+        BRSET   >MainLoopCounter,Z,#$80,L168D6           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck (with IoCtl12 bit 0), ThrottleInputs, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
 L168D6:
         RTS
 L168D8:
         BSET    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
-        BRSET   >MainLoopCounter,Z,#$80,L168E6
+        BRSET   >MainLoopCounter,Z,#$80,L168E6           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
 L168E6:
         RTS
@@ -10025,7 +10025,7 @@ L168E6:
 ;---------------------------------------------------------------------------------------------------
 IacTestToggle:
         LDAA    #$10
-        BRSET   >MainLoopCounter,Z,#$80,L168F2
+        BRSET   >MainLoopCounter,Z,#$80,L168F2           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         LDAA    #$70
 L168F2:
         STAA    >IacTarget,Z
@@ -10064,7 +10064,7 @@ L16936:
         BRSET   >OutputTestFlags,Z,#$04,L16944           ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         ORE     #$1800
 L16944:
-        BRSET   >MainLoopCounter,Z,#$80,L1697A
+        BRSET   >MainLoopCounter,Z,#$80,L1697A           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         ANDE    #$347B
         LDAB    >Options0326
         BITB    #$08
@@ -10093,7 +10093,7 @@ L1697A:
 L1698A:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BCLRW   >IoDriver6E,Z,#$C000                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
-        BRSET   >MainLoopCounter,Z,#$80,L169A2
+        BRSET   >MainLoopCounter,Z,#$80,L169A2           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         BSETW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BRA     L169A8
 L169A2:
@@ -10108,7 +10108,7 @@ L169A8:
 OutputTestOcFire:
         BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         CLRB
-        BRSET   >MainLoopCounter,Z,#$80,L169B8
+        BRSET   >MainLoopCounter,Z,#$80,L169B8           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         LDAB    #$32
 L169B8:
         STAB    >PurgeDuty,Z
@@ -10142,7 +10142,7 @@ L169F6:
         LDE     #$2E20
 L16A00:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BRCLR   >MainLoopCounter,Z,#$7F,L16A0C
+        BRCLR   >MainLoopCounter,Z,#$7F,L16A0C           ; bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes; bit 5: counter bit; tested with bits 6-0 (see bit 6); bit 4: counter bit; tested with bits 6-0 (see bit 6); bit 3: counter bit; tested with bits 6-0 (see bit 6); bit 2: counter bit; tested with bits 6-0 (see bit 6); bit 1: counter bit; tested with bits 6-0 (see bit 6); bit 0: counter bit; tested with bits 6-0 (see bit 6)
         BRA     L16A30
 L16A0C:
         LDD     >TCNT,Z
@@ -10191,7 +10191,7 @@ L16A64:
         LDAA    #$80
 L16A6C:
         BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip; bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
-        BRCLR   >MainLoopCounter,Z,#$7F,L16A78
+        BRCLR   >MainLoopCounter,Z,#$7F,L16A78           ; bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes; bit 5: counter bit; tested with bits 6-0 (see bit 6); bit 4: counter bit; tested with bits 6-0 (see bit 6); bit 3: counter bit; tested with bits 6-0 (see bit 6); bit 2: counter bit; tested with bits 6-0 (see bit 6); bit 1: counter bit; tested with bits 6-0 (see bit 6); bit 0: counter bit; tested with bits 6-0 (see bit 6)
         BRA     L16A88
 L16A78:
         ORAA    >OutputDriverFaults,Z
@@ -10207,14 +10207,14 @@ L16A8A:
 L16A94:
         BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck (with IoCtl12 bit 0), ThrottleInputs, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
-        BRSET   >MainLoopCounter,Z,#$80,L16AA8
+        BRSET   >MainLoopCounter,Z,#$80,L16AA8           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
 L16AA8:
         RTS
 L16AAA:
         BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlSwitchCheck (with IoCtl12 bit 0), ThrottleInputs, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
-        BRSET   >MainLoopCounter,Z,#$80,L16ABE
+        BRSET   >MainLoopCounter,Z,#$80,L16ABE           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$80                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)
 L16ABE:
         RTS
@@ -10228,7 +10228,7 @@ L16ACA:
 L16AD2:
         JSR     OcOutputsReset
         LDD     #$FFFF
-        BRCLR   >MainLoopCounter,Z,#$80,L16AE2
+        BRCLR   >MainLoopCounter,Z,#$80,L16AE2           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive
         EORA    #$08
 L16AE2:
         STD     >ControlFlags943,Z
@@ -11822,7 +11822,7 @@ L17C00:
         STAA    >MilFaultCount,Z
 L17C0C:
         BRCLR   >ControlFlagsC39,Z,#$10,L17C1A           ; bit 4: MIL request: set at reset; MilRequestControl sets it while DiagStatusFlags bit 3, TransMilState bit 3 or CamCrankFlags bit 0 is set and clears it otherwise (not with DiagStatusFlags bit 7 pending); the clear-codes sequence toggles it (ClearFaultHistoryAndCurrentState); set and cleared by ObdMonitorRecords; EgrOutputControl, ObdRequest, ObdMonitorMain, MisfireFaultRecord and ObdFaultProcess read it
-        BRSET   >TransMilState,Z,#$08,L17C1A
+        BRSET   >TransMilState,Z,#$08,L17C1A             ; bit 3: MIL requested by the transmission: set with bit 0 by TransMilRequest when it reports the transmission fault (state 3); MilRequestControl does not take its MIL-off branch while it is set; ObdRequest reports the MIL as on in its fault count answer only while ControlFlagsC39 bit 4 is set and this bit is clear
         ORAA    #$80
 L17C1A:
         STAA    >ObdResponse,Z
@@ -15230,7 +15230,7 @@ L1A0C2:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitor:
         BRCLR   >Options032B,#$02,L1A20E                 ; bit 1: O2 heater monitor supported (O2HeaterMonitor)
-        BRCLR   >MonStatusO2Heaters,Z,#$80,L1A20E
+        BRCLR   >MonStatusO2Heaters,Z,#$80,L1A20E        ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7, Options0329 bit 1) by ObdRecordFlags at reset and on a code clear; O2HeaterMonitor runs only while it is set; at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set
         CLRB
         TBYK
         LDY     #CondList2DA8
@@ -18122,7 +18122,7 @@ L1C04C:
         BRCLR   >MisfireFlags4,Z,#$02,L1C0B0
         BCLR    >MisfireFlags4,Z,#$04
         BSET    >MisfireFlags,Z,#$40                     ; bit 6: misfire record active, probably: set, cleared and tested by MisfireDeviation; ObdFaultCondition reads it
-        BSET    <MonStatusMisfire,Z,#$49
+        BSET    <MonStatusMisfire,Z,#$49                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5); bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
         LDAB    #$80
         STAB    <MonRecordB4,Z
         BRA     L1C0B0
@@ -18148,7 +18148,7 @@ L1C08A:
 L1C096:
         ORAB    #$80
         STAB    <MonRecordB4,Z
-        BSET    <MonStatusMisfire,Z,#$40
+        BSET    <MonStatusMisfire,Z,#$40                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded)
         BRA     L1C0B0
 L1C0A0:
         BRSET   >MisfireFlags,Z,#$80,L1C0B4              ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
@@ -18462,7 +18462,7 @@ MisfireCount:
 L1C39C:
         LDAA    >MisfireRecFlags3,Z
         STAA    >Misfire62C,Z
-        BSET    <MonStatusMisfire,Z,#$49
+        BSET    <MonStatusMisfire,Z,#$49                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5); bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
         BRA     L1C424
 L1C3AA:
         LDAA    >MisfireTotalA,Z
@@ -18474,7 +18474,7 @@ L1C3B6:
         BLS     L1C41A
         BSET    >MisfireCylFailA,Z,#$80                  ; bit 7: window A failed: weighted misfire total minus the recent counts above the window A limit (MisfireCount)
         BSET    >MisfireFlags2,Z,#$10                    ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
-        BSET    <MonStatusMisfire,Z,#$49
+        BSET    <MonStatusMisfire,Z,#$49                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5); bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
         BSET    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount sets and clears it, MonTaskE sets it); ObdMonitorRecords reads and clears it, ObdResetInit and MonitorFlagsClear clear it
         BSET    <MonRecordB7,Z,#$08
         LDAA    #$80
@@ -18543,9 +18543,9 @@ L1C482:
         STAA    <MonRecordB4,Z
         BRSET   >MisfireFlags2,Z,#$20,L1C4EC
         BSET    >MisfireFlags2,Z,#$20
-        BSET    <MonStatusMisfire,Z,#$48
-        BRCLR   <MonStatusMisfire,Z,#$10,L1C4BE
-        BSET    <MonStatusMisfire,Z,#$01
+        BSET    <MonStatusMisfire,Z,#$48                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5)
+        BRCLR   <MonStatusMisfire,Z,#$10,L1C4BE          ; bit 4: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte
+        BSET    <MonStatusMisfire,Z,#$01                 ; bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
 L1C4BE:
         TZX
         LDX     #$8246
@@ -18621,7 +18621,7 @@ L1C578:
         ORAB    #$80
 L1C57A:
         STAB    <MonRecordB4,Z
-        BSET    <MonStatusMisfire,Z,#$40
+        BSET    <MonStatusMisfire,Z,#$40                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded)
 L1C580:
         CLR     >MisfireWindowsD,Z
         CLR     >MisfireTotalD,Z
@@ -21119,7 +21119,7 @@ L1E096:
 ;---------------------------------------------------------------------------------------------------
 FuelSystemStatus:
         LDAA    #$01
-        BRCLR   >ClosedLoop7B4,Z,#$80,L1E0CC
+        BRCLR   >ClosedLoop7B4,Z,#$80,L1E0CC             ; bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set, and writes the byte back with bits 6 and 5 changed
         LDAA    #$08
         BRCLR   >MisfireOptions,#$80,L1E0AE              ; bit 7: MisfireFlags2 bit 4 handling in ClosedLoopManager and FuelSystemStatus
         BRSET   >MisfireFlags2,Z,#$10,L1E0CC             ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
@@ -21259,7 +21259,7 @@ L1E244:
         LDAA    >ThrottleAboveClosed,Z
         CMPA    $25B0
         BCS     L1E2AE
-        BRSET   >MainLoopCounter,Z,#$FF,L1E272
+        BRSET   >MainLoopCounter,Z,#$FF,L1E272           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive; bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes; bit 5: counter bit; tested with bits 6-0 (see bit 6); bit 4: counter bit; tested with bits 6-0 (see bit 6); bit 3: counter bit; tested with bits 6-0 (see bit 6); bit 2: counter bit; tested with bits 6-0 (see bit 6); bit 1: counter bit; tested with bits 6-0 (see bit 6); bit 0: counter bit; tested with bits 6-0 (see bit 6)
         BRA     L1E2AE
 L1E272:
         INC     >BrakeSwitchMonCount,Z
@@ -21667,7 +21667,7 @@ L1E612:
         BRSET   <DiagStatusFlags,Z,#$80,L1E670           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
         BRSET   <DiagStatusFlags,Z,#$08,L1E630           ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
 L1E620:
-        BRSET   >TransMilState,Z,#$08,L1E630
+        BRSET   >TransMilState,Z,#$08,L1E630             ; bit 3: MIL requested by the transmission: set with bit 0 by TransMilRequest when it reports the transmission fault (state 3); MilRequestControl does not take its MIL-off branch while it is set; ObdRequest reports the MIL as on in its fault count answer only while ControlFlagsC39 bit 4 is set and this bit is clear
         BRSET   >CamCrankFlags,Z,#$01,L1E630             ; bit 0: a fault that requests the MIL was reported (ReportFault sets it); MilRequestControl keeps the MIL request while it is set; cleared by ClearFaultHistoryAndCurrentState
 L1E62C:
         ANDB    #$EF
@@ -23058,7 +23058,7 @@ ObdMonitorRecords:
         DECA
         BRA     L1F560
 L1F51E:
-        BRSET   >DiagModeFlags,Z,#$80,L1F558
+        BRSET   >DiagModeFlags,Z,#$80,L1F558             ; bit 7: misfire record hold for the MIL (ObdMonitorRecords): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while MisfireRecordHold (raised from MisfireRecordHoldRpm when DiagStatusFlags bit 4 reports a misfire record) is still counting down, clear otherwise; while it is set with DiagStatusFlags bit 7, ObdMonitorRecords clears DiagStatusFlags bit 3 and the MIL request (ControlFlagsC39 bit 4) and refreshes the lamp; cleared by ObdResetInit, and with the whole byte while MonRecordB7 bit 1 is clear. MilRequestControl and MonTaskE also use the byte as a pass counter: $36 for the MIL flash code readout (DiagCommand $0A), $28 for the MIL blink while MilRequestFlags bits 1-0 are set (MonTaskE loads it with them) and $02; Reset loads $36
         BRCLR   <DiagStatusFlags,Z,#$10,L1F542           ; bit 4: misfire record taken (MisfireCount sets and clears it, MonTaskE sets it); ObdMonitorRecords reads and clears it, ObdResetInit and MonitorFlagsClear clear it
         BCLR    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount sets and clears it, MonTaskE sets it); ObdMonitorRecords reads and clears it, ObdResetInit and MonitorFlagsClear clear it
         LDAA    >EngineRpm,Z
@@ -23089,7 +23089,7 @@ L1F560:
         STAB    >DiagModeFlags,Z
 L1F56C:
         BRCLR   <DiagStatusFlags,Z,#$80,L1F5CE           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
-        BRCLR   >DiagModeFlags,Z,#$80,L1F584
+        BRCLR   >DiagModeFlags,Z,#$80,L1F584             ; bit 7: misfire record hold for the MIL (ObdMonitorRecords): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while MisfireRecordHold (raised from MisfireRecordHoldRpm when DiagStatusFlags bit 4 reports a misfire record) is still counting down, clear otherwise; while it is set with DiagStatusFlags bit 7, ObdMonitorRecords clears DiagStatusFlags bit 3 and the MIL request (ControlFlagsC39 bit 4) and refreshes the lamp; cleared by ObdResetInit, and with the whole byte while MonRecordB7 bit 1 is clear. MilRequestControl and MonTaskE also use the byte as a pass counter: $36 for the MIL flash code readout (DiagCommand $0A), $28 for the MIL blink while MilRequestFlags bits 1-0 are set (MonTaskE loads it with them) and $02; Reset loads $36
         BCLR    <DiagStatusFlags,Z,#$08                  ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: MIL request: set at reset; MilRequestControl sets it while DiagStatusFlags bit 3, TransMilState bit 3 or CamCrankFlags bit 0 is set and clears it otherwise (not with DiagStatusFlags bit 7 pending); the clear-codes sequence toggles it (ClearFaultHistoryAndCurrentState); set and cleared by ObdMonitorRecords; EgrOutputControl, ObdRequest, ObdMonitorMain, MisfireFaultRecord and ObdFaultProcess read it
         JSR     MilLampRefresh
@@ -23286,12 +23286,12 @@ L1F750:
         BRCLR   >MonStatusPurge,Z,#$02,L1F762            ; bit 1: ObdReadiness reads it (05293190AC: read by ObdReadiness and PurgeFlowTest)
         BRSET   >MonStatusPurge,Z,#$10,L1F762            ; bit 4: P0441 fault seen (FaultStatusMap); ObdReadiness reads it
 L1F75C:
-        BCLR    <ReadinessIncomplete,Z,#$04
+        BCLR    <ReadinessIncomplete,Z,#$04              ; bit 2: evaporative system readiness incomplete (SAE readiness bit 2), worked out by ObdReadiness after its table rows: cleared when Options032C bit 7 is clear, FaultMem17 bit 7 or FaultMem03 bit 2 is set, or a monitor is complete: the LDP monitor (MonStatusLdp bit 1 set, bit 4 clear) with one of LdpFlags2 bits 7-5 set, or else the purge monitor (MonStatusPurge bit 1 set, bit 4 clear); set otherwise unless Scratch2 is not zero
         BRA     L1F76C
 L1F762:
         TST     >Scratch2,Z
         BNE     L1F76C
-        BSET    <ReadinessIncomplete,Z,#$04
+        BSET    <ReadinessIncomplete,Z,#$04              ; bit 2: evaporative system readiness incomplete (SAE readiness bit 2), worked out by ObdReadiness after its table rows: cleared when Options032C bit 7 is clear, FaultMem17 bit 7 or FaultMem03 bit 2 is set, or a monitor is complete: the LDP monitor (MonStatusLdp bit 1 set, bit 4 clear) with one of LdpFlags2 bits 7-5 set, or else the purge monitor (MonStatusPurge bit 1 set, bit 4 clear); set otherwise unless Scratch2 is not zero
 L1F76C:
         TST     <ReadinessIncomplete,Z
         BNE     L1F774
@@ -23343,10 +23343,10 @@ L1F7BC:
         BITB    #$10
         BEQ     L1F7CC
 L1F7C4:
-        BSET    >MonStatusBits3,Z,#$01
+        BSET    >MonStatusBits3,Z,#$01                   ; bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte
         LBRA    L1F8FC
 L1F7CC:
-        BCLR    >MonStatusBits3,Z,#$01
+        BCLR    >MonStatusBits3,Z,#$01                   ; bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte
         LBRA    L1F8FC
 L1F7D4:
         CPX     #$F0A6
@@ -23381,10 +23381,10 @@ L1F808:
         BITB    #$10
         BEQ     L1F818
 L1F810:
-        BSET    >MonStatusBits3,Z,#$08
+        BSET    >MonStatusBits3,Z,#$08                   ; bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte
         LBRA    L1F8FC
 L1F818:
-        BCLR    >MonStatusBits3,Z,#$08
+        BCLR    >MonStatusBits3,Z,#$08                   ; bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte
         LBRA    L1F8FC
 L1F820:
         CPX     #$F006
@@ -23419,10 +23419,10 @@ L1F854:
         BITB    #$10
         BEQ     L1F864
 L1F85C:
-        BSET    >MonStatusBits3,Z,#$10
+        BSET    >MonStatusBits3,Z,#$10                   ; bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte
         LBRA    L1F8FC
 L1F864:
-        BCLR    >MonStatusBits3,Z,#$10
+        BCLR    >MonStatusBits3,Z,#$10                   ; bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte
         LBRA    L1F8FC
 L1F86C:
         CPX     #$F02E
@@ -23457,10 +23457,10 @@ L1F8A0:
         BITB    #$10
         BEQ     L1F8AE
 L1F8A8:
-        BSET    >MonStatusBits3,Z,#$04
+        BSET    >MonStatusBits3,Z,#$04                   ; bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte
         BRA     L1F8FC
 L1F8AE:
-        BCLR    >MonStatusBits3,Z,#$04
+        BCLR    >MonStatusBits3,Z,#$04                   ; bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte
         BRA     L1F8FC
 L1F8B4:
         LDE     $0002,X
@@ -23966,7 +23966,7 @@ L1FCEE:
         BCLR    <MonRecordBF,Z,#$04
         BCLR    <MonRecordC7,Z,#$04
         BCLR    <MisfireRecordD9,Z,#$80                  ; bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by MonitorFlagsClear
-        BCLR    >DiagModeFlags,Z,#$80
+        BCLR    >DiagModeFlags,Z,#$80                    ; bit 7: misfire record hold for the MIL (ObdMonitorRecords): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while MisfireRecordHold (raised from MisfireRecordHoldRpm when DiagStatusFlags bit 4 reports a misfire record) is still counting down, clear otherwise; while it is set with DiagStatusFlags bit 7, ObdMonitorRecords clears DiagStatusFlags bit 3 and the MIL request (ControlFlagsC39 bit 4) and refreshes the lamp; cleared by ObdResetInit, and with the whole byte while MonRecordB7 bit 1 is clear. MilRequestControl and MonTaskE also use the byte as a pass counter: $36 for the MIL flash code readout (DiagCommand $0A), $28 for the MIL blink while MilRequestFlags bits 1-0 are set (MonTaskE loads it with them) and $02; Reset loads $36
         CLR     <MonStatusO2Heater,Z
         RTS
 

@@ -279,6 +279,7 @@
  "MonStatusEgrFlow": {
   "7": "monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2651 and on completion (EgrMonReset, EgrFlowReport)",
   "6": "EGR monitor complete this drive cycle (EgrMonReset, EgrFlowReport)",
+  "5": "fault confirmed: set by ObdFaultProcess through the monitor row (row 5) when the EGR fault is reported (ReportFault) and the freeze frame is taken, with bits 4 and 0 cleared; ObdFaultProcess and ObdFaultAging skip FreezeFrameSelect while it is set; EgrMonitorTask sets EgrMonFlags bit 1 while it is set (or bit 4 with EgrMonFlags bit 3), and EgrOutputControl and FuelCorrections test it",
   "4": "P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it",
   "3": "EGR flow failed: fail count $264B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly)",
   "2": "EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)"
@@ -1142,5 +1143,51 @@
   "6": "bank 2 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5) Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.",
   "5": "bank 2 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank2, O2SparkTrimCalc and PurgeVaporLearn skip their bank 2 work Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.",
   "3": "bank 2 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl reads it"
+ },
+ "MonStatusBits3": {
+  "4": "catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte",
+  "3": "fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte",
+  "2": "O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte",
+  "0": "fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise; MonTaskD and MonTaskE test the whole byte"
+ },
+ "MonStatusMisfire": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 15) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "6": "monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded)",
+  "4": "misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte",
+  "3": "set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5)",
+  "0": "set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)"
+ },
+ "ReadinessIncomplete": {
+  "2": "evaporative system readiness incomplete (SAE readiness bit 2), worked out by ObdReadiness after its table rows: cleared when Options032C bit 7 is clear, FaultMem17 bit 7 or FaultMem03 bit 2 is set, or a monitor is complete: the LDP monitor (MonStatusLdp bit 1 set, bit 4 clear) with one of LdpFlags2 bits 7-5 set, or else the purge monitor (MonStatusPurge bit 1 set, bit 4 clear); set otherwise unless Scratch2 is not zero"
+ },
+ "TransMilState": {
+  "3": "MIL requested by the transmission: set with bit 0 by TransMilRequest when it reports the transmission fault (state 3); MilRequestControl does not take its MIL-off branch while it is set; ObdRequest reports the MIL as on in its fault count answer only while ControlFlagsC39 bit 4 is set and this bit is clear"
+ },
+ "ClosedLoop7B4": {
+  "7": "warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set, and writes the byte back with bits 6 and 5 changed"
+ },
+ "DiagModeFlags": {
+  "7": "misfire record hold for the MIL (ObdMonitorRecords): bits 6-0 count down 39 ($27) passes, and at each reload this bit is set while MisfireRecordHold (raised from MisfireRecordHoldRpm when DiagStatusFlags bit 4 reports a misfire record) is still counting down, clear otherwise; while it is set with DiagStatusFlags bit 7, ObdMonitorRecords clears DiagStatusFlags bit 3 and the MIL request (ControlFlagsC39 bit 4) and refreshes the lamp; cleared by ObdResetInit, and with the whole byte while MonRecordB7 bit 1 is clear. MilRequestControl and MonTaskE also use the byte as a pass counter: $36 for the MIL flash code readout (DiagCommand $0A), $28 for the MIL blink while MilRequestFlags bits 1-0 are set (MonTaskE loads it with them) and $02; Reset loads $36"
+ },
+ "MonStatusO2Heaters": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7, Options0329 bit 1) by ObdRecordFlags at reset and on a code clear; O2HeaterMonitor runs only while it is set; at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set",
+  "5": "fault confirmed: set by ObdFaultProcess through the monitor row (row 7) when the heater fault is reported and the freeze frame is taken; while it is set O2StartDelays adds O2ColdTrimHeaterAdder to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set"
+ },
+ "RevLimitFlags": {
+  "7": "vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1174 and VehicleSpeedCoarse at or above $1172; cleared when EngineRpm falls below $1175 or VehicleSpeedCoarse below $1173; FuelModeFlags2 bit 7 goes with it",
+  "6": "rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt (park/neutral), cleared once it is below RevLimit or RevLimitAlt; FuelModeFlags2 bit 7 goes with it"
+ },
+ "InjectorIndex": {
+  "0": "odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse and EventFuelScaleApply read the whole byte"
+ },
+ "MainLoopCounter": {
+  "7": "the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestOcFire) and of SciLogReceive",
+  "6": "counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes",
+  "5": "counter bit; tested with bits 6-0 (see bit 6)",
+  "4": "counter bit; tested with bits 6-0 (see bit 6)",
+  "3": "counter bit; tested with bits 6-0 (see bit 6)",
+  "2": "counter bit; tested with bits 6-0 (see bit 6)",
+  "1": "counter bit; tested with bits 6-0 (see bit 6)",
+  "0": "counter bit; tested with bits 6-0 (see bit 6)"
  }
 }
