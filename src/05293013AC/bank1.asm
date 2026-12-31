@@ -8077,7 +8077,7 @@ L15634:
         BCC     L15658
 L1564E:
         BRSET   >FaultSet06,Z,#$08,L15658                ; bit 3: fault row $3B, no P-code
-        BSET    >HwErrorFlags,Z,#$40
+        BSET    >HwErrorFlags,Z,#$40                     ; bit 6: knock sensor signal out of range: set by KnockSample when the filtered channel 1 value is at or above KnockSignalMax or below KnockSensorSignalMin and FaultSet06 bit 3 is not set yet; OutputFaultReport reports it as fault row $3B (FaultSet06 bit 3) and clears it; with that fault set the knock retard slots are cleared
 L15658:
         BRCLR   $031F,#$40,L15682
         LDAB    >KnockChannel2Raw,Z
@@ -8090,7 +8090,7 @@ L15658:
         BCC     L15682
 L15678:
         BRSET   >FaultSet0B,Z,#$08,L156A6                ; bit 3: fault row $53, no P-code
-        BSET    >HwErrorFlags,Z,#$20
+        BSET    >HwErrorFlags,Z,#$20                     ; bit 5: second knock channel signal out of range: as bit 6 for channel 2 (KnockSample, only with Options031F bit 6); reported as fault row $53 (FaultSet0B bit 3)
 L15682:
         LDAB    >CoolantTemp,Z
         CMPB    >KnockCoolantMin
@@ -13393,7 +13393,7 @@ ClosedLoopMonTimer:
         CMPA    >ClosedLoop639,Z
         BCS     L18D7E
         BSET    >MonData645,Z,#$40                       ; bit 6: working copy of MonFlags64D bit 6: set by ClosedLoopMonTimer (with MisfireRecFlags3 bit 7) in the plant test once Count3s has passed ClosedLoopMonDelay and MisfireThreshold634 is at or above ClosedLoop639; the MIL request of the plant test follows the stored bit
-        BSET    >MisfireRecFlags3,Z,#$80
+        BSET    >MisfireRecFlags3,Z,#$80                 ; bit 7: set by ClosedLoopMonTimer in the plant test (with MonData645 bit 6) once Count3s has passed ClosedLoopMonDelay and MisfireThreshold634 is at or above ClosedLoop639; MonEnableCheck clears the byte when the plant test mode ends; MisfireCount copies the byte into Misfire62C with the misfire record
         BRA     L18D7E
 L18D7A:
         BCLR    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
@@ -13705,7 +13705,7 @@ L19174:
         TSTW    >TransBusFaultCode,Z
         BEQ     L1918A
 L19184:
-        BSET    >TransMilState,Z,#$10
+        BSET    >TransMilState,Z,#$10                    ; bit 4: transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set
         BRA     L1918A
 L1918A:
         CLRW    $0000,Y
@@ -15943,7 +15943,7 @@ L1A88A:
         BRCLR   $032C,#$80,L1A8AE
         BRSET   >MonStatusLdp,Z,#$80,L1AD40              ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   >MonStatusLdp,Z,#$08,L1A8A2              ; bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes; PurgeFlowTest tests it
-        BRCLR   >LdpRunFlags,Z,#$80,L1A8AE
+        BRCLR   >LdpRunFlags,Z,#$80,L1A8AE               ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
 L1A8A2:
         BSET    >PurgeFlags,Z,#$08                       ; bit 3: purge trim counted for the current cell (PurgeRampControl)
         BCLR    <MonStatusPurge,Z,#$08                   ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
@@ -16122,7 +16122,7 @@ L1AAFE:
         CMPA    >PurgeFlowIacDropAlt
 L1AB02:
         BCS     L1AB0C
-        BSET    >PurgeFlowTestResult,Z,#$04
+        BSET    >PurgeFlowTestResult,Z,#$04              ; bit 2: purge flow seen by the idle air: set by PurgeFlowTest when IacPosition has fallen from PurgeTestIacStart by PurgeFlowIacDrop or more (PurgeFlowIacDropAlt with IdleFlags bit 6); the test then passes (MonStatusPurge bit 3 cleared) and the drop becomes the result of service $06 test $51 ($FF without this bit)
         LBRA    L1ABC0
 L1AB0C:
         CLRW    >Scratch4,Z
@@ -16137,7 +16137,7 @@ L1AB2A:
         CMPA    >PurgeTestTrimDropAlt
 L1AB2E:
         BLT     L1AB38
-        BSET    >PurgeFlowTestResult,Z,#$08
+        BSET    >PurgeFlowTestResult,Z,#$08              ; bit 3: purge flow seen by the bank 1 trim: set by PurgeFlowTest when PurgeTrimFilt1 has fallen from PurgeTestTrim1Start by PurgeTestTrimDrop or more (PurgeTestTrimDropAlt with IdleFlags bit 6); the test passes and the drop becomes the result of test $52
         LBRA    L1ABC0
 L1AB38:
         BRCLR   >Options031E,#$40,L1AB64                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
@@ -16152,7 +16152,7 @@ L1AB58:
         CMPA    >PurgeTestTrimDropAlt
 L1AB5C:
         BLT     L1AB64
-        BSET    >PurgeFlowTestResult,Z,#$10
+        BSET    >PurgeFlowTestResult,Z,#$10              ; bit 4: purge flow seen by the bank 2 trim: as bit 3 with PurgeTrimFilt2 and PurgeTestTrim2Start (only with Options031E bit 6); its drop is the result of test $52 when bit 3 is clear
         BRA     L1ABC0
 L1AB64:
         LDAA    >PurgeTestRamp,Z
@@ -16176,7 +16176,7 @@ L1ABA0:
         CMPA    >PurgeTestRpmRiseAlt
 L1ABA4:
         BCS     L1ABAC
-        BSET    >PurgeFlowTestResult,Z,#$20
+        BSET    >PurgeFlowTestResult,Z,#$20              ; bit 5: purge flow seen by the rpm: set by PurgeFlowTest once PurgeTestRamp has reached PurgeTestRampMin and EngineRpm has risen above PurgeTestRpmStart by PurgeTestRpmRise or more (PurgeTestRpmRiseAlt with IdleFlags bit 6); the test passes and the rise becomes the result of test $53
         BRA     L1ABC0
 L1ABAC:
         LDAA    >PurgeTestSparkStart,Z
@@ -16194,10 +16194,10 @@ L1ABC0:
         ANDA    #$20
         LSRA
         ORAA    #$C0
-        BRSET   >PurgeFlowTestResult,Z,#$04,L1ABDE
+        BRSET   >PurgeFlowTestResult,Z,#$04,L1ABDE       ; bit 2: purge flow seen by the idle air: set by PurgeFlowTest when IacPosition has fallen from PurgeTestIacStart by PurgeFlowIacDrop or more (PurgeFlowIacDropAlt with IdleFlags bit 6); the test then passes (MonStatusPurge bit 3 cleared) and the drop becomes the result of service $06 test $51 ($FF without this bit)
         LDAB    #$FF
 L1ABDE:
-        BRCLR   >PurgeLimitSelect,Z,#$02,L1ABE6
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1ABE6          ; bit 1: other limits for the purge tests of service $06: while it is set PurgeFlowTest sets bit 0 of ObdTid51Status, ObdTid52Status and ObdTid53Status, so ObdRequest reports the Alt limits; no instruction writes it by name here
         ORAA    #$01
 L1ABE6:
         STAA    >ObdTid51Status,Z
@@ -16207,14 +16207,14 @@ L1ABE6:
         ANDA    #$20
         LSRA
         ORAA    #$C0
-        BRSET   >PurgeFlowTestResult,Z,#$08,L1AC14
+        BRSET   >PurgeFlowTestResult,Z,#$08,L1AC14       ; bit 3: purge flow seen by the bank 1 trim: set by PurgeFlowTest when PurgeTrimFilt1 has fallen from PurgeTestTrim1Start by PurgeTestTrimDrop or more (PurgeTestTrimDropAlt with IdleFlags bit 6); the test passes and the drop becomes the result of test $52
         BRCLR   >Options031E,#$40,L1AC12                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         LDAB    >Scratch5,Z
-        BRSET   >PurgeFlowTestResult,Z,#$10,L1AC14
+        BRSET   >PurgeFlowTestResult,Z,#$10,L1AC14       ; bit 4: purge flow seen by the bank 2 trim: as bit 3 with PurgeTrimFilt2 and PurgeTestTrim2Start (only with Options031E bit 6); its drop is the result of test $52 when bit 3 is clear
 L1AC12:
         LDAB    #$FF
 L1AC14:
-        BRCLR   >PurgeLimitSelect,Z,#$02,L1AC1C
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1AC1C          ; bit 1: other limits for the purge tests of service $06: while it is set PurgeFlowTest sets bit 0 of ObdTid51Status, ObdTid52Status and ObdTid53Status, so ObdRequest reports the Alt limits; no instruction writes it by name here
         ORAA    #$01
 L1AC1C:
         STAA    >ObdTid52Status,Z
@@ -16224,10 +16224,10 @@ L1AC1C:
         ANDA    #$20
         LSRA
         ORAA    #$C0
-        BRSET   >PurgeFlowTestResult,Z,#$20,L1AC3C
+        BRSET   >PurgeFlowTestResult,Z,#$20,L1AC3C       ; bit 5: purge flow seen by the rpm: set by PurgeFlowTest once PurgeTestRamp has reached PurgeTestRampMin and EngineRpm has risen above PurgeTestRpmStart by PurgeTestRpmRise or more (PurgeTestRpmRiseAlt with IdleFlags bit 6); the test passes and the rise becomes the result of test $53
         LDE     #$FF00
 L1AC3C:
-        BRCLR   >PurgeLimitSelect,Z,#$02,L1AC44
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1AC44          ; bit 1: other limits for the purge tests of service $06: while it is set PurgeFlowTest sets bit 0 of ObdTid51Status, ObdTid52Status and ObdTid53Status, so ObdRequest reports the Alt limits; no instruction writes it by name here
         ORAA    #$01
 L1AC44:
         STAA    >ObdTid53Status,Z
@@ -16251,7 +16251,7 @@ L1AC64:
         LSRA
         ORAA    #$C0
         ORAA    #$20
-        BRCLR   >PurgeLimitSelect,Z,#$02,L1AC84
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1AC84          ; bit 1: other limits for the purge tests of service $06: while it is set PurgeFlowTest sets bit 0 of ObdTid51Status, ObdTid52Status and ObdTid53Status, so ObdRequest reports the Alt limits; no instruction writes it by name here
         ORAA    #$01
 L1AC84:
         STAA    >ObdTid51Status,Z
@@ -16262,7 +16262,7 @@ L1AC84:
         LSRA
         ORAA    #$C0
         ORAA    #$20
-        BRCLR   >PurgeLimitSelect,Z,#$02,L1ACA4
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1ACA4          ; bit 1: other limits for the purge tests of service $06: while it is set PurgeFlowTest sets bit 0 of ObdTid51Status, ObdTid52Status and ObdTid53Status, so ObdRequest reports the Alt limits; no instruction writes it by name here
         ORAA    #$01
 L1ACA4:
         STAA    >ObdTid52Status,Z
@@ -16273,7 +16273,7 @@ L1ACA4:
         LSRA
         ORAA    #$C0
         ORAA    #$20
-        BRCLR   >PurgeLimitSelect,Z,#$02,L1ACC4
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1ACC4          ; bit 1: other limits for the purge tests of service $06: while it is set PurgeFlowTest sets bit 0 of ObdTid51Status, ObdTid52Status and ObdTid53Status, so ObdRequest reports the Alt limits; no instruction writes it by name here
         ORAA    #$01
 L1ACC4:
         STAA    >ObdTid53Status,Z
@@ -18001,7 +18001,7 @@ MisfireDeviation:
         STE     >SegmentTimePair3,Z
         STD     <MisfirePeriod15,Z
         CLRW    >MisfireEventCount,Z
-        BCLR    >MisfireFlags4,Z,#$01
+        BCLR    >MisfireFlags4,Z,#$01                    ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2675, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
         LBRA    L1C030
 L1BEFE:
         LDD     >IdleTarget,Z
@@ -18019,7 +18019,7 @@ L1BF0C:
         STAB    >MisfireFilter,Z
         LBRA    L1C030
 L1BF32:
-        BRSET   >MisfireFlags4,Z,#$08,L1BF4C
+        BRSET   >MisfireFlags4,Z,#$08,L1BF4C             ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         LDAB    >MisfireFilterSlow
         CMPB    >MisfireFilter,Z
         LBLS    L1C01E
@@ -18092,17 +18092,17 @@ L1BFF8:
         LDY     #$80E9
         LDED    >SegmentRpmConst2
         JSR     MisfireDevCalc
-        BRCLR   >MisfireFlags4,Z,#$10,L1C01E
+        BRCLR   >MisfireFlags4,Z,#$10,L1C01E             ; bit 4: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
         LDD     >MisfireEventCount,Z
         ADDD    #$01
         BEQ     L1C01E
         STD     >MisfireEventCount,Z
 L1C01E:
-        BSET    >MisfireFlags4,Z,#$04
+        BSET    >MisfireFlags4,Z,#$04                    ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
         LDD     >MisfireEventCount,Z
         CPD     $2675
         BLS     L1C030
-        BSET    >MisfireFlags4,Z,#$01
+        BSET    >MisfireFlags4,Z,#$01                    ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2675, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
 L1C030:
         LDD     >MisfireRpmDevLimit
         LDE     >MisfireRpmDev,Z
@@ -18118,17 +18118,17 @@ L1C048:
         SDE
         BLS     L1C06A
 L1C04C:
-        BRCLR   >MisfireFlags4,Z,#$01,L1C0B0
-        BRCLR   >MisfireFlags4,Z,#$02,L1C0B0
-        BCLR    >MisfireFlags4,Z,#$04
+        BRCLR   >MisfireFlags4,Z,#$01,L1C0B0             ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2675, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
+        BRCLR   >MisfireFlags4,Z,#$02,L1C0B0             ; bit 1: set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
+        BCLR    >MisfireFlags4,Z,#$04                    ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
         BSET    >MisfireFlags,Z,#$40                     ; bit 6: misfire record active, probably: set, cleared and tested by MisfireDeviation; ObdFaultCondition reads it
         BSET    <MonStatusMisfire,Z,#$49                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5); bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
         LDAB    #$80
         STAB    <MonRecordB4,Z
         BRA     L1C0B0
 L1C06A:
-        BRCLR   >MisfireFlags4,Z,#$01,L1C074
-        BCLR    >MisfireFlags4,Z,#$04
+        BRCLR   >MisfireFlags4,Z,#$01,L1C074             ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2675, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
+        BCLR    >MisfireFlags4,Z,#$04                    ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
 L1C074:
         BRCLR   >MisfireFlags,Z,#$40,L1C0A0              ; bit 6: misfire record active, probably: set, cleared and tested by MisfireDeviation; ObdFaultCondition reads it
         LDAB    <MonRecordB4,Z
@@ -18152,7 +18152,7 @@ L1C096:
         BRA     L1C0B0
 L1C0A0:
         BRSET   >MisfireFlags,Z,#$80,L1C0B4              ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
-        BRCLR   >MisfireFlags4,Z,#$01,L1C0B0
+        BRCLR   >MisfireFlags4,Z,#$01,L1C0B0             ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2675, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
         BSET    >MisfireFlags,Z,#$80                     ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
 L1C0B0:
         CLRA
@@ -18458,7 +18458,7 @@ MisfireCount:
         LBSR    CountBits
         CMPA    #$01
         BLS     L1C39C
-        BSET    >MisfireRecFlags3,Z,#$40
+        BSET    >MisfireRecFlags3,Z,#$40                 ; bit 6: more than one cylinder marked: in the plant test (ClosedLoopMonFlags bit 6, MonFlags64D bit 6) MisfireCount marks the misfiring cylinder in bits 5-0 (MisfireCylMarkByte) and sets this bit when more than one of them is set; copied into Misfire62C with the byte
 L1C39C:
         LDAA    >MisfireRecFlags3,Z
         STAA    >Misfire62C,Z
@@ -18541,8 +18541,8 @@ L1C482:
         CLR     >MisfireRecentD,Z
         LDAA    #$80
         STAA    <MonRecordB4,Z
-        BRSET   >MisfireFlags2,Z,#$20,L1C4EC
-        BSET    >MisfireFlags2,Z,#$20
+        BRSET   >MisfireFlags2,Z,#$20,L1C4EC             ; bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
+        BSET    >MisfireFlags2,Z,#$20                    ; bit 5: first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset
         BSET    <MonStatusMisfire,Z,#$48                 ; bit 6: monitor complete this drive cycle: set by MisfireDeviation and MisfireCount when a misfire record is taken (with bits 3 and 0) and when a misfire window ends (MonRecordB4 loaded); bit 3: set with bit 6 when a misfire record is taken (MisfireDeviation, MisfireCount, with bit 0) and when MisfireCount ends its first window of the drive cycle (MisfireFlags2 bit 5)
         BRCLR   <MonStatusMisfire,Z,#$10,L1C4BE          ; bit 4: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte
         BSET    <MonStatusMisfire,Z,#$01                 ; bit 0: set with bits 6 and 3 when a misfire record is taken (MisfireDeviation, MisfireCount), and by MisfireCount at its first window end of the drive cycle while bit 4 is set (see bit 4)
@@ -19330,9 +19330,9 @@ MisfireDevCalc:
         JSR     Blend16Signed
         AIS     #$04
         STD     $00,Y
-        BCLR    >MisfireFlags4,Z,#$10
+        BCLR    >MisfireFlags4,Z,#$10                    ; bit 4: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
         BRCLR   >MisfireOptions,#$08,L1CDB4              ; bit 3: deviation curve (MisfireDevCalc)
-        BSET    >MisfireFlags4,Z,#$10
+        BSET    >MisfireFlags4,Z,#$10                    ; bit 4: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
         PSHM    X,K
         LDD     <Temp4F6,Z
         BPL     L1CD1E
@@ -19367,7 +19367,7 @@ L1CD28:
 L1CD6A:
         PULM    E,D
         BHI     L1CD74
-        BSET    >MisfireFlags4,Z,#$02
+        BSET    >MisfireFlags4,Z,#$02                    ; bit 1: set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
         BRA     L1CDAE
 L1CD74:
         LDE     >Temp4F2,Z
@@ -19389,7 +19389,7 @@ L1CD7C:
 L1CD9E:
         PULM    E,D
         BCS     L1CDA8
-        BSET    >MisfireFlags4,Z,#$02
+        BSET    >MisfireFlags4,Z,#$02                    ; bit 1: set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
         BRA     L1CDAE
 L1CDA8:
         LDE     >Temp4F2,Z
@@ -21877,7 +21877,7 @@ LdpMonitor:
         CMPA    >LdpVoltsMax
         BLS     L1E800
 L1E7F6:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$09
         STAA    >LdpState,Z
 L1E800:
@@ -21942,7 +21942,7 @@ L1E88C:
         BRCLR   <VacLeakFlags,Z,#$40,L1E89E              ; bit 6: LDP switch input stayed clear while purging: LdpCircuitCheck counts LdpCircuitCount up on MainLoopPhaseMask bit 3 passes with PurgeDuty at or above LdpCircuitDutyMin (down below it) while IoInputs0 bit 1 is clear, and sets it at LdpCircuitCountMax; cleared when the input is seen (bit 7) and when the circuit check drives the LDP output (IoDriver62 bit 13, MonStatusPurge bit 2)
         BSET    >LdpFlags2,Z,#$20                        ; bit 5: leak test window counting (LDP state machine)
 L1E89E:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$09
         STAA    >LdpState,Z
         BRA     L1E8C2
@@ -21960,7 +21960,7 @@ L1E8C6:
         TST     >PurgeDelay,Z
         BNE     L1E8E0
 L1E8D2:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$19
         STAA    >LdpState,Z
         LBRA    L1E978
@@ -22020,7 +22020,7 @@ L1E97C:
         BRSET   >LdpFlags3,Z,#$02,L1E998                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
         TST     >PurgeDelay,Z
         BNE     L1E998
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$29
         STAA    >LdpState,Z
         BRA     L1EA08
@@ -22066,7 +22066,7 @@ L1EA0C:
         TST     >PurgeDelay,Z
         BNE     L1EA26
 L1EA18:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$39
         STAA    >LdpState,Z
         LBRA    L1EB08
@@ -22151,7 +22151,7 @@ L1EB0C:
         BRSET   >LdpFlags3,Z,#$02,L1EB24                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
         TST     >PurgeDelay,Z
         BNE     L1EB24
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$49
         STAA    >LdpState,Z
         BRA     L1EB86
@@ -22196,7 +22196,7 @@ L1EB8A:
         TST     >PurgeDelay,Z
         BNE     L1EBA4
 L1EB96:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$59
         STAA    >LdpState,Z
         LBRA    L1EC64
@@ -22302,7 +22302,7 @@ L1ECB8:
         TST     >PurgeDelay,Z
         BNE     L1ECCC
 L1ECBE:
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LDAA    #$89
         STAA    >LdpState,Z
         LBRA    L1ED82
@@ -22371,7 +22371,7 @@ L1ED56:
 L1ED70:
         BCLR    >LdpFlags2,Z,#$E0                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets ObdTid61Status bit 0, the mode $06 large-leak limit select); ObdReadiness reads it; bit 5: leak test window counting (LDP state machine)
         BCLR    >MonStatusLdp,Z,#$88                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; bit 3: monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes; PurgeFlowTest tests it
-        BRSET   >LdpRunFlags,Z,#$80,L1ED82
+        BRSET   >LdpRunFlags,Z,#$80,L1ED82               ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         BSET    >MonStatusLdp,Z,#$40                     ; bit 6: monitor complete this drive cycle: set by LdpMonitor when the test ends sealed (bit 7 cleared) or, with bit 3, failed
 L1ED82:
         BRA     L1ED84
@@ -22545,7 +22545,7 @@ L1EF14:
         ORAA    #$09
         STAA    >LdpState,Z
         CLR     >LdpPumpOnCount,Z
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
         LBRA    L1F004
 L1EF34:
         BRSET   >EngineStateFlags,Z,#$80,L1EF78          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -22562,7 +22562,7 @@ L1EF34:
         ORAA    #$09
         STAA    >LdpState,Z
         CLR     >LdpPumpOnCount,Z
-        BSET    >LdpRunFlags,Z,#$80
+        BSET    >LdpRunFlags,Z,#$80                      ; bit 7: an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)
 L1EF5E:
         LDAA    >ActuatorTest,Z
         CMPA    #$14
@@ -22829,7 +22829,7 @@ ObdFaultCondition:
         LBRA    L1F41E
 L1F2F6:
         BSET    >Scratch7,Z,#$06
-        BSET    >PurgeFlowTestResult,Z,#$80
+        BSET    >PurgeFlowTestResult,Z,#$80              ; bit 7: set by ObdFaultCondition when the purge monitor row ($F056) reports its fault (fault entry $F158 with LdpFlags2 bit 3, $F156 otherwise); no instruction reads or clears it by name here
         LDY     #$F158
         BRSET   >LdpFlags2,Z,#$08,L1F418                 ; bit 3: pump stroke time average taken (LDP state machine)
         LDY     #$F156

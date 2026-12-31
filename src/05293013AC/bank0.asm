@@ -7889,7 +7889,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$02                          ; unused
         dc.b    $00,$B3,$02,$01                          ; out bit 0 <- MonStatusCatBank1 & $02 (no instruction sets it by name here; CatMonitorBank1 does not test while it is set)
 ; map 10 ($428E): used by DiagStatusBits
-        dc.b    $02,$5D,$01,$80                          ; out bit 7 <- MisfireFlags4 & $01 (bit 0)
+        dc.b    $02,$5D,$01,$80                          ; out bit 7 <- MisfireFlags4 & $01 (set by MisfireDeviation once MisfireEventCount passes the count at $2675, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9)
         dc.b    $03,$E1,$08,$40                          ; out bit 6 <- PurgeLearnFlags & $08 (purge vapour learning step state (PurgeVaporLearn))
         dc.b    $00,$37,$08,$20                          ; out bit 5 <- VacLeakFlags & $08 (fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set)
         dc.b    $00,$00,$00,$10                          ; unused
@@ -9251,7 +9251,7 @@ L05522:
         CMPA    #$A0
         BCS     L0554C
         BRCLR   >EngineStateFlags,Z,#$80,L0554C          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BSET    >HwErrorFlags,Z,#$80
+        BSET    >HwErrorFlags,Z,#$80                     ; bit 7: IAC stepper drive feedback wrong: set by IacStepperDrive when the driver feedback in IoInputs0 bits 7-4 does not match the pattern for the stepper phase ($4020 table) with BatteryVolts2 at or above $A0 and the engine turning (EngineStateFlags bit 7); OutputFaultReport reports it as P0505 (FaultSet02 bit 1) and clears it
 L0554C:
         PULM    D
         LDX     #$4020
@@ -10309,8 +10309,8 @@ L066D8:
         BNE     L06706
         ANDB    #$DF
         BRSET   >MisfireFlags2,Z,#$01,L066F0             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
-        BRSET   >MisfireFlags4,Z,#$08,L066F6
-        BRSET   >MisfireFlags4,Z,#$04,L066F6
+        BRSET   >MisfireFlags4,Z,#$08,L066F6             ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
+        BRSET   >MisfireFlags4,Z,#$04,L066F6             ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
 L066F0:
         BRCLR   >Options0327,#$20,L06706
 L066F6:
@@ -12380,7 +12380,7 @@ L07C4A:
         CLRB
         TBXK
         BRSET   >MisfireFlags,Z,#$04,L07C60              ; bit 2: misfire-driven event correction active (EventCorrections)
-        BRCLR   >MisfireFlags4,Z,#$04,L07C70
+        BRCLR   >MisfireFlags4,Z,#$04,L07C70             ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
         BRCLR   >FuelModeFlags2,Z,#$80,L07C70            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L07C60:
         BRSET   >MisfireFlags2,Z,#$01,L07C70             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
@@ -12420,12 +12420,12 @@ L07CCA:
         STD     >IdleMapIacFlag,Z
         STAA    >EventCorrWork1,Z
         STAB    >EventCorrWork2,Z
-        BCLR    >MisfireFlags4,Z,#$08
+        BCLR    >MisfireFlags4,Z,#$08                    ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         BRSET   >MisfireFlags2,Z,#$01,L07CF0             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
-        BRCLR   >MisfireFlags4,Z,#$04,L07CF0
+        BRCLR   >MisfireFlags4,Z,#$04,L07CF0             ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
         TST     >EventCorrWork1,Z
         BNE     L07CF0
-        BSET    >MisfireFlags4,Z,#$08
+        BSET    >MisfireFlags4,Z,#$08                    ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
 L07CF0:
         TSTW    >IdleMapIacFlag,Z
         LBEQ    L07D54
@@ -12440,7 +12440,7 @@ L07D08:
         STAB    >EventCorrWork2,Z
         BRA     L07D46
 L07D10:
-        BCLR    >MisfireFlags4,Z,#$08
+        BCLR    >MisfireFlags4,Z,#$08                    ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         BCLR    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections)
         CLR     >EventCorrWork1,Z
         CLR     >EventCorrWork2,Z
@@ -12462,7 +12462,7 @@ L07D46:
         ORP     #$0100
         BRA     L07D6C
 L07D54:
-        BCLR    >MisfireFlags4,Z,#$08
+        BCLR    >MisfireFlags4,Z,#$08                    ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         BCLR    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections)
         CLR     >EventCorrWork1,Z
         CLR     >EventCorrWork2,Z
@@ -22720,94 +22720,94 @@ L0ED4A:
         LDAA    >CoolantTemp,Z
         CMPA    >FanAfterRunCoolantMin
         BHI     L0ED72
-        BCLR    >FanAfterRunFlags,Z,#$80
+        BCLR    >FanAfterRunFlags,Z,#$80                 ; bit 7: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Hot at the stop: set while the engine is stopped when CoolantTemp is above FanAfterRunCoolantMin (FanAfterRunTimer then starts from FanAfterRunTimeHot, otherwise FanAfterRunTime)
         LDAA    >FanAfterRunTime
         BRA     L0ED7A
 L0ED72:
         LDAA    >FanAfterRunTimeHot
-        BSET    >FanAfterRunFlags,Z,#$80
+        BSET    >FanAfterRunFlags,Z,#$80                 ; bit 7: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Hot at the stop: set while the engine is stopped when CoolantTemp is above FanAfterRunCoolantMin (FanAfterRunTimer then starts from FanAfterRunTimeHot, otherwise FanAfterRunTime)
 L0ED7A:
         STAA    >FanAfterRunTimer,Z
         LBRA    L0EE9E
 L0ED82:
-        BRSET   >FanAfterRunFlags,Z,#$01,L0ED9E
+        BRSET   >FanAfterRunFlags,Z,#$01,L0ED9E          ; bit 0: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Start timer done: after a start FanOutputControl counts FanAfterRunTimer down with ControlFlags943 bit 5 clear and sets this bit at 0; then, in any band of bits 6-1 the timer reloads from $048C with ControlFlags943 bit 5 set, outside them it counts down with the bit clear (not while a catalyst or O2 response test runs, status bit 2). The whole byte is cleared while the engine is stopped
         TST     >FanAfterRunTimer,Z
         BEQ     L0ED96
         DEC     >FanAfterRunTimer,Z
         LBRA    L0EE90
 L0ED96:
-        BSET    >FanAfterRunFlags,Z,#$01
+        BSET    >FanAfterRunFlags,Z,#$01                 ; bit 0: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Start timer done: after a start FanOutputControl counts FanAfterRunTimer down with ControlFlags943 bit 5 clear and sets this bit at 0; then, in any band of bits 6-1 the timer reloads from $048C with ControlFlags943 bit 5 set, outside them it counts down with the bit clear (not while a catalyst or O2 response test runs, status bit 2). The whole byte is cleared while the engine is stopped
         LBRA    L0EE96
 L0ED9E:
         LDAA    >Map,Z
-        BRSET   >FanAfterRunFlags,Z,#$10,L0EDBA
+        BRSET   >FanAfterRunFlags,Z,#$10,L0EDBA          ; bit 4: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $048D, cleared above $048E (bits 4 and 3 exclusive)
         CMPA    $048D
         BHI     L0EDC4
-        BSET    >FanAfterRunFlags,Z,#$10
-        BCLR    >FanAfterRunFlags,Z,#$08
+        BSET    >FanAfterRunFlags,Z,#$10                 ; bit 4: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $048D, cleared above $048E (bits 4 and 3 exclusive)
+        BCLR    >FanAfterRunFlags,Z,#$08                 ; bit 3: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $048F, cleared below $0490
         LBRA    L0EE96
 L0EDBA:
         CMPA    $048E
         BLS     L0EE1E
-        BCLR    >FanAfterRunFlags,Z,#$10
+        BCLR    >FanAfterRunFlags,Z,#$10                 ; bit 4: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $048D, cleared above $048E (bits 4 and 3 exclusive)
 L0EDC4:
-        BRSET   >FanAfterRunFlags,Z,#$08,L0EDDA
+        BRSET   >FanAfterRunFlags,Z,#$08,L0EDDA          ; bit 3: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $048F, cleared below $0490
         CMPA    $048F
         BCS     L0EDE4
-        BSET    >FanAfterRunFlags,Z,#$08
-        BCLR    >FanAfterRunFlags,Z,#$10
+        BSET    >FanAfterRunFlags,Z,#$08                 ; bit 3: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $048F, cleared below $0490
+        BCLR    >FanAfterRunFlags,Z,#$10                 ; bit 4: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $048D, cleared above $048E (bits 4 and 3 exclusive)
         BRA     L0EE1E
 L0EDDA:
         CMPA    $0490
         BCC     L0EE1E
-        BCLR    >FanAfterRunFlags,Z,#$08
+        BCLR    >FanAfterRunFlags,Z,#$08                 ; bit 3: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $048F, cleared below $0490
 L0EDE4:
         LDAA    >CoolantTemp,Z
-        BRSET   >FanAfterRunFlags,Z,#$40,L0EDFE
+        BRSET   >FanAfterRunFlags,Z,#$40,L0EDFE          ; bit 6: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0486, cleared above $0487 (bits 6 and 5 exclusive)
         CMPA    $0486
         BHI     L0EE0A
-        BSET    >FanAfterRunFlags,Z,#$40
-        BCLR    >FanAfterRunFlags,Z,#$20
+        BSET    >FanAfterRunFlags,Z,#$40                 ; bit 6: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0486, cleared above $0487 (bits 6 and 5 exclusive)
+        BCLR    >FanAfterRunFlags,Z,#$20                 ; bit 5: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0488, cleared below $0489
         BRA     L0EE1E
 L0EDFE:
         CMPA    $0487
         LBLS    L0EE96
-        BCLR    >FanAfterRunFlags,Z,#$40
+        BCLR    >FanAfterRunFlags,Z,#$40                 ; bit 6: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0486, cleared above $0487 (bits 6 and 5 exclusive)
 L0EE0A:
-        BRSET   >FanAfterRunFlags,Z,#$20,L0EE20
+        BRSET   >FanAfterRunFlags,Z,#$20,L0EE20          ; bit 5: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0488, cleared below $0489
         CMPA    $0488
         BCS     L0EE2A
-        BSET    >FanAfterRunFlags,Z,#$20
-        BCLR    >FanAfterRunFlags,Z,#$40
+        BSET    >FanAfterRunFlags,Z,#$20                 ; bit 5: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0488, cleared below $0489
+        BCLR    >FanAfterRunFlags,Z,#$40                 ; bit 6: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0486, cleared above $0487 (bits 6 and 5 exclusive)
 L0EE1E:
         BRA     L0EE96
 L0EE20:
         CMPA    $0489
         BCC     L0EE96
-        BCLR    >FanAfterRunFlags,Z,#$20
+        BCLR    >FanAfterRunFlags,Z,#$20                 ; bit 5: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0488, cleared below $0489
 L0EE2A:
         LDAA    >EngineRpm,Z
-        BRSET   >FanAfterRunFlags,Z,#$04,L0EE44
+        BRSET   >FanAfterRunFlags,Z,#$04,L0EE44          ; bit 2: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $0491, cleared above $0492 (bits 2 and 1 exclusive)
         CMPA    $0491
         BHI     L0EE4E
-        BSET    >FanAfterRunFlags,Z,#$04
-        BCLR    >FanAfterRunFlags,Z,#$02
+        BSET    >FanAfterRunFlags,Z,#$04                 ; bit 2: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $0491, cleared above $0492 (bits 2 and 1 exclusive)
+        BCLR    >FanAfterRunFlags,Z,#$02                 ; bit 1: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0493, cleared below $0494
         BRA     L0EE96
 L0EE44:
         CMPA    $0492
         BLS     L0EE96
-        BCLR    >FanAfterRunFlags,Z,#$04
+        BCLR    >FanAfterRunFlags,Z,#$04                 ; bit 2: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $0491, cleared above $0492 (bits 2 and 1 exclusive)
 L0EE4E:
-        BRSET   >FanAfterRunFlags,Z,#$02,L0EE64
+        BRSET   >FanAfterRunFlags,Z,#$02,L0EE64          ; bit 1: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0493, cleared below $0494
         CMPA    $0493
         BCS     L0EE86
-        BSET    >FanAfterRunFlags,Z,#$02
-        BCLR    >FanAfterRunFlags,Z,#$04
+        BSET    >FanAfterRunFlags,Z,#$02                 ; bit 1: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0493, cleared below $0494
+        BCLR    >FanAfterRunFlags,Z,#$04                 ; bit 2: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $0491, cleared above $0492 (bits 2 and 1 exclusive)
         BRA     L0EE96
 L0EE64:
         CMPA    $0494
         BCC     L0EE96
-        BCLR    >FanAfterRunFlags,Z,#$02
+        BCLR    >FanAfterRunFlags,Z,#$02                 ; bit 1: only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0493, cleared below $0494
         BRSET   >MonStatusCatBank1,Z,#$04,L0EE96         ; bit 2: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
         BRSET   >MonStatusCatBank2,Z,#$04,L0EE96         ; bit 2: test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
         BRSET   >MonStatusO2Resp1,Z,#$04,L0EE96          ; bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $1ADA8) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
@@ -23148,7 +23148,7 @@ L0F180:
         BRCLR   >Options0327,#$02,L0F198
         BRSET   >FuelModeFlags2,Z,#$80,L0F6DA            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L0F198:
-        BRSET   >MisfireFlags4,Z,#$08,L0F6DA
+        BRSET   >MisfireFlags4,Z,#$08,L0F6DA             ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         LDAA    >PurgeFlags,Z
         BITA    #$50
         LBNE    L0F6DA

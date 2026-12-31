@@ -272,7 +272,12 @@
  "MisfireFlags4": {
   "7": "SegmentRpm above the misfire rpm limit: hold for MisfireHoldRpm (MisfireTransient); 05293190AC keeps this in MisfireFlags5 bit 0",
   "6": "event hold: set on the pass that first sets MisfireFlags2 bit 6 and loads MisfireHoldEvent, cleared on the next pass (MisfireTransient)",
-  "5": "set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation"
+  "5": "set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation",
+  "4": "deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount",
+  "3": "set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5",
+  "2": "set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl",
+  "1": "set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte",
+  "0": "set by MisfireDeviation once MisfireEventCount passes the count at $2675, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9"
  },
  "MisfireFlags5": {
   "0": "not used in family B: only the CLR in MisfireReset writes it; the rpm-limit hold is MisfireFlags4 bit 7 here (in 05293190AC: SegmentRpm above the misfire rpm limit: hold (MisfireTransient))"
@@ -1037,6 +1042,7 @@
   "2": "evaporative system readiness incomplete (SAE readiness bit 2), worked out by ObdReadiness after its table rows: cleared when Options032C bit 7 is clear, FaultMem17 bit 7 or FaultMem03 bit 2 is set, or a monitor is complete: the LDP monitor (MonStatusLdp bit 1 set, bit 4 clear) with one of LdpFlags2 bits 7-5 set, or else the purge monitor (MonStatusPurge bit 1 set, bit 4 clear); set otherwise unless Scratch2 is not zero"
  },
  "TransMilState": {
+  "4": "transmission status received: set by CcdReceive when the transmission bus message reports a state (TransBusStatus bits 1-0) or a fault code (TransBusFaultCode); TransMilRequest acts only while it is set",
   "3": "MIL requested by the transmission: set with bit 0 by TransMilRequest when it reports the transmission fault (state 3); MilRequestControl does not take its MIL-off branch while it is set; ObdRequest reports the MIL as on in its fault count answer only while ControlFlagsC39 bit 4 is set and this bit is clear"
  },
  "ClosedLoop7B4": {
@@ -1134,5 +1140,40 @@
   "4": "sample timing started: set with bits 3 and 2 once CatMonDelay1 has counted CatMonSampleDelay passes (one main loop in two); while set CatMonitorBank1 counts CatMonTime1 up to CatMonTestLength; cleared when the test stops",
   "3": "upstream O2 high state of the switch counter: set when O2Scaled1 rises above CatMonUpHigh1 (CatMonUpSwitches1 counts each rise), cleared when it falls below CatMonUpLow1 (ClosedLoop711 plus CatMonUpHighOffset / CatMonUpLowOffset); set when sampling starts (CatMonitorBank1)",
   "2": "downstream O2 high state of the switch counter: set when O2DownScaled1 rises above CatMonDownHigh (CatMonDownSwitches1 counts each rise), cleared when it falls below CatMonDownLow; set when sampling starts (CatMonitorBank1)"
+ },
+ "FanAfterRunFlags": {
+  "7": "only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Hot at the stop: set while the engine is stopped when CoolantTemp is above FanAfterRunCoolantMin (FanAfterRunTimer then starts from FanAfterRunTimeHot, otherwise FanAfterRunTime)",
+  "6": "only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant low band: set when CoolantTemp is at or below $0486, cleared above $0487 (bits 6 and 5 exclusive)",
+  "5": "only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Coolant high band: set when CoolantTemp is at or above $0488, cleared below $0489",
+  "4": "only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP low band: set when Map is at or below $048D, cleared above $048E (bits 4 and 3 exclusive)",
+  "3": "only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. MAP high band: set when Map is at or above $048F, cleared below $0490",
+  "2": "only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm low band: set when EngineRpm is at or below $0491, cleared above $0492 (bits 2 and 1 exclusive)",
+  "1": "only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Rpm high band: set when EngineRpm is at or above $0493, cleared below $0494",
+  "0": "only with Options0321 bit 7, which is clear in both stock calibrations of this family, so FanOutputControl returns before it: not reached here. Start timer done: after a start FanOutputControl counts FanAfterRunTimer down with ControlFlags943 bit 5 clear and sets this bit at 0; then, in any band of bits 6-1 the timer reloads from $048C with ControlFlags943 bit 5 set, outside them it counts down with the bit clear (not while a catalyst or O2 response test runs, status bit 2). The whole byte is cleared while the engine is stopped"
+ },
+ "HwErrorFlags": {
+  "7": "IAC stepper drive feedback wrong: set by IacStepperDrive when the driver feedback in IoInputs0 bits 7-4 does not match the pattern for the stepper phase ($4020 table) with BatteryVolts2 at or above $A0 and the engine turning (EngineStateFlags bit 7); OutputFaultReport reports it as P0505 (FaultSet02 bit 1) and clears it",
+  "6": "knock sensor signal out of range: set by KnockSample when the filtered channel 1 value is at or above KnockSignalMax or below KnockSensorSignalMin and FaultSet06 bit 3 is not set yet; OutputFaultReport reports it as fault row $3B (FaultSet06 bit 3) and clears it; with that fault set the knock retard slots are cleared",
+  "5": "second knock channel signal out of range: as bit 6 for channel 2 (KnockSample, only with Options031F bit 6); reported as fault row $53 (FaultSet0B bit 3)"
+ },
+ "LdpRunFlags": {
+  "7": "an LDP test has reached a finishing state: set by LdpMonitor each time it moves the LDP state machine to state $09, $19, $29, $39, $49 or $59; with Options032C bit 7, PurgeFlowTest runs only once it is set (or MonStatusLdp bit 3)"
+ },
+ "MisfireFlags2": {
+  "5": "first misfire window of the drive cycle ended: set by MisfireCount at its first window end with a misfire record (with MonStatusMisfire bits 6 and 3, plus bit 0 when bit 4 is already set); while it is set this is not done again; cleared with the whole byte by MisfireReset"
+ },
+ "MisfireRecFlags3": {
+  "7": "set by ClosedLoopMonTimer in the plant test (with MonData645 bit 6) once Count3s has passed ClosedLoopMonDelay and MisfireThreshold634 is at or above ClosedLoop639; MonEnableCheck clears the byte when the plant test mode ends; MisfireCount copies the byte into Misfire62C with the misfire record",
+  "6": "more than one cylinder marked: in the plant test (ClosedLoopMonFlags bit 6, MonFlags64D bit 6) MisfireCount marks the misfiring cylinder in bits 5-0 (MisfireCylMarkByte) and sets this bit when more than one of them is set; copied into Misfire62C with the byte"
+ },
+ "PurgeFlowTestResult": {
+  "7": "set by ObdFaultCondition when the purge monitor row ($F056) reports its fault (fault entry $F158 with LdpFlags2 bit 3, $F156 otherwise); no instruction reads or clears it by name here",
+  "5": "purge flow seen by the rpm: set by PurgeFlowTest once PurgeTestRamp has reached PurgeTestRampMin and EngineRpm has risen above PurgeTestRpmStart by PurgeTestRpmRise or more (PurgeTestRpmRiseAlt with IdleFlags bit 6); the test passes and the rise becomes the result of test $53",
+  "4": "purge flow seen by the bank 2 trim: as bit 3 with PurgeTrimFilt2 and PurgeTestTrim2Start (only with Options031E bit 6); its drop is the result of test $52 when bit 3 is clear",
+  "3": "purge flow seen by the bank 1 trim: set by PurgeFlowTest when PurgeTrimFilt1 has fallen from PurgeTestTrim1Start by PurgeTestTrimDrop or more (PurgeTestTrimDropAlt with IdleFlags bit 6); the test passes and the drop becomes the result of test $52",
+  "2": "purge flow seen by the idle air: set by PurgeFlowTest when IacPosition has fallen from PurgeTestIacStart by PurgeFlowIacDrop or more (PurgeFlowIacDropAlt with IdleFlags bit 6); the test then passes (MonStatusPurge bit 3 cleared) and the drop becomes the result of service $06 test $51 ($FF without this bit)"
+ },
+ "PurgeLimitSelect": {
+  "1": "other limits for the purge tests of service $06: while it is set PurgeFlowTest sets bit 0 of ObdTid51Status, ObdTid52Status and ObdTid53Status, so ObdRequest reports the Alt limits; no instruction writes it by name here"
  }
 }
