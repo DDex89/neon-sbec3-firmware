@@ -3180,7 +3180,7 @@ L12286:
         BSET    >DriveFlags,Z,#$40                       ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)
 L12298:
         BRSET   >IoInputs0,Z,#$01,L122A4                 ; bit 0: speed control switch input (SwitchInputsRead, SpeedCtlCancelMonitor)
-        BRCLR   >SwitchPolarity,Z,#$01,L122A4
+        BRCLR   >SwitchPolarity,Z,#$01,L122A4            ; bit 0: bit 0 of the switch polarity word that SwitchInputsRead keeps (EORE, STE); SwitchInputsRead tests it after IoInputs0 bit 0, but both outcomes go to the same place
 L122A4:
         BRCLR   >Options031D,#$0A,L122B4
         ANDE    #$01F0
@@ -6025,7 +6025,7 @@ L13F3C:
         JSR     QspiCommandInit
         ORP     #$0100
 L13F44:
-        BSETW   >EepromAddr,Z,#$FFFF
+        BSETW   >EepromAddr,Z,#$FFFF                     ; EepromAddrLow.1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split (EepromFlags bit 4 set, bit 6 cleared); EepromAddrLow.0: see bit 1
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -6272,7 +6272,7 @@ L141AA:
         LDAB    >EepromData,Z
         STD     >TR6,Z
         BRCLR   >EepromFlags,Z,#$40,L14214               ; bit 6: word write: two bytes to write (set with bit 7 by SriMileageStore and OutputTestEeprom; EepromWriteService clears it)
-        BRSET   >EepromAddrLow,Z,#$03,L1420C
+        BRSET   >EepromAddrLow,Z,#$03,L1420C             ; bit 1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split (EepromFlags bit 4 set, bit 6 cleared); bit 0: see bit 1
         BSET    >CR6,Z,#$80
         LDAB    >EepromDataLow,Z
         STD     >TR7,Z
@@ -6340,7 +6340,7 @@ L142AE:
         BSET    >EepromFlags,Z,#$02                      ; bit 1: readback-table work pending; EepromReadbackTableOffset is the table byte offset (EepromWriteService / EepromWriteQueue)
 L142B6:
         BCLR    >EepromFlags,Z,#$A0                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set); bit 5: write in progress (EepromWriteService)
-        BSETW   >EepromAddr,Z,#$FFFF
+        BSETW   >EepromAddr,Z,#$FFFF                     ; EepromAddrLow.1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split (EepromFlags bit 4 set, bit 6 cleared); EepromAddrLow.0: see bit 1
 L142C0:
         RTS
 
@@ -6968,8 +6968,8 @@ L149C8:
 ;---------------------------------------------------------------------------------------------------
 BusEepromWrite:
         BRCLR   >BusMsgFlags,Z,#$20,L14A70               ; bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
-        BRSET   >BusMsg91Byte1,Z,#$40,L14A6C
-        BRSET   >BusMsg91Byte1,Z,#$80,L14A66
+        BRSET   >BusMsg91Byte1,Z,#$40,L14A6C             ; bit 6: with bit 6 set BusEepromWrite only sets BusMsgFlags bit 7, without a write (checked before bit 7; see bit 7)
+        BRSET   >BusMsg91Byte1,Z,#$80,L14A66             ; bit 7: first data byte of the CCD bus message $91 (an EEPROM request), taken by CcdReceive while CcdTx54Index is $12 and no request is pending (BusMsgFlags bit 5); bits 3-0 select the entry; with bit 7 set (bit 6 clear) BusEepromWrite only sets BusMsgFlags bit 6, without a write; CcdTransmit clears the byte
         BRSET   >EepromFlags,Z,#$80,L14A70               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BRSET   >EepromFlags,Z,#$08,L14A70               ; bit 3: bus message $91 write request, first kind (BusEepromWrite -> EepromWriteQueue)
         BRSET   >EepromFlags,Z,#$04,L14A70               ; bit 2: bus message $91 write request, second kind (BusEepromWrite -> EepromWriteQueue)
@@ -15894,7 +15894,7 @@ L1ABB0:
         LDY     #$368B
         JSR     ReportFault
 L1ABC8:
-        BRCLR   >ControlFlagsC33,Z,#$02,L1ABF4
+        BRCLR   >ControlFlagsC33,Z,#$02,L1ABF4           ; bit 1: MAP supply fault confirmed at reset: set by Reset with FaultSet11 bit 7 (see SystemFlags00A bit 2); while it is set MapSensorMonitor reads ADC channel 0 directly and checks it against $3DA9 and MapRawHighLimit instead of its rpm and throttle window; no instruction clears it here
         LDAA    #$20
         ORP     #$00E0
         STAA    >ADCTL1_L,Z
@@ -18545,7 +18545,7 @@ L1C720:
         BCS     L1C740
         BRSET   >Options0325,#$20,L1C75C                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRSET   >Options0321,#$20,L1C73A                 ; bit 5: GearStateUpdate selects L1187A when set; Options0324 bit 6 also selects this path
-        BRSET   >BusFlags9CE,Z,#$80,L1C75C
+        BRSET   >BusFlags9CE,Z,#$80,L1C75C               ; bit 7: first data byte of the CCD bus message $DC, stored by CcdReceive; with Options0325 bit 5 and Options0321 bit 5 clear, AcClutchSpark takes its other branch while bit 7 is set; SpeedCtlShift loads the byte
         BRA     L1C740
 L1C73A:
         BRCLR   >ControlFlags943,Z,#$20,L1C75C           ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it

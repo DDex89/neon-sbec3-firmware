@@ -694,6 +694,7 @@
   "5": "power-down EEPROM work running (CheckPowerDown); Reset and PnSwitchMonitor read it",
   "4": "codes cleared at reset after a failed RAM check (Reset)",
   "3": "fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it",
+  "2": "MAP low at power-down: CheckPowerDown reads the MAP channel (ADC channel 0) up to three times at key-off; still below $3DA9, it reports fault entry $3A4B and sets the bit, otherwise it clears it; kept in the NV range; at the next Reset with bit 1 set, a MapRawStart below $3DA9 confirmed by two more channel 0 readings sets FaultSet11 bit 7 (P1296, no 5 V to the MAP sensor) and ControlFlagsC33 bit 1",
   "1": "NV checksum checked at reset (Reset)",
   "0": "fuel sender reading below FuelSenderLowLevel (FuelSenderMonitor)"
  },
@@ -1017,5 +1018,32 @@
  },
  "Ic4Flags": {
   "4": "set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte"
+ },
+ "ControlFlagsC33": {
+  "7": "knock learn decay pass armed (KnockLearnDecayFlag)",
+  "6": "hot-coolant idle step active (IdleTargetControl, IacShiftStepApply); read by spark trim and purge test",
+  "5": "engine turning for 1024 main-loop passes (about 13 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset",
+  "4": "fuel trim adjust value differs from the stored copy (Reset, FuelTrimAdjustStore)",
+  "2": "hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM",
+  "1": "MAP supply fault confirmed at reset: set by Reset with FaultSet11 bit 7 (see SystemFlags00A bit 2); while it is set MapSensorMonitor reads ADC channel 0 directly and checks it against $3DA9 and MapRawHighLimit instead of its rpm and throttle window; no instruction clears it here",
+  "0": "MIL lamp check done since the engine started (MilLampUpdate)"
+ },
+ "EepromAddrLow": {
+  "1": "low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split (EepromFlags bit 4 set, bit 6 cleared)",
+  "0": "see bit 1"
+ },
+ "BusFlags9CE": {
+  "7": "first data byte of the CCD bus message $DC, stored by CcdReceive; with Options0325 bit 5 and Options0321 bit 5 clear, AcClutchSpark takes its other branch while bit 7 is set; SpeedCtlShift loads the byte",
+  "1": "with Options0325 bit 5 and Options0321 bit 5 clear, IdleRpmTarget compares $1DE2 with its target only while it is set (see bit 7)"
+ },
+ "BusIdleByte": {
+  "7": "first data byte of the CCD bus message $A1, stored by CcdReceive (which also clears BusMsgSilentCount and FaultSet0D bit 0); IdleRpmTarget: with bit 7 set and a value in bits 6-0, and SwitchInputs bit 0 set, it sets the idle target from that value (IdleFlags7 bit 4); with bit 7 set it also skips the branch after its IdleLowVoltsTimer check"
+ },
+ "BusMsg91Byte1": {
+  "7": "first data byte of the CCD bus message $91 (an EEPROM request), taken by CcdReceive while CcdTx54Index is $12 and no request is pending (BusMsgFlags bit 5); bits 3-0 select the entry; with bit 7 set (bit 6 clear) BusEepromWrite only sets BusMsgFlags bit 6, without a write; CcdTransmit clears the byte",
+  "6": "with bit 6 set BusEepromWrite only sets BusMsgFlags bit 7, without a write (checked before bit 7; see bit 7)"
+ },
+ "SwitchPolarity": {
+  "0": "bit 0 of the switch polarity word that SwitchInputsRead keeps (EORE, STE); SwitchInputsRead tests it after IoInputs0 bit 0, but both outcomes go to the same place"
  }
 }

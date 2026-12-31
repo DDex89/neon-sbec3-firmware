@@ -18921,7 +18921,7 @@ L0C460:
         LDAA    >IdleLowVoltsTimer,Z
         CMPA    >IdleLowVoltsTime
         LBHI    L0C4B8
-        BRSET   >BusIdleByte,Z,#$80,L0C4B8
+        BRSET   >BusIdleByte,Z,#$80,L0C4B8               ; bit 7: first data byte of the CCD bus message $A1, stored by CcdReceive (which also clears BusMsgSilentCount and FaultSet0D bit 0); IdleRpmTarget: with bit 7 set and a value in bits 6-0, and SwitchInputs bit 0 set, it sets the idle target from that value (IdleFlags7 bit 4); with bit 7 set it also skips the branch after its IdleLowVoltsTimer check
         BRSET   >Options0325,#$20,L0C486                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
         BRCLR   >DriveFlags,Z,#$20,L0C4B8                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L0C486:
@@ -18959,7 +18959,7 @@ L0C4E0:
 L0C4EC:
         BRSET   >Options0325,#$20,L0C50C                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
         BRSET   >Options0321,#$20,L0C50C                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
-        BRCLR   >BusFlags9CE,Z,#$02,L0C50C
+        BRCLR   >BusFlags9CE,Z,#$02,L0C50C               ; bit 1: with Options0325 bit 5 and Options0321 bit 5 clear, IdleRpmTarget compares $1DE2 with its target only while it is set (see bit 7)
         LDD     $1DE2
         CPD     >ScratchE,Z
         BLS     L0C50C
@@ -19553,7 +19553,7 @@ L0CB74:
         STAA    <Baro,Z
 L0CB9A:
         BRCLR   <SystemFlags00A,Z,#$02,L0CBE0            ; bit 1: NV checksum checked at reset (Reset)
-        BRCLR   <SystemFlags00A,Z,#$04,L0CBE0
+        BRCLR   <SystemFlags00A,Z,#$04,L0CBE0            ; bit 2: MAP low at power-down: CheckPowerDown reads the MAP channel (ADC channel 0) up to three times at key-off; still below $3DA9, it reports fault entry $3A4B and sets the bit, otherwise it clears it; kept in the NV range; at the next Reset with bit 1 set, a MapRawStart below $3DA9 confirmed by two more channel 0 readings sets FaultSet11 bit 7 (P1296, no 5 V to the MAP sensor) and ControlFlagsC33 bit 1
         LDAA    >MapRawStart,Z
         CMPA    $3DA9
         BCC     L0CBE0
@@ -19573,7 +19573,7 @@ L0CBC2:
         AIX     #$FFFF
         BNE     L0CBB0
         BSET    >FaultSet11,Z,#$80                       ; bit 7: P1296
-        BSET    >ControlFlagsC33,Z,#$02
+        BSET    >ControlFlagsC33,Z,#$02                  ; bit 1: MAP supply fault confirmed at reset: set by Reset with FaultSet11 bit 7 (see SystemFlags00A bit 2); while it is set MapSensorMonitor reads ADC channel 0 directly and checks it against $3DA9 and MapRawHighLimit instead of its rpm and throttle window; no instruction clears it here
 L0CBE0:
         LDAA    #$FF
         STAA    >KnockThresholdNow,Z
@@ -20260,10 +20260,10 @@ L0D40C:
         BNE     L0D408
         LDY     #$3A4B
         JSR     ReportFault
-        BSET    <SystemFlags00A,Z,#$04
+        BSET    <SystemFlags00A,Z,#$04                   ; bit 2: MAP low at power-down: CheckPowerDown reads the MAP channel (ADC channel 0) up to three times at key-off; still below $3DA9, it reports fault entry $3A4B and sets the bit, otherwise it clears it; kept in the NV range; at the next Reset with bit 1 set, a MapRawStart below $3DA9 confirmed by two more channel 0 readings sets FaultSet11 bit 7 (P1296, no 5 V to the MAP sensor) and ControlFlagsC33 bit 1
         BRA     L0D432
 L0D42E:
-        BCLR    <SystemFlags00A,Z,#$04
+        BCLR    <SystemFlags00A,Z,#$04                   ; bit 2: MAP low at power-down: CheckPowerDown reads the MAP channel (ADC channel 0) up to three times at key-off; still below $3DA9, it reports fault entry $3A4B and sets the bit, otherwise it clears it; kept in the NV range; at the next Reset with bit 1 set, a MapRawStart below $3DA9 confirmed by two more channel 0 readings sets FaultSet11 bit 7 (P1296, no 5 V to the MAP sensor) and ControlFlagsC33 bit 1
 L0D432:
         BCLR    <SystemFlags00A,Z,#$20                   ; bit 5: power-down EEPROM work running (CheckPowerDown); Reset and PnSwitchMonitor read it
 L0D436:

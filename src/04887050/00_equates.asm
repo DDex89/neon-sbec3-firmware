@@ -12,6 +12,7 @@ SystemFlags00A   equ $0008        ; $F8008
 ;                 bit 5: power-down EEPROM work running (CheckPowerDown); Reset and PnSwitchMonitor read it
 ;                 bit 4: codes cleared at reset after a failed RAM check (Reset)
 ;                 bit 3: fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it
+;                 bit 2: MAP low at power-down: CheckPowerDown reads the MAP channel (ADC channel 0) up to three times at key-off; still below $3DA9, it reports fault entry $3A4B and sets the bit, otherwise it clears it; kept in the NV range; at the next Reset with bit 1 set, a MapRawStart below $3DA9 confirmed by two more channel 0 readings sets FaultSet11 bit 7 (P1296, no 5 V to the MAP sensor) and ControlFlagsC33 bit 1
 ;                 bit 1: NV checksum checked at reset (Reset)
 ;                 bit 0: fuel sender reading below FuelSenderLowLevel (FuelSenderMonitor)
 ThrottleClosed   equ $0009        ; $F8009
@@ -363,6 +364,7 @@ ControlFlagsC33  equ $010F        ; $F810F
 ;                 bit 5: engine turning for 1024 main-loop passes (about 13 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
 ;                 bit 4: fuel trim adjust value differs from the stored copy (Reset, FuelTrimAdjustStore)
 ;                 bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
+;                 bit 1: MAP supply fault confirmed at reset: set by Reset with FaultSet11 bit 7 (see SystemFlags00A bit 2); while it is set MapSensorMonitor reads ADC channel 0 directly and checks it against $3DA9 and MapRawHighLimit instead of its rpm and throttle window; no instruction clears it here
 ;                 bit 0: MIL lamp check done since the engine started (MilLampUpdate)
 ControlFlagsC39  equ $0110        ; $F8110
 ;                 bit 7: set at reset; MilRequestControl clears it at its first pass with the key on and the engine stopped (with DiagModeFlags = 2), probably the start of the key-on lamp sequence
@@ -1158,6 +1160,7 @@ MapRawStart      equ $033E        ; $F833E
 ReadMapA81       equ $033F        ; $F833F
 FlexSensorA8F    equ $0340        ; $F8340
 SwitchPolarity   equ $0341        ; $F8341
+;                 bit 0: bit 0 of the switch polarity word that SwitchInputsRead keeps (EORE, STE); SwitchInputsRead tests it after IoInputs0 bit 0, but both outcomes go to the same place
 FlexEthanolScaled equ $0343        ; $F8343
 StoredFlexEthanol equ $0344        ; $F8344
 FuelTrimAdjustValue equ $0347        ; $F8347
@@ -1508,6 +1511,8 @@ BusMsgFlags      equ $045B        ; $F845B
 ;                 bit 1: bus security exchange step (CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested there before the next step
 ;                 bit 0: engine-off time received from the bus (CcdReceive); BatteryTempInputs reads it
 BusMsg91Byte1    equ $045C        ; $F845C
+;                 bit 7: first data byte of the CCD bus message $91 (an EEPROM request), taken by CcdReceive while CcdTx54Index is $12 and no request is pending (BusMsgFlags bit 5); bits 3-0 select the entry; with bit 7 set (bit 6 clear) BusEepromWrite only sets BusMsgFlags bit 6, without a write; CcdTransmit clears the byte
+;                 bit 6: with bit 6 set BusEepromWrite only sets BusMsgFlags bit 7, without a write (checked before bit 7; see bit 7)
 BusMsg91Byte2    equ $045D        ; $F845D
 CcdTx54Index     equ $045E        ; $F845E
 BusTimeout1      equ $0460        ; $F8460
@@ -1518,6 +1523,8 @@ FuelUsedWord     equ $0464        ; $F8464
 DistancePulses   equ $0466        ; $F8466
 BusMsg02Scaled   equ $0467        ; $F8467
 BusFlags9CE      equ $0469        ; $F8469
+;                 bit 7: first data byte of the CCD bus message $DC, stored by CcdReceive; with Options0325 bit 5 and Options0321 bit 5 clear, AcClutchSpark takes its other branch while bit 7 is set; SpeedCtlShift loads the byte
+;                 bit 1: with Options0325 bit 5 and Options0321 bit 5 clear, IdleRpmTarget compares $1DE2 with its target only while it is set (see bit 7)
 VinIndex         equ $046A        ; $F846A
 FuelLevelScaled  equ $046B        ; $F846B
 FuelSenderScaled equ $046C        ; $F846C
@@ -1569,6 +1576,8 @@ OutputStatusPrev equ $0482        ; $F8482
 AsdRelay940      equ $0484        ; $F8484
 EepromAddr       equ $0486        ; $F8486
 EepromAddrLow    equ $0487        ; $F8487
+;                 bit 1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split (EepromFlags bit 4 set, bit 6 cleared)
+;                 bit 0: see bit 1
 EepromData       equ $0488        ; $F8488
 EepromDataLow    equ $0489        ; $F8489
 EepromFlags      equ $048A        ; $F848A
@@ -2006,6 +2015,7 @@ GearStateFlags   equ $0662        ; $F8662
 ;                 bit 2: set with bit 7 when the shift idle delay ends (GearStateUpdate)
 ;                 bit 1: not used in family A: no instruction sets, clears or tests it (in 05293190AC: gear idle step duration finished (GearStateUpdate))
 BusIdleByte      equ $0663        ; $F8663
+;                 bit 7: first data byte of the CCD bus message $A1, stored by CcdReceive (which also clears BusMsgSilentCount and FaultSet0D bit 0); IdleRpmTarget: with bit 7 set and a value in bits 6-0, and SwitchInputs bit 0 set, it sets the idle target from that value (IdleFlags7 bit 4); with bit 7 set it also skips the branch after its IdleLowVoltsTimer check
 IdleFlags        equ $0664        ; $F8664
 ;                 bit 7: closed throttle while rolling at or above IdleRollSpeed (coast), or IacStepFlags bit 0 (IdleStateUpdate)
 ;                 bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
