@@ -9505,7 +9505,7 @@ L0695E:
         BCC     L06970
         LDAA    #$FF
 L06970:
-        BRCLR   >DecelFlags,Z,#$20,L06982
+        BRCLR   >DecelFlags,Z,#$20,L06982                ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - $0E55 once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >DecelRampStart
         SUBB    $0E55
         CBA
@@ -9513,7 +9513,7 @@ L06970:
 L06982:
         ORP     #$00E0
 L06986:
-        BCLR    >DecelFlags,Z,#$20
+        BCLR    >DecelFlags,Z,#$20                       ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - $0E55 once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >DecelRampTimer,Z
         SUBB    $0E5B
         BCS     L069BC
@@ -9537,7 +9537,7 @@ L069BC:
         CLRA
         LBRA    L06A4C
 L069C6:
-        BSET    >DecelFlags,Z,#$20
+        BSET    >DecelFlags,Z,#$20                       ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - $0E55 once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >EngineRpm,Z
         CMPB    >DecelRampRpmMin
         BCS     L069E4
@@ -10770,7 +10770,7 @@ L07654:
         BRA     L0765E
 L07656:
         BSET    >FuelEventFlags,Z,#$80                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule)
-        BCLR    >EngineStateFlags,Z,#$20
+        BCLR    >EngineStateFlags,Z,#$20                 ; bit 5: cleared by FuelEventSchedule at the first reference event of a start (with FuelEventFlags bit 7 set); no instruction sets it here
 L0765E:
         LDAB    >FuelEventFlags,Z
         TBA
@@ -10876,7 +10876,7 @@ L07750:
         STAA    >FuelEventFlags,Z
         BRA     L07790
 L0778C:
-        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
+        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends; bit 5: middle bit of the start pulse hold step count (see bit 6); bit 4: low bit of the start pulse hold step count (see bit 6); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 L07790:
         LDAA    >EngineRpm,Z
         LDX     #InjectionModeRpmFactor
@@ -10906,7 +10906,7 @@ L077CE:
         JSR     StartPulseCurrent
 L077D6:
         BRCLR   >FuelEventFlags,Z,#$08,L077E0            ; bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
-        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
+        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends; bit 5: middle bit of the start pulse hold step count (see bit 6); bit 4: low bit of the start pulse hold step count (see bit 6); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 L077E0:
         RTS
 
@@ -11198,10 +11198,10 @@ L07AA4:
         JSR     ScaleByFraction
 L07AB2:
         STE     >FinishFuel6D4,Z
-        BRCLR   >FuelPulseOptFlags,Z,#$04,L07AD4
+        BRCLR   >FuelPulseOptFlags,Z,#$04,L07AD4         ; bit 2: fuel pulse override: FinishFuelPulse replaces the pulse with FinishFuelC52(:C53), and ClosedLoopManager resets the trims of both banks (bank flags bits 7-6); no writer here (see bit 3)
         LDAA    >FinishFuelC52,Z
         CLRB
-        BRSET   >FuelPulseOptFlags,Z,#$08,L07ACC
+        BRSET   >FuelPulseOptFlags,Z,#$08,L07ACC         ; bit 3: with bit 2: FinishFuelPulse takes the override pulse from FinishFuelC52 alone (low byte zero) instead of the word FinishFuelC52:C53; no instruction writes the byte here (RAM is cleared at reset; only an SCI RAM write can set it)
         LDAB    >FinishFuelC53,Z
 L07ACC:
         LSRD

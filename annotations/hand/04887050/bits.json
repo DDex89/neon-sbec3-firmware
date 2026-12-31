@@ -1009,5 +1009,32 @@
   "3": "bank 2 downstream sensor rich: set by O2SwitchState when the scaled downstream reading ($0F of the block) is above the downstream target ($1C), cleared otherwise; these routines reach it through the block pointer (offset $1E), not by name",
   "2": "bank 2 slow step allowed: set with bit 4 (above); O2DownTrim moves the slow step only while it is set; cleared by ClosedLoopManager with the trim resets; these routines reach it through the block pointer (offset $1E), not by name",
   "1": "bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set"
+ },
+ "FuelEventFlags": {
+  "7": "first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule)",
+  "6": "high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends",
+  "5": "middle bit of the start pulse hold step count (see bit 6)",
+  "4": "low bit of the start pulse hold step count (see bit 6)",
+  "3": "start pulse hold running (FuelEventHold, FuelEventSchedule)",
+  "2": "start pulse of the first kind done (FuelEventStart, FuelEventSchedule)",
+  "1": "start pulse of the second kind done (FuelEventStart, FuelEventSchedule)",
+  "0": "start pulse of the third kind done (FuelEventStart, FuelEventSchedule)"
+ },
+ "FuelPulseOptFlags": {
+  "3": "with bit 2: FinishFuelPulse takes the override pulse from FinishFuelC52 alone (low byte zero) instead of the word FinishFuelC52:C53; no instruction writes the byte here (RAM is cleared at reset; only an SCI RAM write can set it)",
+  "2": "fuel pulse override: FinishFuelPulse replaces the pulse with FinishFuelC52(:C53), and ClosedLoopManager resets the trims of both banks (bank flags bits 7-6); no writer here (see bit 3)",
+  "1": "spark override: CalcSpark takes CalcSparkC51 as the advance, and SparkEventCalc skips the A/C, event and O2 spark terms; no writer here (see bit 3)"
+ },
+ "DecelFlags": {
+  "5": "load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - $0E55 once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown"
+ },
+ "EngineStateFlags": {
+  "7": "engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)",
+  "5": "cleared by FuelEventSchedule at the first reference event of a start (with FuelEventFlags bit 7 set); no instruction sets it here",
+  "4": "start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel",
+  "3": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
+  "2": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
+  "1": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
+  "0": "first reference pulse seen, start pulse still due (cleared by StartInjectorPulse)"
  }
 }

@@ -2779,7 +2779,7 @@ L11E42:
 L11E5A:
         STAB    >RpmCurveValue,Z
         BRCLR   >ControlFlags943,Z,#$10,L11FDC           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BCLR    >EngineStateFlags,Z,#$8E                 ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm); bit 3: cleared at stall only, never set in 05293190AC; bit 2: cleared at stall only, never set in 05293190AC; bit 1: cleared at stall only, never set in 05293190AC
+        BCLR    >EngineStateFlags,Z,#$8E                 ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm); bit 3: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here; bit 2: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here; bit 1: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here
         BCLR    >SparkFlags,Z,#$20                       ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
         LDAA    >RefPeriod,Z
         CMPA    #$20
@@ -17810,7 +17810,7 @@ L1BFA0:
 L1BFA8:
         TBA
         STAA    >SparkAdvanceSum,Z
-        BRCLR   >FuelPulseOptFlags,Z,#$02,L1BFBA
+        BRCLR   >FuelPulseOptFlags,Z,#$02,L1BFBA         ; bit 1: spark override: CalcSpark takes CalcSparkC51 as the advance, and SparkEventCalc skips the A/C, event and O2 spark terms; no writer here (see bit 3)
         LDAA    >CalcSparkC51,Z
         BRA     L1BFE8
 L1BFBA:
@@ -19414,7 +19414,7 @@ SparkEventCalc:
         LDAB    >SparkValueD0F,Z
         SXT
         STD     <MisfireWork,Z
-        BRSET   >FuelPulseOptFlags,Z,#$02,L1D09A
+        BRSET   >FuelPulseOptFlags,Z,#$02,L1D09A         ; bit 1: spark override: CalcSpark takes CalcSparkC51 as the advance, and SparkEventCalc skips the A/C, event and O2 spark terms; no writer here (see bit 3)
         BRSET   >SparkFaultFlags,Z,#$20,L1D09A           ; bit 5: idle spark hold: cleared when the throttle closes, on a gear change or by a diagnostic command; read by the spark and idle code
         JSR     AcSparkRate
         LDAB    >AcSpark,Z

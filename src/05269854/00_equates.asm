@@ -1243,6 +1243,9 @@ AcWotCutTimer    equ $0392        ; $F8392
 AcLaunchCutTimer equ $0393        ; $F8393
 MonStartDelay    equ $0394        ; $F8394
 FuelPulseOptFlags equ $0395        ; $F8395
+;                 bit 3: with bit 2: FinishFuelPulse takes the override pulse from FinishFuelC52 alone (low byte zero) instead of the word FinishFuelC52:C53; no instruction writes the byte here (RAM is cleared at reset; only an SCI RAM write can set it)
+;                 bit 2: fuel pulse override: FinishFuelPulse replaces the pulse with FinishFuelC52(:C53), and ClosedLoopManager resets the trims of both banks (bank flags bits 7-6); no writer here (see bit 3)
+;                 bit 1: spark override: CalcSpark takes CalcSparkC51 as the advance, and SparkEventCalc skips the A/C, event and O2 spark terms; no writer here (see bit 3)
 CalcSparkC51     equ $0396        ; $F8396
 FinishFuelC52    equ $0397        ; $F8397
 FinishFuelC53    equ $0398        ; $F8398
@@ -1752,6 +1755,9 @@ IdleFlareFlags   equ $055C        ; $F855C
 ;                 bit 3: throttle opened since the last flare check (IdleFlareCheck)
 FuelEventFlags   equ $055D        ; $F855D
 ;                 bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule)
+;                 bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends
+;                 bit 5: middle bit of the start pulse hold step count (see bit 6)
+;                 bit 4: low bit of the start pulse hold step count (see bit 6)
 ;                 bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 ;                 bit 2: start pulse of the first kind done (FuelEventStart, FuelEventSchedule)
 ;                 bit 1: start pulse of the second kind done (FuelEventStart, FuelEventSchedule)
@@ -1801,14 +1807,16 @@ DecelLean7BE     equ $0586        ; $F8586
 EventSparkHoldCount equ $0587        ; $F8587
 EngineStateFlags equ $0588        ; $F8588
 ;                 bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
+;                 bit 5: cleared by FuelEventSchedule at the first reference event of a start (with FuelEventFlags bit 7 set); no instruction sets it here
 ;                 bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
-;                 bit 3: cleared at stall only, never set in 05293190AC
-;                 bit 2: cleared at stall only, never set in 05293190AC
-;                 bit 1: cleared at stall only, never set in 05293190AC
+;                 bit 3: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here
+;                 bit 2: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here
+;                 bit 1: cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here
 ;                 bit 0: first reference pulse seen, start pulse still due (cleared by StartInjectorPulse)
 InjectorFuel80A  equ $0589        ; $F8589
 FuelPulseAdder   equ $058B        ; $F858B
 DecelFlags       equ $058D        ; $F858D
+;                 bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - $0E55 once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
 DecelRampTimer   equ $058E        ; $F858E
 DecelFuelRamp    equ $058F        ; $F858F
 DecelRampValue   equ $0590        ; $F8590
