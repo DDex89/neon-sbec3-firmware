@@ -250,15 +250,17 @@ cross-project documentation audit that stays there.
     routines, its hex operands occur in the code, it names no image, fault code or table row, and the whole
     byte goes over (with "see bit N" targets); reference texts of the same bytes replaced the same way: B 61
     texts (298 -> 242 untexted), C 37 (332 -> 300); rerun after the last A batches: B 21 more (221 left),
-    C 7 more (293 left). What is left: bytes A texts too, where the carry refused (other operands, such as
-    the TCC and speed control scalars, or other code: SpeedCtlNibble, TccMapDropFlags, PurgeCellFlags,
-    VssEdgeState, ThrottleState, IdleAcFlags, O2 heater/cross/no-activity bytes, monitor status and ObdTid
-    status bytes, MainLoopCounter), to be written per family; and family-only bytes (B: MonData644-64F,
-    MonFlags64E, CatMonResultFlags, HwErrorFlags, DiagFlags, LdpCycleFlags, PurgeFlowTestResult, TransMilState;
-    C: DevPort*, SecurityStatus, NvFlags18A, PnSwitchMonFlags, SpeedCtlSwitchFlags, O2ActivityFlags,
-    O2NoActivityFlags, EventOption632/633). The rest is family code to read separately;
-    RAM descriptions,
-    table texts and the catalogue pages.
+    C 7 more (293 left). 2026-12-31/2027-01-01, written per family from the code: `bit_text_carry.py`
+    translates hex operands between lined-up routines (difflib on the mnemonics, only when every image of the
+    family agrees) and takes B texts as the source with `--from-B` (B to C); the rest read routine by routine
+    (B: TID status, IO, MAP supply, O2 cross-check, heater and no-activity bytes, monitor status, the plant
+    test of new vehicles MonData644-64F/MonTaskB-E, catalyst and LDP; C: the same groups plus DevPort*,
+    security, NvFlags18A, the CCD $BE/$DC bytes, starter cut, the bank 2 O2 block, purge cells, purge flow
+    test results and the readiness table at $1FC1E). Result: 0 bits used without a text on 04887050, 05269854,
+    05293013AC, 05007038 and 05293148AA (flag_xref --all), bit_text_routines 0 reported, 9 images
+    byte-identical. Still open in this item: the 256 KiB images (05293190AC 455 bits used without a text,
+    05269833AH 433, 05269833AI 434, 05032017AA 444; most of them are the same bytes the 128 KiB texts now
+    cover), RAM descriptions, table texts and the catalogue pages.
 - [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF
   addresses and addresses embedded in prose, table axes, data widths and scaling. Do not copy
   reference-ROM addresses into another variant or expose runtime RAM as editable ROM calibration.
