@@ -12,6 +12,7 @@ SystemFlags00A   equ $0008        ; $F8008
 ;                 bit 5: power-down EEPROM work running (CheckPowerDown); Reset and PnSwitchMonitor read it
 ;                 bit 4: codes cleared at reset after a failed RAM check (Reset)
 ;                 bit 3: fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it
+;                 bit 2: MAP low at power-down: CheckPowerDown reads the MAP channel (ADC channel 0) up to three times at key-off; still below $3DD4, it reports fault entry $3788 and sets the bit, otherwise it clears it; kept in the NV range; at the next Reset with bit 1 set, a MapRawStart below $3DD4 confirmed by two more channel 0 readings sets FaultSet06 bit 4 (P0106) and ControlFlagsC33 bit 1
 ;                 bit 1: NV checksum checked at reset (Reset)
 ;                 bit 0: fuel sender reading below FuelSenderLowLevel (FuelSenderMonitor)
 ThrottleClosed   equ $0009        ; $F8009
@@ -63,6 +64,9 @@ FlexStartFlags   equ $0036        ; $F8036
 ;                 bit 1: cleared when the flex sensor start value is averaged (FlexSensorCheck)
 ;                 bit 0: cleared when the flex sensor start value is averaged (FlexSensorCheck)
 VacLeakFlags     equ $0037        ; $F8037
+;                 bit 7: LDP switch input seen with the pump solenoid off: LdpCircuitCheck sets it (clearing bit 6 and LdpCircuitCount) while IoInputs0 bit 1 is set and the LDP output is not driven, and clears it while the input is clear; LdpMonitor reads it with bit 6 at its test start (LdpFlags2 bit 5 when the input is clear, bit 7 clear and bit 6 set)
+;                 bit 6: LDP switch input stayed clear while purging: LdpCircuitCheck counts LdpCircuitCount up on MainLoopPhaseMask bit 3 passes with PurgeDuty at or above LdpCircuitDutyMin (down below it) while IoInputs0 bit 1 is clear, and sets it at LdpCircuitCountMax; cleared when the input is seen (bit 7) and when the circuit check drives the LDP output (IoDriver62 bit 13, MonStatusPurge bit 2)
+;                 bit 5: downstream O2 response result ready: O2DownResponseMonitor sets it when it has measured O2DownResponseTime (with O2TestFlags bit 0) or after a failed test (O2DownResponseTime $FF, fault entry $3940 unless bit 3 is set); no instruction reads or clears it here
 ;                 bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
 ;                 bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
 ;                 bit 1: cam/crank offset to be stored, second kind (CamCrankRelation)
@@ -171,7 +175,19 @@ O2HeaterFlags2   equ $00AB        ; $F80AB
 ;                 bit 1: O2 heater test: descriptor sensor 3 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
 ;                 bit 0: O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
 O2HeaterFlags    equ $00AC        ; $F80AC
+;                 bit 7: sensor 1 (descriptor at $1A0D6) in the key-off heater test: set by O2HeaterMonitor when the test starts, with Options031E bit 7 and the sensor's fault bits (named in its descriptor) clear; cleared when the sensor leaves the test (its reading passes the descriptor limit in O2HeaterSampleStep, it is dropped in O2HeaterTest or finished in O2HeaterResult), and its stage byte then gets O2HeaterSample; with bits 7-4 all clear the test ends (O2HeaterWork bit 6)
+;                 bit 6: sensor 2 (descriptor at $1A100) in the key-off heater test: as bit 7, with Options031E bit 6
+;                 bit 5: sensor 3 (descriptor at $1A12A) in the key-off heater test: as bit 7, with Options031E bit 5
+;                 bit 4: sensor 4 (descriptor at $1A154) in the key-off heater test: as bit 7, with Options031E bit 4
 O2HeaterWork     equ $00AD        ; $F80AD
+;                 bit 7: key-off heater test started: set by O2HeaterMonitor when it starts the test (the start keeps only bit 4 of the byte); no instruction reads it by name here
+;                 bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
+;                 bit 5: heater test stopped early: set with bit 6 in the IoInputs0 bit 2 case; with it set the end of the test does not mark sensors still in stage 4 as failed (O2HeaterFlags2)
+;                 bit 4: engine warm at key-off: set by CheckPowerDown when CoolantTemp is above $3D59 at power-down, cleared otherwise; kept through the heater test start; O2NoActivityCold runs its cold-start sensor check only while it is set (with Options032D bit 0) and clears it when its window (Count191ms against O2NoActivityTime) has passed
+;                 bit 3: sensor 1 reading below O2NoActivityLowRaw during the heater test: ORed in by O2HeaterTest (descriptor byte $1D) for a sensor enabled in Options031E; O2NoActivityCold uses it at the next cold start (descriptor byte $0D) and clears bits 3-0 when it is done
+;                 bit 2: as bit 3 for sensor 2
+;                 bit 1: as bit 3 for sensor 3
+;                 bit 0: as bit 3 for sensor 4
 O2HeaterTimer    equ $00AE        ; $F80AE
 O2Heater10C      equ $00B0        ; $F80B0
 O2HeaterCount    equ $00B2        ; $F80B2
@@ -184,9 +200,11 @@ MonStatusCatBank2 equ $00B4        ; $F80B4
 MonStatusO2Resp1 equ $00B5        ; $F80B5
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0133 fault seen (FaultStatusMap); no routine names the bit here
+;                 bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $1ADA8) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 MonStatusO2Resp2 equ $00B6        ; $F80B6
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0153 fault seen (FaultStatusMap); no routine names the bit here
+;                 bit 2: test running: set by O2ResponseMonitorBank2 (through its parameter block at $1ADE4) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 MonStatusO2Heaters equ $00B7        ; $F80B7
 MonStatusPurge   equ $00B8        ; $F80B8
 ;                 bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
@@ -307,52 +325,92 @@ LimitCauseFlags  equ $0101        ; $F8101
 CamCrank084      equ $0102        ; $F8102
 MilFaultCount    equ $0103        ; $F8103
 ObdTid11Status   equ $0104        ; $F8104
+;                 bit 7: result of service $06 test $11 present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $11 only while it is set, never answers it
 ObdTid11Result   equ $0105        ; $F8105
 ObdTid13Status   equ $0106        ; $F8106
+;                 bit 7: result of service $06 test $13 present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $13 only while it is set, never answers it
 ObdTid13Result   equ $0107        ; $F8107
 ObdTid31Status   equ $0108        ; $F8108
+;                 bit 7: result of service $06 test $31 present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $31 only while it is set, never answers it
 ObdTid31Result   equ $0109        ; $F8109
 ObdTid33Status   equ $010A        ; $F810A
+;                 bit 7: result of service $06 test $33 present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $33 only while it is set, never answers it
 ObdTid33Result   equ $010B        ; $F810B
 ObdTid19Status   equ $010C        ; $F810C
+;                 bit 7: result of service $06 test $19 present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $19 only while it is set, never answers it
 ObdTid19Result   equ $010D        ; $F810D
 ObdTid1BStatus   equ $010E        ; $F810E
+;                 bit 7: result of service $06 test $1B present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $1B only while it is set, never answers it
 ObdTid1BResult   equ $010F        ; $F810F
 ObdTid39Status   equ $0110        ; $F8110
+;                 bit 7: result of service $06 test $39 present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $39 only while it is set, never answers it
 ObdTid39Result   equ $0111        ; $F8111
 ObdTid3BStatus   equ $0112        ; $F8112
+;                 bit 7: result of service $06 test $3B present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $3B only while it is set, never answers it
 ObdTid3BResult   equ $0113        ; $F8113
 ObdTid1AStatus   equ $0114        ; $F8114
+;                 bit 7: result of service $06 test $1A present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $1A only while it is set, never answers it
 ObdTid1AResult   equ $0115        ; $F8115
 ObdTid1CStatus   equ $0116        ; $F8116
+;                 bit 7: result of service $06 test $1C present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $1C only while it is set, never answers it
 ObdTid1CResult   equ $0117        ; $F8117
 ObdTid21Status   equ $0118        ; $F8118
+;                 bit 7: result of service $06 test $21 present: CatMonitorBank1 writes the byte with each result (bit 7 set, bit 6 the limit type, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $21 only while it is set; MonitorFlagsClear clears the byte
+;                 bit 4: previous result failed (bit 5 of the last write, moved down by CatMonitorBank1); when ObdTid21Result is above both ObdTid21Limit and ObdTid21LimitAlt, ObdRequest reports ObdTid21Limit while it is set and ObdTid21LimitAlt while it is clear
 ObdTid21Result   equ $0119        ; $F8119
 ObdTid22Status   equ $011A        ; $F811A
+;                 bit 7: result of service $06 test $22 present: CatMonitorBank2 writes the byte with each result (bit 7 set, bit 6 the limit type, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $22 only while it is set; MonitorFlagsClear clears the byte
+;                 bit 4: previous result failed (bit 5 of the last write, moved down by CatMonitorBank2); when ObdTid22Result is above both ObdTid22Limit and ObdTid22LimitAlt, ObdRequest reports ObdTid22Limit while it is set and ObdTid22LimitAlt while it is clear
 ObdTid22Result   equ $011B        ; $F811B
 ObdTid15Status   equ $011C        ; $F811C
+;                 bit 7: result of service $06 test $15 present: CatMonitorBank1 writes the byte with each result (bit 7 set, bit 6 the limit type, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $15 only while it is set; MonitorFlagsClear clears the byte
+;                 bit 6: limit type of the answer: ObdRequest sends $00 (a maximum limit) in the limit type byte while it is set, $80 (a minimum limit) while it is clear; CatMonitorBank1 always sets it
 ObdTid15Result   equ $011D        ; $F811D
 ObdTid35Status   equ $011E        ; $F811E
+;                 bit 7: result of service $06 test $35 present: CatMonitorBank2 writes the byte with each result (bit 7 set, bit 6 the limit type, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $35 only while it is set; MonitorFlagsClear clears the byte
+;                 bit 6: limit type of the answer: ObdRequest sends $00 (a maximum limit) in the limit type byte while it is set, $80 (a minimum limit) while it is clear; CatMonitorBank2 always sets it
 ObdTid35Result   equ $011F        ; $F811F
 ObdTid41Status   equ $0120        ; $F8120
+;                 bit 7: result of service $06 test $41 present: EgrMonitorTask writes the byte with each result (bit 7 set, bit 6 the limit type, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $41 only while it is set; MonitorFlagsClear clears the byte
 ObdTid41Result   equ $0121        ; $F8121
 ObdTid51Status   equ $0122        ; $F8122
+;                 bit 7: result of service $06 test $51 present: PurgeFlowTest writes the byte with each result (bit 7 set, bit 6 the limit type, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $51 only while it is set; MonitorFlagsClear clears the byte
+;                 bit 6: limit type of the answer: ObdRequest sends $00 (a maximum limit) in the limit type byte while it is set, $80 (a minimum limit) while it is clear; PurgeFlowTest always sets it
+;                 bit 0: other limit: PurgeFlowTest sets it with PurgeLimitSelect bit 1; ObdRequest then reports PurgeFlowIacDropAlt as the limit instead of PurgeFlowIacDrop
 ObdTid51Result   equ $0123        ; $F8123
 ObdTid52Status   equ $0124        ; $F8124
+;                 bit 7: result of service $06 test $52 present: PurgeFlowTest writes the byte with each result (bit 7 set, bit 6 the limit type, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $52 only while it is set; MonitorFlagsClear clears the byte
+;                 bit 6: limit type of the answer: ObdRequest sends $00 (a maximum limit) in the limit type byte while it is set, $80 (a minimum limit) while it is clear; PurgeFlowTest always sets it
+;                 bit 0: other limit: PurgeFlowTest sets it with PurgeLimitSelect bit 1; ObdRequest then reports PurgeTestTrimDropAlt as the limit instead of PurgeTestTrimDrop
 ObdTid52Result   equ $0125        ; $F8125
 ObdTid53Status   equ $0126        ; $F8126
+;                 bit 7: result of service $06 test $53 present: PurgeFlowTest writes the byte with each result (bit 7 set, bit 6 the limit type, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $53 only while it is set; MonitorFlagsClear clears the byte
+;                 bit 6: limit type of the answer: ObdRequest sends $00 (a maximum limit) in the limit type byte while it is set, $80 (a minimum limit) while it is clear; PurgeFlowTest always sets it
+;                 bit 0: other limit: PurgeFlowTest sets it with PurgeLimitSelect bit 1; ObdRequest then reports PurgeTestRpmRiseAlt as the limit instead of PurgeTestRpmRise
 ObdTid53Result   equ $0127        ; $F8127
 ObdTid61Status   equ $0129        ; $F8129
+;                 bit 7: result of service $06 test $61 present: LdpMonitor writes the byte with each result (bit 7 set, bit 6 the limit type, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $61 only while it is set; MonitorFlagsClear clears the byte
+;                 bit 0: large leak: LdpMonitor sets it (with LdpFlags2 bit 6) when LdpStrokeTimeAvg is below LdpLargeLeakStrokeTime; ObdRequest then reports LdpLargeLeakStrokeTime as the limit instead of LdpSmallLeakStrokeTime
 ObdTid61Result   equ $012A        ; $F812A
 ObdTid3AStatus   equ $012B        ; $F812B
+;                 bit 7: result of service $06 test $3A present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $3A only while it is set, never answers it
 ObdTid3AResult   equ $012C        ; $F812C
 ObdTid3CStatus   equ $012D        ; $F812D
+;                 bit 7: result of service $06 test $3C present: no instruction sets it here (MonitorFlagsClear clears the byte), so ObdRequest, which answers test $3C only while it is set, never answers it
 ObdTid3CResult   equ $012E        ; $F812E
 Misfire62C       equ $012F        ; $F812F
 O2Update081      equ $0130        ; $F8130
 O2Update082      equ $0131        ; $F8131
 TransBusFaultCode equ $0132        ; $F8132
 O2CrossFlags     equ $0134        ; $F8134
+;                 bit 7: bank 1 upstream/downstream disagreement: set with bit 5 by O2CrossCheck (Options0326 bit 5, engine turning, MonStatusO2Heaters bits 5-4 clear, both sensors of the bank active) when the upstream sensor ($F8510) reads at or below O2CrossCheckMax while the downstream one ($F851A) reads at or above O2CrossCheckMin for O2CrossCheckCount checks in a row (counter $F8608; not counted with FuelModeFlags2 bits 7, 6 or 4, IdleFlareFlags bit 6 or RevLimitFlags bits 7-4); cleared after the upstream reads at or above O2CrossClearMin for O2CrossClearCount checks; while set ClosedLoopManager opens the loop on bank 1 ($F0)
+;                 bit 6: bank 2 disagreement: as bit 7 for bank 2 (upstream $F8531, downstream $F853B, counter $F8609), set with bit 4
+;                 bit 5: bank 1 disagreement seen: set with bit 7 and kept when bit 7 clears; at the next O2ResetStart it becomes bit 3 and O2Reset17E restarts from 0; O2ResetStart clears bits 7-4
+;                 bit 4: bank 2 disagreement seen: as bit 5 for bank 2; becomes bit 2
+;                 bit 3: bank 1 disagreement carried from bit 5 by O2ResetStart; cleared there once O2Reset17E has counted past $28 resets; no other routine names it
+;                 bit 2: bank 2 disagreement carried from bit 4: as bit 3
+;                 bit 1: cold start O2 trim limit window: set by ClosedLoopTiming while StartCoolantTemp2 is below O2ColdStartCoolant and O2ColdStartTimer (counted in main loop phase 7) is below $11EC ($11EE in gear, DriveFlags bit 5), cleared otherwise; O2UpTrim limits the trim to O2ColdTrimMin (O2ColdTrimMinDrive in gear) while it is set
+;                 bit 0: purge ramp high on a cold start: set by ClosedLoopTiming while PurgeRamp is at or above $11E9 (2 lower once set) with the throttle open (ThrottleState bit 7), and O2ColdPurgeCounter then counts up in main loop phase 2; cleared with the counter otherwise
 O2Reset17E       equ $0135        ; $F8135
 FuelEvent17A     equ $0136        ; $F8136
 LdpCycleFlags    equ $0137        ; $F8137
@@ -381,6 +439,7 @@ ControlFlagsC33  equ $013F        ; $F813F
 ;                 bit 5: engine turning for 1024 main-loop passes (about 13 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
 ;                 bit 4: fuel trim adjust value differs from the stored copy (Reset, FuelTrimAdjustStore)
 ;                 bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
+;                 bit 1: MAP supply fault confirmed at reset: set by Reset with FaultSet06 bit 4 (see SystemFlags00A bit 2); while it is set MapSensorMonitor reads ADC channel 0 directly and checks it against $3DD4 and MapRawHighLimit instead of its rpm and throttle window; no instruction clears it here
 ;                 bit 0: MIL lamp check done since the engine started (MilLampUpdate)
 ControlFlagsC39  equ $0140        ; $F8140
 ;                 bit 7: set at reset; MilRequestControl clears it at its first pass with the key on and the engine stopped (with DiagModeFlags = 2), probably the start of the key-on lamp sequence
@@ -408,6 +467,10 @@ SpeedCtlState2   equ $014A        ; $F814A
 ;                 bit 1: speed control servo step state (SpeedCtlControl)
 ;                 bit 0: vacuum at or above SpeedCtlVacuumMin (SpeedCtlControl)
 SpeedCtlNibble   equ $014B        ; $F814B
+;                 bit 3: high bit of the step value in bits 3-0 (see bit 0)
+;                 bit 2: bit of the step value in bits 3-0 (see bit 0)
+;                 bit 1: bit of the step value in bits 3-0 (see bit 0)
+;                 bit 0: low bit of a 4-bit step value in bits 3-0: SpeedCtlControl clears it at the start of each pass and counts it up once per enable check passed, in order: switch on (SwitchInputs2 bit 4), SwitchInputs2 bit 0 clear, VehicleSpeed at or above $22F3, EngineRpm below $22F5, brake off (SwitchInputs bit 0), then the bus state check (with Options0325 bit 5 clear, it may adjust the value) or the rpm/speed ratio checks, then no fault in FaultSet00 bit 7 or SpeedCtlFlags bit 2; so the value names the first check that failed. With the switch off it is $C when FaultSet0B bits 7-6 report a speed control fault (0 otherwise), with SwitchInputs2 bit 0 set it is $D, with FaultSet0B bit 2 $F and with SensorFaultFlags bit 4 $E. When a check fails while speed control is on (SpeedCtlState bit 7 clear) the step is copied into bits 7-4 too (times $11) before the cancel. Reset writes the byte
 SpeedCtlFlags    equ $014C        ; $F814C
 ;                 bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
 ;                 bit 6: switch command from bit 4 of the switch byte (SpeedCtlShift)
@@ -1028,6 +1091,14 @@ O2TestFlags      equ $02C6        ; $F82C6
 ;                 bit 1: O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
 ;                 bit 0: downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps its counters while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
 O2NoActivityFlags2 equ $02C7        ; $F82C7
+;                 bit 7: upstream bank 1 sensor low after a cold start: within O2NoActivityTime Count191ms ticks of a start with StartCoolantTemp2 below O2NoActivityStartCoolantMax and within O2NoActivitySoakDiffMax of BatteryTemp (Options032D bit 0, O2HeaterWork bit 4, and Options031E bit 7 for this sensor), O2NoActivityCold counts the passes with O2UpBank1Raw below O2NoActivityLowRaw and sets the bit at $28 (the bits are set through its record mask, not by name); at the end of the window it reports fault entry $3B3E if the bit is set with O2HeaterWork bit 3, unless FaultSet12 bit 3 is set
+;                 bit 6: upstream bank 2 sensor low after a cold start: as bit 7 (Options031E bit 6, O2HeaterWork bit 2, fault entry $3C42 unless FaultSet17 bit 5)
+;                 bit 5: downstream bank 1 sensor low after a cold start: as bit 7 (Options031E bit 5, O2HeaterWork bit 1, fault entry $3B48 unless FaultSet12 bit 4, and not while VacLeakFlags bit 3 is set)
+;                 bit 4: downstream bank 2 sensor low after a cold start: as bit 7 (Options031E bit 4, O2HeaterWork bit 0, fault entry $3C4C unless FaultSet17 bit 6, and not while VacLeakFlags bit 3 is set)
+;                 bit 3: downstream bank 2 sensor (O2DownBank2Raw) held for the no-activity test: as bit 2 with record 4 (Options031E bit 4, FaultSet11 bit 2, O2NoActTimerDown2, fault entry $3A44)
+;                 bit 2: downstream bank 1 sensor (O2DownBank1Raw) held for the no-activity test: as bit 0 with record 3 (Options031E bit 5, FaultSet11 bit 1, O2NoActTimerDown1, fault entry $3A3A); the voltage checks need VehicleSpeed at least $50
+;                 bit 1: upstream bank 2 sensor (O2UpBank2Raw) held for the no-activity test: as bit 0 with record 2 (Options031E bit 6, FaultSet09 bit 1, O2NoActTimerUp2, O2ActiveFlags bit 2, fault entry $37BA)
+;                 bit 0: upstream bank 1 sensor (O2UpBank1Raw) held for the no-activity test (record 1 of O2NoActivityDescriptors): with the engine running and warm (EngineStateFlags bit 7, DecelLeanFlags bit 7 clear, Count3s at least $2C, CoolantTemp at least $CD), Options031E bit 7 and no FaultSet05 bit 0, O2ActivityWarm counts O2NoActTimerUp1 once per 128 passes while the voltage sits between BusDataO2Mid and BusDataO2High (O2ActiveFlags bit 3 cleared at 5) and at $15 sets this bit with O2TestFlags bit 2 and the O2 test output (IoCtl12 bit 6); after O2NoActBiasSettle passes a voltage at or above O2NoActBiasHighMin for $2A more counts reports fault entry $3670, a lower one clears the bit; the bit is also cleared when the voltage leaves the band, and bits 3-0 with the timers when the run conditions fail
 CalcEngine53C    equ $02C8        ; $F82C8
 IdleMonTimer     equ $02C9        ; $F82C9
 O2MonIdleTimer   equ $02CA        ; $F82CA
@@ -1112,6 +1183,8 @@ VehicleSpeedRaw  equ $0321        ; $F8321
 VehicleSpeed     equ $0323        ; $F8323
 VehicleSpeedCoarse equ $0324        ; $F8324
 VssEdgeState     equ $0325        ; $F8325
+;                 bit 4: low speed or no speed edges, probably: set at reset, by CalcVehicleSpeed when the PeriodChangeTrack peak count at $8371 reaches $20, and by Isr_GPT_IC3 on a speed edge with VehicleSpeedRaw below $0500; while it is set CalcVehicleSpeed lowers VehicleSpeedRaw by 1/32 plus 1 each pass and SpeedCtlControl skips its servo control, and an edge below $0500 clears bits 7-5 and VssCountAC and adds $50 (plus $4C with Options031D bit 3 or 1) to VehicleSpeedRaw; Isr_GPT_IC3 clears it on an edge with VehicleSpeedRaw at $0500 or above (reloading VssPulsesPerPeriod and VssTimeAE); bits 7-5 are an edge counter in Isr_GPT_IC3
+;                 bit 2: mileage step due: Isr_GPT_IC3 sets it when VssQualifiedEventCounter wraps to 0 (Options031D bits 3 and 1 clear) or passes $8333 and is cleared (either bit set); SriMileageStore, unless an EEPROM write is pending (EepromFlags bit 7), counts FuelSenderFuelUsed (with SystemFlags00A bit 3) and FuelLowMileCount (with VacLeakFlags bit 3), writes the next mileage word of the ring at $FD18-$FD1E to the EEPROM and clears the bit (it also clears it with FaultSet07 bit 0)
 O2IdleA4E        equ $0326        ; $F8326
 O2SensorReady2   equ $0327        ; $F8327
 AirTemp          equ $0328        ; $F8328
@@ -1684,6 +1757,8 @@ O2Bank1Flags     equ $052C        ; $F852C
 ;                 bit 4: bank 1 state written with the byte (ClosedLoopManager); no bit instruction reads it in family B (in 05293190AC: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only)
 ;                 bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
 O2Post71E        equ $052D        ; $F852D
+;                 bit 6: bank 1 upstream clearly rich: set by O2SwitchState when the scaled upstream reading is at or above the switch point plus O2SwitchMargin, cleared otherwise; PurgeTestRampUp holds the purge test ramp while every fitted upstream sensor is clearly rich (bank 2 with Options031E bit 6)
+;                 bit 1: bank 1 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank1Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
 ShortTermTrim2   equ $0530        ; $F8530
 O2UpBank2Raw     equ $0531        ; $F8531
 O2DelayWork2     equ $0532        ; $F8532
@@ -1700,7 +1775,13 @@ ClosedLoop739    equ $0541        ; $F8541
 O2SlowPeriod2    equ $0542        ; $F8542
 O2UpBank2        equ $0544        ; $F8544
 O2Bank2Flags     equ $054D        ; $F854D
+;                 bit 7: bank 2 upstream trim reset: set with bit 6 by O2MemClearLeanBank2 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8530: $00-$07, bit 2) and O2Post746 bits 4 and 2, and clears bits 7-6 at the end of the pass Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.
+;                 bit 6: bank 2 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5) Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.
+;                 bit 5: bank 2 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank2, O2SparkTrimCalc and PurgeVaporLearn skip their bank 2 work Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.
+;                 bit 3: bank 2 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl reads it
 O2Post746        equ $054E        ; $F854E
+;                 bit 6: bank 2 upstream clearly rich: set by O2SwitchState when the scaled upstream reading is at or above the switch point plus O2SwitchMargin, cleared otherwise; PurgeTestRampUp holds the purge test ramp while every fitted upstream sensor is clearly rich (bank 2 with Options031E bit 6)
+;                 bit 1: bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
 ClosedLoop751    equ $0551        ; $F8551
 O2DecelHoldTimer equ $0552        ; $F8552
 O2EntryTimer     equ $0553        ; $F8553
@@ -1847,6 +1928,7 @@ EngineStateFlags equ $0598        ; $F8598
 InjectorFuel80A  equ $0599        ; $F8599
 FuelPulseAdder   equ $059B        ; $F859B
 DecelFlags       equ $059D        ; $F859D
+;                 bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
 DecelRampTimer   equ $059E        ; $F859E
 DecelFuelRamp    equ $059F        ; $F859F
 DecelRampValue   equ $05A0        ; $F85A0
@@ -2025,6 +2107,7 @@ GearStateFlags   equ $0670        ; $F8670
 ;                 bit 2: set with bit 7 when the shift idle delay ends (GearStateUpdate)
 ;                 bit 1: not used in families A and B: no instruction sets, clears or tests it (in 05293190AC: gear idle step duration finished (GearStateUpdate))
 BusIdleByte      equ $0671        ; $F8671
+;                 bit 7: first data byte of the CCD bus message $A1, stored by CcdReceive (which also clears BusMsgSilentCount and FaultSet0D bit 0); IdleRpmTarget: with bit 7 set and a value in bits 6-0, and SwitchInputs bit 0 set, it sets the idle target from that value (IdleFlags7 bit 4); with bit 7 set it also skips the branch after its IdleLowVoltsTimer check
 IdleFlags        equ $0672        ; $F8672
 ;                 bit 7: closed throttle while rolling at or above IdleRollSpeed (coast), or IacStepFlags bit 0 (IdleStateUpdate)
 ;                 bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
@@ -2075,6 +2158,7 @@ IdleFlags3       equ $0677        ; $F8677
 ;                 bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
 ;                 bit 3: SegmentRpm below the gear-step rpm (IdleTargetControl, GearStateUpdate)
 ;                 bit 2: closed-throttle coast seen (IdleStateUpdate; cleared by IacRollingControl)
+;                 bit 1: run time reached: IdleStateFlags counts IdleStableCount (it stops at $FF) from the first pass with the engine running (EngineStateFlags bit 7) and sets the bit once the count reaches $1D78; nothing clears it by name, so it holds until reset; while it is set, and with no fault in SparkFaultFlags bit 5 or FaultSet02 bits 7-6 and the throttle closed (ThrottleState bit 7 clear), IdleStateFlags compares RefPeriod with $1D7B ($1D79 when CylinderCount is not 4) for IdleFlags7 bit 6
 ;                 bit 0: throttle closed since the last opening: dashpot started (ThrottleInputs)
 IdleFlags8       equ $0678        ; $F8678
 ;                 bit 7: dashpot timer running while moving (IdleRpmLoop)
@@ -2088,6 +2172,8 @@ IdleFlags8       equ $0678        ; $F8678
 IdleAcFlags      equ $0679        ; $F8679
 ;                 bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
 ;                 bit 6: set with bit 7 when the A/C idle step starts
+;                 bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
+;                 bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp above AcCutCoolantHot, with Options0321 bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle) or while AcLaunchCutTimer runs (EngineRpm below AcLaunchCutRpmMax, throttle above AcLaunchCutThrottle, low VehicleSpeed); the throttle cuts need CoolantTemp above AcCutCoolantMin or bit 2 set; it stays clear without A/C (EquipmentFlags bit 7 clear) or with an A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
 ;                 bit 3: A/C state bit cleared by IdleTargetControl and AcCutLogic
 ;                 bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
 ;                 bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
@@ -2253,7 +2339,14 @@ IoIrqStatusL     equ $080F        ; $F880F
 ;                 bit 1: tested by OutputDriverCheck
 IoTimer10        equ $0810        ; $F8810
 IoCtl12          equ $0812        ; $F8812
+;                 bit 6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
+;                 bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
+;                 bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
+;                 bit 0: speed control switch input, probably: EquipmentProbe marks the speed control as fitted (EquipmentFlags bit 6) when it reads set at the probe; SpeedCtlCancelMonitor and SpeedCtlSwitchCheck read it with the switch inputs; no instruction writes it by name here (an input of the I/O block)
 IoCtl13          equ $0813        ; $F8813
+;                 bit 7: speed control switched on, probably: SpeedCtlSwitchCheck (with IoCtl12 bit 0), ThrottleInputs, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
+;                 bit 6: read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here
+;                 bit 5: generator field state read back: FieldCircuitCheck reads it up to 35 times for it to follow the commanded state (ChargeMonFlags bit 5); no instruction writes it here
 IoCfg14          equ $0814        ; $F8814
 IoBusData        equ $0816        ; $F8816
 IoCfg18          equ $0818        ; $F8818
@@ -2292,6 +2385,10 @@ IoDriver6E       equ $086E        ; $F886E
 ;                 bit 7: driver status, checked by HardwareCheck
 ;                 bit 6: driver status, checked by HardwareCheck
 ;                 bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
+;                 bit 4: driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set
+;                 bit 3: driver status, expected clear (see bit 4)
+;                 bit 2: driver status, expected clear (see bit 4)
+;                 bit 1: driver status, expected clear (see bit 4)
 IoEvent70        equ $0870        ; $F8870
 IoEvent72        equ $0872        ; $F8872
 IoEvent74        equ $0874        ; $F8874

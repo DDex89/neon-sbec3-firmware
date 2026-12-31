@@ -4,6 +4,7 @@
     python3 tools/bit_text_carry.py B            # report what would be carried
     python3 tools/bit_text_carry.py C --write    # write it into the hand and port bit files
     python3 tools/bit_text_carry.py B --why      # also list why each untexted byte was not carried
+    python3 tools/bit_text_carry.py C --from-B   # take the texts of family B (05293013AC) instead
 
 For each bit that flag_xref.py --all reports without text on an image of the family, the text of
 05269854 (port file, or the reference text when the port has none) is carried when:
@@ -131,8 +132,9 @@ def main():
     fam = FAM[sys.argv[1]]
     write = '--write' in sys.argv
     why_list = {}
-    RA = routines('05269854')
-    RA2 = routines('04887050')
+    src_pn, src_files = ('05293013AC', 'ports/05293013AC') if '--from-B' in sys.argv else ('05269854', 'ports/05269854')
+    RA = routines(src_pn)
+    RA2 = routines('04887050') if src_pn == '05269854' else RA
     RT = {pn: routines(pn) for pn in fam['src']}
     asm = {pn: '\n'.join(l for ls in RT[pn].values() for l in ls) for pn in fam['src']}
     want = set()
@@ -189,7 +191,7 @@ def main():
         bytes_[byte].add(bit)
     tcur = effective(fam['files'][1], '__none__')
     for byte, bits in sorted(bytes_.items()):
-        atexts = effective('ports/05269854', byte)
+        atexts = effective(src_files, byte)
         if not all(str(b) in atexts for b in bits):
             skip['no A text'] += len(bits)
             why_list[byte] = {b: 'no A text' for b in bits if str(b) not in atexts}

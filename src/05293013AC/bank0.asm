@@ -6761,7 +6761,7 @@ CondList2E36:
         dc.b    $00,$BD,$00,$14                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen (FaultStatusMap); no routine names the bit here; bit 2
         dc.b    $00,$BB,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$BA,$00,$14                          ; MonStatusMisfire needs clear: bit 4; bit 2
-        dc.b    $00,$B5,$00,$14                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here; bit 2
+        dc.b    $00,$B5,$00,$14                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here; test running: set by O2ResponseMonitorBank1 (through its parameter block at $1ADA8) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         dc.b    $00,$37,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $00,$BF,$06,$03                          ; MonStatusLdp needs below $03
 
@@ -7095,7 +7095,7 @@ CondList335E:
 ;---------------------------------------------------------------------------------------------------
 CondList33C3:
         dc.b    $04                                      ; entries
-        dc.b    $00,$B5,$00,$04                          ; MonStatusO2Resp1 needs clear: bit 2
+        dc.b    $00,$B5,$00,$04                          ; MonStatusO2Resp1 needs clear: test running: set by O2ResponseMonitorBank1 (through its parameter block at $1ADA8) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         dc.b    $00,$BA,$00,$04                          ; MonStatusMisfire needs clear: bit 2
         dc.b    $00,$37,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $00,$0D,$04,$B5                          ; Baro needs above $B5
@@ -7829,7 +7829,7 @@ BitCollectMaps:
         dc.b    $04,$99,$08,$80                          ; out bit 7 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $04,$99,$10,$40                          ; out bit 6 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; the output tests (ActuatorTestMain, OutputTestLdp) drive it too)
         dc.b    $04,$99,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise)
-        dc.b    $08,$13,$80,$10                          ; out bit 4 <- IoCtl13 & $80 (bit 7)
+        dc.b    $08,$13,$80,$10                          ; out bit 4 <- IoCtl13 & $80 (speed control switched on, probably: SpeedCtlSwitchCheck (with IoCtl12 bit 0), ThrottleInputs, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block))
         dc.b    $08,$02,$10,$08                          ; out bit 3 <- IoStatus2 & $10 (bit 4)
         dc.b    $04,$99,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified)
         dc.b    $04,$99,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp)
@@ -9004,7 +9004,7 @@ L052A4:
         BLS     L052B4
         CLRW    >VssQualifiedEventCounter,Z
 L052B0:
-        BSET    >VssEdgeState,Z,#$04
+        BSET    >VssEdgeState,Z,#$04                     ; bit 2: mileage step due: Isr_GPT_IC3 sets it when VssQualifiedEventCounter wraps to 0 (Options031D bits 3 and 1 clear) or passes $8333 and is cleared (either bit set); SriMileageStore, unless an EEPROM write is pending (EepromFlags bit 7), counts FuelSenderFuelUsed (with SystemFlags00A bit 3) and FuelLowMileCount (with VacLeakFlags bit 3), writes the next mileage word of the ring at $FD18-$FD1E to the EEPROM and clears the bit (it also clears it with FaultSet07 bit 0)
 L052B4:
         BRCLR   >CrankFlags2,Z,#$08,L052CE               ; bit 3: VSS period long ($07D0 or more) not seen (Isr_GPT_IC3); HighRpmTimerUpdate counts HighRpmTimer2
         LDD     >VssEdgeCount,Z
@@ -10555,7 +10555,7 @@ L06970:
         BCC     L06982
         LDAA    #$FF
 L06982:
-        BRCLR   >DecelFlags,Z,#$20,L06994
+        BRCLR   >DecelFlags,Z,#$20,L06994                ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >DecelRampStart
         SUBB    >DecelRampStartHyst
         CBA
@@ -10563,7 +10563,7 @@ L06982:
 L06994:
         ORP     #$00E0
 L06998:
-        BCLR    >DecelFlags,Z,#$20
+        BCLR    >DecelFlags,Z,#$20                       ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >DecelRampTimer,Z
         SUBB    >DecelRampStepTimeDown
         BCS     L069CE
@@ -10587,7 +10587,7 @@ L069CE:
         CLRA
         LBRA    L06A5E
 L069D8:
-        BSET    >DecelFlags,Z,#$20
+        BSET    >DecelFlags,Z,#$20                       ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >EngineRpm,Z
         CMPB    >DecelRampRpmMin
         BCS     L069F6
@@ -14037,9 +14037,9 @@ L08E2C:
 L08E30:
         CMPA    #$28
         BLS     L08E38
-        BCLR    >O2CrossFlags,Z,#$0C
+        BCLR    >O2CrossFlags,Z,#$0C                     ; bit 3: bank 1 disagreement carried from bit 5 by O2ResetStart; cleared there once O2Reset17E has counted past $28 resets; no other routine names it; bit 2: bank 2 disagreement carried from bit 4: as bit 3
 L08E38:
-        BCLR    >O2CrossFlags,Z,#$F0
+        BCLR    >O2CrossFlags,Z,#$F0                     ; bit 7: bank 1 upstream/downstream disagreement: set with bit 5 by O2CrossCheck (Options0326 bit 5, engine turning, MonStatusO2Heaters bits 5-4 clear, both sensors of the bank active) when the upstream sensor ($F8510) reads at or below O2CrossCheckMax while the downstream one ($F851A) reads at or above O2CrossCheckMin for O2CrossCheckCount checks in a row (counter $F8608; not counted with FuelModeFlags2 bits 7, 6 or 4, IdleFlareFlags bit 6 or RevLimitFlags bits 7-4); cleared after the upstream reads at or above O2CrossClearMin for O2CrossClearCount checks; while set ClosedLoopManager opens the loop on bank 1 ($F0); bit 6: bank 2 disagreement: as bit 7 for bank 2 (upstream $F8531, downstream $F853B, counter $F8609), set with bit 4; bit 5: bank 1 disagreement seen: set with bit 7 and kept when bit 7 clears; at the next O2ResetStart it becomes bit 3 and O2Reset17E restarts from 0; O2ResetStart clears bits 7-4; bit 4: bank 2 disagreement seen: as bit 5 for bank 2; becomes bit 2
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -14109,7 +14109,7 @@ ClosedLoopManager:
         LDAB    >O2Bank2Flags,Z
         ANDD    #$CFCF
         STD     >Scratch0,Z
-        BRSET   >IoCtl12,Z,#$40,L08F94
+        BRSET   >IoCtl12,Z,#$40,L08F94                   ; bit 6: high byte of the I/O control word at $0812 (IoCtl13 is its low byte); bit 6 (word $4000) is set by O2HeaterMonitor for the key-off heater test, by O2ActivityWarm for its sensor activity test (both clear it with bit 5 at the end) and by the actuator test OutputTestOcFire; ClosedLoopManager skips its sensor activity checks while it is set
         TST     >O2InactiveTimer,Z
         LBNE    L08F94
         BRCLR   >Options031E,#$80,L08F32                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, PurgeCellTrimFilter)
@@ -14571,7 +14571,7 @@ L093E2:
         BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning)
         BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 L09416:
-        BRCLR   >O2Bank2Flags,Z,#$80,L0943A
+        BRCLR   >O2Bank2Flags,Z,#$80,L0943A              ; bit 7: bank 2 upstream trim reset: set with bit 6 by O2MemClearLeanBank2 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8530: $00-$07, bit 2) and O2Post746 bits 4 and 2, and clears bits 7-6 at the end of the pass Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.
         BCLR    $1E,Y,#$14
         CLR     $02,Y
         CLR     $03,Y
@@ -14621,7 +14621,7 @@ L09490:
 L0949A:
         STAB    $14,X
 L0949C:
-        BRCLR   >O2Bank2Flags,Z,#$40,L094FE
+        BRCLR   >O2Bank2Flags,Z,#$40,L094FE              ; bit 6: bank 2 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5) Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.
         BCLR    $1E,Y,#$14
         CLRW    $000C,Y
         CLR     $0E,Y
@@ -14660,7 +14660,7 @@ L094FC:
         STAB    $14,Y
 L094FE:
         BCLR    >O2Bank1Flags,Z,#$C0                     ; bit 7: bank 1 lean adaptive memory cleared (O2MemClearLeanBank1); cleared when closed loop reopens; bit 6: set with bit 7; read by O2DownEnable
-        BCLR    >O2Bank2Flags,Z,#$C0
+        BCLR    >O2Bank2Flags,Z,#$C0                     ; bit 7: bank 2 upstream trim reset: set with bit 6 by O2MemClearLeanBank2 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8530: $00-$07, bit 2) and O2Post746 bits 4 and 2, and clears bits 7-6 at the end of the pass Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.; bit 6: bank 2 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5) Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.
         BCLR    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BCLR    >O2ResetFlags2,Z,#$3C                    ; bit 5: bank 1 short-term trim reset, memory change hold started (O2CellSelect, FuelCutControl); bit 4: bank 2 short-term trim reset (O2CellSelect, FuelCutControl); bit 3: bank 1 trim at or below PurgeLearnTrimMin during vapour learning (PurgeVaporLearn); bit 2: bank 2 trim at or below PurgeLearnTrimMin (PurgeVaporLearn)
         BCLR    >O2ResetFlags,Z,#$F0                     ; bit 7: trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$38) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4; bit 6: trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$38), as bit 7 for the Y trim block (the block bit 4 restores); bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
@@ -14724,10 +14724,10 @@ L0959E:
         CMPB    >O2ColdStartTimeDrive
 L095AC:
         BCC     L095B4
-        BSET    >O2CrossFlags,Z,#$02
+        BSET    >O2CrossFlags,Z,#$02                     ; bit 1: cold start O2 trim limit window: set by ClosedLoopTiming while StartCoolantTemp2 is below O2ColdStartCoolant and O2ColdStartTimer (counted in main loop phase 7) is below $11EC ($11EE in gear, DriveFlags bit 5), cleared otherwise; O2UpTrim limits the trim to O2ColdTrimMin (O2ColdTrimMinDrive in gear) while it is set
         BRA     L095B8
 L095B4:
-        BCLR    >O2CrossFlags,Z,#$02
+        BCLR    >O2CrossFlags,Z,#$02                     ; bit 1: cold start O2 trim limit window: set by ClosedLoopTiming while StartCoolantTemp2 is below O2ColdStartCoolant and O2ColdStartTimer (counted in main loop phase 7) is below $11EC ($11EE in gear, DriveFlags bit 5), cleared otherwise; O2UpTrim limits the trim to O2ColdTrimMin (O2ColdTrimMinDrive in gear) while it is set
 L095B8:
         LDAB    >StartCoolantTemp2,Z
         CMPB    >O2ColdStartCoolant
@@ -14736,14 +14736,14 @@ L095B8:
         BRCLR   >ThrottleState,Z,#$80,L095FE             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    >PurgeRamp,Z
         LDAB    >O2ColdPurgeRampMin
-        BRCLR   >O2CrossFlags,Z,#$01,L095E4
+        BRCLR   >O2CrossFlags,Z,#$01,L095E4              ; bit 0: purge ramp high on a cold start: set by ClosedLoopTiming while PurgeRamp is at or above $11E9 (2 lower once set) with the throttle open (ThrottleState bit 7), and O2ColdPurgeCounter then counts up in main loop phase 2; cleared with the counter otherwise
         SUBB    #$02
         BCC     L095E4
         CLRB
 L095E4:
         CBA
         BCS     L095FE
-        BSET    >O2CrossFlags,Z,#$01
+        BSET    >O2CrossFlags,Z,#$01                     ; bit 0: purge ramp high on a cold start: set by ClosedLoopTiming while PurgeRamp is at or above $11E9 (2 lower once set) with the throttle open (ThrottleState bit 7), and O2ColdPurgeCounter then counts up in main loop phase 2; cleared with the counter otherwise
         BRCLR   >MainLoopPhaseMask,Z,#$04,L09606         ; bit 2: one pass in 8 (about 100 ms)
         INC     >O2ColdPurgeCounter,Z
         BNE     L09606
@@ -14751,7 +14751,7 @@ L095E4:
         BRA     L09606
 L095FE:
         CLR     >O2ColdPurgeCounter,Z
-        BCLR    >O2CrossFlags,Z,#$01
+        BCLR    >O2CrossFlags,Z,#$01                     ; bit 0: purge ramp high on a cold start: set by ClosedLoopTiming while PurgeRamp is at or above $11E9 (2 lower once set) with the throttle open (ThrottleState bit 7), and O2ColdPurgeCounter then counts up in main loop phase 2; cleared with the counter otherwise
 L09606:
         TST     >Count3s,Z
         BEQ     L0963A
@@ -14910,7 +14910,7 @@ L097B2:
         LDAA    >O2Bank1Flags,Z
         BITA    #$03
         BEQ     L097CA
-        BRCLR   >O2Post71E,Z,#$02,L097CA
+        BRCLR   >O2Post71E,Z,#$02,L097CA                 ; bit 1: bank 1 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank1Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
         TST     >ClosedLoop712,Z
         BEQ     L097CA
         DEC     >ClosedLoop712,Z
@@ -14923,7 +14923,7 @@ L097DA:
         LDAA    >O2Bank2Flags,Z
         BITA    #$03
         BEQ     L097F2
-        BRCLR   >O2Post746,Z,#$02,L097F2
+        BRCLR   >O2Post746,Z,#$02,L097F2                 ; bit 1: bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
         TST     >O2SlowPeriod2,Z
         BEQ     L097F2
         DEC     >O2SlowPeriod2,Z
@@ -15346,7 +15346,7 @@ L09B8A:
         LDD     #$FF80
 L09B94:
         BCLR    $1E,X,#$01
-        BRCLR   >O2CrossFlags,Z,#$02,L09BB6
+        BRCLR   >O2CrossFlags,Z,#$02,L09BB6              ; bit 1: cold start O2 trim limit window: set by ClosedLoopTiming while StartCoolantTemp2 is below O2ColdStartCoolant and O2ColdStartTimer (counted in main loop phase 7) is below $11EC ($11EE in gear, DriveFlags bit 5), cleared otherwise; O2UpTrim limits the trim to O2ColdTrimMin (O2ColdTrimMinDrive in gear) while it is set
         LDAA    >O2ColdTrimMin
         BRCLR   >DriveFlags,Z,#$20,L09BAC                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAA    >O2ColdTrimMinDrive
@@ -16034,7 +16034,7 @@ L0A28E:
 ;---------------------------------------------------------------------------------------------------
 O2MemClearLeanBank2:
         PSHM    X,K
-        BSET    >O2Bank2Flags,Z,#$C0
+        BSET    >O2Bank2Flags,Z,#$C0                     ; bit 7: bank 2 upstream trim reset: set with bit 6 by O2MemClearLeanBank2 and by ClosedLoopManager for its reset conditions; ClosedLoopManager then clears the upstream trim cells of the block ($F8530: $00-$07, bit 2) and O2Post746 bits 4 and 2, and clears bits 7-6 at the end of the pass Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.; bit 6: bank 2 downstream trim reset: set with bit 7 (above), by ClosedLoopManager for sensor and inactivity states and by O2SwitchState with bit 4 while a monitor's switch point is in use; ClosedLoopManager then clears the downstream integral and proportional cells ($0C-$0E of the block) and O2Post746 bits 4 and 2, restarts the slow step timer and clears bit 1 there (with the downstream sensor option, Options031E bit 5) Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.
         BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
         TZX
         LDX     #$8051
@@ -16909,21 +16909,21 @@ L0ABC0:
 L0ABE2:
         BRCLR   >IdleAcFlags,Z,#$02,L0AC24               ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BRSET   >AcFlags,Z,#$80,L0AC1C                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
-        BRSET   >IdleAcFlags,Z,#$20,L0ABFE
-        BSET    >IdleAcFlags,Z,#$20
+        BRSET   >IdleAcFlags,Z,#$20,L0ABFE               ; bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
+        BSET    >IdleAcFlags,Z,#$20                      ; bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
         BCLR    >IdleAcFlags,Z,#$80                      ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
         BRA     L0AC24
 L0ABFE:
         BRSET   >IdleFlags,Z,#$08,L0AC16                 ; bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step
         BRSET   >IdleFlags5,Z,#$08,L0AC16                ; bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
         BRSET   >IdleFlags6,Z,#$02,L0AC16                ; bit 1: gear-step idle air step applied (IdleTargetControl)
-        BRSET   >IdleAcFlags,Z,#$20,L0AC24
+        BRSET   >IdleAcFlags,Z,#$20,L0AC24               ; bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
 L0AC16:
         BRSET   >IdleFlags2,Z,#$80,L0AC24                ; bit 7: shift idle timer running (IacShiftTimer not zero, IdleTargetControl)
 L0AC1C:
         BCLR    >IdleAcFlags,Z,#$02                      ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
 L0AC20:
-        BCLR    >IdleAcFlags,Z,#$A0                      ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
+        BCLR    >IdleAcFlags,Z,#$A0                      ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it; bit 5: A/C cut seen by the idle code: with bit 1 set and the A/C on (AcFlags bit 7 clear), IdleTargetControl sets it on the first pass and clears bit 7 (ends the A/C idle step); on later passes it keeps bit 1 unless an idle step runs (IdleFlags bit 3, IdleFlags5 bit 3 or IdleFlags6 bit 1) without the shift idle timer (IdleFlags2 bit 7); then, or with the A/C off, it clears bit 1 with bits 7 and 5
 L0AC24:
         LDAA    >IdleFlags,Z
         BITA    #$08
@@ -18680,7 +18680,7 @@ L0BF8E:
 L0BFA8:
         BCLR    >IdleFlags7,Z,#$60                       ; bit 6: reference period long (RefPeriod at $20 or more, low rpm): idle air crank target (CalcEngineRpm, IacCrankControl); bit 5: idle conditions met without a recent shift (IdleStateFlags)
         BCLR    >IdleFlags6,Z,#$10                       ; bit 4: idle conditions for learning met (IdleStateFlags)
-        BRSET   >IdleFlags3,Z,#$02,L0BFD8
+        BRSET   >IdleFlags3,Z,#$02,L0BFD8                ; bit 1: run time reached: IdleStateFlags counts IdleStableCount (it stops at $FF) from the first pass with the engine running (EngineStateFlags bit 7) and sets the bit once the count reaches $1D78; nothing clears it by name, so it holds until reset; while it is set, and with no fault in SparkFaultFlags bit 5 or FaultSet02 bits 7-6 and the throttle closed (ThrottleState bit 7 clear), IdleStateFlags compares RefPeriod with $1D7B ($1D79 when CylinderCount is not 4) for IdleFlags7 bit 6
         BRSET   >EngineStateFlags,Z,#$80,L0BFC2          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         TST     >IdleStableCount,Z
         BEQ     L0C00C
@@ -18691,7 +18691,7 @@ L0BFC2:
         STAA    >IdleStableCount,Z
         CMPA    $1D78
         BCS     L0C00C
-        BSET    >IdleFlags3,Z,#$02
+        BSET    >IdleFlags3,Z,#$02                       ; bit 1: run time reached: IdleStateFlags counts IdleStableCount (it stops at $FF) from the first pass with the engine running (EngineStateFlags bit 7) and sets the bit once the count reaches $1D78; nothing clears it by name, so it holds until reset; while it is set, and with no fault in SparkFaultFlags bit 5 or FaultSet02 bits 7-6 and the throttle closed (ThrottleState bit 7 clear), IdleStateFlags compares RefPeriod with $1D7B ($1D79 when CylinderCount is not 4) for IdleFlags7 bit 6
 L0BFD8:
         BRSET   >SparkFaultFlags,Z,#$20,L0C00C           ; bit 5: idle spark hold: cleared when the throttle closes, on a gear change or by a diagnostic command; read by the spark and idle code
         LDAB    >FaultSet02,Z
@@ -19135,7 +19135,7 @@ L0C536:
         LDAA    >IdleLowVoltsTimer,Z
         CMPA    >IdleLowVoltsTime
         LBHI    L0C58E
-        BRSET   >BusIdleByte,Z,#$80,L0C58E
+        BRSET   >BusIdleByte,Z,#$80,L0C58E               ; bit 7: first data byte of the CCD bus message $A1, stored by CcdReceive (which also clears BusMsgSilentCount and FaultSet0D bit 0); IdleRpmTarget: with bit 7 set and a value in bits 6-0, and SwitchInputs bit 0 set, it sets the idle target from that value (IdleFlags7 bit 4); with bit 7 set it also skips the branch after its IdleLowVoltsTimer check
         BRSET   >Options0325,#$20,L0C55C                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0C58E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L0C55C:
@@ -19787,7 +19787,7 @@ L0CCAA:
         STAA    <Baro,Z
 L0CCD0:
         BRCLR   <SystemFlags00A,Z,#$02,L0CD16            ; bit 1: NV checksum checked at reset (Reset)
-        BRCLR   <SystemFlags00A,Z,#$04,L0CD16
+        BRCLR   <SystemFlags00A,Z,#$04,L0CD16            ; bit 2: MAP low at power-down: CheckPowerDown reads the MAP channel (ADC channel 0) up to three times at key-off; still below $3DD4, it reports fault entry $3788 and sets the bit, otherwise it clears it; kept in the NV range; at the next Reset with bit 1 set, a MapRawStart below $3DD4 confirmed by two more channel 0 readings sets FaultSet06 bit 4 (P0106) and ControlFlagsC33 bit 1
         LDAA    >MapRawStart,Z
         CMPA    $3DD4
         BCC     L0CD16
@@ -19807,14 +19807,14 @@ L0CCF8:
         AIX     #$FFFF
         BNE     L0CCE6
         BSET    >FaultSet06,Z,#$10                       ; bit 4: P0106
-        BSET    >ControlFlagsC33,Z,#$02
+        BSET    >ControlFlagsC33,Z,#$02                  ; bit 1: MAP supply fault confirmed at reset: set by Reset with FaultSet06 bit 4 (see SystemFlags00A bit 2); while it is set MapSensorMonitor reads ADC channel 0 directly and checks it against $3DD4 and MapRawHighLimit instead of its rpm and throttle window; no instruction clears it here
 L0CD16:
         LDAA    #$FF
         STAA    >KnockThresholdNow,Z
         LDAA    >RJURR1_L,Z
         CMPA    #$40
         BCC     L0CD52
-        BCLRW   >IoCtl12,Z,#$0800
+        BCLRW   >IoCtl12,Z,#$0800                        ; IoCtl12.3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         JSR     KickWatchdogsLong
         LDE     #$1388
         JSR     DelayLoop
@@ -19842,7 +19842,7 @@ L0CD70:
         LDAA    >RJURR2_L,Z
         CMPA    #$40
         BCC     L0CDAC
-        BCLRW   >IoCtl12,Z,#$1000
+        BCLRW   >IoCtl12,Z,#$1000                        ; IoCtl12.4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         JSR     KickWatchdogsLong
         LDE     #$1388
         JSR     DelayLoop
@@ -19912,7 +19912,7 @@ L0CDE4:
         LDAA    #$7F
         STAA    >SparkStartRamp,Z
         BSET    >SciLogFlags,Z,#$02                      ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
-        BSET    >VssEdgeState,Z,#$10
+        BSET    >VssEdgeState,Z,#$10                     ; bit 4: low speed or no speed edges, probably: set at reset, by CalcVehicleSpeed when the PeriodChangeTrack peak count at $8371 reaches $20, and by Isr_GPT_IC3 on a speed edge with VehicleSpeedRaw below $0500; while it is set CalcVehicleSpeed lowers VehicleSpeedRaw by 1/32 plus 1 each pass and SpeedCtlControl skips its servo control, and an edge below $0500 clears bits 7-5 and VssCountAC and adds $50 (plus $4C with Options031D bit 3 or 1) to VehicleSpeedRaw; Isr_GPT_IC3 clears it on an edge with VehicleSpeedRaw at $0500 or above (reloading VssPulsesPerPeriod and VssTimeAE); bits 7-5 are an edge counter in Isr_GPT_IC3
         BSET    >ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
         BSET    >AcFlags,Z,#$B0                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off); bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
         BSET    >SpeedCtlState,Z,#$A0                    ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel); bit 5: set at reset, on cancel and on engage; meaning not settled
@@ -20000,7 +20000,7 @@ L0CF20:
         CMPA    >CoolantRawLow
         BCS     L0CF4A
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$08,L0CF46
+        BRCLR   >IoCtl12,Z,#$08,L0CF46                   ; bit 3: coolant thermistor in the cold range: as bit 4 for the coolant input (ProcessCoolantTemp with EORD #$0800, Reset, ObdRequest, FreezeFrameCapture)
         LDX     #ThermistorCold
 L0CF46:
         JSR     Lookup2D
@@ -20013,7 +20013,7 @@ L0CF4A:
         CMPA    >AirTempRawLow
         BCS     L0CF74
         LDX     #ThermistorHot
-        BRCLR   >IoCtl12,Z,#$10,L0CF70
+        BRCLR   >IoCtl12,Z,#$10,L0CF70                   ; bit 4: air temperature thermistor in the cold range: the ThermistorCold table is used while it is set, ThermistorHot otherwise (ProcessCoolantTemp, Reset, ObdRequest); ProcessCoolantTemp toggles it (EORD #$1000) from cold to hot below raw $40 and back from $DC; at start Reset writes the word and clears the bit when the first reading is below raw $40
         LDX     #ThermistorCold
 L0CF70:
         JSR     Lookup2D
@@ -20438,10 +20438,10 @@ L0D49C:
         LDAB    >CoolantTemp,Z
         CMPB    $3D59
         BLS     L0D4B0
-        BSET    >O2HeaterWork,Z,#$10
+        BSET    >O2HeaterWork,Z,#$10                     ; bit 4: engine warm at key-off: set by CheckPowerDown when CoolantTemp is above $3D59 at power-down, cleared otherwise; kept through the heater test start; O2NoActivityCold runs its cold-start sensor check only while it is set (with Options032D bit 0) and clears it when its window (Count191ms against O2NoActivityTime) has passed
         BRA     L0D4B4
 L0D4B0:
-        BCLR    >O2HeaterWork,Z,#$10
+        BCLR    >O2HeaterWork,Z,#$10                     ; bit 4: engine warm at key-off: set by CheckPowerDown when CoolantTemp is above $3D59 at power-down, cleared otherwise; kept through the heater test start; O2NoActivityCold runs its cold-start sensor check only while it is set (with Options032D bit 0) and clears it when its window (Count191ms against O2NoActivityTime) has passed
 L0D4B4:
         BCLR    <FlexStartFlags,Z,#$04                   ; bit 2: power-down tasks running (CheckPowerDown)
         CLR     >FaultPending1,Z
@@ -20502,10 +20502,10 @@ L0D55A:
         BNE     L0D556
         LDY     #$3788
         JSR     ReportFault
-        BSET    <SystemFlags00A,Z,#$04
+        BSET    <SystemFlags00A,Z,#$04                   ; bit 2: MAP low at power-down: CheckPowerDown reads the MAP channel (ADC channel 0) up to three times at key-off; still below $3DD4, it reports fault entry $3788 and sets the bit, otherwise it clears it; kept in the NV range; at the next Reset with bit 1 set, a MapRawStart below $3DD4 confirmed by two more channel 0 readings sets FaultSet06 bit 4 (P0106) and ControlFlagsC33 bit 1
         BRA     L0D580
 L0D57C:
-        BCLR    <SystemFlags00A,Z,#$04
+        BCLR    <SystemFlags00A,Z,#$04                   ; bit 2: MAP low at power-down: CheckPowerDown reads the MAP channel (ADC channel 0) up to three times at key-off; still below $3DD4, it reports fault entry $3788 and sets the bit, otherwise it clears it; kept in the NV range; at the next Reset with bit 1 set, a MapRawStart below $3DD4 confirmed by two more channel 0 readings sets FaultSet06 bit 4 (P0106) and ControlFlagsC33 bit 1
 L0D580:
         BCLR    <SystemFlags00A,Z,#$20                   ; bit 5: power-down EEPROM work running (CheckPowerDown); Reset and PnSwitchMonitor read it
 L0D584:
@@ -21055,12 +21055,12 @@ L0DBD6:
         BEQ     L0DBFE
         CMPA    #$14
         BEQ     L0DBFE
-        BRCLR   >IoDriver6E,Z,#$DE,L0DBEA                ; bit 7: driver status, checked by HardwareCheck; bit 6: driver status, checked by HardwareCheck
+        BRCLR   >IoDriver6E,Z,#$DE,L0DBEA                ; bit 7: driver status, checked by HardwareCheck; bit 6: driver status, checked by HardwareCheck; bit 4: driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set; bit 3: driver status, expected clear (see bit 4); bit 2: driver status, expected clear (see bit 4); bit 1: driver status, expected clear (see bit 4)
         BRA     L0DBF0
 L0DBEA:
         BRCLR   $086F,Z,#$3F,L0DBFE
 L0DBF0:
-        BCLRW   >IoDriver6E,Z,#$DE3F                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
+        BCLRW   >IoDriver6E,Z,#$DE3F                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck; IoDriver6E.4: driver status, expected clear: outside the actuator tests $0D and $14 HardwareCheck clears bits 7-6 and 4-1 of this byte and bits 5-0 of the next ($086F) together (BCLRW #$DE3F, HwCheckCode $55) when any of them is set; IoDriver6E.3: driver status, expected clear (see bit 4); IoDriver6E.2: driver status, expected clear (see bit 4); IoDriver6E.1: driver status, expected clear (see bit 4)
         LDE     #$0055
         STE     >HwCheckCode,Z
 L0DBFE:
@@ -22810,8 +22810,8 @@ L0EE64:
         BCLR    >FanAfterRunFlags,Z,#$02
         BRSET   >MonStatusCatBank1,Z,#$04,L0EE96
         BRSET   >MonStatusCatBank2,Z,#$04,L0EE96
-        BRSET   >MonStatusO2Resp1,Z,#$04,L0EE96
-        BRSET   >MonStatusO2Resp2,Z,#$04,L0EE96
+        BRSET   >MonStatusO2Resp1,Z,#$04,L0EE96          ; bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $1ADA8) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
+        BRSET   >MonStatusO2Resp2,Z,#$04,L0EE96          ; bit 2: test running: set by O2ResponseMonitorBank2 (through its parameter block at $1ADE4) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 L0EE86:
         TST     >FanAfterRunTimer,Z
         BEQ     L0EE96
@@ -23552,7 +23552,7 @@ L0F64C:
         BRSET   >MonStatusEgrFlow,Z,#$04,L0F6F4          ; bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
         BRSET   >O2Bank1Flags,Z,#$20,L0F6F4              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
         BRCLR   >Options031E,#$40,L0F664                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        BRSET   >O2Bank2Flags,Z,#$20,L0F6F4
+        BRSET   >O2Bank2Flags,Z,#$20,L0F6F4              ; bit 5: bank 2 open loop: ClosedLoopManager sets it for every open-loop condition (sensor fault or inactive, cold trim, misfire limit, rev or speed cut, O2 reset request) and clears it otherwise; O2UpTrim does nothing while it is set; CatMonitorBank2, O2SparkTrimCalc and PurgeVaporLearn skip their bank 2 work Bank 2 runs only with Options031E bit 6 (clear in the stock calibration, $A2): ClosedLoopManager then sets bits 6-4 on every pass.
 L0F664:
         BRSET   >PurgeCellRichFlags,Z,#$40,L0F6F4        ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         BITB    >PurgeCellFlags,Z
@@ -23652,12 +23652,12 @@ L0F760:
         STAA    >PurgeTrimLatched,Z
         LDAA    >ShortTermTrim2,Z
         BRSET   >O2TestFlags,Z,#$08,L0F78C               ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
-        BRCLR   >O2Bank2Flags,Z,#$08,L0F796
+        BRCLR   >O2Bank2Flags,Z,#$08,L0F796              ; bit 3: bank 2 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl reads it
         BSET    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         INC     >PurgeTrimCount,Z
         BRA     L0F796
 L0F78C:
-        BRSET   >O2Bank2Flags,Z,#$08,L0F796
+        BRSET   >O2Bank2Flags,Z,#$08,L0F796              ; bit 3: bank 2 upstream sensor rich: set by O2SwitchState when the scaled upstream reading ($08 of the block) is at or above the switch point ($14), cleared otherwise; a change sets O2SwitchFlags bit 0; O2UpTrim switches on it; PurgeRampControl reads it
         BCLR    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
 L0F796:
         STAA    >Scratch0,Z
