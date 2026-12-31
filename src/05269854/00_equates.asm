@@ -386,6 +386,10 @@ SpeedCtlState2   equ $011A        ; $F811A
 ;                 bit 1: speed control servo step state (SpeedCtlControl)
 ;                 bit 0: vacuum at or above SpeedCtlVacuumMin (SpeedCtlControl)
 SpeedCtlNibble   equ $011B        ; $F811B
+;                 bit 3: high bit of the step value in bits 3-0 (see bit 0)
+;                 bit 2: bit of the step value in bits 3-0 (see bit 0)
+;                 bit 1: bit of the step value in bits 3-0 (see bit 0)
+;                 bit 0: low bit of a 4-bit step value in bits 3-0: SpeedCtlControl clears it at the start of each pass and counts it up once per enable check passed, in order: switch on (SwitchInputs2 bit 4), SwitchInputs2 bit 0 clear, VehicleSpeed at or above $22CC, EngineRpm below $22CE, brake off (SwitchInputs bit 0), then the bus state check (with Options0325 bit 5 clear, it may adjust the value) or the rpm/speed ratio checks; so the value names the first check that failed. With the switch off it is $C when FaultSet0B bits 7-6 report a speed control fault (0 otherwise), with SwitchInputs2 bit 0 set it is $D. Reset writes the byte
 SpeedCtlFlags    equ $011C        ; $F811C
 ;                 bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
 ;                 bit 6: switch command from bit 4 of the switch byte (SpeedCtlShift)

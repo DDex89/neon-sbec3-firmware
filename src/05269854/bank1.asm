@@ -11,15 +11,15 @@
 SpeedCtlControl:
         AIS     #$FA
         TSY
-        BCLR    >SpeedCtlNibble,Z,#$0F
+        BCLR    >SpeedCtlNibble,Z,#$0F                   ; bit 3: high bit of the step value in bits 3-0 (see bit 0); bit 2: bit of the step value in bits 3-0 (see bit 0); bit 1: bit of the step value in bits 3-0 (see bit 0); bit 0: low bit of a 4-bit step value in bits 3-0: SpeedCtlControl clears it at the start of each pass and counts it up once per enable check passed, in order: switch on (SwitchInputs2 bit 4), SwitchInputs2 bit 0 clear, VehicleSpeed at or above $22CC, EngineRpm below $22CE, brake off (SwitchInputs bit 0), then the bus state check (with Options0325 bit 5 clear, it may adjust the value) or the rpm/speed ratio checks; so the value names the first check that failed. With the switch off it is $C when FaultSet0B bits 7-6 report a speed control fault (0 otherwise), with SwitchInputs2 bit 0 set it is $D. Reset writes the byte
         BRSET   >SwitchInputs2,Z,#$10,L10020             ; bit 4: speed control on/off switch (speed control code, lamp state, EquipmentDetect)
         CLR     >SpeedCtlSetSpeed,Z
         BRCLR   >FaultSet0B,Z,#$C0,L100B6                ; bit 7: fault row $57, no P-code; bit 6: fault row $56, no P-code
-        BSET    >SpeedCtlNibble,Z,#$0C
+        BSET    >SpeedCtlNibble,Z,#$0C                   ; bit 3: high bit of the step value in bits 3-0 (see bit 0); bit 2: bit of the step value in bits 3-0 (see bit 0)
         LBRA    L100BC
 L10020:
         BRCLR   >SwitchInputs2,Z,#$01,L1002C             ; bit 0: speed control switch
-        BSET    >SpeedCtlNibble,Z,#$0D
+        BSET    >SpeedCtlNibble,Z,#$0D                   ; bit 3: high bit of the step value in bits 3-0 (see bit 0); bit 2: bit of the step value in bits 3-0 (see bit 0); bit 0: low bit of a 4-bit step value in bits 3-0: SpeedCtlControl clears it at the start of each pass and counts it up once per enable check passed, in order: switch on (SwitchInputs2 bit 4), SwitchInputs2 bit 0 clear, VehicleSpeed at or above $22CC, EngineRpm below $22CE, brake off (SwitchInputs bit 0), then the bus state check (with Options0325 bit 5 clear, it may adjust the value) or the rpm/speed ratio checks; so the value names the first check that failed. With the switch off it is $C when FaultSet0B bits 7-6 report a speed control fault (0 otherwise), with SwitchInputs2 bit 0 set it is $D. Reset writes the byte
         BRA     L100A8
 L1002C:
         INC     >SpeedCtlNibble,Z
