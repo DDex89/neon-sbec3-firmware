@@ -424,7 +424,7 @@ L204EA:
         ANDB    #$7F
         CMPB    #$28
         BCC     L20522
-        BRSET   >MisfireRecordD9,Z,#$80,L205B2
+        BRSET   >MisfireRecordD9,Z,#$80,L205B2           ; bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by ObdClearCodes
         LDAA    >CoolantTemp,Z
         LDAB    >StartCoolantTemp2,Z
         ADDB    #$16
@@ -1465,7 +1465,7 @@ L20DE6:
         BCLR    <MonRecordC3,Z,#$04
         BCLR    <MonRecordBF,Z,#$04
         BCLR    <MonRecordC7,Z,#$04
-        BCLR    <MisfireRecordD9,Z,#$80
+        BCLR    <MisfireRecordD9,Z,#$80                  ; bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by ObdClearCodes
         BCLR    >DiagModeFlags,Z,#$80
         CLR     <MonStatusO2Heater,Z
         RTS
@@ -1565,30 +1565,30 @@ L20F52:
         BITB    #$04
         BEQ     L20F64
 L20F5E:
-        BSET    >MonStatusBits1,Z,#$01
+        BSET    >MonStatusBits1,Z,#$01                   ; bit 0: fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise
         BRA     L20F68
 L20F64:
-        BCLR    >MonStatusBits1,Z,#$01
+        BCLR    >MonStatusBits1,Z,#$01                   ; bit 0: fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise
 L20F68:
         BITA    #$80
         BNE     L20F70
         BITB    #$80
         BEQ     L20F76
 L20F70:
-        BSET    >MonStatusBits2,Z,#$01
+        BSET    >MonStatusBits2,Z,#$01                   ; bit 0: fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise
         BRA     L20F7A
 L20F76:
-        BCLR    >MonStatusBits2,Z,#$01
+        BCLR    >MonStatusBits2,Z,#$01                   ; bit 0: fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise
 L20F7A:
         BITA    #$10
         BNE     L20F82
         BITB    #$10
         BEQ     L20F8A
 L20F82:
-        BSET    >MonStatusBits3,Z,#$01
+        BSET    >MonStatusBits3,Z,#$01                   ; bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
         LBRA    L210BA
 L20F8A:
-        BCLR    >MonStatusBits3,Z,#$01
+        BCLR    >MonStatusBits3,Z,#$01                   ; bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
         LBRA    L210BA
 L20F92:
         CPX     #$00DC
@@ -1603,30 +1603,30 @@ L20F9E:
         BITB    #$04
         BEQ     L20FB0
 L20FAA:
-        BSET    >MonStatusBits1,Z,#$08
+        BSET    >MonStatusBits1,Z,#$08                   ; bit 3: fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise
         BRA     L20FB4
 L20FB0:
-        BCLR    >MonStatusBits1,Z,#$08
+        BCLR    >MonStatusBits1,Z,#$08                   ; bit 3: fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise
 L20FB4:
         BITA    #$80
         BNE     L20FBC
         BITB    #$80
         BEQ     L20FC2
 L20FBC:
-        BSET    >MonStatusBits2,Z,#$08
+        BSET    >MonStatusBits2,Z,#$08                   ; bit 3: fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise
         BRA     L20FC6
 L20FC2:
-        BCLR    >MonStatusBits2,Z,#$08
+        BCLR    >MonStatusBits2,Z,#$08                   ; bit 3: fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise
 L20FC6:
         BITA    #$10
         BNE     L20FCE
         BITB    #$10
         BEQ     L20FD6
 L20FCE:
-        BSET    >MonStatusBits3,Z,#$08
+        BSET    >MonStatusBits3,Z,#$08                   ; bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise
         LBRA    L210BA
 L20FD6:
-        BCLR    >MonStatusBits3,Z,#$08
+        BCLR    >MonStatusBits3,Z,#$08                   ; bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise
         LBRA    L210BA
 L20FDE:
         CPX     #$0000
@@ -1641,30 +1641,30 @@ L20FEA:
         BITB    #$04
         BEQ     L20FFC
 L20FF6:
-        BSET    >MonStatusBits1,Z,#$10
+        BSET    >MonStatusBits1,Z,#$10                   ; bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
         BRA     L21000
 L20FFC:
-        BCLR    >MonStatusBits1,Z,#$10
+        BCLR    >MonStatusBits1,Z,#$10                   ; bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
 L21000:
         BITA    #$80
         BNE     L21008
         BITB    #$80
         BEQ     L2100E
 L21008:
-        BSET    >MonStatusBits2,Z,#$10
+        BSET    >MonStatusBits2,Z,#$10                   ; bit 4: catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise
         BRA     L21012
 L2100E:
-        BCLR    >MonStatusBits2,Z,#$10
+        BCLR    >MonStatusBits2,Z,#$10                   ; bit 4: catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise
 L21012:
         BITA    #$10
         BNE     L2101A
         BITB    #$10
         BEQ     L21022
 L2101A:
-        BSET    >MonStatusBits3,Z,#$10
+        BSET    >MonStatusBits3,Z,#$10                   ; bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise
         LBRA    L210BA
 L21022:
-        BCLR    >MonStatusBits3,Z,#$10
+        BCLR    >MonStatusBits3,Z,#$10                   ; bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise
         LBRA    L210BA
 L2102A:
         CPX     #$0028
@@ -1679,30 +1679,30 @@ L21036:
         BITB    #$04
         BEQ     L21048
 L21042:
-        BSET    >MonStatusBits1,Z,#$04
+        BSET    >MonStatusBits1,Z,#$04                   ; bit 2: O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise
         BRA     L2104C
 L21048:
-        BCLR    >MonStatusBits1,Z,#$04
+        BCLR    >MonStatusBits1,Z,#$04                   ; bit 2: O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise
 L2104C:
         BITA    #$80
         BNE     L21054
         BITB    #$80
         BEQ     L2105A
 L21054:
-        BSET    >MonStatusBits2,Z,#$04
+        BSET    >MonStatusBits2,Z,#$04                   ; bit 2: O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise
         BRA     L2105E
 L2105A:
-        BCLR    >MonStatusBits2,Z,#$04
+        BCLR    >MonStatusBits2,Z,#$04                   ; bit 2: O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise
 L2105E:
         BITA    #$10
         BNE     L21066
         BITB    #$10
         BEQ     L2106C
 L21066:
-        BSET    >MonStatusBits3,Z,#$04
+        BSET    >MonStatusBits3,Z,#$04                   ; bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise
         BRA     L210BA
 L2106C:
-        BCLR    >MonStatusBits3,Z,#$04
+        BCLR    >MonStatusBits3,Z,#$04                   ; bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise
         BRA     L210BA
 L21072:
         LDE     $0002,X
@@ -3904,7 +3904,7 @@ L22E04:
 ;---------------------------------------------------------------------------------------------------
 FuelSystemStatus:
         LDAA    #$01
-        BRCLR   >ClosedLoop7B4,Z,#$80,L22E3A
+        BRCLR   >ClosedLoop7B4,Z,#$80,L22E3A             ; bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set
         LDAA    #$08
         BRCLR   >MisfireOptions,#$80,L22E1C              ; bit 7: MisfireFlags2 bit 4 handling in ClosedLoopManager and FuelSystemStatus
         BRSET   >MisfireFlags2,Z,#$10,L22E3A             ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
@@ -6205,7 +6205,7 @@ L2473C:
 L24752:
         JMP     L247F4
 L24756:
-        BRCLR   >EventOption633,Z,#$3F,L24760
+        BRCLR   >EventOption633,Z,#$3F,L24760            ; bit 5: cylinder 6 in the current event pattern (see bit 0); bit 4: cylinder 5 in the current event pattern (see bit 0); bit 3: cylinder 4 in the current event pattern (see bit 0); bit 2: cylinder 3 in the current event pattern (see bit 0); bit 1: cylinder 2 in the current event pattern (see bit 0); bit 0: cylinder 1 in the current event pattern: EventOptionStep picks a pattern of cylinders at random (TCNT_L) from the 4- or 6-cylinder list for EventOption bits 2-0 and stores it in bits 5-0; EventOptionUpdate (mode $80 of EventOptionWord) checks it against EventOption62F
         JSR     EventOptionStep
 L24760:
         LDD     >EventOptionWord
@@ -9791,7 +9791,7 @@ L28E50:
         BCLRW   >IoCfg18,Z,#$0020
         BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
         ANDP    #$FF1F
-        BSET    >O2HeaterWork,Z,#$80
+        BSET    >O2HeaterWork,Z,#$80                     ; bit 7: key-off heater test started: set by O2HeaterMonitor when it starts the test (the start clears the whole byte first); no instruction reads it by name here
         BRCLR   >Options032F,#$80,L28ED0                 ; bit 7: upstream O2 sensor 1 fitted (pairs with O2ActiveFlags bits 7/3 and Options033F bit 7)
         BRSET   >SensorFaultFlags2,Z,#$08,L28ED0         ; bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
         BRSET   >FaultSet0D,Z,#$40,L28ED0                ; bit 6: P0133
@@ -9827,7 +9827,7 @@ L28F38:
         STAB    >O2HeaterSample,Z
 L28F3E:
         JSR     KickWatchdogsLong
-        BCLR    >O2HeaterWork,Z,#$40
+        BCLR    >O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
         LDD     >TCNT,Z
         STD     >IacReset54E,Z
         INCW    >O2HeaterTimer,Z
@@ -9868,7 +9868,7 @@ L28FAC:
         AIY     #$2A
         CPY     #$8D4E
         BLS     L28FA2
-        BSET    >O2HeaterWork,Z,#$60
+        BSET    >O2HeaterWork,Z,#$60                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte); bit 5: heater test stopped early: set with bit 6 in the IoInputs0 bit 2 case; with it set the end of the test does not mark sensors still in stage 4 as failed (O2HeaterFlags2) and skips the O2HeaterTestTime check
         BRA     L28FD4
 L28FBA:
         LDAB    >O2HeaterSample,Z
@@ -9882,7 +9882,7 @@ L28FC8:
         BNE     L28FF6
         LBSR    O2HeaterResult
 L28FD4:
-        BRSET   >O2HeaterWork,Z,#$40,L28FF6
+        BRSET   >O2HeaterWork,Z,#$40,L28FF6              ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
 L28FDA:
         LDD     >TCNT,Z
         SUBD    >IacReset54E,Z
@@ -9893,7 +9893,7 @@ L28FDA:
         BNE     L28FDA
         JSR     KickWatchdogsLong
 L28FF6:
-        BRSET   >O2HeaterWork,Z,#$20,L2905A
+        BRSET   >O2HeaterWork,Z,#$20,L2905A              ; bit 5: heater test stopped early: set with bit 6 in the IoInputs0 bit 2 case; with it set the end of the test does not mark sensors still in stage 4 as failed (O2HeaterFlags2) and skips the O2HeaterTestTime check
         LDD     >O2HeaterTimer,Z
         CPD     >O2HeaterTestTime
         LBLS    L2905A
@@ -10070,7 +10070,7 @@ L291D2:
         LDAB    >O2HeaterFlags,Z
         BITB    #$F0
         BNE     L291E8
-        BSET    >O2HeaterWork,Z,#$40
+        BSET    >O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
         BRA     L291EE
 L291E8:
         LDAB    #$03
@@ -10183,7 +10183,7 @@ L292DE:
         LDAB    >O2HeaterFlags,Z
         BITB    #$F0
         BNE     L292F4
-        BSET    >O2HeaterWork,Z,#$40
+        BSET    >O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
         BRA     L2931C
 L292F4:
         LDE     >O2HeaterTimer,Z
@@ -10394,7 +10394,7 @@ L294D4:
         BITB    #$F0
         BNE     L294E0
 L294DC:
-        BSET    >O2HeaterWork,Z,#$40
+        BSET    >O2HeaterWork,Z,#$40                     ; bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
 L294E0:
         RTS
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -11797,7 +11797,7 @@ L2ACA6:
 L2ACB2:
         LDE     >MisfireWork5D2,Z
         STE     >MisfireThreshold5E4,Z
-        BSET    >MisfireWork628,Z,#$80
+        BSET    >MisfireWork628,Z,#$80                   ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
         BRCLR   >ClosedLoopMonFlags,Z,#$40,L2ACC8        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BSET    >MonEnableFlags2,Z,#$01                  ; bit 0: misfire threshold in the closed-loop range (MisfireThreshold)
 L2ACC8:
@@ -12709,13 +12709,13 @@ L2B6A0:
         NEGD
         CPD     >MisfireRefChangeMin
         BLS     L2B6D4
-        BRSET   >MisfireWork628,Z,#$80,L2B6D4
+        BRSET   >MisfireWork628,Z,#$80,L2B6D4            ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
         STD     >MisfireRef,Z
 L2B6D4:
-        BRCLR   >MisfireWork628,Z,#$80,L2B6E4
+        BRCLR   >MisfireWork628,Z,#$80,L2B6E4            ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
         LDD     >MisfireWork5D2,Z
         BPL     L2B6E4
-        BCLR    >MisfireWork628,Z,#$80
+        BCLR    >MisfireWork628,Z,#$80                   ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
 L2B6E4:
         SUBE    >MisfireRef,Z
         BPL     L2B6EC
@@ -15902,10 +15902,10 @@ L2DD2E:
         LDAA    >CatTempFiltered,Z
         CMPA    >CatTempOverheatOff
         BLS     L2DD6A
-        BRSET   >CatTemp6B1,Z,#$01,L2DD48
+        BRSET   >CatTemp6B1,Z,#$01,L2DD48                ; bit 0: catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report
         CMPA    >CatTempOverheat
         BCS     L2DD6A
-        BSET    >CatTemp6B1,Z,#$01
+        BSET    >CatTemp6B1,Z,#$01                       ; bit 0: catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report
 L2DD48:
         BRSET   >FaultSet19,Z,#$08,L2DD72                ; bit 3: P1484
         LDAA    >CatTempFaultCounter,Z
@@ -15918,7 +15918,7 @@ L2DD48:
         JSR     ReportFault
         BRA     L2DD6E
 L2DD6A:
-        BCLR    >CatTemp6B1,Z,#$01
+        BCLR    >CatTemp6B1,Z,#$01                       ; bit 0: catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report
 L2DD6E:
         CLR     >CatTempFaultCounter,Z
 L2DD72:
@@ -16253,8 +16253,8 @@ TccEnableUpdate:
         BRSET   >Options0333,#$20,L2F05A                 ; bit 5: force PCM torque converter lock-up control on (TccEnableUpdate)
         BRSET   >EquipmentFlags,Z,#$10,L2F068            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         BRCLR   >EngineStateFlags,Z,#$80,L2F052          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >BusMsgBEFlags,Z,#$40,L2F03A
-        BRSET   >BusMsgBEFlags,Z,#$10,L2F052
+        BRSET   >BusMsgBEFlags,Z,#$40,L2F03A             ; bit 6: bit of the first data byte of the CCD bus message $BE (stored by CcdReceive, BusTimeout1 cleared): with bits 6 and 4 both set StarterCut takes its starter branch (StarterCut9D1 bit 0), with bit 4 alone it sets StarterCut9D1 bit 0; TccEnableUpdate counts TccEnableCount while bit 6 is set
+        BRSET   >BusMsgBEFlags,Z,#$10,L2F052             ; bit 4: bit of the first data byte of the CCD bus message $BE (see bit 6); TccEnableUpdate stops counting while bit 4 is set and bit 6 is clear
 L2F03A:
         LDAB    >MainLoopCounter,Z
         BNE     L2F068

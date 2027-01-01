@@ -222,6 +222,7 @@ DiagStatusFlags  equ $00D8        ; $F80D8
 ;                 bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 ;                 bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
 MisfireRecordD9  equ $00D9        ; $F80D9
+;                 bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by ObdClearCodes
 MisfireRecordDA  equ $00DA        ; $F80DA
 MisfireFlags     equ $00DC        ; $F80DC
 ;                 bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
@@ -285,6 +286,9 @@ O2HeaterFlags2   equ $0106        ; $F8106
 ;                 bit 0: O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
 O2HeaterFlags    equ $0107        ; $F8107
 O2HeaterWork     equ $0108        ; $F8108
+;                 bit 7: key-off heater test started: set by O2HeaterMonitor when it starts the test (the start clears the whole byte first); no instruction reads it by name here
+;                 bit 6: leave the heater test loop: cleared by O2HeaterMonitor at each pass of its sample loop; set by O2HeaterSampleStep, O2HeaterTest and O2HeaterResult when no sensor is left in the test (O2HeaterFlags bits 7-4 clear), and with bit 5 in stage 4 or later when IoInputs0 bit 2 is clear (then every sensor still in the test gets O2HeaterSample in its stage byte)
+;                 bit 5: heater test stopped early: set with bit 6 in the IoInputs0 bit 2 case; with it set the end of the test does not mark sensors still in stage 4 as failed (O2HeaterFlags2) and skips the O2HeaterTestTime check
 O2HtrCountDone   equ $0109        ; $F8109
 ;                 bit 7: O2 heater test: descriptor sensor 1 completed by its fall count (O2HtrFallCountMax1) rather than by the fall (O2HtrDropDone1)
 ;                 bit 6: O2 heater test: descriptor sensor 2 completed by its fall count (O2HtrFallCountMax2) rather than by the fall (O2HtrDropDone2)
@@ -486,14 +490,19 @@ ObdTid3AResult   equ $0163        ; $F8163
 ObdTid3CStatus   equ $0164        ; $F8164
 ObdTid3CResult   equ $0165        ; $F8165
 ObdTid21Status   equ $0166        ; $F8166
+;                 bit 7: result of service $06 test $21 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $21 only while it is set, never answers it
+;                 bit 4: previous result failed (no instruction writes it here, see bit 7); when ObdTid21Result is above both ObdTid21Limit and ObdTid21LimitAlt, ObdRequest reports ObdTid21Limit while it is set and ObdTid21LimitAlt while it is clear
 ObdTid21Result   equ $0167        ; $F8167
 ObdTid22Status   equ $0168        ; $F8168
+;                 bit 7: result of service $06 test $22 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $22 only while it is set, never answers it
+;                 bit 4: previous result failed (no instruction writes it here, see bit 7); when ObdTid22Result is above both ObdTid22Limit and ObdTid22LimitAlt, ObdRequest reports ObdTid22Limit while it is set and ObdTid22LimitAlt while it is clear
 ObdTid22Result   equ $0169        ; $F8169
 ObdTid15Status   equ $016A        ; $F816A
 ObdTid15Result   equ $016B        ; $F816B
 ObdTid35Status   equ $016C        ; $F816C
 ObdTid35Result   equ $016D        ; $F816D
 ObdTid41Status   equ $016E        ; $F816E
+;                 bit 7: result of service $06 test $41 present: EgrFlowMonitor writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $41 only while it is set; ObdClearCodes clears the byte
 ObdTid41Result   equ $016F        ; $F816F
 ObdTid61Status   equ $0170        ; $F8170
 ObdTid61Result   equ $0171        ; $F8171
@@ -502,6 +511,8 @@ ObdTid51Result   equ $0173        ; $F8173
 ObdTid52Status   equ $0174        ; $F8174
 ObdTid52Result   equ $0175        ; $F8175
 ObdTid53Status   equ $0176        ; $F8176
+;                 bit 7: result of service $06 test $53 present: PurgeFlowTest writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $53 only while it is set; ObdClearCodes clears the byte
+;                 bit 0: other limit: PurgeFlowTest sets it with PurgeFlowTestFlags2 bit 1; ObdRequest then reports PurgeFlowRpmRiseAlt as the limit instead of PurgeFlowRpmRise
 ObdTid53Result   equ $0177        ; $F8177
 CalcEngine179    equ $0179        ; $F8179
 FuelEvent17A     equ $017A        ; $F817A
@@ -1176,8 +1187,20 @@ DiagTimer527     equ $0527        ; $F8527
 FuelSystemStatusPid equ $0528        ; $F8528
 FuelSystem529    equ $0529        ; $F8529
 MonStatusBits1   equ $052A        ; $F852A
+;                 bit 4: catalyst test running on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 2 set and clears it otherwise; readable through the SCI table (F5 0A)
+;                 bit 3: fuel system too-lean test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 2 set and clears it otherwise
+;                 bit 2: O2 sensor response test running on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 2 set and clears it otherwise
+;                 bit 0: fuel system too-rich test running on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 2 set and clears it otherwise
 MonStatusBits2   equ $052C        ; $F852C
+;                 bit 4: catalyst monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 7 set and clears it otherwise
+;                 bit 3: fuel system too-lean monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 7 set and clears it otherwise
+;                 bit 2: O2 sensor response monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 7 set and clears it otherwise
+;                 bit 0: fuel system too-rich monitor enabled and not complete on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 7 set and clears it otherwise
 MonStatusBits3   equ $052E        ; $F852E
+;                 bit 4: catalyst fault seen on either bank: ObdMonitorBits sets it while MonStatusCatBank1 or MonStatusCatBank2 has bit 4 set and clears it otherwise
+;                 bit 3: fuel system too-lean fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooLean1 or 2 has bit 4 set and clears it otherwise
+;                 bit 2: O2 sensor response fault seen on either bank: ObdMonitorBits sets it while MonStatusO2Resp1 or 2 has bit 4 set and clears it otherwise
+;                 bit 0: fuel system too-rich fault seen on either bank: ObdMonitorBits sets it while MonStatusFuelSysTooRich1 or 2 has bit 4 set and clears it otherwise
 LoadValue        equ $0530        ; $F8530
 O2MonData        equ $0531        ; $F8531
 O2MonData2       equ $0532        ; $F8532
@@ -1218,7 +1241,9 @@ O2Activity565    equ $0565        ; $F8565
 O2Activity566    equ $0566        ; $F8566
 O2Activity567    equ $0567        ; $F8567
 O2Switch568      equ $0568        ; $F8568
+;                 bit 2: O2SwitchState takes another branch (CatMonFailLookup1 pushed) while it is set; no instruction writes it by name here
 O2Switch569      equ $0569        ; $F8569
+;                 bit 2: as O2Switch568 bit 2 for bank 2; no instruction writes it by name here
 CatMonFlags      equ $056A        ; $F856A
 ;                 bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
 ;                 bit 5: catalyst monitor condition bit (CatMonConditions)
@@ -1433,6 +1458,7 @@ MisfireFlags4    equ $0626        ; $F8626
 ;                 bit 6: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
 MisfireFlags3    equ $0627        ; $F8627
 MisfireWork628   equ $0628        ; $F8628
+;                 bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
 MisfireHold      equ $0629        ; $F8629
 MisfireBaroWeight equ $062A        ; $F862A
 MisfireNoiseTimer equ $062B        ; $F862B
@@ -1443,6 +1469,12 @@ EventOption      equ $0630        ; $F8630
 EventOptionTimer equ $0631        ; $F8631
 EventOption632   equ $0632        ; $F8632
 EventOption633   equ $0633        ; $F8633
+;                 bit 5: cylinder 6 in the current event pattern (see bit 0)
+;                 bit 4: cylinder 5 in the current event pattern (see bit 0)
+;                 bit 3: cylinder 4 in the current event pattern (see bit 0)
+;                 bit 2: cylinder 3 in the current event pattern (see bit 0)
+;                 bit 1: cylinder 2 in the current event pattern (see bit 0)
+;                 bit 0: cylinder 1 in the current event pattern: EventOptionStep picks a pattern of cylinders at random (TCNT_L) from the 4- or 6-cylinder list for EventOption bits 2-0 and stores it in bits 5-0; EventOptionUpdate (mode $80 of EventOptionWord) checks it against EventOption62F
 MisfireThreshold634 equ $0634        ; $F8634
 MisfireThreshold635 equ $0635        ; $F8635
 MisfireThreshold636 equ $0636        ; $F8636
@@ -1463,6 +1495,14 @@ MonEnableFlags2  equ $0642        ; $F8642
 MonData643       equ $0643        ; $F8643
 MonData644       equ $0644        ; $F8644
 MonData645       equ $0645        ; $F8645
+;                 bit 7: working copy of MonFlags64D bit 7 (MonDataReset, MonDataStore): set by ClosedLoopMemClear in the plant test (MonEnableTasks, while MonEnableFlags2 bit 7 is set: SriMileage below MonEnable5FA, see MonEnableCheck) while the engine runs and FuelSysFlags1 or FuelSysFlags2 has any of bits 7, 5, 3, 1 set; the MIL request of the plant test (MilRequestFlags bit 1) follows the stored bit
+;                 bit 6: working copy of MonFlags64D bit 6: set by ClosedLoopMonTimer (with MisfireRecFlags3 bit 7) in the plant test once Count3s has passed ClosedLoopMonDelay and MisfireThreshold634 is at or above ClosedLoop639; the MIL request of the plant test follows the stored bit
+;                 bit 5: working copy of MonFlags64D bit 5, the key-on output test of MonTaskB still to run: MonTaskB runs it (OutputTestFlags bit 2) with the engine stopped, RefPeriod above $30, FuelSenderScaled at or below MonTask657 and MonFlags64D bit 3 clear, and clears the bit when the engine starts or MonData643 has passed MonTask5F5
+;                 bit 4: working copy of MonFlags64D bit 4: cleared by MonData643Update when its output test sequence (OutputTestDispatch, MonData6435F4 counts, MonFlags64D bit 3 with bit 2 clear) ends with no fault in FaultListLast; the MIL request of the plant test follows the stored bit while stored bit 3 is clear
+;                 bit 3: working copy of MonFlags64D bit 3, the output test sequence of MonData643Update still to run: cleared at its end (see bit 4); the key-on output test (bit 5) waits while the stored bit is set
+;                 bit 2: working copy of MonFlags64D bit 2, the plant O2 test of MonTaskC still to run (see MonData644): cleared when the second step has run its time; the output test sequence (see bit 3) waits while the stored bit is set
+;                 bit 1: working copy of MonFlags64D bit 1: cleared with bit 0 by MonTaskC when the first step of the plant O2 test starts; the MIL request of the plant test follows the stored bits 1-0
+;                 bit 0: working copy of MonFlags64D bit 0: as bit 1
 MonData646       equ $0646        ; $F8646
 MonData647       equ $0647        ; $F8647
 MonData648       equ $0648        ; $F8648
@@ -1479,6 +1519,10 @@ ClosedLoopMonFlags equ $064A        ; $F864A
 ;                 bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
 MilRequestFlags  equ $064B        ; $F864B
 MonData64C       equ $064C        ; $F864C
+;                 bit 3: see bit 0
+;                 bit 2: see bit 0
+;                 bit 1: see bit 0
+;                 bit 0: stored list of the plant O2 test (EEPROM copy of MonData644, see there): MonDataReset copies it into MonData644, MonDataStore writes MonData644 back when it differs; MonTaskC does not set bits 3-0 of MonData644 again while bits 3-0 here are all set; MonTaskE asks for the MIL while the byte is not zero
 MonFlags64D      equ $064D        ; $F864D
 ;                 bit 7: monitor data state bit read by MonTaskE
 ;                 bit 6: monitor data state bit read by MisfireCount and MonTaskE
@@ -1487,6 +1531,11 @@ MonFlags64D      equ $064D        ; $F864D
 ;                 bit 3: monitor data state bit read by MonData643Update, MonTaskB, MonTaskE
 ;                 bit 2: monitor data state bit read by MonData643Update, MonTaskC, MonTaskE
 MonFlags64E      equ $064E        ; $F864E
+;                 bit 6: plant test done for good: MonEnableCheck keeps the plant test (MonEnableTasks, while MonEnableFlags2 bit 7 is set: SriMileage below MonEnable5FA, see MonEnableCheck) off while it is set; MonDataStore keeps it when it writes MonData646 back; no instruction sets it here (it comes from the EEPROM)
+;                 bit 5: stored copy of MonData646 bit 5: MonTaskD runs the plant idle test only while it is set; with it set MonTaskE does not check bits 4-2 and MonData64F
+;                 bit 2: stored copy of MonData646 bit 2: MonTaskE asks for the MIL while it is set (with bit 5 clear); bits 4-3 are tested with it
+;                 bit 1: stored copy of MonData646 bit 1: MonTaskE asks for the MIL while it is set and bit 0 is clear
+;                 bit 0: stored copy of MonData646 bit 0: MonTaskLdp starts the plant LDP test only while it is set; MonTaskE asks for the MIL while it is set and LdpState is not in state 9
 MonData64F       equ $064F        ; $F864F
 MonData650       equ $0650        ; $F8650
 MonTask651       equ $0651        ; $F8651
@@ -1598,6 +1647,7 @@ VacLeakRecoverCounter equ $06AE        ; $F86AE
 VacLeakCounter   equ $06AF        ; $F86AF
 VacLeakWork      equ $06B0        ; $F86B0
 CatTemp6B1       equ $06B1        ; $F86B1
+;                 bit 0: catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report
 CatTempFaultCounter equ $06B2        ; $F86B2
 SensorFaultFlags equ $06B4        ; $F86B4
 ;                 bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
@@ -1693,6 +1743,8 @@ O2Bank1Flags     equ $071D        ; $F871D
 ;                 bit 4: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only
 ;                 bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
 O2Post71E        equ $071E        ; $F871E
+;                 bit 7: bank 1 post-fuel hold: O2PostFuelCheck clears O2ResetFlags bit 5 while it is set and clears it (with O2Post746 bit 7, O2ResetFlags bits 5-4 set, O2PostFuel reloaded from O2PostFuelHold) when the hold ends; no instruction sets it by name here (the per-bank block is written through its pointer)
+;                 bit 1: bank 1 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank1Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
 TrimLimits721    equ $0721        ; $F8721
 TrimLimits722    equ $0722        ; $F8722
 O2DelayWork1     equ $0723        ; $F8723
@@ -1717,6 +1769,8 @@ ClosedLoop740    equ $0740        ; $F8740
 ClosedLoop741    equ $0741        ; $F8741
 O2Bank2Flags     equ $0745        ; $F8745
 O2Post746        equ $0746        ; $F8746
+;                 bit 7: bank 2 post-fuel hold: as O2Post71E bit 7, with O2ResetFlags bit 4
+;                 bit 1: bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
 TrimLimits749    equ $0749        ; $F8749
 TrimLimits74A    equ $074A        ; $F874A
 O2DelayWork2     equ $074B        ; $F874B
@@ -1768,6 +1822,8 @@ O2ResetFlags2    equ $0760        ; $F8760
 ;                 bit 1: bank 1 cold trim reset (ClosedLoopTiming)
 ;                 bit 0: bank 2 cold trim reset (ClosedLoopTiming)
 O2ResetFlags     equ $0761        ; $F8761
+;                 bit 7: trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4
+;                 bit 6: trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$34), as bit 7 for the Y trim block (the block bit 4 restores)
 ;                 bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)
 ;                 bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
 ;                 bit 3: cold enrichment active when closed loop started (ClosedLoopManager)
@@ -1828,11 +1884,15 @@ EngineStateFlags equ $0774        ; $F8774
 ;                 bit 0: first reference pulse seen, start pulse still due (cleared by StartInjectorPulse)
 FuelEventFlags   equ $0775        ; $F8775
 ;                 bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule)
+;                 bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends
+;                 bit 5: middle bit of the start pulse hold step count (see bit 6)
+;                 bit 4: low bit of the start pulse hold step count (see bit 6)
 ;                 bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 ;                 bit 2: start pulse of the first kind done (FuelEventStart, FuelEventSchedule)
 ;                 bit 1: start pulse of the second kind done (FuelEventStart, FuelEventSchedule)
 ;                 bit 0: start pulse of the third kind done (FuelEventStart, FuelEventSchedule)
 DecelFlags       equ $0776        ; $F8776
+;                 bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
 DecelRampTimer   equ $0777        ; $F8777
 DecelFuelRamp    equ $0778        ; $F8778
 DecelRampValue   equ $0779        ; $F8779
@@ -1872,6 +1932,7 @@ O2AdaptValue2    equ $07B1        ; $F87B1
 O2CellWork       equ $07B2        ; $F87B2
 O2LearnTimer2    equ $07B3        ; $F87B3
 ClosedLoop7B4    equ $07B4        ; $F87B4
+;                 bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set
 O2ColdTrim1      equ $07B5        ; $F87B5
 O2ColdTrim2      equ $07B6        ; $F87B6
 O2ColdStartTimer equ $07B7        ; $F87B7
@@ -2071,6 +2132,8 @@ SystemFlags945   equ $0945        ; $F8945
 ;                 bit 0: PCI frame timer running, probably (PciTimeoutRestart)
 EepromAddr       equ $0946        ; $F8946
 EepromWrite947   equ $0947        ; $F8947
+;                 bit 1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split
+;                 bit 0: see bit 1
 EepromData       equ $0948        ; $F8948
 EepromWrite949   equ $0949        ; $F8949
 EepromFlags      equ $094A        ; $F894A
@@ -2173,6 +2236,8 @@ BusMsg02Value    equ $09CD        ; $F89CD
 BusFlags9CE      equ $09CE        ; $F89CE
 VinIndex         equ $09CF        ; $F89CF
 BusMsgBEFlags    equ $09D0        ; $F89D0
+;                 bit 6: bit of the first data byte of the CCD bus message $BE (stored by CcdReceive, BusTimeout1 cleared): with bits 6 and 4 both set StarterCut takes its starter branch (StarterCut9D1 bit 0), with bit 4 alone it sets StarterCut9D1 bit 0; TccEnableUpdate counts TccEnableCount while bit 6 is set
+;                 bit 4: bit of the first data byte of the CCD bus message $BE (see bit 6); TccEnableUpdate stops counting while bit 4 is set and bit 6 is clear
 StarterCut9D1    equ $09D1        ; $F89D1
 BusStatus9D2     equ $09D2        ; $F89D2
 BusStatus9D3     equ $09D3        ; $F89D3
@@ -2580,6 +2645,9 @@ OutputTestC25    equ $0C25        ; $F8C25
 OutputTestC27    equ $0C27        ; $F8C27
 AcClutchTimer    equ $0C29        ; $F8C29
 AcCycleCount     equ $0C2B        ; $F8C2B
+;                 bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0)
+;                 bit 1: bit of the pass count in bits 2-0 (see bit 0)
+;                 bit 0: low bit of a pass count in bits 2-0 (it stops at 7) since the last A/C clutch change (AcClutchControl clears the byte at each change); a pending change (AcFlags bit 6 against bit 7) is made only once bit 2 is set; with bit 2 set an O2 response test running (MonStatusO2Resp1 or 2 bit 2) holds it (AcPressureFlags bit 1) while BatteryTemp lies between AcCycleBattTempMin and AcCycleBattTempMax, until AcCycleTimeMin
 AcWotCutTimer    equ $0C2E        ; $F8C2E
 AcLaunchCutTimer equ $0C2F        ; $F8C2F
 ThrottleState    equ $0C30        ; $F8C30
@@ -2676,6 +2744,9 @@ CalcSparkC51     equ $0C51        ; $F8C51
 FinishFuelC52    equ $0C52        ; $F8C52
 FinishFuelC53    equ $0C53        ; $F8C53
 SciUnlockState   equ $0C54        ; $F8C54
+;                 bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5)
+;                 bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5)
+;                 bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
 ;                 bit 4: unlock sequence step: $12 seen (SciRequestReceive)
 ;                 bit 3: unlock sequence broken: wrong byte (SciRequestReceive)
 ;                 bit 2: unlock sequence step counter bit (SciRequestReceive)
@@ -2683,6 +2754,7 @@ SciUnlockState   equ $0C54        ; $F8C54
 ;                 bit 0: unlock sequence step counter bit (SciRequestReceive)
 Lookup2DC56      equ $0C56        ; $F8C56
 SciSecurityState equ $0C58        ; $F8C58
+;                 bit 7: progress bit of the SCI memory exchange (SciSecurityReceive): set by the first header byte $F8 ($80; $F9 then makes $C0 and $FB $E0, after which the mode byte replaces the byte with its mode value), set again as a field marker in the data phase (in the block mode after $FD), and cleared alone when a received byte differs from the one compared with it; the whole byte is cleared at the end of an exchange and on a wrong byte
 SciSecurityC59   equ $0C59        ; $F8C59
 SciSecurityC5A   equ $0C5A        ; $F8C5A
 SciSecurityPtr   equ $0C5B        ; $F8C5B
@@ -2754,6 +2826,11 @@ TipInThrottleRef equ $0D16        ; $F8D16
 SparkStartTime   equ $0D18        ; $F8D18
 AfterStartSparkPass equ $0D19        ; $F8D19
 AfterStartSparkFlags equ $0D1A        ; $F8D1A
+;                 bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting
+;                 bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass
+;                 bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes
+;                 bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
+;                 bit 1: after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2
 AfterStartSparkStart equ $0D1B        ; $F8D1B
 AfterStartSparkCount equ $0D1C        ; $F8D1C
 AfterStartSparkStep equ $0D1D        ; $F8D1D

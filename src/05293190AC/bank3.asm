@@ -4095,7 +4095,7 @@ L32A00:
         LDAB    $00,Y
         LBRA    L32AE0
 L32A30:
-        BRCLR   >ObdTid21Status,Z,#$80,L32BC2
+        BRCLR   >ObdTid21Status,Z,#$80,L32BC2            ; bit 7: result of service $06 test $21 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $21 only while it is set, never answers it
         LDAA    #$00
         STAA    >ObdResponse,Z
         CLRA
@@ -4105,7 +4105,7 @@ L32A30:
         BLS     L32A56
         CMPB    >ObdTid21LimitAlt
         BLS     L32A60
-        BRCLR   >ObdTid21Status,Z,#$10,L32A60
+        BRCLR   >ObdTid21Status,Z,#$10,L32A60            ; bit 4: previous result failed (no instruction writes it here, see bit 7); when ObdTid21Result is above both ObdTid21Limit and ObdTid21LimitAlt, ObdRequest reports ObdTid21Limit while it is set and ObdTid21LimitAlt while it is clear
 L32A56:
         CLRA
         LDAB    >ObdTid21Limit
@@ -4115,7 +4115,7 @@ L32A60:
         LDAB    >ObdTid21LimitAlt
         LBRA    L32AE0
 L32A6A:
-        BRCLR   >ObdTid22Status,Z,#$80,L32BC2
+        BRCLR   >ObdTid22Status,Z,#$80,L32BC2            ; bit 7: result of service $06 test $22 present: no instruction sets it here (ObdClearCodes clears the byte), so ObdRequest, which answers test $22 only while it is set, never answers it
         LDAA    #$00
         STAA    >ObdResponse,Z
         CLRA
@@ -4125,7 +4125,7 @@ L32A6A:
         BLS     L32A90
         CMPB    >ObdTid22LimitAlt
         BLS     L32A9A
-        BRCLR   >ObdTid22Status,Z,#$10,L32A9A
+        BRCLR   >ObdTid22Status,Z,#$10,L32A9A            ; bit 4: previous result failed (no instruction writes it here, see bit 7); when ObdTid22Result is above both ObdTid22Limit and ObdTid22LimitAlt, ObdRequest reports ObdTid22Limit while it is set and ObdTid22LimitAlt while it is clear
 L32A90:
         CLRA
         LDAB    >ObdTid22Limit
@@ -4135,7 +4135,7 @@ L32A9A:
         LDAB    >ObdTid22LimitAlt
         LBRA    L32AE0
 L32AA4:
-        BRCLR   >ObdTid41Status,Z,#$80,L32BC2
+        BRCLR   >ObdTid41Status,Z,#$80,L32BC2            ; bit 7: result of service $06 test $41 present: EgrFlowMonitor writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $41 only while it is set; ObdClearCodes clears the byte
         BRSET   >ObdFlags,Z,#$02,L32ACA                  ; bit 1: OBD reply uses the EGR minimum instead of the maximum (OBD request code)
         LDAA    #$80
         STAA    >ObdResponse,Z
@@ -4159,12 +4159,12 @@ L32AE0:
         LDAA    #$0A
         JMP     L32BCC
 L32AEE:
-        BRCLR   >ObdTid53Status,Z,#$80,L32BC2
+        BRCLR   >ObdTid53Status,Z,#$80,L32BC2            ; bit 7: result of service $06 test $53 present: PurgeFlowTest writes the byte with each result (bit 7 set, bit 5 failed, its previous bit 5 moved to bit 4); ObdRequest answers test $53 only while it is set; ObdClearCodes clears the byte
         LDAA    #$80
         STAA    >ObdResponse,Z
         LDE     >ObdTid53Result,Z
         LDD     >PurgeFlowRpmRise
-        BRCLR   >ObdTid53Status,Z,#$01,L32B0C
+        BRCLR   >ObdTid53Status,Z,#$01,L32B0C            ; bit 0: other limit: PurgeFlowTest sets it with PurgeFlowTestFlags2 bit 1; ObdRequest then reports PurgeFlowRpmRiseAlt as the limit instead of PurgeFlowRpmRise
         LDD     >PurgeFlowRpmRiseAlt
 L32B0C:
         LBRA    L32AE0
@@ -4845,7 +4845,7 @@ MonEnableCheck:
         BRSET   >FaultMem07,Z,#$02,L33562                ; bit 1: P1696
         BRSET   >FaultMem07,Z,#$01,L33562                ; bit 0: P1697
         BRSET   >FaultMem05,Z,#$08,L33562                ; bit 3: P0500
-        BRSET   >MonFlags64E,Z,#$40,L33562
+        BRSET   >MonFlags64E,Z,#$40,L33562               ; bit 6: plant test done for good: MonEnableCheck keeps the plant test (MonEnableTasks, while MonEnableFlags2 bit 7 is set: SriMileage below MonEnable5FA, see MonEnableCheck) off while it is set; MonDataStore keeps it when it writes MonData646 back; no instruction sets it here (it comes from the EEPROM)
         LDD     <SriMileage,Z
         TSTA
         BNE     L33562
@@ -4981,9 +4981,9 @@ L336BA:
 L336C0:
         TST     >FaultListLast,Z
         BNE     L336CA
-        BCLR    >MonData645,Z,#$10
+        BCLR    >MonData645,Z,#$10                       ; bit 4: working copy of MonFlags64D bit 4: cleared by MonData643Update when its output test sequence (OutputTestDispatch, MonData6435F4 counts, MonFlags64D bit 3 with bit 2 clear) ends with no fault in FaultListLast; the MIL request of the plant test follows the stored bit while stored bit 3 is clear
 L336CA:
-        BCLR    >MonData645,Z,#$08
+        BCLR    >MonData645,Z,#$08                       ; bit 3: working copy of MonFlags64D bit 3, the output test sequence of MonData643Update still to run: cleared at its end (see bit 4); the key-on output test (bit 5) waits while the stored bit is set
 L336CE:
         BCLR    >LdpFlags3,Z,#$80                        ; bit 7: MonData643Update first pass done (counter MonData643 cleared)
 L336D2:
@@ -5036,7 +5036,7 @@ L33746:
 L33766:
         BRA     L33774
 L33768:
-        BCLR    >MonData645,Z,#$20
+        BCLR    >MonData645,Z,#$20                       ; bit 5: working copy of MonFlags64D bit 5, the key-on output test of MonTaskB still to run: MonTaskB runs it (OutputTestFlags bit 2) with the engine stopped, RefPeriod above $30, FuelSenderScaled at or below MonTask657 and MonFlags64D bit 3 clear, and clears the bit when the engine starts or MonData643 has passed MonTask5F5
 L3376C:
         BCLR    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         BCLR    >LdpFlags3,Z,#$40                        ; bit 6: MonTaskB first pass done
@@ -5065,7 +5065,7 @@ MonTaskC:
         CLRB
         TBYK
         LDX     #$3776
-        BRSET   >MonData64C,Z,#$0F,L33804
+        BRSET   >MonData64C,Z,#$0F,L33804                ; bit 3: see bit 0; bit 2: see bit 0; bit 1: see bit 0; bit 0: stored list of the plant O2 test (EEPROM copy of MonData644, see there): MonDataReset copies it into MonData644, MonDataStore writes MonData644 back when it differs; MonTaskC does not set bits 3-0 of MonData644 again while bits 3-0 here are all set; MonTaskE asks for the MIL while the byte is not zero
 L337E6:
         LDAA    $05,X
         COMA
@@ -5081,7 +5081,7 @@ L337FC:
         BCS     L337E6
 L33804:
         CLR     >MonData643,Z
-        BCLR    >MonData645,Z,#$03
+        BCLR    >MonData645,Z,#$03                       ; bit 1: working copy of MonFlags64D bit 1: cleared with bit 0 by MonTaskC when the first step of the plant O2 test starts; the MIL request of the plant test follows the stored bits 1-0; bit 0: working copy of MonFlags64D bit 0: as bit 1
         BSETW   >IoCtl12,Z,#$4000
         BSET    >LdpFlags3,Z,#$04                        ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
 L33816:
@@ -5164,7 +5164,7 @@ L338DE:
         BCS     L3389E
         BRA     L3391A
 L338E8:
-        BCLR    >MonData645,Z,#$04
+        BCLR    >MonData645,Z,#$04                       ; bit 2: working copy of MonFlags64D bit 2, the plant O2 test of MonTaskC still to run (see MonData644): cleared when the second step has run its time; the output test sequence (see bit 3) waits while the stored bit is set
 L338EC:
         BRCLR   >LdpFlags3,Z,#$08,L338F6                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         BSET    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
@@ -5186,7 +5186,7 @@ L3391A:
 ;---------------------------------------------------------------------------------------------------
 MonTaskD:
         BRCLR   >MonEnableFlags2,Z,#$80,L33A0A           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
-        BRCLR   >MonFlags64E,Z,#$20,L33A0A
+        BRCLR   >MonFlags64E,Z,#$20,L33A0A               ; bit 5: stored copy of MonData646 bit 5: MonTaskD runs the plant idle test only while it is set; with it set MonTaskE does not check bits 4-2 and MonData64F
         BRCLR   >EngineStateFlags,Z,#$80,L33A0A          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >DriveFlags,Z,#$20,L33A0A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         BRSET   >ThrottleState,Z,#$80,L33A0A             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
@@ -5300,8 +5300,8 @@ L33A66:
         BRSET   >MonFlags64D,Z,#$08,L33A72               ; bit 3: monitor data state bit read by MonData643Update, MonTaskB, MonTaskE
         BRSET   >MonFlags64D,Z,#$10,L33AEA               ; bit 4: monitor data state bit read by MonTaskE
 L33A72:
-        BRSET   >MonFlags64E,Z,#$20,L33A8C
-        BRSET   >MonFlags64E,Z,#$04,L33AEA
+        BRSET   >MonFlags64E,Z,#$20,L33A8C               ; bit 5: stored copy of MonData646 bit 5: MonTaskD runs the plant idle test only while it is set; with it set MonTaskE does not check bits 4-2 and MonData64F
+        BRSET   >MonFlags64E,Z,#$04,L33AEA               ; bit 2: stored copy of MonData646 bit 2: MonTaskE asks for the MIL while it is set (with bit 5 clear); bits 4-3 are tested with it
         LDAA    >MonFlags64E,Z
         ANDA    #$18
         BNE     L33AEA
@@ -5309,8 +5309,8 @@ L33A72:
 L33A8C:
         BRSET   >MonFlags64D,Z,#$40,L33AEA               ; bit 6: monitor data state bit read by MisfireCount and MonTaskE
         BRSET   >MonFlags64D,Z,#$80,L33AEA               ; bit 7: monitor data state bit read by MonTaskE
-        BRSET   >MonFlags64E,Z,#$01,L33AA6
-        BRSET   >MonFlags64E,Z,#$02,L33AEA
+        BRSET   >MonFlags64E,Z,#$01,L33AA6               ; bit 0: stored copy of MonData646 bit 0: MonTaskLdp starts the plant LDP test only while it is set; MonTaskE asks for the MIL while it is set and LdpState is not in state 9
+        BRSET   >MonFlags64E,Z,#$02,L33AEA               ; bit 1: stored copy of MonData646 bit 1: MonTaskE asks for the MIL while it is set and bit 0 is clear
         BRA     L33AB6
 L33AA6:
         LDAA    >LdpState,Z
@@ -5353,10 +5353,10 @@ ClosedLoopMemClear:
         BRCLR   >EngineStateFlags,Z,#$80,L33B16          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BSET    >ClosedLoopMonFlags,Z,#$80               ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
         BRCLR   >FuelSysFlags1,Z,#$AA,L33B0A             ; bit 7: rich (adaptive at its lower limit, removing fuel) for FuelSysTooRichCount passes: rich monitor armed, bank 1; bit 5: rich fault count reached (FuelSysTooRichFaultCount), bank 1; bit 3: lean (adaptive at its upper limit, adding fuel) for FuelSysTooLeanCount passes: lean monitor armed, bank 1; bit 1: lean fault count reached (FuelSysTooLeanFaultCount), bank 1
-        BSET    >MonData645,Z,#$80
+        BSET    >MonData645,Z,#$80                       ; bit 7: working copy of MonFlags64D bit 7 (MonDataReset, MonDataStore): set by ClosedLoopMemClear in the plant test (MonEnableTasks, while MonEnableFlags2 bit 7 is set: SriMileage below MonEnable5FA, see MonEnableCheck) while the engine runs and FuelSysFlags1 or FuelSysFlags2 has any of bits 7, 5, 3, 1 set; the MIL request of the plant test (MilRequestFlags bit 1) follows the stored bit
 L33B0A:
         BRCLR   >FuelSysFlags2,Z,#$AA,L33B14             ; bit 7: rich (adaptive at its lower limit, removing fuel) for FuelSysTooRichCount passes: rich monitor armed, bank 2; bit 5: rich fault count reached (FuelSysTooRichFaultCount), bank 2; bit 3: lean (adaptive at its upper limit, adding fuel) for FuelSysTooLeanCount passes: lean monitor armed, bank 2; bit 1: lean fault count reached (FuelSysTooLeanFaultCount), bank 2
-        BSET    >MonData645,Z,#$80
+        BSET    >MonData645,Z,#$80                       ; bit 7: working copy of MonFlags64D bit 7 (MonDataReset, MonDataStore): set by ClosedLoopMemClear in the plant test (MonEnableTasks, while MonEnableFlags2 bit 7 is set: SriMileage below MonEnable5FA, see MonEnableCheck) while the engine runs and FuelSysFlags1 or FuelSysFlags2 has any of bits 7, 5, 3, 1 set; the MIL request of the plant test (MilRequestFlags bit 1) follows the stored bit
 L33B14:
         BRA     L33B2A
 L33B16:
@@ -5382,7 +5382,7 @@ ClosedLoopMonTimer:
         LDAA    >MisfireThreshold634,Z
         CMPA    >ClosedLoop639,Z
         BCS     L33B5E
-        BSET    >MonData645,Z,#$40
+        BSET    >MonData645,Z,#$40                       ; bit 6: working copy of MonFlags64D bit 6: set by ClosedLoopMonTimer (with MisfireRecFlags3 bit 7) in the plant test once Count3s has passed ClosedLoopMonDelay and MisfireThreshold634 is at or above ClosedLoop639; the MIL request of the plant test follows the stored bit
         BSET    >MisfireRecFlags3,Z,#$80
         BRA     L33B5E
 L33B5A:
@@ -5396,7 +5396,7 @@ L33B5E:
 ;---------------------------------------------------------------------------------------------------
 MonTaskLdp:
         BRCLR   >MonEnableFlags2,Z,#$80,L33BA8           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
-        BRCLR   >MonFlags64E,Z,#$01,L33BA8
+        BRCLR   >MonFlags64E,Z,#$01,L33BA8               ; bit 0: stored copy of MonData646 bit 0: MonTaskLdp starts the plant LDP test only while it is set; MonTaskE asks for the MIL while it is set and LdpState is not in state 9
         BRSET   >Options033E,#$02,L33B78                 ; bit 1: leak detection pump fitted (LDP monitor and tests; start and closed-loop branches); LDP monitor row 6 of ObdMonitorOptionBits
         BCLR    >MonData646,Z,#$03
         BRA     L33BC8
@@ -6083,7 +6083,7 @@ SciRequestReceive:
         LDAA    >SCSR_L,Z
         BITA    #$40
         BNE     L35370
-        BRCLR   >SciUnlockState,Z,#$E0,L35374
+        BRCLR   >SciUnlockState,Z,#$E0,L35374            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5); bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         JMP     L35516
 L35370:
         JMP     L3543E
@@ -6166,15 +6166,15 @@ L3543C:
 L3543E:
         BITA    #$0E
         LBNE    L35528
-        BRSET   >SciUnlockState,Z,#$E0,L354A6
+        BRSET   >SciUnlockState,Z,#$E0,L354A6            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5); bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         LDAA    #$F8
-        BRSET   >SciUnlockState,Z,#$80,L3546C
+        BRSET   >SciUnlockState,Z,#$80,L3546C            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5)
         DECA
-        BRSET   >SciUnlockState,Z,#$60,L3546C
+        BRSET   >SciUnlockState,Z,#$60,L3546C            ; bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         LDAA    #$F5
-        BRSET   >SciUnlockState,Z,#$40,L3546C
+        BRSET   >SciUnlockState,Z,#$40,L3546C            ; bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5)
         LDAA    #$F3
-        BRSET   >SciUnlockState,Z,#$20,L3546C
+        BRSET   >SciUnlockState,Z,#$20,L3546C            ; bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         LDAA    #$14
 L3546C:
         CBA
@@ -6241,7 +6241,7 @@ L3550A:
         BCLR    >SciUnlockState,Z,#$1F                   ; bit 4: unlock sequence step: $12 seen (SciRequestReceive); bit 3: unlock sequence broken: wrong byte (SciRequestReceive); bit 2: unlock sequence step counter bit (SciRequestReceive); bit 1: unlock sequence step counter bit (SciRequestReceive); bit 0: unlock sequence step counter bit (SciRequestReceive)
         BRA     L35536
 L35516:
-        BRSET   >SciUnlockState,Z,#$E0,L3551E
+        BRSET   >SciUnlockState,Z,#$E0,L3551E            ; bit 7: high bit of the three-bit unlock step count in bits 7-5 (see bit 5); bit 6: middle bit of the unlock step count in bits 7-5 (see bit 5); bit 5: low bit of the unlock step count in bits 7-5 (SciRequestReceive): a $14 received at the normal rate switches the SCI to SCCR0 $0200 and starts the count at 1, then $F3, $F5, $F7 and $F8 each add 1 when they arrive in order; at 5 all three bits are set ($E0): unlocked, DiagCommand $52 and $F8 echoed; while all three are set the received bytes go to the RAM write exchange (DiagCommand $28, bits 4-0); a wrong byte drops the command, and the byte is cleared when the SCI is back at the normal rate
         BRA     L35536
 L3551E:
         LDAA    >DiagCommand,Z
@@ -9203,7 +9203,7 @@ L383EA:
         BSET    >SystemFlags945,Z,#$20                   ; bit 5: EEPROM transfer on the QSPI in progress (EepromReadByte, EepromPowerDownWrite)
         BRA     L383F6
 L383F0:
-        BSETW   >EepromAddr,Z,#$FFFF
+        BSETW   >EepromAddr,Z,#$FFFF                     ; EepromWrite947.1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split; EepromWrite947.0: see bit 1
 L383F6:
         PULM    CCR
         RTS
@@ -9557,7 +9557,7 @@ L3882A:
         LDAB    >EepromData,Z
         STD     >TR2,Z
         BRCLR   >EepromFlags,Z,#$40,L388A0               ; bit 6: word write: two bytes to write (set with bit 7 by NvWriteRequest, SriMileageStore)
-        BRSET   >EepromWrite947,Z,#$03,L38898
+        BRSET   >EepromWrite947,Z,#$03,L38898            ; bit 1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split; bit 0: see bit 1
         LDAB    >EepromWrite949,Z
         STD     >TR3,Z
         LDAA    #$0B
@@ -9636,7 +9636,7 @@ L38950:
         BSET    >EepromFlags,Z,#$02                      ; bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
 L3895A:
         BCLR    >EepromFlags,Z,#$A1                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set); bit 5: write in progress (EepromWriteService); bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
-        BSETW   >EepromAddr,Z,#$FFFF
+        BSETW   >EepromAddr,Z,#$FFFF                     ; EepromWrite947.1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split; EepromWrite947.0: see bit 1
         BRA     L3896A
 L38966:
         BSET    >SystemFlags945,Z,#$20                   ; bit 5: EEPROM transfer on the QSPI in progress (EepromReadByte, EepromPowerDownWrite)
@@ -10117,7 +10117,7 @@ L3934A:
 L3935C:
         BRCLR   >AcFlags,Z,#$80,L393F6                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 L39362:
-        BRCLR   >AcCycleCount,Z,#$04,L39400
+        BRCLR   >AcCycleCount,Z,#$04,L39400              ; bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0)
         BRSET   >AcPressureFlags,Z,#$02,L39386           ; bit 1: A/C clutch cycle time running (AcCycleTimeMin, AcClutchControl)
         BRSET   >MonStatusO2Resp1,Z,#$04,L3937C
         BRSET   >MonStatusO2Resp2,Z,#$04,L3937C
@@ -10167,7 +10167,7 @@ L393F0:
 L393F6:
         CMPB    #$28
         BCC     L39410
-        BRSET   >AcCycleCount,Z,#$07,L39404
+        BRSET   >AcCycleCount,Z,#$07,L39404              ; bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0); bit 1: bit of the pass count in bits 2-0 (see bit 0); bit 0: low bit of a pass count in bits 2-0 (it stops at 7) since the last A/C clutch change (AcClutchControl clears the byte at each change); a pending change (AcFlags bit 6 against bit 7) is made only once bit 2 is set; with bit 2 set an O2 response test running (MonStatusO2Resp1 or 2 bit 2) holds it (AcPressureFlags bit 1) while BatteryTemp lies between AcCycleBattTempMin and AcCycleBattTempMax, until AcCycleTimeMin
 L39400:
         INC     >AcCycleCount,Z
 L39404:
@@ -17229,7 +17229,7 @@ L3F96C:
 L3F98E:
         CBA
         BEQ     L3F9E4
-        BCLR    >SciSecurityState,Z,#$80
+        BCLR    >SciSecurityState,Z,#$80                 ; bit 7: progress bit of the SCI memory exchange (SciSecurityReceive): set by the first header byte $F8 ($80; $F9 then makes $C0 and $FB $E0, after which the mode byte replaces the byte with its mode value), set again as a field marker in the data phase (in the block mode after $FD), and cleared alone when a received byte differs from the one compared with it; the whole byte is cleared at the end of an exchange and on a wrong byte
         BRA     L3F9E4
 L3F998:
         ASLA

@@ -10874,7 +10874,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$01                          ; unused
 ; map 22 ($73FB): used by BusStatusBytes
         dc.b    $00,$00,$00,$80                          ; unused
-        dc.b    $06,$B1,$01,$40                          ; out bit 6 <- CatTemp6B1 & $01 (bit 0)
+        dc.b    $06,$B1,$01,$40                          ; out bit 6 <- CatTemp6B1 & $01 (catalyst overheat: CatTempMonitor sets it when CatTempFiltered rises to CatTempOverheat and clears it when it falls to CatTempOverheatOff or below; while it is set (and FaultSet19 bit 3 is not set) CatTempFaultCounter counts towards the fault report)
         dc.b    $0D,$57,$08,$20                          ; out bit 5 <- IacAcFlags & $08 (A/C request from the transmission module on the bus (IdleTargetControl))
         dc.b    $09,$42,$01,$10                          ; out bit 4 <- FanBusFlags & $01 (fan request on the bus (BusTempFlag, output test))
         dc.b    $04,$03,$08,$08                          ; out bit 3 <- SpeedCtlFlags & $08 (driver override: throttle past SpeedCtlOverrideMargin (SpeedCtlControl))
@@ -15258,12 +15258,12 @@ L0C5E4:
         STAA    >TipInSteps,Z
 L0C5FE:
         BRCLR   >EngineStateFlags,Z,#$80,L0C610          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRCLR   >AfterStartSparkFlags,Z,#$3C,L0C60C
+        BRCLR   >AfterStartSparkFlags,Z,#$3C,L0C60C      ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         BRA     L0C610
 L0C60C:
         INC     >CrankEventCount,Z
 L0C610:
-        BRCLR   >AfterStartSparkFlags,Z,#$14,L0C61A
+        BRCLR   >AfterStartSparkFlags,Z,#$14,L0C61A      ; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         INC     >AfterStartSparkPass,Z
 L0C61A:
         BRSET   >FuelModeFlags2,Z,#$80,L0C624            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code

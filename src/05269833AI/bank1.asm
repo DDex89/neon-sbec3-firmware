@@ -441,7 +441,7 @@ L104EA:
         BCC     L104FA
         LDAA    #$FF
 L104FA:
-        BRCLR   >DecelFlags,Z,#$20,L1050C
+        BRCLR   >DecelFlags,Z,#$20,L1050C                ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >DecelRampStart
         SUBB    >DecelRampStartHyst
         CBA
@@ -449,7 +449,7 @@ L104FA:
 L1050C:
         ORP     #$00E0
 L10510:
-        BCLR    >DecelFlags,Z,#$20
+        BCLR    >DecelFlags,Z,#$20                       ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >DecelRampTimer,Z
         SUBB    >DecelRampStepTimeDown
         BCS     L10546
@@ -473,7 +473,7 @@ L10546:
         CLRA
         LBRA    L105D6
 L10550:
-        BSET    >DecelFlags,Z,#$20
+        BSET    >DecelFlags,Z,#$20                       ; bit 5: load high: set by DecelFuelRampControl while the throttle is open and either wide open or the DecelMapRpmLimit value (Lookup3D of MAP plus the Baro offset through WotMapScale, against rpm) plus KnockFuel is above DecelRampStart (above DecelRampStart - DecelRampStartHyst once set); DecelFuelRamp and DecelRampValue then step up (DecelFuelRamp at least DecelRampMin above DecelRampRpmMin); cleared otherwise, and they step down by DecelRampStepDown
         LDAB    >EngineRpm,Z
         CMPB    >DecelRampRpmMin
         BCS     L1056E
@@ -1936,7 +1936,7 @@ L113EA:
         STAA    >FuelEventFlags,Z
         BRA     L1142A
 L11426:
-        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
+        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends; bit 5: middle bit of the start pulse hold step count (see bit 6); bit 4: low bit of the start pulse hold step count (see bit 6); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 L1142A:
         LDAA    >EngineRpm,Z
         LDX     #InjectionModeRpmFactor
@@ -1966,7 +1966,7 @@ L11468:
         JSR     StartPulseCurrent
 L11470:
         BRCLR   >FuelEventFlags,Z,#$08,L1147A            ; bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
-        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
+        BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 6: high bit of the start pulse hold step count in bits 6-4: FuelEventSchedule adds one ($10) on each event while the hold runs (bit 3) and FuelEventHoldCount is not 8; at 3 the start sequence ends and bits 7-3 are cleared, as they are when the hold ends; bit 5: middle bit of the start pulse hold step count (see bit 6); bit 4: low bit of the start pulse hold step count (see bit 6); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
 L1147A:
         RTS
 
@@ -5812,7 +5812,7 @@ L14F6C:
         BCLR    >O2Bank2Flags,Z,#$C0
         BCLR    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BCLR    >O2ResetFlags2,Z,#$3C                    ; bit 5: bank 1 short-term trim reset, memory change hold started (O2CellSelect, FuelCutControl); bit 4: bank 2 short-term trim reset (O2CellSelect, FuelCutControl); bit 3: bank 1 trim at or below PurgeLearnTrimMin during vapour learning (PurgeVaporLearn); bit 2: bank 2 trim at or below PurgeLearnTrimMin (PurgeVaporLearn)
-        BCLR    >O2ResetFlags,Z,#$C0
+        BCLR    >O2ResetFlags,Z,#$C0                     ; bit 7: trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4; bit 6: trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$34), as bit 7 for the Y trim block (the block bit 4 restores)
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -6021,14 +6021,14 @@ L151C6:
         BCS     L151F6
         TST     >O2ColdTrim1,Z
         BNE     L151E2
-        BSET    >ClosedLoop7B4,Z,#$80
+        BSET    >ClosedLoop7B4,Z,#$80                    ; bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set
         BRA     L151E6
 L151E2:
         DEC     >O2ColdTrim1,Z
 L151E6:
         TST     >O2ColdTrim2,Z
         BNE     L151F2
-        BSET    >ClosedLoop7B4,Z,#$80
+        BSET    >ClosedLoop7B4,Z,#$80                    ; bit 7: warm-up done: set by ClosedLoopTiming (main loop phase 7) once CoolantTemp has reached ThermostatCoolant and O2ColdTrim1 or O2ColdTrim2 has counted down to 0 (each counts down by one per pass until then); FuelSystemStatus reports open loop (value 1) until it is set
         BRA     L151F6
 L151F2:
         DEC     >O2ColdTrim2,Z
@@ -6086,7 +6086,7 @@ L15282:
         LDAA    >O2Bank1Flags,Z
         BITA    #$03
         BEQ     L1529A
-        BRCLR   >O2Post71E,Z,#$02,L1529A
+        BRCLR   >O2Post71E,Z,#$02,L1529A                 ; bit 1: bank 1 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank1Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
         TST     >ClosedLoop712,Z
         BEQ     L1529A
         DEC     >ClosedLoop712,Z
@@ -6099,7 +6099,7 @@ L152AA:
         LDAA    >O2Bank2Flags,Z
         BITA    #$03
         BEQ     L152C2
-        BRCLR   >O2Post746,Z,#$02,L152C2
+        BRCLR   >O2Post746,Z,#$02,L152C2                 ; bit 1: bank 2 slow step armed: set by O2DownTrim when the downstream integral is beyond a flag (O2Bank2Flags bits 1-0), no O2SlowDelay, PurgeRamp at or above O2PurgeRampMin, bit 2 set and the integral not moving back; then at each expiry of the slow step timer ($12 of the block) the slow step ($11) moves one count; cleared at the start of each O2DownTrim pass and by ClosedLoopManager; ClosedLoopTiming counts the timer down only while it is set
         TST     >O2SlowPeriod2,Z
         BEQ     L152C2
         DEC     >O2SlowPeriod2,Z
@@ -6197,14 +6197,14 @@ L1539C:
         CPE     #$00A1
         BNE     L153BA
         LDAB    >O2Switch113,Z
-        BRCLR   >O2Switch568,Z,#$04,L153DC
+        BRCLR   >O2Switch568,Z,#$04,L153DC               ; bit 2: O2SwitchState takes another branch (CatMonFailLookup1 pushed) while it is set; no instruction writes it by name here
         PSHB
         BRA     L153CC
 L153BA:
         CPE     #$00A2
         BNE     L153DC
         LDAB    >O2Switch119,Z
-        BRCLR   >O2Switch569,Z,#$04,L153DC
+        BRCLR   >O2Switch569,Z,#$04,L153DC               ; bit 2: as O2Switch568 bit 2 for bank 2; no instruction writes it by name here
         PSHB
 L153CC:
         LDE     >Temp4FE,Z
@@ -6747,10 +6747,10 @@ O2PostFuelCheck:
         BEQ     L158C4
         DEC     >O2PostFuel,Z
 L158AE:
-        BRCLR   >O2Post71E,Z,#$80,L158B8
+        BRCLR   >O2Post71E,Z,#$80,L158B8                 ; bit 7: bank 1 post-fuel hold: O2PostFuelCheck clears O2ResetFlags bit 5 while it is set and clears it (with O2Post746 bit 7, O2ResetFlags bits 5-4 set, O2PostFuel reloaded from O2PostFuelHold) when the hold ends; no instruction sets it by name here (the per-bank block is written through its pointer)
         BCLR    >O2ResetFlags,Z,#$20                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)
 L158B8:
-        BRCLR   >O2Post746,Z,#$80,L158DE
+        BRCLR   >O2Post746,Z,#$80,L158DE                 ; bit 7: bank 2 post-fuel hold: as O2Post71E bit 7, with O2ResetFlags bit 4
         BCLR    >O2ResetFlags,Z,#$10                     ; bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
         BRA     L158DE
 L158C4:
@@ -6758,8 +6758,8 @@ L158C4:
         BRA     L158DE
 L158CA:
         BSET    >O2ResetFlags,Z,#$30                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
-        BCLR    >O2Post71E,Z,#$80
-        BCLR    >O2Post746,Z,#$80
+        BCLR    >O2Post71E,Z,#$80                        ; bit 7: bank 1 post-fuel hold: O2PostFuelCheck clears O2ResetFlags bit 5 while it is set and clears it (with O2Post746 bit 7, O2ResetFlags bits 5-4 set, O2PostFuel reloaded from O2PostFuelHold) when the hold ends; no instruction sets it by name here (the per-bank block is written through its pointer)
+        BCLR    >O2Post746,Z,#$80                        ; bit 7: bank 2 post-fuel hold: as O2Post71E bit 7, with O2ResetFlags bit 4
         LDAA    >O2PostFuelHold
         STAA    >O2PostFuel,Z
 L158DE:
@@ -14600,7 +14600,7 @@ L1D436:
 ;---------------------------------------------------------------------------------------------------
 AfterStartSpark:
         BRCLR   >SparkFlags,Z,#$20,L1D584                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
-        BRSET   >AfterStartSparkFlags,Z,#$20,L1D584
+        BRSET   >AfterStartSparkFlags,Z,#$20,L1D584      ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting
         LDAA    >AfterStartSparkStart,Z
         BEQ     L1D4AE
         BRSET   >DriveFlags,Z,#$20,L1D486                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
@@ -14619,23 +14619,23 @@ L1D466:
         LDAA    >SparkTermAfterStart,Z
         LBRA    L1D588
 L1D47E:
-        BSET    >AfterStartSparkFlags,Z,#$20
+        BSET    >AfterStartSparkFlags,Z,#$20             ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting
         LBRA    L1D584
 L1D486:
         BRSET   >ThrottleState,Z,#$40,L1D584             ; bit 6: wide-open throttle (DetectWot)
         LDAA    <Baro,Z
         CMPA    >AfterStartRetardBaroMin
         LBCS    L1D584
-        BRSET   >AfterStartSparkFlags,Z,#$10,L1D554
-        BRSET   >AfterStartSparkFlags,Z,#$08,L1D53A
-        BRSET   >AfterStartSparkFlags,Z,#$04,L1D4DA
-        BRSET   >AfterStartSparkFlags,Z,#$02,L1D4C6
+        BRSET   >AfterStartSparkFlags,Z,#$10,L1D554      ; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass
+        BRSET   >AfterStartSparkFlags,Z,#$08,L1D53A      ; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes
+        BRSET   >AfterStartSparkFlags,Z,#$04,L1D4DA      ; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
+        BRSET   >AfterStartSparkFlags,Z,#$02,L1D4C6      ; bit 1: after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2
 L1D4AE:
         LDX     #AfterStartSparkCoolant
         LDAA    >StartCoolantTemp2,Z
         JSR     Lookup2D
         STAA    >AfterStartSparkStart,Z
-        BSET    >AfterStartSparkFlags,Z,#$02
+        BSET    >AfterStartSparkFlags,Z,#$02             ; bit 1: after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2
         LBRA    L1D584
 L1D4C6:
         LDAA    >CrankEventCount,Z
@@ -14709,7 +14709,7 @@ L1D584:
 L1D586:
         NEGA
 L1D588:
-        BRCLR   >AfterStartSparkFlags,Z,#$0C,L1D5A0
+        BRCLR   >AfterStartSparkFlags,Z,#$0C,L1D5A0      ; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         BRCLR   >MainLoopPhaseMask,Z,#$80,L1D5A0         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         LDAB    >AfterStartSparkStep,Z
         INCB
