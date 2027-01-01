@@ -85,6 +85,9 @@ PurgeCellRichFlags equ $0080        ; $F8080
 O2Update081      equ $0081        ; $F8081
 O2Update082      equ $0082        ; $F8082
 LimitCauseFlags  equ $0083        ; $F8083
+;                 bit 7: vehicle speed fuel cut seen (RevLimitFlags bit 7): FuelCutControl ORs RevLimitFlags into the byte at the end of each pass, so it holds every cause since it was last cleared. LimitReasonCode turns the highest cause into a limit reason number (bits 7, 6, 5 here are 1, 2, 3; then LimpFlags bit 5, IdleFlareFlags bit 6, SecurityFlags bit 5, FuelModeFlags2 bit 4, MisfireFlags bit 2, EventFlags bits 4 and 3 are 4 to 9 and $10) and keeps the last two in LimitReason6E5 and LimitReason6E6. CamCrankSyncMonitor clears the byte when CamCrank084, counted while the engine runs, reaches 50 ($32); a diagnostic RAM-code service clears it too
+;                 bit 6: rpm fuel cut seen (RevLimitFlags bit 6); see bit 7
+;                 bit 5: EventSparkFlags bit 3 or 2 seen (RevLimitFlags bit 5); see bit 7
 CamCrank084      equ $0084        ; $F8084
 SparkOcTime2     equ $0085        ; $F8085
 SparkOcTime3     equ $0086        ; $F8086
@@ -1155,6 +1158,7 @@ FaultPendingCount2 equ $0523        ; $F8523
 FaultPendingWork1 equ $0524        ; $F8524
 FaultPendingWork2 equ $0525        ; $F8525
 DiagModeFlags    equ $0526        ; $F8526
+;                 bit 7: MIL blink phase (DiagModeTimer): bits 6-0 count down 39 ($27) passes; at each reload the bit is cleared if it was set, otherwise set again while DiagTimer527 (raised from DiagTimerRpm against EngineRpm when DiagStatusFlags bit 4 reports a new event) is still counting down, so the MIL blinks; when DiagTimer527 has run out DiagStatusFlags bit 3 is cleared; unless Options032E bit 2 is set, the MIL is off (ControlFlagsC39 bit 4 cleared) while the bit is set and on while it is clear; Reset loads $36; ObdResetInit clears the bit
 DiagTimer527     equ $0527        ; $F8527
 FuelSystemStatusPid equ $0528        ; $F8528
 FuelSystem529    equ $0529        ; $F8529
@@ -1440,6 +1444,7 @@ EventOption62F   equ $062F        ; $F862F
 EventOption      equ $0630        ; $F8630
 EventOptionTimer equ $0631        ; $F8631
 EventOption632   equ $0632        ; $F8632
+;                 bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down there, reaches 0; EventOptionStep, at the last cylinder while it is set, loads the timer from $2F69 again and clears the bit
 EventOption633   equ $0633        ; $F8633
 ;                 bit 5: cylinder 6 in the current event pattern (see bit 0)
 ;                 bit 4: cylinder 5 in the current event pattern (see bit 0)
@@ -1544,9 +1549,12 @@ ObdResultMisc    equ $065A        ; $F865A
 ;                 bit 2: P1698: body bus timeout fault reported (BodyBusTimeout)
 ObdRec65B        equ $065B        ; $F865B
 Tcc65C           equ $065C        ; $F865C
+;                 bit 7: TCC monitor done this drive cycle: set by TccMonitor (only with EquipmentFlags bit 4) when its test passes (SwitchMonFlags bit 7 cleared, the result given to ObdFaultReport with the entry at $461A); TccMonitor does nothing while it is set; MonitorFlagsClear clears the byte
 Vss65D           equ $065D        ; $F865D
 VssCheckCounter  equ $065E        ; $F865E
 IdleMonFlags     equ $065F        ; $F865F
+;                 bit 7: idle rpm monitor passed this run: IdleRpmMonitor (only with Options0340 bit 7) sets it while EngineRpm stays within IdleMonRpmHigh above and IdleMonRpmLow below IdleTarget, or, once IdleMonTimer has reached IdleMonDelay, while the drop from IdleDropRpmRef stays below IdleDropRpm; it clears it when IdleDropCount reaches IdleMonCount and then sets SwitchMonFlags bit 3 once and calls ObdFaultReport with the entry at $45B6; while MonStartDelay runs with it set IdleRpmMonitor clears SwitchMonFlags bit 3 and calls ObdFaultReport with the same entry
+;                 bit 0: idle monitor conditions met: IdleMonitorEnable sets it while ManifoldVacuum is above its limit and its other conditions hold, clears it otherwise; IdleRpmMonitor checks the idle only while it is set
 IdleMonTimer     equ $0660        ; $F8660
 IdleDropCount    equ $0661        ; $F8661
 IdleDropRpmRef   equ $0662        ; $F8662
@@ -1847,6 +1855,11 @@ IdleFlareFlags   equ $0772        ; $F8772
 ;                 bit 4: bank 2 fuel pulse below O2PulseWidthMin (O2LearnEnable)
 ;                 bit 3: throttle opened since the last flare check (IdleFlareCheck)
 RevLimitFlags    equ $0773        ; $F8773
+;                 bit 7: vehicle speed fuel cut: set by FuelCutControl (with Options0337 bit 5) when EngineRpm is at or above SpeedLimitMinRpmActive and VehicleSpeedCoarse at or above SpeedLimitActive; in the cut path it is cleared when VehicleSpeedCoarse is below SpeedLimit with EngineRpm at or above SpeedLimitMinRpm, and with bit 6 while the engine is stopped (RefPeriod high byte $FF); FuelModeFlags2 bit 6 goes with it; at the end of each pass FuelCutControl rebuilds the byte from a bit table ($7513: bits 7-6 kept, bit 5 = EventSparkFlags bit 3 or 2, bit 4 = FuelModeFlags2 bit 7, bit 3 = IdleFlareFlags bit 6) and ORs it into LimitCauseFlags; PurgeEnable, ClosedLoopManager and O2CrossCheck read it
+;                 bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt, cleared in the cut path once it is below RevLimit or RevLimitAlt, and with bit 7 while the engine is stopped; FuelModeFlags2 bit 6 goes with it (see bit 7)
+;                 bit 5: copy of EventSparkFlags bit 3 or 2, set from the bit table at the end of FuelCutControl (see bit 7)
+;                 bit 4: copy of FuelModeFlags2 bit 7, set from the bit table at the end of FuelCutControl (see bit 7)
+;                 bit 3: copy of IdleFlareFlags bit 6, set from the bit table at the end of FuelCutControl (see bit 7)
 EngineStateFlags equ $0774        ; $F8774
 ;                 bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
 ;                 bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
@@ -2051,8 +2064,13 @@ PciBuild8FC      equ $08FC        ; $F88FC
 PciLinkCounter   equ $08FE        ; $F88FE
 BodyMsgTimeout2  equ $08FF        ; $F88FF
 SparkEvent907    equ $0907        ; $F8907
+;                 bit 1: with it set and Options033A bit 0 a second per-cylinder value is taken from the table at $2516; no instruction writes it by name here
+;                 bit 0: with it set the per-cylinder spark value SparkEvent908 is taken by cylinder from the table at $2502; no instruction writes it by name here (set through the development port, probably)
 SparkEvent908    equ $0908        ; $F8908
 FinishFuel911    equ $0911        ; $F8911
+;                 bit 4: development port fuel log (only with Options033A bit 0): while it is set StartInjectorPulse copies its pulse data into the port memory (bank 4); no instruction writes it by name here
+;                 bit 3: development port fuel log: as bit 4 for the first copy in FinishFuelPulse
+;                 bit 2: development port fuel log: as bit 4 for the second copy in FinishFuelPulse
 BusData92D       equ $092D        ; $F892D
 DiagCommand      equ $092E        ; $F892E
 DiagParam1       equ $092F        ; $F892F
@@ -2075,6 +2093,7 @@ SwitchBits93B    equ $093B        ; $F893B
 OutputStatusWord equ $093C        ; $F893C
 OutputStatusPrev equ $093E        ; $F893E
 AsdRelay940      equ $0940        ; $F8940
+;                 bit 4: output status bit 4 changed: QspiOutputStatus writes the changed bits of OutputStatusWord against OutputStatusPrev here each pass; AsdRelayCheck reports fault entry $420A unless it is set when it expects the change; SpeedCtlSwitchCheck reads other bits of the word
 FanBusFlags      equ $0942        ; $F8942
 ;                 bit 2: flex idle learning active, reported on the bus (FlexIdleEnable, FlexColdStart)
 ;                 bit 1: charge lamp off: no charge fault and battery not low (ChargeLampRequest)
@@ -2211,6 +2230,7 @@ BusMsgBEFlags    equ $09D0        ; $F89D0
 ;                 bit 6: bit of the first data byte of the CCD bus message $BE (stored by CcdReceive, BusTimeout1 cleared): with bits 6 and 4 both set StarterCut takes its starter branch (StarterCut9D1 bit 0), with bit 4 alone it sets StarterCut9D1 bit 0; TccEnableUpdate counts TccEnableCount while bit 6 is set
 ;                 bit 4: bit of the first data byte of the CCD bus message $BE (see bit 6); TccEnableUpdate stops counting while bit 4 is set and bit 6 is clear
 StarterCut9D1    equ $09D1        ; $F89D1
+;                 bit 0: set by StarterCut when the CCD $BE byte (BusMsgBEFlags) has bit 4 set and bit 6 clear, cleared otherwise; with BusMsgBEFlags bits 6 and 4 both set and this bit set StarterCut clears StarterCutTimer
 BusStatus9D2     equ $09D2        ; $F89D2
 BusStatus9D3     equ $09D3        ; $F89D3
 BusStatus9D4     equ $09D4        ; $F89D4

@@ -12173,7 +12173,7 @@ L3ACE6:
         BEQ     L3AD0E
         EORA    #$50
         BNE     L3AD0E
-        BRCLR   >StarterCut9D1,Z,#$01,L3AD0E
+        BRCLR   >StarterCut9D1,Z,#$01,L3AD0E             ; bit 0: set by StarterCut when the CCD $BE byte (BusMsgBEFlags) has bit 4 set and bit 6 clear, cleared otherwise; with BusMsgBEFlags bits 6 and 4 both set and this bit set StarterCut clears StarterCutTimer
         CLR     >StarterCutTimer,Z
         BRA     L3AD34
 L3AD0E:
@@ -12198,10 +12198,10 @@ L3AD38:
         ANDA    >BusMsgBEFlags,Z
         EORA    #$10
         BNE     L3AD48
-        BSET    >StarterCut9D1,Z,#$01
+        BSET    >StarterCut9D1,Z,#$01                    ; bit 0: set by StarterCut when the CCD $BE byte (BusMsgBEFlags) has bit 4 set and bit 6 clear, cleared otherwise; with BusMsgBEFlags bits 6 and 4 both set and this bit set StarterCut clears StarterCutTimer
         BRA     L3AD4C
 L3AD48:
-        BCLR    >StarterCut9D1,Z,#$01
+        BCLR    >StarterCut9D1,Z,#$01                    ; bit 0: set by StarterCut when the CCD $BE byte (BusMsgBEFlags) has bit 4 set and bit 6 clear, cleared otherwise; with BusMsgBEFlags bits 6 and 4 both set and this bit set StarterCut clears StarterCutTimer
 L3AD4C:
         RTS
 
@@ -14763,8 +14763,8 @@ L3DD08:
         BCC     L3DD36
         BRSET   >FuelModeFlags2,Z,#$80,L3DD30            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
         BRCLR   >FuelModeFlags2,Z,#$40,L3DD36            ; bit 6: byte writes only; read by tip-in fuel, event corrections and purge
-        BRSET   >RevLimitFlags,Z,#$40,L3DD30
-        BRSET   >RevLimitFlags,Z,#$80,L3DD30
+        BRSET   >RevLimitFlags,Z,#$40,L3DD30             ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt, cleared in the cut path once it is below RevLimit or RevLimitAlt, and with bit 7 while the engine is stopped; FuelModeFlags2 bit 6 goes with it (see bit 7)
+        BRSET   >RevLimitFlags,Z,#$80,L3DD30             ; bit 7: vehicle speed fuel cut: set by FuelCutControl (with Options0337 bit 5) when EngineRpm is at or above SpeedLimitMinRpmActive and VehicleSpeedCoarse at or above SpeedLimitActive; in the cut path it is cleared when VehicleSpeedCoarse is below SpeedLimit with EngineRpm at or above SpeedLimitMinRpm, and with bit 6 while the engine is stopped (RefPeriod high byte $FF); FuelModeFlags2 bit 6 goes with it; at the end of each pass FuelCutControl rebuilds the byte from a bit table ($7513: bits 7-6 kept, bit 5 = EventSparkFlags bit 3 or 2, bit 4 = FuelModeFlags2 bit 7, bit 3 = IdleFlareFlags bit 6) and ORs it into LimitCauseFlags; PurgeEnable, ClosedLoopManager and O2CrossCheck read it
         BRCLR   >PurgeFlags,Z,#$20,L3DD36                ; bit 5: per-event correction asked for purge to stop (EventCorrections)
 L3DD30:
         BSET    >PurgeFlags,Z,#$10                       ; bit 4: purge held off: rev limit or bit 5 (PurgeEnable)

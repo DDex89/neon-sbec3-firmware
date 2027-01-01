@@ -1442,7 +1442,7 @@ L20DBC:
         BCLR    <MonRecordBF,Z,#$04
         BCLR    <MonRecordC7,Z,#$04
         BCLR    <MisfireRecordD9,Z,#$80                  ; bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by ObdClearCodes
-        BCLR    >DiagModeFlags,Z,#$80
+        BCLR    >DiagModeFlags,Z,#$80                    ; bit 7: MIL blink phase (DiagModeTimer): bits 6-0 count down 39 ($27) passes; at each reload the bit is cleared if it was set, otherwise set again while DiagTimer527 (raised from DiagTimerRpm against EngineRpm when DiagStatusFlags bit 4 reports a new event) is still counting down, so the MIL blinks; when DiagTimer527 has run out DiagStatusFlags bit 3 is cleared; unless Options032E bit 2 is set, the MIL is off (ControlFlagsC39 bit 4 cleared) while the bit is set and on while it is clear; Reset loads $36; ObdResetInit clears the bit
         CLR     <MonStatusO2Heater,Z
         RTS
 
@@ -2378,7 +2378,7 @@ L21DC2:
         BNE     L21DD8
 L21DC6:
         ANDP    #$FF1F
-        BRSET   >AsdRelay940,Z,#$10,L21DD8
+        BRSET   >AsdRelay940,Z,#$10,L21DD8               ; bit 4: output status bit 4 changed: QspiOutputStatus writes the changed bits of OutputStatusWord against OutputStatusPrev here each pass; AsdRelayCheck reports fault entry $420A unless it is set when it expects the change; SpeedCtlSwitchCheck reads other bits of the word
         LDY     #$4140
         JSR     ReportFault
 L21DD8:
@@ -4471,7 +4471,7 @@ L23516:
 ;---------------------------------------------------------------------------------------------------
 TccMonitor:
         BRCLR   >EquipmentFlags,Z,#$10,L236C0            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
-        BRSET   >Tcc65C,Z,#$80,L236C0
+        BRSET   >Tcc65C,Z,#$80,L236C0                    ; bit 7: TCC monitor done this drive cycle: set by TccMonitor (only with EquipmentFlags bit 4) when its test passes (SwitchMonFlags bit 7 cleared, the result given to ObdFaultReport with the entry at $461A); TccMonitor does nothing while it is set; MonitorFlagsClear clears the byte
         LDAA    >ThrottleAboveClosed,Z
         CLRB
         TDE
@@ -4560,7 +4560,7 @@ L2361C:
         JSR     ObdFaultReport
         BRA     L23666
 L23652:
-        BSET    >Tcc65C,Z,#$80
+        BSET    >Tcc65C,Z,#$80                           ; bit 7: TCC monitor done this drive cycle: set by TccMonitor (only with EquipmentFlags bit 4) when its test passes (SwitchMonFlags bit 7 cleared, the result given to ObdFaultReport with the entry at $461A); TccMonitor does nothing while it is set; MonitorFlagsClear clears the byte
         BCLR    >SwitchMonFlags,Z,#$80                   ; bit 7: P0740: torque converter clutch monitor: fault reported (TccMonitor)
         LDAA    $4550
         JSR     ObdFaultReport
@@ -4665,7 +4665,7 @@ IdleRpmMonitor:
         TST     >MonStartDelay,Z
         LBNE    L237E8
         JSR     IdleMonitorEnable
-        BRCLR   >IdleMonFlags,Z,#$01,L237FA
+        BRCLR   >IdleMonFlags,Z,#$01,L237FA              ; bit 0: idle monitor conditions met: IdleMonitorEnable sets it while ManifoldVacuum is above its limit and its other conditions hold, clears it otherwise; IdleRpmMonitor checks the idle only while it is set
         LDE     >EngineRpm,Z
         SUBE    >IdleTarget,Z
         BLT     L23774
@@ -4703,17 +4703,17 @@ L237B0:
         STAA    >IdleDropCount,Z
         CMPA    >IdleMonCount
         BCS     L237FA
-        BCLR    >IdleMonFlags,Z,#$80
+        BCLR    >IdleMonFlags,Z,#$80                     ; bit 7: idle rpm monitor passed this run: IdleRpmMonitor (only with Options0340 bit 7) sets it while EngineRpm stays within IdleMonRpmHigh above and IdleMonRpmLow below IdleTarget, or, once IdleMonTimer has reached IdleMonDelay, while the drop from IdleDropRpmRef stays below IdleDropRpm; it clears it when IdleDropCount reaches IdleMonCount and then sets SwitchMonFlags bit 3 once and calls ObdFaultReport with the entry at $45B6; while MonStartDelay runs with it set IdleRpmMonitor clears SwitchMonFlags bit 3 and calls ObdFaultReport with the same entry
         BRSET   >SwitchMonFlags,Z,#$08,L23802            ; bit 3: P1294: idle rpm monitor: fault reported (IdleRpmMonitor)
         BSET    >SwitchMonFlags,Z,#$08                   ; bit 3: P1294: idle rpm monitor: fault reported (IdleRpmMonitor)
         LDAA    $44EC
         JSR     ObdFaultReport
         BRA     L23802
 L237E2:
-        BSET    >IdleMonFlags,Z,#$80
+        BSET    >IdleMonFlags,Z,#$80                     ; bit 7: idle rpm monitor passed this run: IdleRpmMonitor (only with Options0340 bit 7) sets it while EngineRpm stays within IdleMonRpmHigh above and IdleMonRpmLow below IdleTarget, or, once IdleMonTimer has reached IdleMonDelay, while the drop from IdleDropRpmRef stays below IdleDropRpm; it clears it when IdleDropCount reaches IdleMonCount and then sets SwitchMonFlags bit 3 once and calls ObdFaultReport with the entry at $45B6; while MonStartDelay runs with it set IdleRpmMonitor clears SwitchMonFlags bit 3 and calls ObdFaultReport with the same entry
         BRA     L237FA
 L237E8:
-        BRCLR   >IdleMonFlags,Z,#$80,L23802
+        BRCLR   >IdleMonFlags,Z,#$80,L23802              ; bit 7: idle rpm monitor passed this run: IdleRpmMonitor (only with Options0340 bit 7) sets it while EngineRpm stays within IdleMonRpmHigh above and IdleMonRpmLow below IdleTarget, or, once IdleMonTimer has reached IdleMonDelay, while the drop from IdleDropRpmRef stays below IdleDropRpm; it clears it when IdleDropCount reaches IdleMonCount and then sets SwitchMonFlags bit 3 once and calls ObdFaultReport with the entry at $45B6; while MonStartDelay runs with it set IdleRpmMonitor clears SwitchMonFlags bit 3 and calls ObdFaultReport with the same entry
         BCLR    >SwitchMonFlags,Z,#$08                   ; bit 3: P1294: idle rpm monitor: fault reported (IdleRpmMonitor)
         LDAA    $44EC
         JSR     ObdFaultReport
@@ -4775,10 +4775,10 @@ L23894:
 L238AC:
         CMPB    >ManifoldVacuum,Z
         BCC     L238B8
-        BSET    >IdleMonFlags,Z,#$01
+        BSET    >IdleMonFlags,Z,#$01                     ; bit 0: idle monitor conditions met: IdleMonitorEnable sets it while ManifoldVacuum is above its limit and its other conditions hold, clears it otherwise; IdleRpmMonitor checks the idle only while it is set
         BRA     L238BC
 L238B8:
-        BCLR    >IdleMonFlags,Z,#$01
+        BCLR    >IdleMonFlags,Z,#$01                     ; bit 0: idle monitor conditions met: IdleMonitorEnable sets it while ManifoldVacuum is above its limit and its other conditions hold, clears it otherwise; IdleRpmMonitor checks the idle only while it is set
 L238BC:
         RTS
 
@@ -5799,7 +5799,7 @@ DiagModeTimer:
         DECA
         BRA     L24456
 L24414:
-        BRSET   >DiagModeFlags,Z,#$80,L2444E
+        BRSET   >DiagModeFlags,Z,#$80,L2444E             ; bit 7: MIL blink phase (DiagModeTimer): bits 6-0 count down 39 ($27) passes; at each reload the bit is cleared if it was set, otherwise set again while DiagTimer527 (raised from DiagTimerRpm against EngineRpm when DiagStatusFlags bit 4 reports a new event) is still counting down, so the MIL blinks; when DiagTimer527 has run out DiagStatusFlags bit 3 is cleared; unless Options032E bit 2 is set, the MIL is off (ControlFlagsC39 bit 4 cleared) while the bit is set and on while it is clear; Reset loads $36; ObdResetInit clears the bit
         BRCLR   <DiagStatusFlags,Z,#$10,L24438           ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
         BCLR    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
         LDAA    >EngineRpm,Z
@@ -5826,7 +5826,7 @@ L24456:
         ORAB    >DiagModeFlags,Z
         STAB    >DiagModeFlags,Z
         BRSET   >Options032E,#$04,L24478                 ; bit 2: PCI bus (SAE J1850 VPW) instead of CCD: PciReceive / PciPitTick run instead of CcdReceive / CcdTransmit
-        BRCLR   >DiagModeFlags,Z,#$80,L24474
+        BRCLR   >DiagModeFlags,Z,#$80,L24474             ; bit 7: MIL blink phase (DiagModeTimer): bits 6-0 count down 39 ($27) passes; at each reload the bit is cleared if it was set, otherwise set again while DiagTimer527 (raised from DiagTimerRpm against EngineRpm when DiagStatusFlags bit 4 reports a new event) is still counting down, so the MIL blinks; when DiagTimer527 has run out DiagStatusFlags bit 3 is cleared; unless Options032E bit 2 is set, the MIL is off (ControlFlagsC39 bit 4 cleared) while the bit is set and on while it is clear; Reset loads $36; ObdResetInit clears the bit
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
         BRA     L24478
 L24474:
@@ -6151,7 +6151,7 @@ L24728:
         DEC     >EventOptionTimer,Z
         TST     >EventOptionTimer,Z
         BNE     L24744
-        BSET    >EventOption632,Z,#$01
+        BSET    >EventOption632,Z,#$01                   ; bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down there, reaches 0; EventOptionStep, at the last cylinder while it is set, loads the timer from $2F69 again and clears the bit
 L24744:
         LDAA    >EventOption,Z
         ANDA    #$3F
@@ -6178,7 +6178,7 @@ L2477A:
         DEC     >EventOptionTimer,Z
         TST     >EventOptionTimer,Z
         BNE     L24796
-        BSET    >EventOption632,Z,#$01
+        BSET    >EventOption632,Z,#$01                   ; bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down there, reaches 0; EventOptionStep, at the last cylinder while it is set, loads the timer from $2F69 again and clears the bit
 L24796:
         LDAA    >EventOption633,Z
         ANDA    >EventOption62F,Z
@@ -6226,7 +6226,7 @@ L247F4:
         BRA     L24804
 L247FC:
         PULM    E
-        BRCLR   >EventOption632,Z,#$01,L2481C
+        BRCLR   >EventOption632,Z,#$01,L2481C            ; bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down there, reaches 0; EventOptionStep, at the last cylinder while it is set, loads the timer from $2F69 again and clears the bit
 L24804:
         LDAA    >CylinderCount
         DECA
@@ -6234,7 +6234,7 @@ L24804:
         BNE     L2481C
         LDAA    $2EA7
         STAA    >EventOptionTimer,Z
-        BCLR    >EventOption632,Z,#$01
+        BCLR    >EventOption632,Z,#$01                   ; bit 0: next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down there, reaches 0; EventOptionStep, at the last cylinder while it is set, loads the timer from $2F69 again and clears the bit
 L2481C:
         RTS
         dc.b    $48,$32,$48,$3C,$48,$4E,$48,$64,$48,$76,$48,$80,$48,$84,$48,$8E

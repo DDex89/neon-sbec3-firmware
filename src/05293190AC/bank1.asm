@@ -162,7 +162,7 @@ L101CE:
         CMPA    >SpeedLimit
         LBCC    L102E8
         LDAA    >EngineRpm,Z
-        BCLR    >RevLimitFlags,Z,#$80
+        BCLR    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl (with Options0337 bit 5) when EngineRpm is at or above SpeedLimitMinRpmActive and VehicleSpeedCoarse at or above SpeedLimitActive; in the cut path it is cleared when VehicleSpeedCoarse is below SpeedLimit with EngineRpm at or above SpeedLimitMinRpm, and with bit 6 while the engine is stopped (RefPeriod high byte $FF); FuelModeFlags2 bit 6 goes with it; at the end of each pass FuelCutControl rebuilds the byte from a bit table ($7513: bits 7-6 kept, bit 5 = EventSparkFlags bit 3 or 2, bit 4 = FuelModeFlags2 bit 7, bit 3 = IdleFlareFlags bit 6) and ORs it into LimitCauseFlags; PurgeEnable, ClosedLoopManager and O2CrossCheck read it
 L101F2:
         BRCLR   >DriveFlags,Z,#$20,L10202                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         CMPA    >RevLimit
@@ -172,7 +172,7 @@ L10202:
         CMPA    >RevLimitAlt
         LBCC    L102E8
 L1020A:
-        BCLR    >RevLimitFlags,Z,#$40
+        BCLR    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt, cleared in the cut path once it is below RevLimit or RevLimitAlt, and with bit 7 while the engine is stopped; FuelModeFlags2 bit 6 goes with it (see bit 7)
         LBRA    L102C6
 L10212:
         LDAA    >CoolantTemp,Z
@@ -235,10 +235,10 @@ L102C6:
         BCLR    >FuelModeFlags,Z,#$02                    ; bit 1: deceleration fuel cut active (FuelCutControl)
         LBRA    L102E8
 L102D0:
-        BSET    >RevLimitFlags,Z,#$40
+        BSET    >RevLimitFlags,Z,#$40                    ; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt, cleared in the cut path once it is below RevLimit or RevLimitAlt, and with bit 7 while the engine is stopped; FuelModeFlags2 bit 6 goes with it (see bit 7)
         BRA     L102E6
 L102D6:
-        BSET    >RevLimitFlags,Z,#$80
+        BSET    >RevLimitFlags,Z,#$80                    ; bit 7: vehicle speed fuel cut: set by FuelCutControl (with Options0337 bit 5) when EngineRpm is at or above SpeedLimitMinRpmActive and VehicleSpeedCoarse at or above SpeedLimitActive; in the cut path it is cleared when VehicleSpeedCoarse is below SpeedLimit with EngineRpm at or above SpeedLimitMinRpm, and with bit 6 while the engine is stopped (RefPeriod high byte $FF); FuelModeFlags2 bit 6 goes with it; at the end of each pass FuelCutControl rebuilds the byte from a bit table ($7513: bits 7-6 kept, bit 5 = EventSparkFlags bit 3 or 2, bit 4 = FuelModeFlags2 bit 7, bit 3 = IdleFlareFlags bit 6) and ORs it into LimitCauseFlags; PurgeEnable, ClosedLoopManager and O2CrossCheck read it
         BRA     L102E6
 L102DC:
         ORAB    #$80
@@ -2109,7 +2109,7 @@ L115B4:
         PULM    E
         PSHM    X,Y,K
         BRCLR   >Options033A,#$01,L115FA                 ; bit 0: start injector / spark variant (StartInjectorPulse, FinishFuelPulse, SparkEventCalc)
-        BRCLR   >FinishFuel911,Z,#$10,L115FA
+        BRCLR   >FinishFuel911,Z,#$10,L115FA             ; bit 4: development port fuel log (only with Options033A bit 0): while it is set StartInjectorPulse copies its pulse data into the port memory (bank 4); no instruction writes it by name here
         LDAB    #$04
         TBXK
         TBYK
@@ -2500,7 +2500,7 @@ L11986:
         LDE     >Temp4F4,Z
         PSHM    X,Y,K
         BRCLR   >Options033A,#$01,L119E4                 ; bit 0: start injector / spark variant (StartInjectorPulse, FinishFuelPulse, SparkEventCalc)
-        BRCLR   >FinishFuel911,Z,#$08,L119E4
+        BRCLR   >FinishFuel911,Z,#$08,L119E4             ; bit 3: development port fuel log: as bit 4 for the first copy in FinishFuelPulse
         LDAB    #$04
         TBXK
         TBYK
@@ -2669,7 +2669,7 @@ L11B5C:
         LBCS    L11A3A
         PSHM    X,Y,K
         BRCLR   >Options033A,#$01,L11BBA                 ; bit 0: start injector / spark variant (StartInjectorPulse, FinishFuelPulse, SparkEventCalc)
-        BRCLR   >FinishFuel911,Z,#$04,L11BBA
+        BRCLR   >FinishFuel911,Z,#$04,L11BBA             ; bit 2: development port fuel log: as bit 4 for the second copy in FinishFuelPulse
         LDAB    #$04
         TBXK
         TBYK
@@ -4397,9 +4397,9 @@ L12D20:
 ; Called from: MainLoop
 ;---------------------------------------------------------------------------------------------------
 LimitReasonCode:
-        BRSET   >LimitCauseFlags,Z,#$80,L12D60
-        BRSET   >LimitCauseFlags,Z,#$40,L12D64
-        BRSET   >LimitCauseFlags,Z,#$20,L12D68
+        BRSET   >LimitCauseFlags,Z,#$80,L12D60           ; bit 7: vehicle speed fuel cut seen (RevLimitFlags bit 7): FuelCutControl ORs RevLimitFlags into the byte at the end of each pass, so it holds every cause since it was last cleared. LimitReasonCode turns the highest cause into a limit reason number (bits 7, 6, 5 here are 1, 2, 3; then LimpFlags bit 5, IdleFlareFlags bit 6, SecurityFlags bit 5, FuelModeFlags2 bit 4, MisfireFlags bit 2, EventFlags bits 4 and 3 are 4 to 9 and $10) and keeps the last two in LimitReason6E5 and LimitReason6E6. CamCrankSyncMonitor clears the byte when CamCrank084, counted while the engine runs, reaches 50 ($32); a diagnostic RAM-code service clears it too
+        BRSET   >LimitCauseFlags,Z,#$40,L12D64           ; bit 6: rpm fuel cut seen (RevLimitFlags bit 6); see bit 7
+        BRSET   >LimitCauseFlags,Z,#$20,L12D68           ; bit 5: EventSparkFlags bit 3 or 2 seen (RevLimitFlags bit 5); see bit 7
         BRSET   >LimpFlags,Z,#$20,L12D6C                 ; bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)
         BRSET   >IdleFlareFlags,Z,#$40,L12D70            ; bit 6: idle flare with the A/C clutch condition met (IdleFlareCheck); event corrections, closed loop and O2 cross check read it
         BRSET   >SecurityFlags,Z,#$20,L12D74             ; bit 5: SKIM state count past $14: engine start blocked, probably (StarterCut, CrankFuel, EventCorrections read it)
@@ -5858,7 +5858,7 @@ L14CC2:
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BSET    >O2ResetFlags,Z,#$03                     ; bit 1: restart closed-loop learning, bank 1 (O2LearnEnable); bit 0: restart closed-loop learning, bank 2 (O2LearnEnable)
 L14CD8:
-        BRCLR   >RevLimitFlags,Z,#$C0,L14CE2
+        BRCLR   >RevLimitFlags,Z,#$C0,L14CE2             ; bit 7: vehicle speed fuel cut: set by FuelCutControl (with Options0337 bit 5) when EngineRpm is at or above SpeedLimitMinRpmActive and VehicleSpeedCoarse at or above SpeedLimitActive; in the cut path it is cleared when VehicleSpeedCoarse is below SpeedLimit with EngineRpm at or above SpeedLimitMinRpm, and with bit 6 while the engine is stopped (RefPeriod high byte $FF); FuelModeFlags2 bit 6 goes with it; at the end of each pass FuelCutControl rebuilds the byte from a bit table ($7513: bits 7-6 kept, bit 5 = EventSparkFlags bit 3 or 2, bit 4 = FuelModeFlags2 bit 7, bit 3 = IdleFlareFlags bit 6) and ORs it into LimitCauseFlags; PurgeEnable, ClosedLoopManager and O2CrossCheck read it; bit 6: rpm fuel cut (rev limiter): set by FuelCutControl when EngineRpm is above RevLimitActive (in gear, DriveFlags bit 5) or RevLimitActiveAlt, cleared in the cut path once it is below RevLimit or RevLimitAlt, and with bit 7 while the engine is stopped; FuelModeFlags2 bit 6 goes with it (see bit 7)
         BSET    >O2ResetFlags,Z,#$03                     ; bit 1: restart closed-loop learning, bank 1 (O2LearnEnable); bit 0: restart closed-loop learning, bank 2 (O2LearnEnable)
 L14CE2:
         TST     >DecelFuelFactor,Z
@@ -17227,7 +17227,7 @@ L1E452:
         TBXK
         TBYK
         LDY     #$0000
-        BRCLR   >SparkEvent907,Z,#$01,L1E490
+        BRCLR   >SparkEvent907,Z,#$01,L1E490             ; bit 0: with it set the per-cylinder spark value SparkEvent908 is taken by cylinder from the table at $2502; no instruction writes it by name here (set through the development port, probably)
         LDX     #$2502
         LDAB    >CylinderIndex,Z
         ASLB
@@ -17250,7 +17250,7 @@ L1E490:
 L1E49A:
         STAA    >SparkEvent908,Z
         BRCLR   >Options033A,#$01,L1E4CC                 ; bit 0: start injector / spark variant (StartInjectorPulse, FinishFuelPulse, SparkEventCalc)
-        BRCLR   >SparkEvent907,Z,#$02,L1E4CC
+        BRCLR   >SparkEvent907,Z,#$02,L1E4CC             ; bit 1: with it set and Options033A bit 0 a second per-cylinder value is taken from the table at $2516; no instruction writes it by name here
         LDX     #$2516
         LDAB    >CylinderIndex,Z
         ASLB
