@@ -12065,7 +12065,7 @@ L08570:
         CMPA    #$14
         BNE     L08586
 L0857C:
-        BRSET   >MainLoopCounter,Z,#$80,L08674
+        BRSET   >MainLoopCounter,Z,#$80,L08674           ; bit 7: the byte counts main loop passes (12.5 ms each; incremented once a pass, MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator and output tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, OutputTestOc, OutputTestB, OutputTest3, IacTestToggle, FanTestToggle, FanTestToggle2, EgrOutputTest, PurgeOutputTest), of the charge control (ChargeControl) and TccLockupControl in those tests, and of SciLogReceive
         LBRA    L0865C
 L08586:
         BRCLR   >ThrottleState,Z,#$02,L085AA             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
@@ -12270,7 +12270,7 @@ L08784:
         BRA     L087E2
 L0879C:
         LDAA    #$F0
-        BRCLR   >MainLoopCounter,Z,#$80,L087A6
+        BRCLR   >MainLoopCounter,Z,#$80,L087A6           ; bit 7: the byte counts main loop passes (12.5 ms each; incremented once a pass, MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator and output tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, OutputTestOc, OutputTestB, OutputTest3, IacTestToggle, FanTestToggle, FanTestToggle2, EgrOutputTest, PurgeOutputTest), of the charge control (ChargeControl) and TccLockupControl in those tests, and of SciLogReceive
         LDAA    #$0F
 L087A6:
         BRA     L087E2
@@ -12662,7 +12662,7 @@ L08B52:
         LDX     #$2069
         BRA     L08B82
 L08B6E:
-        BSET    >Ic4Flags,Z,#$10
+        BSET    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 on one branch of its input capture 4 handling (with EventSparkFlags2 bit 0 cleared, BusTxRequest bit 5 set and Ic4F50 counted); while it is set the ISR does not call BusTxSparkEvent at the next edge (Options032E bit 2 clear); cleared when it switches the capture edge back (CamSignalCount cleared, TCTL2 bit 7 set); BusTxEvent and CcdTransmit load the byte
         BCLR    >EventSparkFlags2,Z,#$01                 ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
         BSET    >BusTxRequest,Z,#$20                     ; bit 5: send the per-event spark message (set in Isr_GPT_IC4OC5)
         INC     >Ic4F50,Z
@@ -12786,7 +12786,7 @@ L08CB2:
         BRA     L08CFC
 L08CC4:
         BRSET   >Options032E,#$04,L08CDC                 ; bit 2: PCI bus (SAE J1850 VPW) instead of CCD: PciReceive / PciPitTick run instead of CcdReceive / CcdTransmit
-        BRSET   >Ic4Flags,Z,#$10,L08CD6
+        BRSET   >Ic4Flags,Z,#$10,L08CD6                  ; bit 4: set by Isr_GPT_IC4OC5 on one branch of its input capture 4 handling (with EventSparkFlags2 bit 0 cleared, BusTxRequest bit 5 set and Ic4F50 counted); while it is set the ISR does not call BusTxSparkEvent at the next edge (Options032E bit 2 clear); cleared when it switches the capture edge back (CamSignalCount cleared, TCTL2 bit 7 set); BusTxEvent and CcdTransmit load the byte
         JSR     BusTxSparkEvent
         BRA     L08CE4
 L08CD6:
@@ -12799,7 +12799,7 @@ L08CE4:
         BSET    >BusTxRequest,Z,#$10                     ; bit 4: send the spark status message (set in Isr_GPT_IC4OC5)
 L08CE8:
         CLR     >CamSignalCount,Z
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 on one branch of its input capture 4 handling (with EventSparkFlags2 bit 0 cleared, BusTxRequest bit 5 set and Ic4F50 counted); while it is set the ISR does not call BusTxSparkEvent at the next edge (Options032E bit 2 clear); cleared when it switches the capture edge back (CamSignalCount cleared, TCTL2 bit 7 set); BusTxEvent and CcdTransmit load the byte
         BCLR    >EventSparkFlags2,Z,#$40                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus
         BSET    >TCTL2,Z,#$80                            ; bit 7: EDGE4B: IC4 edge select
         BCLR    >TCTL2,Z,#$40                            ; bit 6: EDGE4A: IC4 edge select
@@ -12919,7 +12919,7 @@ L08E24:
         CMPA    #$14
         BNE     L08E3A
 L08E30:
-        BRSET   >MainLoopCounter,Z,#$80,L09000
+        BRSET   >MainLoopCounter,Z,#$80,L09000           ; bit 7: the byte counts main loop passes (12.5 ms each; incremented once a pass, MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator and output tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, OutputTestOc, OutputTestB, OutputTest3, IacTestToggle, FanTestToggle, FanTestToggle2, EgrOutputTest, PurgeOutputTest), of the charge control (ChargeControl) and TccLockupControl in those tests, and of SciLogReceive
         LBRA    L08FE8
 L08E3A:
         BRCLR   >ThrottleState,Z,#$02,L08E5E             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
@@ -19238,7 +19238,7 @@ L0EDE6:
         BRSET   >ControlFlagsC39,Z,#$04,L0EE0C           ; bit 2: set and cleared with bit 7
         BRA     L0EE08
 L0EDF8:
-        BRSET   >BusTimeoutFlags,Z,#$02,L0EE0C
+        BRSET   >BusTimeoutFlags,Z,#$02,L0EE0C           ; bit 1: while it is set BusTimeoutCheck does not report the bus timeout at fault entry $491C, PciLinkCheck skips its PciFlags6 / PciMsg10Data check and the PCI message builder leaves byte 5 ($60) of its message unset. No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)
         LDAA    >PciFlags6,Z
         CMPA    >PciMsg10Data,Z
         BEQ     L0EE0C
@@ -19321,7 +19321,7 @@ L0EEA0:
         CMPB    #$C8
         BCS     L0EEB8
 L0EEA4:
-        BRSET   >BusTimeoutFlags,Z,#$02,L0EEB8
+        BRSET   >BusTimeoutFlags,Z,#$02,L0EEB8           ; bit 1: while it is set BusTimeoutCheck does not report the bus timeout at fault entry $491C, PciLinkCheck skips its PciFlags6 / PciMsg10Data check and the PCI message builder leaves byte 5 ($60) of its message unset. No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)
         LDY     #$491C
         JSR     ReportFault
         BCC     L0EEB8
@@ -19342,7 +19342,7 @@ L0EEDE:
         CMPB    #$C8
         BCS     L0EEF6
 L0EEE2:
-        BRSET   >BusTimeoutFlags,Z,#$04,L0EEF6
+        BRSET   >BusTimeoutFlags,Z,#$04,L0EEF6           ; bit 2: while it is set BusTimeoutCheck does not report the SKIM bus timeout (fault entry $4926). No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)
         LDY     #$4926
         JSR     ReportFault
         BCC     L0EEF6

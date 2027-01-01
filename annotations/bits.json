@@ -216,7 +216,11 @@
   "7": "bus data request answered (BusDataRequest); cleared by the SCI receive code",
   "6": "SCI security exchange passed (SciSecurityReceive, code $1B)",
   "5": "SCI request state bit (SciRequestReceive)",
-  "4": "SCI request state bit (SciRequestReceive); IdleRpmTarget reads it"
+  "4": "SCI request state bit (SciRequestReceive); IdleRpmTarget reads it",
+  "3": "high bit of the receive gap count in bits 3-0 (see bit 0)",
+  "2": "receive gap count bit (see bit 0)",
+  "1": "receive gap count bit (see bit 0)",
+  "0": "low bit of the receive gap count in bits 3-0: SciRequestReceive counts it up on each call with no byte received, up to 15, and clears it with each byte; at 15 a command still waiting for parameter bytes (bits 5-4) is dropped (DiagCommand cleared)"
  },
  "DiagRamFlags": {
   "7": "RAM session of type 1 open (DiagRamSession1, parameter 1)",
@@ -294,6 +298,7 @@
  },
  "EngineStateFlags": {
   "7": "engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)",
+  "5": "rpm window of a routine that nothing calls: set while EngineRpm lies between $0BD3 and $0BD5 (with the hysteresis $0BD7 once set), and then FuelEventHoldCount is loaded by the next cylinder from $0BCD; cleared otherwise or when $0BD5 is zero",
   "4": "start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel",
   "3": "cleared at stall only, never set in 05293190AC",
   "2": "cleared at stall only, never set in 05293190AC",
@@ -1811,5 +1816,33 @@
  },
  "EventOption632": {
   "0": "next event pattern due: set by EventOptionUpdate when EventOptionTimer, counted down there, reaches 0; EventOptionStep, at the last cylinder while it is set, loads the timer from $2F69 again and clears the bit"
+ },
+ "MainLoopCounter": {
+  "7": "the byte counts main loop passes (12.5 ms each; incremented once a pass, MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator and output tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, OutputTestOc, OutputTestB, OutputTest3, IacTestToggle, FanTestToggle, FanTestToggle2, EgrOutputTest, PurgeOutputTest), of the charge control (ChargeControl) and TccLockupControl in those tests, and of SciLogReceive",
+  "6": "counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes",
+  "5": "counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes",
+  "4": "counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes",
+  "3": "counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes",
+  "2": "counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes",
+  "1": "counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes",
+  "0": "counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes"
+ },
+ "CylinderIndex": {
+  "0": "odd cylinder: the byte is the cylinder counter, 0 to CylinderCount - 1, stepped at each reference by Isr_GPT_IC1 and set at the cam edge by Isr_GPT_PAI; with bit 0 set O2SparkTrimCalc takes the bank 2 trim (ShortTermTrim2) when Options032B bit 7 and Options032F bit 6 or 4 are set; FuelEventSchedule copies the count (or the next one) into InjectorIndex"
+ },
+ "InjectorIndex": {
+  "0": "odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse reads the whole byte"
+ },
+ "Ic4Flags": {
+  "4": "set by Isr_GPT_IC4OC5 on one branch of its input capture 4 handling (with EventSparkFlags2 bit 0 cleared, BusTxRequest bit 5 set and Ic4F50 counted); while it is set the ISR does not call BusTxSparkEvent at the next edge (Options032E bit 2 clear); cleared when it switches the capture edge back (CamSignalCount cleared, TCTL2 bit 7 set); BusTxEvent and CcdTransmit load the byte"
+ },
+ "MilRequestFlags": {
+  "1": "MIL on for the plant test: set by MonTaskE (while MonEnableFlags2 bit 7 is set) while the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault (FaultListLast, ObdPriorFailSwitch, ObdPriorFailO2, ObdPriorFailMisc, MonTask0A0) still ask for it or MonTask651 bit 2 is set without bit 3, cleared otherwise, when the plant test mode is off, by MonEnableCheck when it ends and by ClearMilRequestState; while it is set (bit 0 clear) DiagModeUpdate turns the MIL on (ControlFlagsC39 bit 4 set, bit 6 cleared)",
+  "0": "MIL blink for the plant test: set by MonTaskE (with DiagStatusFlags bit 4) while a test step runs (LdpFlags3 not zero; bit 1 of it counts only while the engine turns), cleared otherwise (DiagTimer527 cleared); while it is set DiagModeUpdate sets ControlFlagsC39 bit 6 and runs DiagModeTimer, which blinks the MIL; also cleared by MonEnableCheck and ClearMilRequestState"
+ },
+ "BusTimeoutFlags": {
+  "5": "while it is set FlexIdleStep skips its flex learning step (FlexLearnFlags bit 5 path). No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)",
+  "2": "while it is set BusTimeoutCheck does not report the SKIM bus timeout (fault entry $4926). No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)",
+  "1": "while it is set BusTimeoutCheck does not report the bus timeout at fault entry $491C, PciLinkCheck skips its PciFlags6 / PciMsg10Data check and the PCI message builder leaves byte 5 ($60) of its message unset. No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)"
  }
 }

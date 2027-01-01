@@ -1797,7 +1797,7 @@ L1128A:
         BSET    >FuelEventFlags,Z,#$04                   ; bit 2: start pulse of the first kind done (FuelEventStart, FuelEventSchedule)
 L11294:
         LDE     >FuelPulseBank1,Z
-        BRCLR   >InjectorIndex,Z,#$01,L112A2
+        BRCLR   >InjectorIndex,Z,#$01,L112A2             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse reads the whole byte
         LDE     >FuelPulseBank2,Z
 L112A2:
         JSR     StartPulseCurrent
@@ -1948,7 +1948,7 @@ L11438:
         LDX     #InjectionModeRpmFactor
         JSR     Lookup2D
         CLRB
-        BRCLR   >InjectorIndex,Z,#$01,L1145C
+        BRCLR   >InjectorIndex,Z,#$01,L1145C             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse reads the whole byte
         LDE     >FuelPulseBank2,Z
         TSTA
         BEQ     L11456
@@ -2488,7 +2488,7 @@ L1194E:
 L11974:
         STE     >FinishFuel796,Z
         LDD     >FinishFuel78C,Z
-        BRCLR   >InjectorIndex,Z,#$01,L11986
+        BRCLR   >InjectorIndex,Z,#$01,L11986             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse reads the whole byte
         LDD     >FinishFuel796,Z
 L11986:
         CLRW    >Temp4F4,Z
@@ -2744,7 +2744,7 @@ L11C2A:
         LSRD
         TDE
 L11C32:
-        BRCLR   >InjectorIndex,Z,#$01,L11C3E
+        BRCLR   >InjectorIndex,Z,#$01,L11C3E             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse reads the whole byte
         STE     >FuelPulseBank2,Z
         BRA     L11C42
 L11C3E:
@@ -4263,17 +4263,17 @@ UnusedRpmWindowFlag:
         SUBD    $0BD7
         CPD     $0BD5
         BCC     L12C34
-        BRSET   >EngineStateFlags,Z,#$20,L12C3A
+        BRSET   >EngineStateFlags,Z,#$20,L12C3A          ; bit 5: rpm window of a routine that nothing calls: set while EngineRpm lies between $0BD3 and $0BD5 (with the hysteresis $0BD7 once set), and then FuelEventHoldCount is loaded by the next cylinder from $0BCD; cleared otherwise or when $0BD5 is zero
         LDD     >EngineRpm,Z
         CPD     $0BD5
         BCC     L12C34
         SUBD    $0BD7
         CPD     $0BD3
         BCS     L12C34
-        BSET    >EngineStateFlags,Z,#$20
+        BSET    >EngineStateFlags,Z,#$20                 ; bit 5: rpm window of a routine that nothing calls: set while EngineRpm lies between $0BD3 and $0BD5 (with the hysteresis $0BD7 once set), and then FuelEventHoldCount is loaded by the next cylinder from $0BCD; cleared otherwise or when $0BD5 is zero
         BRA     L12C3A
 L12C34:
-        BCLR    >EngineStateFlags,Z,#$20
+        BCLR    >EngineStateFlags,Z,#$20                 ; bit 5: rpm window of a routine that nothing calls: set while EngineRpm lies between $0BD3 and $0BD5 (with the hysteresis $0BD7 once set), and then FuelEventHoldCount is loaded by the next cylinder from $0BCD; cleared otherwise or when $0BD5 is zero
         BRA     L12C56
 L12C3A:
         CLRB
@@ -9565,7 +9565,7 @@ L17D62:
         BRA     L17DFA
 L17D82:
         BRCLR   >FlexLearnFlags,Z,#$20,L17E42            ; bit 5: refuel detected: fuel level rose or was below FlexRefuelLevelMax at start (FlexLearnMain, FlexLearnInitRun)
-        BRSET   >BusTimeoutFlags,Z,#$20,L17E42
+        BRSET   >BusTimeoutFlags,Z,#$20,L17E42           ; bit 5: while it is set FlexIdleStep skips its flex learning step (FlexLearnFlags bit 5 path). No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)
         BRCLR   >FlexLearnFlags9,Z,#$02,L17D9C
         BCLR    >FlexLearnFlags9,Z,#$02
         BCLR    >FlexLearnFlags6,Z,#$20                  ; bit 5: flex idle learning step active (FlexIdleLearn)
@@ -15611,7 +15611,7 @@ L1D3E2:
 L1D3E8:
         BRCLR   >Options032B,#$80,L1D404                 ; bit 7: event layout variant: segment times, fuel accounting, spark events
         BRCLR   >Options032F,#$50,L1D404                 ; bit 6: upstream O2 sensor 2 fitted (second bank); bit 4: downstream O2 sensor 2 fitted
-        BRCLR   >CylinderIndex,Z,#$01,L1D404
+        BRCLR   >CylinderIndex,Z,#$01,L1D404             ; bit 0: odd cylinder: the byte is the cylinder counter, 0 to CylinderCount - 1, stepped at each reference by Isr_GPT_IC1 and set at the cam edge by Isr_GPT_PAI; with bit 0 set O2SparkTrimCalc takes the bank 2 trim (ShortTermTrim2) when Options032B bit 7 and Options032F bit 6 or 4 are set; FuelEventSchedule copies the count (or the next one) into InjectorIndex
         LDAA    >ShortTermTrim2,Z
         SUBA    >O2DelayWork2,Z
         BRA     L1D40C

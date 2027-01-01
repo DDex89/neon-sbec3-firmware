@@ -1179,6 +1179,9 @@ FaultSet1B       equ $051B        ; $F851B
 ;                 bit 0: fault row $D0, no P-code
 Ccd51C           equ $051C        ; $F851C
 BusTimeoutFlags  equ $051D        ; $F851D
+;                 bit 5: while it is set FlexIdleStep skips its flex learning step (FlexLearnFlags bit 5 path). No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)
+;                 bit 2: while it is set BusTimeoutCheck does not report the SKIM bus timeout (fault entry $4926). No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)
+;                 bit 1: while it is set BusTimeoutCheck does not report the bus timeout at fault entry $491C, PciLinkCheck skips its PciFlags6 / PciMsg10Data check and the PCI message builder leaves byte 5 ($60) of its message unset. No instruction writes the byte by name (Ccd51C, the byte before it, is read only as well)
 FaultPending1    equ $0520        ; $F8520
 FaultPending2    equ $0521        ; $F8521
 FaultPendingCount1 equ $0522        ; $F8522
@@ -1523,6 +1526,8 @@ ClosedLoopMonFlags equ $064A        ; $F864A
 ;                 bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
 ;                 bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
 MilRequestFlags  equ $064B        ; $F864B
+;                 bit 1: MIL on for the plant test: set by MonTaskE (while MonEnableFlags2 bit 7 is set) while the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault (FaultListLast, ObdPriorFailSwitch, ObdPriorFailO2, ObdPriorFailMisc, MonTask0A0) still ask for it or MonTask651 bit 2 is set without bit 3, cleared otherwise, when the plant test mode is off, by MonEnableCheck when it ends and by ClearMilRequestState; while it is set (bit 0 clear) DiagModeUpdate turns the MIL on (ControlFlagsC39 bit 4 set, bit 6 cleared)
+;                 bit 0: MIL blink for the plant test: set by MonTaskE (with DiagStatusFlags bit 4) while a test step runs (LdpFlags3 not zero; bit 1 of it counts only while the engine turns), cleared otherwise (DiagTimer527 cleared); while it is set DiagModeUpdate sets ControlFlagsC39 bit 6 and runs DiagModeTimer, which blinks the MIL; also cleared by MonEnableCheck and ClearMilRequestState
 MonData64C       equ $064C        ; $F864C
 ;                 bit 3: see bit 0
 ;                 bit 2: see bit 0
@@ -1890,6 +1895,7 @@ RevLimitFlags    equ $0773        ; $F8773
 ;                 bit 3: copy of IdleFlareFlags bit 6, set from the bit table at the end of FuelCutControl (see bit 7)
 EngineStateFlags equ $0774        ; $F8774
 ;                 bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
+;                 bit 5: rpm window of a routine that nothing calls: set while EngineRpm lies between $0BD3 and $0BD5 (with the hysteresis $0BD7 once set), and then FuelEventHoldCount is loaded by the next cylinder from $0BCD; cleared otherwise or when $0BD5 is zero
 ;                 bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
 ;                 bit 3: cleared at stall only, never set in 05293190AC
 ;                 bit 2: cleared at stall only, never set in 05293190AC
@@ -1912,6 +1918,7 @@ DecelRampValue   equ $0779        ; $F8779
 DecelFuelFactor  equ $077A        ; $F877A
 FuelEventHoldCount equ $077B        ; $F877B
 InjectorIndex    equ $077C        ; $F877C
+;                 bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1; StartInjectorPulse reads the whole byte
 EventCellIndex   equ $077D        ; $F877D
 FuelPulseBank1   equ $0780        ; $F8780
 FuelPulseBank2   equ $0782        ; $F8782
@@ -2028,6 +2035,7 @@ O2LearnFlags     equ $0854        ; $F8854
 ;                 bit 1: adaptive cell update: lean step (O2CellUpdate)
 ;                 bit 0: adaptive cell update: rich step (O2CellUpdate)
 Ic4Flags         equ $0855        ; $F8855
+;                 bit 4: set by Isr_GPT_IC4OC5 on one branch of its input capture 4 handling (with EventSparkFlags2 bit 0 cleared, BusTxRequest bit 5 set and Ic4F50 counted); while it is set the ISR does not call BusTxSparkEvent at the next edge (Options032E bit 2 clear); cleared when it switches the capture edge back (CamSignalCount cleared, TCTL2 bit 7 set); BusTxEvent and CcdTransmit load the byte
 EventSparkFlags  equ $0856        ; $F8856
 ;                 bit 7: per-event spark state A, set with bit 3 by Isr_GPT_IC4OC5 when SwitchInputs2 bit 5 is set; reported on the bus
 ;                 bit 6: per-event spark state B, set with bit 2 (the opposite of bit 7); reported on the bus
@@ -2109,6 +2117,10 @@ DiagFlags        equ $0932        ; $F8932
 ;                 bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
 ;                 bit 5: SCI request state bit (SciRequestReceive)
 ;                 bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
+;                 bit 3: high bit of the receive gap count in bits 3-0 (see bit 0)
+;                 bit 2: receive gap count bit (see bit 0)
+;                 bit 1: receive gap count bit (see bit 0)
+;                 bit 0: low bit of the receive gap count in bits 3-0: SciRequestReceive counts it up on each call with no byte received, up to 15, and clears it with each byte; at 15 a command still waiting for parameter bytes (bits 5-4) is dropped (DiagCommand cleared)
 ActuatorTest     equ $0933        ; $F8933
 InjectorKillCyl1 equ $0934        ; $F8934
 InjectorKillCyl2 equ $0935        ; $F8935
@@ -2745,6 +2757,14 @@ MainLoopPhaseMask equ $0C3B        ; $F8C3B
 ;                 bit 0: one pass in 2 (about 25 ms)
 Count3s          equ $0C3C        ; $F8C3C
 MainLoopCounter  equ $0C3D        ; $F8C3D
+;                 bit 7: the byte counts main loop passes (12.5 ms each; incremented once a pass, MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator and output tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, OutputTestOc, OutputTestB, OutputTest3, IacTestToggle, FanTestToggle, FanTestToggle2, EgrOutputTest, PurgeOutputTest), of the charge control (ChargeControl) and TccLockupControl in those tests, and of SciLogReceive
+;                 bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes
+;                 bit 5: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes
+;                 bit 4: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes
+;                 bit 3: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes
+;                 bit 2: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes
+;                 bit 1: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes
+;                 bit 0: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes
 Count191ms       equ $0C3E        ; $F8C3E
 RunTime          equ $0C3F        ; $F8C3F
 MonStartDelay    equ $0C40        ; $F8C40
@@ -2753,6 +2773,7 @@ LoopTickCounter  equ $0C42        ; $F8C42
 Irq2Counter      equ $0C43        ; $F8C43
 CrankEvents      equ $0C44        ; $F8C44
 CylinderIndex    equ $0C46        ; $F8C46
+;                 bit 0: odd cylinder: the byte is the cylinder counter, 0 to CylinderCount - 1, stepped at each reference by Isr_GPT_IC1 and set at the cam edge by Isr_GPT_PAI; with bit 0 set O2SparkTrimCalc takes the bank 2 trim (ShortTermTrim2) when Options032B bit 7 and Options032F bit 6 or 4 are set; FuelEventSchedule copies the count (or the next one) into InjectorIndex
 ThrottleRelearnCounter equ $0C47        ; $F8C47
 CalcEngineC48    equ $0C48        ; $F8C48
 RpmCurveValue    equ $0C4A        ; $F8C4A

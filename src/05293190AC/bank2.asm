@@ -5608,7 +5608,7 @@ L241FE:
 ; Called from: ClearFaultHistoryAndCurrentState
 ;---------------------------------------------------------------------------------------------------
 ClearMilRequestState:
-        BCLR    >MilRequestFlags,Z,#$03
+        BCLR    >MilRequestFlags,Z,#$03                  ; bit 1: MIL on for the plant test: set by MonTaskE (while MonEnableFlags2 bit 7 is set) while the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault (FaultListLast, ObdPriorFailSwitch, ObdPriorFailO2, ObdPriorFailMisc, MonTask0A0) still ask for it or MonTask651 bit 2 is set without bit 3, cleared otherwise, when the plant test mode is off, by MonEnableCheck when it ends and by ClearMilRequestState; while it is set (bit 0 clear) DiagModeUpdate turns the MIL on (ControlFlagsC39 bit 4 set, bit 6 cleared); bit 0: MIL blink for the plant test: set by MonTaskE (with DiagStatusFlags bit 4) while a test step runs (LdpFlags3 not zero; bit 1 of it counts only while the engine turns), cleared otherwise (DiagTimer527 cleared); while it is set DiagModeUpdate sets ControlFlagsC39 bit 6 and runs DiagModeTimer, which blinks the MIL; also cleared by MonEnableCheck and ClearMilRequestState
         BCLR    <DiagStatusFlags,Z,#$08                  ; bit 3: misfire record taken (MisfireCount), cleared by ClearMilRequestState and DiagModeTimer
         BCLR    <DiagStatusFlags,Z,#$80                  ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
@@ -5760,8 +5760,8 @@ DiagModeUpdate:
         LDAA    >Count191ms,Z
         CMPA    #$0A
         BCS     L24386
-        BRSET   >MilRequestFlags,Z,#$01,L24390
-        BRSET   >MilRequestFlags,Z,#$02,L24386
+        BRSET   >MilRequestFlags,Z,#$01,L24390           ; bit 0: MIL blink for the plant test: set by MonTaskE (with DiagStatusFlags bit 4) while a test step runs (LdpFlags3 not zero; bit 1 of it counts only while the engine turns), cleared otherwise (DiagTimer527 cleared); while it is set DiagModeUpdate sets ControlFlagsC39 bit 6 and runs DiagModeTimer, which blinks the MIL; also cleared by MonEnableCheck and ClearMilRequestState
+        BRSET   >MilRequestFlags,Z,#$02,L24386           ; bit 1: MIL on for the plant test: set by MonTaskE (while MonEnableFlags2 bit 7 is set) while the stored lists (MonData64C, MonFlags64D, MonFlags64E, MonData64F) or a stored fault (FaultListLast, ObdPriorFailSwitch, ObdPriorFailO2, ObdPriorFailMisc, MonTask0A0) still ask for it or MonTask651 bit 2 is set without bit 3, cleared otherwise, when the plant test mode is off, by MonEnableCheck when it ends and by ClearMilRequestState; while it is set (bit 0 clear) DiagModeUpdate turns the MIL on (ControlFlagsC39 bit 4 set, bit 6 cleared)
         BRSET   >EngineStateFlags,Z,#$80,L2435E          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    >DiagCommand,Z
         CMPA    #$18
@@ -16302,7 +16302,7 @@ TccLockupControl:
         CMPA    #$14
         BNE     L2F080
 L2F076:
-        BRSET   >MainLoopCounter,Z,#$80,L2F190
+        BRSET   >MainLoopCounter,Z,#$80,L2F190           ; bit 7: the byte counts main loop passes (12.5 ms each; incremented once a pass, MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator and output tests (ActuatorTestMain, OutputTestDispatch, OutputTestRelay, OutputTestOcFire, OutputTestOc, OutputTestB, OutputTest3, IacTestToggle, FanTestToggle, FanTestToggle2, EgrOutputTest, PurgeOutputTest), of the charge control (ChargeControl) and TccLockupControl in those tests, and of SciLogReceive
         LBRA    L2F196
 L2F080:
         BRCLR   >ThrottleState,Z,#$80,L2F196             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
