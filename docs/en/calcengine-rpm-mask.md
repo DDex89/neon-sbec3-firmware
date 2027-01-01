@@ -106,5 +106,5 @@ python3 tools/stock_rpm_mask_keyoff_audit.py --json out.json   # 05269854 stall/
 
 The other rows come from the ReCore lifecycle check (see above) and from short runs of
 `crank_cam_fixture.Bench` with `--main` timing on 05269854, 05007038, 05293148AA and
-05269833AI at 800 rpm for 6 cycles (05269833AI needs the ADC and fault tables looked up in
-all banks, not only bank1).
+05269833AI at 800 rpm for 6 cycles (the fixture looks up the ADC and fault tables in all banks
+since 2027-01-01, which the 256 KiB images need).

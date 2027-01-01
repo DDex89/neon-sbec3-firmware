@@ -196,10 +196,18 @@ def thermistor_raw(table, temp_c):
     return pts[-1][0]
 
 
+def bank_sources(pn):
+    """All bank*.asm sources of a part number, in bank order (the 256 KiB images keep
+    ReadAnalogInputs and the fault table outside bank 1)."""
+    d = os.path.join(ROOT, "src", pn)
+    return "".join(open(os.path.join(d, f)).read() for f in sorted(os.listdir(d))
+                   if f.startswith("bank") and f.endswith(".asm"))
+
+
 def adc_mux(image, pn, eq):
     """(channel, port C select) -> RAM name, from the two tables ReadAnalogInputs loads (select
     masks, then destination pairs for channels 1 and 2)."""
-    src = open(os.path.join(ROOT, "src", pn, "bank1.asm")).read()
+    src = bank_sources(pn)
     a = int(re.search(r"^; ReadAnalogInputs \(\$([0-9A-F]{5})\)", src, re.M).group(1), 16)
     imm = []
     for _ in range(80):
@@ -225,7 +233,7 @@ def adc_mux(image, pn, eq):
 
 def fault_rows(image, pn):
     """ReportFault entry address and FaultTable row address -> P-code text, from the sources."""
-    src = "".join(open(os.path.join(ROOT, "src", pn, b + ".asm")).read() for b in ("bank0", "bank1"))
+    src = bank_sources(pn)
     rf = int(re.search(r"^; ReportFault \(\$([0-9A-F]{5})\)", src, re.M).group(1), 16)
     m = re.search(r"; FaultTable \(\$([0-9A-F]+)\): (\d+) rows", src)
     if m is None:

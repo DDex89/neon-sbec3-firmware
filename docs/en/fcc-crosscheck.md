@@ -69,18 +69,39 @@ For a crank simulator: a wheel with equal spacing is fine for the SBEC3 and wron
 
 ## Processor reserve
 
-In the FCC the main loop needs 35 to 47 ms instead of 10.75 ms at 6000 rpm. The SBEC3 keeps its schedule: [model, 04887050, 16.000 MHz, sensors constant, no knock, no serial traffic; mean pass 12.0 ms because the model's PIT still
-runs at 0.854 ms]
+In the FCC the main loop needs 35 to 47 ms instead of 10.75 ms at 6000 rpm. The SBEC3 keeps its
+schedule of 14 PIT periods (12.54 ms): [model, `tools/cpu_load.py`, 16.000 MHz, PIT 0.896 ms,
+sensors constant, no knock, no serial traffic; 40 engine cycles after 6 to settle]
 
 | rpm | Main loop pass, mean / longest | In interrupts | Main program | Waiting for the next pass |
 |---|---|---|---|---|
-| 800 | 11.9 / 12.8 ms | 8 % | 37 % | 54 % |
-| 3000 | 12.0 / 12.8 ms | 17 % | 40 % | 43 % |
-| 6000 | 12.0 / 12.8 ms | 28 % | 39 % | 33 % |
-| 7000 | 11.9 / 12.6 ms | 27 % | 38 % | 35 % |
+| 800 | 12.54 / 12.95 ms | 8 % | 36 % | 57 % |
+| 3000 | 12.54 / 13.29 ms | 16 % | 38 % | 46 % |
+| 6000 | 12.54 / 13.27 ms | 28 % | 37 % | 35 % |
+| 7000 | 12.55 / 12.95 ms | 27 % | 37 % | 37 % |
 
-05293013AC at 6000 rpm: 28 / 39 / 33 %. So about a third of the processor is free at the rev limit. That is the room for new functions in this controller. These are observations for one set of inputs, not a bound:
-diagnostic traffic, knock and OBD monitors add to them.
+That is 04887050. At 6000 rpm the other 128 KiB images are close to it: 05293013AC 28 / 37 / 35 %,
+05269854 27 / 40 / 33 %, 05007038 31 / 40 / 29 %, 05293148AA 31 / 40 / 29 %. So about a third of
+the processor is free at the rev limit. The 256 KiB code (1998 and later, more OBD monitors) has
+much less:
+
+| rpm | 05293190AC: pass, mean / longest | In interrupts | Main program | Waiting |
+|---|---|---|---|---|
+| 800 | 12.54 / 12.93 ms | 9 % | 47 % | 45 % |
+| 3000 | 12.54 / 13.32 ms | 20 % | 58 % | 22 % |
+| 6000 | 12.54 / 13.28 ms | 34 % | 56 % | 10 % |
+| 7000 | 12.56 / 13.11 ms | 39 % | 55 % | 6 % |
+
+05269833AH and 05269833AI at 6000 rpm: 34 / 55 / 12 % and 34 / 56 / 10 %. 05032017AA uses `PSHMAC`,
+which the model does not execute. Even at 7000 rpm the 256 KiB code keeps its pass. These are
+observations for one set of inputs, not a bound: diagnostic traffic, knock and OBD monitors add to
+them.
+
+So the faster routines of FCC OEM Fast (neon-fcc-firmware `enhanced/oem-fast`) are not needed here:
+the pass length is fixed by the PIT, faster code would only wait longer, and results and timing
+stay the same. No crank reference is lost at these speeds (IC1 overruns 0 after synchronisation,
+[irq-timing.md](irq-timing.md)). Run `tools/cpu_load.py` again after adding a function to an image:
+that is where the reserve is spent.
 
 ## Dead band of the idle control
 
@@ -105,5 +126,6 @@ So the dead band exists here as well and has the same size. Inside it the spark 
 ```sh
 python3 tools/build.py
 python3 tools/idle_deadband.py            # all images, about 5 minutes
+python3 tools/cpu_load.py --pn 04887050   # processor share, about 2 minutes per speed
 python3 tools/crank_cam_fixture.py --help # --fsys 16000000 sets the clock
 ```
