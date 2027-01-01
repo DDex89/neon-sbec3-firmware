@@ -435,8 +435,10 @@ cross-project documentation audit that stays there.
   and ISR interleaving, stop/rekey and hardware before any OEM bugfix. 2026-12-31: pure-stock 05269854
   runtime against a model-only fix (tools/stock_rpm_mask_keyoff_audit.py, docs/en/calcengine-rpm-mask.md,
   evidence CALCENGINE_RPM_MASK_KEYOFF_2026-12-31.json): stall, key-off to Reset and rekey, cancelled
-  power-down unchanged except the start windows; 8000 rpm: stock 17 IC1 overruns, fix 0. Open: bench
-  check, other families' stop/rekey, owner decision.
+  power-down unchanged except the start windows; 8000 rpm: stock 17 IC1 overruns, fix 0. 2027-01-01: every
+  128 KiB family (tools/rpm_mask_family_audit.py, evidence CALCENGINE_RPM_MASK_FAMILIES_2027-01-01.json):
+  05293013AC and 05007038 stall, key-off/rekey, cancelled key-off and 8000 rpm, 04887050 cancel and 8000 rpm:
+  the same, stock 11-17 IC1 overruns at 8000 rpm, fix 0. Open: bench check, owner decision.
   [Pinned ReCore evidence](https://github.com/DDex89/recore-sbec3/blob/d1de4d375aa6c83480d8272078069e24c798ffed/patches/spark/v2/SCHEDULER_REWRITE.md#combined-road-fixes--2026-12-27)
   (private ReCore repository); [matrix](https://github.com/DDex89/recore-sbec3/blob/d1de4d375aa6c83480d8272078069e24c798ffed/patches/spark/v2/SCHEDULER_ROAD_FIX_MATRIX.json)
   (private ReCore repository).

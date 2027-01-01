@@ -90,18 +90,52 @@ The shutdown audit (`tools/stock_05269854_shutdown_audit.py`) assumed a 2^24 Hz 
 the threshold. Both audits now use 16.000 MHz; the shutdown audit's assertions hold on either clock
 (only the timing-dependent checksum words and output-compare flags differ).
 
+## Every 128 KiB family against the model-only fix (2027-01-01)
+
+`tools/rpm_mask_family_audit.py` runs the same comparison without the address list of the
+05269854 audit, so it runs on every 128 KiB family. It finds the fix in each image (the join
+where the `BCC` after `CPE #$7F00` lands, the `TDE` / `ADDD EngineRpm` there moved into a helper
+that runs `ANDP #$FF1F` first, in an erased block), drives the key through `IoInputs0` bit 3 and
+logs the ASD and fuel pump relay bits (`ControlFlags943` bits 4 and 3) and every Reset entry. The
+cases are shorter: 12 cycles at 800 rpm, a stall watched for 1.5 s, key off 0.3 s before the last
+reference and back on 3 s later (after the power-down hold, in its key wait), a key-off of 50 ms
+with the engine stopped, and the same 8000 rpm overrev
+([results](../evidence/CALCENGINE_RPM_MASK_FAMILIES_2027-01-01.json)):
+
+| Image | Join / helper | Start windows, longest | Stall: ASD and pump off | Key-off: ASD and pump off / Reset, key back at 3000 ms | 8000 rpm: windows, longest, IC1 overruns |
+|---|---|---|---|---|---|
+| 05269854 | $11DB0 / $10D60 | 6, 0.72 ms | 785.0 ms | 362.1 / 3000.6 ms | 45, 1.10 ms, 17 |
+| 04887050 | $11DB0 / $10D60 | as 05269854 (same code) | not run | not run | 43, 1.05 ms, 12 |
+| 05293013AC | $11CCE / $0C6A0 | 6, 0.67 ms | 784.4 ms | 361.4 / 3001.3 ms | 46, 0.96 ms, 11 |
+| 05007038 | $13F84 / $1FF00 | 6, 0.75 ms | 784.2 ms | 361.1 / 3001.4 ms | 48, 1.02 ms, 11 |
+
+With the fix: no window from CalcEngineRpm and no IC1 overrun at 8000 rpm (641 interrupts for 641
+references) in every image, and in every case the relay changes, the Reset entries and the
+ResetCheckWord agree with stock to 1 ms. The 7 overruns at key-off are the power-down hold loop
+at IPL 7 by design, the same with and without the fix. 04887050 shares the code of 05269854 in
+CalcEngineRpm, Reset and CheckPowerDown (the only differences there are three JSR instructions
+in Reset to routines that sit at other addresses in 04887050), and
+05293148AA that of 05007038; their stall and key-off were not run separately. The 05269854 rows
+match the detailed audit above (45 windows, 1.10 ms, 17 overruns; ASD off 785 against 787 ms
+with 12 instead of 40 cycles before the stall).
+
+So on all 128 KiB families the leak changes nothing at a stall, at key-off, at rekey or in a
+cancelled key-off, and the fix removes the lost references above 7812 rpm.
+
 ## Fix, not applied
 
 Route both bypasses through the `ANDP`, as the 256 KiB code does. This is an OEM bugfix
 candidate and needs the owner's decision; the ReCore research has an experimental detour
 (`--rpm-unmask`). Checked in the model: stall, key-off, rekey and a cancelled power-down are not
-affected (section above). Still open: a bench check, and the owner's decision.
+affected (sections above), on 05269854 and on every 128 KiB family. Still open: a bench check,
+and the owner's decision.
 
 ## Reproduce
 
 ```sh
 python3 tools/irq_timing_survey.py --rpm 800          # 04887050, 05293013AC, needs roms/
 python3 tools/stock_rpm_mask_keyoff_audit.py --json out.json   # 05269854 stall/key-off/rekey/overrev, needs build/05269854.bin
+python3 tools/rpm_mask_family_audit.py --json out.json     # every 128 KiB family, needs build/; about 20 min per image and case on one core
 ```
 
 The other rows come from the ReCore lifecycle check (see above) and from short runs of
