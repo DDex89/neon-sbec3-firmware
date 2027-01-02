@@ -1,0 +1,45 @@
+{
+  "id": "B04-EVENT-NUMERIC-REFERENCE-AUDIT-20261213",
+  "baseline": "028c0bf95015435dfe10f8d3d95ad6c26599d885",
+  "python": "3.13.5",
+  "input_sha256": "9eb54303dc4d161b5a280956e29a525b4d6b9213329e5bc437452cd4d2ea6747",
+  "crc_members": 5,
+  "manifest_matches": 4,
+  "archived_rows_recomputed": 1024,
+  "archived_component_comparisons": 5632,
+  "archived_store_comparisons": 512,
+  "observed_state_counts": [
+    {
+      "correction_enabled": false,
+      "store_observed": false,
+      "code": 0,
+      "rows": 256
+    },
+    {
+      "correction_enabled": false,
+      "store_observed": false,
+      "code": 85,
+      "rows": 256
+    },
+    {
+      "correction_enabled": true,
+      "store_observed": true,
+      "code": 170,
+      "rows": 256
+    },
+    {
+      "correction_enabled": true,
+      "store_observed": true,
+      "code": 255,
+      "rows": 256
+    }
+  ],
+  "signed_clamp_division_synthetic_cases": 65536,
+  "conditional_correction_synthetic_cases": 93696,
+  "legacy_vs_conditional_synthetic_differences": 549,
+  "legacy_vs_conditional_archived_disagreements": 0,
+  "new_native_runs": 0,
+  "new_unique_trajectories": 0,
+  "status": "PASS_NUMERIC_REFERENCE_DOMAIN_ONLY",
+  "scope": "Offline numerical recomputation and abstract mathematical domain checks. Synthetic differences expose a missing Boolean dimension in the older reference, not a verified stock firmware defect. Native coverage and full lifecycle unchanged."
+}

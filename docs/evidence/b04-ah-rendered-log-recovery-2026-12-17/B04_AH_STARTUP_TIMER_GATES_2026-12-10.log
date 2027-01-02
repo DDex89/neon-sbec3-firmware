@@ -1,0 +1,1141 @@
+python 3.13.5 ROM 91cb7e264c3cc657153ccab9c8137ef2ae12d96ce5dae670ed29a4a3ed6af9da
+pin cpu16sim.py 6d3b53e241085d4f686af59a06cb5a3c05315d37
+pin cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+pin cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+PASS timer seed=00 flags=00/00 writes=10 steps=11
+PASS timer seed=00 flags=01/49 writes=10 steps=11
+PASS timer seed=00 flags=02/92 writes=10 steps=11
+PASS timer seed=00 flags=03/DB writes=10 steps=11
+PASS timer seed=00 flags=04/24 writes=10 steps=11
+PASS timer seed=00 flags=05/6D writes=10 steps=11
+PASS timer seed=00 flags=06/B6 writes=10 steps=11
+PASS timer seed=00 flags=07/FF writes=10 steps=11
+PASS timer seed=00 flags=08/48 writes=10 steps=11
+PASS timer seed=00 flags=09/91 writes=10 steps=11
+PASS timer seed=00 flags=0A/DA writes=10 steps=11
+PASS timer seed=00 flags=0B/23 writes=10 steps=11
+PASS timer seed=00 flags=0C/6C writes=10 steps=11
+PASS timer seed=00 flags=0D/B5 writes=10 steps=11
+PASS timer seed=00 flags=0E/FE writes=10 steps=11
+PASS timer seed=00 flags=0F/47 writes=10 steps=11
+PASS timer seed=00 flags=10/90 writes=10 steps=11
+PASS timer seed=00 flags=11/D9 writes=10 steps=11
+PASS timer seed=00 flags=12/22 writes=10 steps=11
+PASS timer seed=00 flags=13/6B writes=10 steps=11
+PASS timer seed=00 flags=14/B4 writes=10 steps=11
+PASS timer seed=00 flags=15/FD writes=10 steps=11
+PASS timer seed=00 flags=16/46 writes=10 steps=11
+PASS timer seed=00 flags=17/8F writes=10 steps=11
+PASS timer seed=00 flags=18/D8 writes=10 steps=11
+PASS timer seed=00 flags=19/21 writes=10 steps=11
+PASS timer seed=00 flags=1A/6A writes=10 steps=11
+PASS timer seed=00 flags=1B/B3 writes=10 steps=11
+PASS timer seed=00 flags=1C/FC writes=10 steps=11
+PASS timer seed=00 flags=1D/45 writes=10 steps=11
+PASS timer seed=00 flags=1E/8E writes=10 steps=11
+PASS timer seed=00 flags=1F/D7 writes=10 steps=11
+PASS timer seed=00 flags=20/20 writes=10 steps=11
+PASS timer seed=00 flags=21/69 writes=10 steps=11
+PASS timer seed=00 flags=22/B2 writes=10 steps=11
+PASS timer seed=00 flags=23/FB writes=10 steps=11
+PASS timer seed=00 flags=24/44 writes=10 steps=11
+PASS timer seed=00 flags=25/8D writes=10 steps=11
+PASS timer seed=00 flags=26/D6 writes=10 steps=11
+PASS timer seed=00 flags=27/1F writes=10 steps=11
+PASS timer seed=00 flags=28/68 writes=10 steps=11
+PASS timer seed=00 flags=29/B1 writes=10 steps=11
+PASS timer seed=00 flags=2A/FA writes=10 steps=11
+PASS timer seed=00 flags=2B/43 writes=10 steps=11
+PASS timer seed=00 flags=2C/8C writes=10 steps=11
+PASS timer seed=00 flags=2D/D5 writes=10 steps=11
+PASS timer seed=00 flags=2E/1E writes=10 steps=11
+PASS timer seed=00 flags=2F/67 writes=10 steps=11
+PASS timer seed=00 flags=30/B0 writes=10 steps=11
+PASS timer seed=00 flags=31/F9 writes=10 steps=11
+PASS timer seed=00 flags=32/42 writes=10 steps=11
+PASS timer seed=00 flags=33/8B writes=10 steps=11
+PASS timer seed=00 flags=34/D4 writes=10 steps=11
+PASS timer seed=00 flags=35/1D writes=10 steps=11
+PASS timer seed=00 flags=36/66 writes=10 steps=11
+PASS timer seed=00 flags=37/AF writes=10 steps=11
+PASS timer seed=00 flags=38/F8 writes=10 steps=11
+PASS timer seed=00 flags=39/41 writes=10 steps=11
+PASS timer seed=00 flags=3A/8A writes=10 steps=11
+PASS timer seed=00 flags=3B/D3 writes=10 steps=11
+PASS timer seed=00 flags=3C/1C writes=10 steps=11
+PASS timer seed=00 flags=3D/65 writes=10 steps=11
+PASS timer seed=00 flags=3E/AE writes=10 steps=11
+PASS timer seed=00 flags=3F/F7 writes=10 steps=11
+PASS timer seed=00 flags=40/40 writes=10 steps=11
+PASS timer seed=00 flags=41/89 writes=10 steps=11
+PASS timer seed=00 flags=42/D2 writes=10 steps=11
+PASS timer seed=00 flags=43/1B writes=10 steps=11
+PASS timer seed=00 flags=44/64 writes=10 steps=11
+PASS timer seed=00 flags=45/AD writes=10 steps=11
+PASS timer seed=00 flags=46/F6 writes=10 steps=11
+PASS timer seed=00 flags=47/3F writes=10 steps=11
+PASS timer seed=00 flags=48/88 writes=10 steps=11
+PASS timer seed=00 flags=49/D1 writes=10 steps=11
+PASS timer seed=00 flags=4A/1A writes=10 steps=11
+PASS timer seed=00 flags=4B/63 writes=10 steps=11
+PASS timer seed=00 flags=4C/AC writes=10 steps=11
+PASS timer seed=00 flags=4D/F5 writes=10 steps=11
+PASS timer seed=00 flags=4E/3E writes=10 steps=11
+PASS timer seed=00 flags=4F/87 writes=10 steps=11
+PASS timer seed=00 flags=50/D0 writes=10 steps=11
+PASS timer seed=00 flags=51/19 writes=10 steps=11
+PASS timer seed=00 flags=52/62 writes=10 steps=11
+PASS timer seed=00 flags=53/AB writes=10 steps=11
+PASS timer seed=00 flags=54/F4 writes=10 steps=11
+PASS timer seed=00 flags=55/3D writes=10 steps=11
+PASS timer seed=00 flags=56/86 writes=10 steps=11
+PASS timer seed=00 flags=57/CF writes=10 steps=11
+PASS timer seed=00 flags=58/18 writes=10 steps=11
+PASS timer seed=00 flags=59/61 writes=10 steps=11
+PASS timer seed=00 flags=5A/AA writes=10 steps=11
+PASS timer seed=00 flags=5B/F3 writes=10 steps=11
+PASS timer seed=00 flags=5C/3C writes=10 steps=11
+PASS timer seed=00 flags=5D/85 writes=10 steps=11
+PASS timer seed=00 flags=5E/CE writes=10 steps=11
+PASS timer seed=00 flags=5F/17 writes=10 steps=11
+PASS timer seed=00 flags=60/60 writes=10 steps=11
+PASS timer seed=00 flags=61/A9 writes=10 steps=11
+PASS timer seed=00 flags=62/F2 writes=10 steps=11
+PASS timer seed=00 flags=63/3B writes=10 steps=11
+PASS timer seed=00 flags=64/84 writes=10 steps=11
+PASS timer seed=00 flags=65/CD writes=10 steps=11
+PASS timer seed=00 flags=66/16 writes=10 steps=11
+PASS timer seed=00 flags=67/5F writes=10 steps=11
+PASS timer seed=00 flags=68/A8 writes=10 steps=11
+PASS timer seed=00 flags=69/F1 writes=10 steps=11
+PASS timer seed=00 flags=6A/3A writes=10 steps=11
+PASS timer seed=00 flags=6B/83 writes=10 steps=11
+PASS timer seed=00 flags=6C/CC writes=10 steps=11
+PASS timer seed=00 flags=6D/15 writes=10 steps=11
+PASS timer seed=00 flags=6E/5E writes=10 steps=11
+PASS timer seed=00 flags=6F/A7 writes=10 steps=11
+PASS timer seed=00 flags=70/F0 writes=10 steps=11
+PASS timer seed=00 flags=71/39 writes=10 steps=11
+PASS timer seed=00 flags=72/82 writes=10 steps=11
+PASS timer seed=00 flags=73/CB writes=10 steps=11
+PASS timer seed=00 flags=74/14 writes=10 steps=11
+PASS timer seed=00 flags=75/5D writes=10 steps=11
+PASS timer seed=00 flags=76/A6 writes=10 steps=11
+PASS timer seed=00 flags=77/EF writes=10 steps=11
+PASS timer seed=00 flags=78/38 writes=10 steps=11
+PASS timer seed=00 flags=79/81 writes=10 steps=11
+PASS timer seed=00 flags=7A/CA writes=10 steps=11
+PASS timer seed=00 flags=7B/13 writes=10 steps=11
+PASS timer seed=00 flags=7C/5C writes=10 steps=11
+PASS timer seed=00 flags=7D/A5 writes=10 steps=11
+PASS timer seed=00 flags=7E/EE writes=10 steps=11
+PASS timer seed=00 flags=7F/37 writes=10 steps=11
+PASS timer seed=00 flags=80/80 writes=10 steps=11
+PASS timer seed=00 flags=81/C9 writes=10 steps=11
+PASS timer seed=00 flags=82/12 writes=10 steps=11
+PASS timer seed=00 flags=83/5B writes=10 steps=11
+PASS timer seed=00 flags=84/A4 writes=10 steps=11
+PASS timer seed=00 flags=85/ED writes=10 steps=11
+PASS timer seed=00 flags=86/36 writes=10 steps=11
+PASS timer seed=00 flags=87/7F writes=10 steps=11
+PASS timer seed=00 flags=88/C8 writes=10 steps=11
+PASS timer seed=00 flags=89/11 writes=10 steps=11
+PASS timer seed=00 flags=8A/5A writes=10 steps=11
+PASS timer seed=00 flags=8B/A3 writes=10 steps=11
+PASS timer seed=00 flags=8C/EC writes=10 steps=11
+PASS timer seed=00 flags=8D/35 writes=10 steps=11
+PASS timer seed=00 flags=8E/7E writes=10 steps=11
+PASS timer seed=00 flags=8F/C7 writes=10 steps=11
+PASS timer seed=00 flags=90/10 writes=10 steps=11
+PASS timer seed=00 flags=91/59 writes=10 steps=11
+PASS timer seed=00 flags=92/A2 writes=10 steps=11
+PASS timer seed=00 flags=93/EB writes=10 steps=11
+PASS timer seed=00 flags=94/34 writes=10 steps=11
+PASS timer seed=00 flags=95/7D writes=10 steps=11
+PASS timer seed=00 flags=96/C6 writes=10 steps=11
+PASS timer seed=00 flags=97/0F writes=10 steps=11
+PASS timer seed=00 flags=98/58 writes=10 steps=11
+PASS timer seed=00 flags=99/A1 writes=10 steps=11
+PASS timer seed=00 flags=9A/EA writes=10 steps=11
+PASS timer seed=00 flags=9B/33 writes=10 steps=11
+PASS timer seed=00 flags=9C/7C writes=10 steps=11
+PASS timer seed=00 flags=9D/C5 writes=10 steps=11
+PASS timer seed=00 flags=9E/0E writes=10 steps=11
+PASS timer seed=00 flags=9F/57 writes=10 steps=11
+PASS timer seed=00 flags=A0/A0 writes=10 steps=11
+PASS timer seed=00 flags=A1/E9 writes=10 steps=11
+PASS timer seed=00 flags=A2/32 writes=10 steps=11
+PASS timer seed=00 flags=A3/7B writes=10 steps=11
+PASS timer seed=00 flags=A4/C4 writes=10 steps=11
+PASS timer seed=00 flags=A5/0D writes=10 steps=11
+PASS timer seed=00 flags=A6/56 writes=10 steps=11
+PASS timer seed=00 flags=A7/9F writes=10 steps=11
+PASS timer seed=00 flags=A8/E8 writes=10 steps=11
+PASS timer seed=00 flags=A9/31 writes=10 steps=11
+PASS timer seed=00 flags=AA/7A writes=10 steps=11
+PASS timer seed=00 flags=AB/C3 writes=10 steps=11
+PASS timer seed=00 flags=AC/0C writes=10 steps=11
+PASS timer seed=00 flags=AD/55 writes=10 steps=11
+PASS timer seed=00 flags=AE/9E writes=10 steps=11
+PASS timer seed=00 flags=AF/E7 writes=10 steps=11
+PASS timer seed=00 flags=B0/30 writes=10 steps=11
+PASS timer seed=00 flags=B1/79 writes=10 steps=11
+PASS timer seed=00 flags=B2/C2 writes=10 steps=11
+PASS timer seed=00 flags=B3/0B writes=10 steps=11
+PASS timer seed=00 flags=B4/54 writes=10 steps=11
+PASS timer seed=00 flags=B5/9D writes=10 steps=11
+PASS timer seed=00 flags=B6/E6 writes=10 steps=11
+PASS timer seed=00 flags=B7/2F writes=10 steps=11
+PASS timer seed=00 flags=B8/78 writes=10 steps=11
+PASS timer seed=00 flags=B9/C1 writes=10 steps=11
+PASS timer seed=00 flags=BA/0A writes=10 steps=11
+PASS timer seed=00 flags=BB/53 writes=10 steps=11
+PASS timer seed=00 flags=BC/9C writes=10 steps=11
+PASS timer seed=00 flags=BD/E5 writes=10 steps=11
+PASS timer seed=00 flags=BE/2E writes=10 steps=11
+PASS timer seed=00 flags=BF/77 writes=10 steps=11
+PASS timer seed=00 flags=C0/C0 writes=10 steps=11
+PASS timer seed=00 flags=C1/09 writes=10 steps=11
+PASS timer seed=00 flags=C2/52 writes=10 steps=11
+PASS timer seed=00 flags=C3/9B writes=10 steps=11
+PASS timer seed=00 flags=C4/E4 writes=10 steps=11
+PASS timer seed=00 flags=C5/2D writes=10 steps=11
+PASS timer seed=00 flags=C6/76 writes=10 steps=11
+PASS timer seed=00 flags=C7/BF writes=10 steps=11
+PASS timer seed=00 flags=C8/08 writes=10 steps=11
+PASS timer seed=00 flags=C9/51 writes=10 steps=11
+PASS timer seed=00 flags=CA/9A writes=10 steps=11
+PASS timer seed=00 flags=CB/E3 writes=10 steps=11
+PASS timer seed=00 flags=CC/2C writes=10 steps=11
+PASS timer seed=00 flags=CD/75 writes=10 steps=11
+PASS timer seed=00 flags=CE/BE writes=10 steps=11
+PASS timer seed=00 flags=CF/07 writes=10 steps=11
+PASS timer seed=00 flags=D0/50 writes=10 steps=11
+PASS timer seed=00 flags=D1/99 writes=10 steps=11
+PASS timer seed=00 flags=D2/E2 writes=10 steps=11
+PASS timer seed=00 flags=D3/2B writes=10 steps=11
+PASS timer seed=00 flags=D4/74 writes=10 steps=11
+PASS timer seed=00 flags=D5/BD writes=10 steps=11
+PASS timer seed=00 flags=D6/06 writes=10 steps=11
+PASS timer seed=00 flags=D7/4F writes=10 steps=11
+PASS timer seed=00 flags=D8/98 writes=10 steps=11
+PASS timer seed=00 flags=D9/E1 writes=10 steps=11
+PASS timer seed=00 flags=DA/2A writes=10 steps=11
+PASS timer seed=00 flags=DB/73 writes=10 steps=11
+PASS timer seed=00 flags=DC/BC writes=10 steps=11
+PASS timer seed=00 flags=DD/05 writes=10 steps=11
+PASS timer seed=00 flags=DE/4E writes=10 steps=11
+PASS timer seed=00 flags=DF/97 writes=10 steps=11
+PASS timer seed=00 flags=E0/E0 writes=10 steps=11
+PASS timer seed=00 flags=E1/29 writes=10 steps=11
+PASS timer seed=00 flags=E2/72 writes=10 steps=11
+PASS timer seed=00 flags=E3/BB writes=10 steps=11
+PASS timer seed=00 flags=E4/04 writes=10 steps=11
+PASS timer seed=00 flags=E5/4D writes=10 steps=11
+PASS timer seed=00 flags=E6/96 writes=10 steps=11
+PASS timer seed=00 flags=E7/DF writes=10 steps=11
+PASS timer seed=00 flags=E8/28 writes=10 steps=11
+PASS timer seed=00 flags=E9/71 writes=10 steps=11
+PASS timer seed=00 flags=EA/BA writes=10 steps=11
+PASS timer seed=00 flags=EB/03 writes=10 steps=11
+PASS timer seed=00 flags=EC/4C writes=10 steps=11
+PASS timer seed=00 flags=ED/95 writes=10 steps=11
+PASS timer seed=00 flags=EE/DE writes=10 steps=11
+PASS timer seed=00 flags=EF/27 writes=10 steps=11
+PASS timer seed=00 flags=F0/70 writes=10 steps=11
+PASS timer seed=00 flags=F1/B9 writes=10 steps=11
+PASS timer seed=00 flags=F2/02 writes=10 steps=11
+PASS timer seed=00 flags=F3/4B writes=10 steps=11
+PASS timer seed=00 flags=F4/94 writes=10 steps=11
+PASS timer seed=00 flags=F5/DD writes=10 steps=11
+PASS timer seed=00 flags=F6/26 writes=10 steps=11
+PASS timer seed=00 flags=F7/6F writes=10 steps=11
+PASS timer seed=00 flags=F8/B8 writes=10 steps=11
+PASS timer seed=00 flags=F9/01 writes=10 steps=11
+PASS timer seed=00 flags=FA/4A writes=10 steps=11
+PASS timer seed=00 flags=FB/93 writes=10 steps=11
+PASS timer seed=00 flags=FC/DC writes=10 steps=11
+PASS timer seed=00 flags=FD/25 writes=10 steps=11
+PASS timer seed=00 flags=FE/6E writes=10 steps=11
+PASS timer seed=00 flags=FF/B7 writes=10 steps=11
+PASS timer seed=55 flags=00/55 writes=10 steps=11
+PASS timer seed=55 flags=01/9E writes=10 steps=11
+PASS timer seed=55 flags=02/E7 writes=10 steps=11
+PASS timer seed=55 flags=03/30 writes=10 steps=11
+PASS timer seed=55 flags=04/79 writes=10 steps=11
+PASS timer seed=55 flags=05/C2 writes=10 steps=11
+PASS timer seed=55 flags=06/0B writes=10 steps=11
+PASS timer seed=55 flags=07/54 writes=10 steps=11
+PASS timer seed=55 flags=08/9D writes=10 steps=11
+PASS timer seed=55 flags=09/E6 writes=10 steps=11
+PASS timer seed=55 flags=0A/2F writes=10 steps=11
+PASS timer seed=55 flags=0B/78 writes=10 steps=11
+PASS timer seed=55 flags=0C/C1 writes=10 steps=11
+PASS timer seed=55 flags=0D/0A writes=10 steps=11
+PASS timer seed=55 flags=0E/53 writes=10 steps=11
+PASS timer seed=55 flags=0F/9C writes=10 steps=11
+PASS timer seed=55 flags=10/E5 writes=10 steps=11
+PASS timer seed=55 flags=11/2E writes=10 steps=11
+PASS timer seed=55 flags=12/77 writes=10 steps=11
+PASS timer seed=55 flags=13/C0 writes=10 steps=11
+PASS timer seed=55 flags=14/09 writes=10 steps=11
+PASS timer seed=55 flags=15/52 writes=10 steps=11
+PASS timer seed=55 flags=16/9B writes=10 steps=11
+PASS timer seed=55 flags=17/E4 writes=10 steps=11
+PASS timer seed=55 flags=18/2D writes=10 steps=11
+PASS timer seed=55 flags=19/76 writes=10 steps=11
+PASS timer seed=55 flags=1A/BF writes=10 steps=11
+PASS timer seed=55 flags=1B/08 writes=10 steps=11
+PASS timer seed=55 flags=1C/51 writes=10 steps=11
+PASS timer seed=55 flags=1D/9A writes=10 steps=11
+PASS timer seed=55 flags=1E/E3 writes=10 steps=11
+PASS timer seed=55 flags=1F/2C writes=10 steps=11
+PASS timer seed=55 flags=20/75 writes=10 steps=11
+PASS timer seed=55 flags=21/BE writes=10 steps=11
+PASS timer seed=55 flags=22/07 writes=10 steps=11
+PASS timer seed=55 flags=23/50 writes=10 steps=11
+PASS timer seed=55 flags=24/99 writes=10 steps=11
+PASS timer seed=55 flags=25/E2 writes=10 steps=11
+PASS timer seed=55 flags=26/2B writes=10 steps=11
+PASS timer seed=55 flags=27/74 writes=10 steps=11
+PASS timer seed=55 flags=28/BD writes=10 steps=11
+PASS timer seed=55 flags=29/06 writes=10 steps=11
+PASS timer seed=55 flags=2A/4F writes=10 steps=11
+PASS timer seed=55 flags=2B/98 writes=10 steps=11
+PASS timer seed=55 flags=2C/E1 writes=10 steps=11
+PASS timer seed=55 flags=2D/2A writes=10 steps=11
+PASS timer seed=55 flags=2E/73 writes=10 steps=11
+PASS timer seed=55 flags=2F/BC writes=10 steps=11
+PASS timer seed=55 flags=30/05 writes=10 steps=11
+PASS timer seed=55 flags=31/4E writes=10 steps=11
+PASS timer seed=55 flags=32/97 writes=10 steps=11
+PASS timer seed=55 flags=33/E0 writes=10 steps=11
+PASS timer seed=55 flags=34/29 writes=10 steps=11
+PASS timer seed=55 flags=35/72 writes=10 steps=11
+PASS timer seed=55 flags=36/BB writes=10 steps=11
+PASS timer seed=55 flags=37/04 writes=10 steps=11
+PASS timer seed=55 flags=38/4D writes=10 steps=11
+PASS timer seed=55 flags=39/96 writes=10 steps=11
+PASS timer seed=55 flags=3A/DF writes=10 steps=11
+PASS timer seed=55 flags=3B/28 writes=10 steps=11
+PASS timer seed=55 flags=3C/71 writes=10 steps=11
+PASS timer seed=55 flags=3D/BA writes=10 steps=11
+PASS timer seed=55 flags=3E/03 writes=10 steps=11
+PASS timer seed=55 flags=3F/4C writes=10 steps=11
+PASS timer seed=55 flags=40/95 writes=10 steps=11
+PASS timer seed=55 flags=41/DE writes=10 steps=11
+PASS timer seed=55 flags=42/27 writes=10 steps=11
+PASS timer seed=55 flags=43/70 writes=10 steps=11
+PASS timer seed=55 flags=44/B9 writes=10 steps=11
+PASS timer seed=55 flags=45/02 writes=10 steps=11
+PASS timer seed=55 flags=46/4B writes=10 steps=11
+PASS timer seed=55 flags=47/94 writes=10 steps=11
+PASS timer seed=55 flags=48/DD writes=10 steps=11
+PASS timer seed=55 flags=49/26 writes=10 steps=11
+PASS timer seed=55 flags=4A/6F writes=10 steps=11
+PASS timer seed=55 flags=4B/B8 writes=10 steps=11
+PASS timer seed=55 flags=4C/01 writes=10 steps=11
+PASS timer seed=55 flags=4D/4A writes=10 steps=11
+PASS timer seed=55 flags=4E/93 writes=10 steps=11
+PASS timer seed=55 flags=4F/DC writes=10 steps=11
+PASS timer seed=55 flags=50/25 writes=10 steps=11
+PASS timer seed=55 flags=51/6E writes=10 steps=11
+PASS timer seed=55 flags=52/B7 writes=10 steps=11
+PASS timer seed=55 flags=53/00 writes=10 steps=11
+PASS timer seed=55 flags=54/49 writes=10 steps=11
+PASS timer seed=55 flags=55/92 writes=10 steps=11
+PASS timer seed=55 flags=56/DB writes=10 steps=11
+PASS timer seed=55 flags=57/24 writes=10 steps=11
+PASS timer seed=55 flags=58/6D writes=10 steps=11
+PASS timer seed=55 flags=59/B6 writes=10 steps=11
+PASS timer seed=55 flags=5A/FF writes=10 steps=11
+PASS timer seed=55 flags=5B/48 writes=10 steps=11
+PASS timer seed=55 flags=5C/91 writes=10 steps=11
+PASS timer seed=55 flags=5D/DA writes=10 steps=11
+PASS timer seed=55 flags=5E/23 writes=10 steps=11
+PASS timer seed=55 flags=5F/6C writes=10 steps=11
+PASS timer seed=55 flags=60/B5 writes=10 steps=11
+PASS timer seed=55 flags=61/FE writes=10 steps=11
+PASS timer seed=55 flags=62/47 writes=10 steps=11
+PASS timer seed=55 flags=63/90 writes=10 steps=11
+PASS timer seed=55 flags=64/D9 writes=10 steps=11
+PASS timer seed=55 flags=65/22 writes=10 steps=11
+PASS timer seed=55 flags=66/6B writes=10 steps=11
+PASS timer seed=55 flags=67/B4 writes=10 steps=11
+PASS timer seed=55 flags=68/FD writes=10 steps=11
+PASS timer seed=55 flags=69/46 writes=10 steps=11
+PASS timer seed=55 flags=6A/8F writes=10 steps=11
+PASS timer seed=55 flags=6B/D8 writes=10 steps=11
+PASS timer seed=55 flags=6C/21 writes=10 steps=11
+PASS timer seed=55 flags=6D/6A writes=10 steps=11
+PASS timer seed=55 flags=6E/B3 writes=10 steps=11
+PASS timer seed=55 flags=6F/FC writes=10 steps=11
+PASS timer seed=55 flags=70/45 writes=10 steps=11
+PASS timer seed=55 flags=71/8E writes=10 steps=11
+PASS timer seed=55 flags=72/D7 writes=10 steps=11
+PASS timer seed=55 flags=73/20 writes=10 steps=11
+PASS timer seed=55 flags=74/69 writes=10 steps=11
+PASS timer seed=55 flags=75/B2 writes=10 steps=11
+PASS timer seed=55 flags=76/FB writes=10 steps=11
+PASS timer seed=55 flags=77/44 writes=10 steps=11
+PASS timer seed=55 flags=78/8D writes=10 steps=11
+PASS timer seed=55 flags=79/D6 writes=10 steps=11
+PASS timer seed=55 flags=7A/1F writes=10 steps=11
+PASS timer seed=55 flags=7B/68 writes=10 steps=11
+PASS timer seed=55 flags=7C/B1 writes=10 steps=11
+PASS timer seed=55 flags=7D/FA writes=10 steps=11
+PASS timer seed=55 flags=7E/43 writes=10 steps=11
+PASS timer seed=55 flags=7F/8C writes=10 steps=11
+PASS timer seed=55 flags=80/D5 writes=10 steps=11
+PASS timer seed=55 flags=81/1E writes=10 steps=11
+PASS timer seed=55 flags=82/67 writes=10 steps=11
+PASS timer seed=55 flags=83/B0 writes=10 steps=11
+PASS timer seed=55 flags=84/F9 writes=10 steps=11
+PASS timer seed=55 flags=85/42 writes=10 steps=11
+PASS timer seed=55 flags=86/8B writes=10 steps=11
+PASS timer seed=55 flags=87/D4 writes=10 steps=11
+PASS timer seed=55 flags=88/1D writes=10 steps=11
+PASS timer seed=55 flags=89/66 writes=10 steps=11
+PASS timer seed=55 flags=8A/AF writes=10 steps=11
+PASS timer seed=55 flags=8B/F8 writes=10 steps=11
+PASS timer seed=55 flags=8C/41 writes=10 steps=11
+PASS timer seed=55 flags=8D/8A writes=10 steps=11
+PASS timer seed=55 flags=8E/D3 writes=10 steps=11
+PASS timer seed=55 flags=8F/1C writes=10 steps=11
+PASS timer seed=55 flags=90/65 writes=10 steps=11
+PASS timer seed=55 flags=91/AE writes=10 steps=11
+PASS timer seed=55 flags=92/F7 writes=10 steps=11
+PASS timer seed=55 flags=93/40 writes=10 steps=11
+PASS timer seed=55 flags=94/89 writes=10 steps=11
+PASS timer seed=55 flags=95/D2 writes=10 steps=11
+PASS timer seed=55 flags=96/1B writes=10 steps=11
+PASS timer seed=55 flags=97/64 writes=10 steps=11
+PASS timer seed=55 flags=98/AD writes=10 steps=11
+PASS timer seed=55 flags=99/F6 writes=10 steps=11
+PASS timer seed=55 flags=9A/3F writes=10 steps=11
+PASS timer seed=55 flags=9B/88 writes=10 steps=11
+PASS timer seed=55 flags=9C/D1 writes=10 steps=11
+PASS timer seed=55 flags=9D/1A writes=10 steps=11
+PASS timer seed=55 flags=9E/63 writes=10 steps=11
+PASS timer seed=55 flags=9F/AC writes=10 steps=11
+PASS timer seed=55 flags=A0/F5 writes=10 steps=11
+PASS timer seed=55 flags=A1/3E writes=10 steps=11
+PASS timer seed=55 flags=A2/87 writes=10 steps=11
+PASS timer seed=55 flags=A3/D0 writes=10 steps=11
+PASS timer seed=55 flags=A4/19 writes=10 steps=11
+PASS timer seed=55 flags=A5/62 writes=10 steps=11
+PASS timer seed=55 flags=A6/AB writes=10 steps=11
+PASS timer seed=55 flags=A7/F4 writes=10 steps=11
+PASS timer seed=55 flags=A8/3D writes=10 steps=11
+PASS timer seed=55 flags=A9/86 writes=10 steps=11
+PASS timer seed=55 flags=AA/CF writes=10 steps=11
+PASS timer seed=55 flags=AB/18 writes=10 steps=11
+PASS timer seed=55 flags=AC/61 writes=10 steps=11
+PASS timer seed=55 flags=AD/AA writes=10 steps=11
+PASS timer seed=55 flags=AE/F3 writes=10 steps=11
+PASS timer seed=55 flags=AF/3C writes=10 steps=11
+PASS timer seed=55 flags=B0/85 writes=10 steps=11
+PASS timer seed=55 flags=B1/CE writes=10 steps=11
+PASS timer seed=55 flags=B2/17 writes=10 steps=11
+PASS timer seed=55 flags=B3/60 writes=10 steps=11
+PASS timer seed=55 flags=B4/A9 writes=10 steps=11
+PASS timer seed=55 flags=B5/F2 writes=10 steps=11
+PASS timer seed=55 flags=B6/3B writes=10 steps=11
+PASS timer seed=55 flags=B7/84 writes=10 steps=11
+PASS timer seed=55 flags=B8/CD writes=10 steps=11
+PASS timer seed=55 flags=B9/16 writes=10 steps=11
+PASS timer seed=55 flags=BA/5F writes=10 steps=11
+PASS timer seed=55 flags=BB/A8 writes=10 steps=11
+PASS timer seed=55 flags=BC/F1 writes=10 steps=11
+PASS timer seed=55 flags=BD/3A writes=10 steps=11
+PASS timer seed=55 flags=BE/83 writes=10 steps=11
+PASS timer seed=55 flags=BF/CC writes=10 steps=11
+PASS timer seed=55 flags=C0/15 writes=10 steps=11
+PASS timer seed=55 flags=C1/5E writes=10 steps=11
+PASS timer seed=55 flags=C2/A7 writes=10 steps=11
+PASS timer seed=55 flags=C3/F0 writes=10 steps=11
+PASS timer seed=55 flags=C4/39 writes=10 steps=11
+PASS timer seed=55 flags=C5/82 writes=10 steps=11
+PASS timer seed=55 flags=C6/CB writes=10 steps=11
+PASS timer seed=55 flags=C7/14 writes=10 steps=11
+PASS timer seed=55 flags=C8/5D writes=10 steps=11
+PASS timer seed=55 flags=C9/A6 writes=10 steps=11
+PASS timer seed=55 flags=CA/EF writes=10 steps=11
+PASS timer seed=55 flags=CB/38 writes=10 steps=11
+PASS timer seed=55 flags=CC/81 writes=10 steps=11
+PASS timer seed=55 flags=CD/CA writes=10 steps=11
+PASS timer seed=55 flags=CE/13 writes=10 steps=11
+PASS timer seed=55 flags=CF/5C writes=10 steps=11
+PASS timer seed=55 flags=D0/A5 writes=10 steps=11
+PASS timer seed=55 flags=D1/EE writes=10 steps=11
+PASS timer seed=55 flags=D2/37 writes=10 steps=11
+PASS timer seed=55 flags=D3/80 writes=10 steps=11
+PASS timer seed=55 flags=D4/C9 writes=10 steps=11
+PASS timer seed=55 flags=D5/12 writes=10 steps=11
+PASS timer seed=55 flags=D6/5B writes=10 steps=11
+PASS timer seed=55 flags=D7/A4 writes=10 steps=11
+PASS timer seed=55 flags=D8/ED writes=10 steps=11
+PASS timer seed=55 flags=D9/36 writes=10 steps=11
+PASS timer seed=55 flags=DA/7F writes=10 steps=11
+PASS timer seed=55 flags=DB/C8 writes=10 steps=11
+PASS timer seed=55 flags=DC/11 writes=10 steps=11
+PASS timer seed=55 flags=DD/5A writes=10 steps=11
+PASS timer seed=55 flags=DE/A3 writes=10 steps=11
+PASS timer seed=55 flags=DF/EC writes=10 steps=11
+PASS timer seed=55 flags=E0/35 writes=10 steps=11
+PASS timer seed=55 flags=E1/7E writes=10 steps=11
+PASS timer seed=55 flags=E2/C7 writes=10 steps=11
+PASS timer seed=55 flags=E3/10 writes=10 steps=11
+PASS timer seed=55 flags=E4/59 writes=10 steps=11
+PASS timer seed=55 flags=E5/A2 writes=10 steps=11
+PASS timer seed=55 flags=E6/EB writes=10 steps=11
+PASS timer seed=55 flags=E7/34 writes=10 steps=11
+PASS timer seed=55 flags=E8/7D writes=10 steps=11
+PASS timer seed=55 flags=E9/C6 writes=10 steps=11
+PASS timer seed=55 flags=EA/0F writes=10 steps=11
+PASS timer seed=55 flags=EB/58 writes=10 steps=11
+PASS timer seed=55 flags=EC/A1 writes=10 steps=11
+PASS timer seed=55 flags=ED/EA writes=10 steps=11
+PASS timer seed=55 flags=EE/33 writes=10 steps=11
+PASS timer seed=55 flags=EF/7C writes=10 steps=11
+PASS timer seed=55 flags=F0/C5 writes=10 steps=11
+PASS timer seed=55 flags=F1/0E writes=10 steps=11
+PASS timer seed=55 flags=F2/57 writes=10 steps=11
+PASS timer seed=55 flags=F3/A0 writes=10 steps=11
+PASS timer seed=55 flags=F4/E9 writes=10 steps=11
+PASS timer seed=55 flags=F5/32 writes=10 steps=11
+PASS timer seed=55 flags=F6/7B writes=10 steps=11
+PASS timer seed=55 flags=F7/C4 writes=10 steps=11
+PASS timer seed=55 flags=F8/0D writes=10 steps=11
+PASS timer seed=55 flags=F9/56 writes=10 steps=11
+PASS timer seed=55 flags=FA/9F writes=10 steps=11
+PASS timer seed=55 flags=FB/E8 writes=10 steps=11
+PASS timer seed=55 flags=FC/31 writes=10 steps=11
+PASS timer seed=55 flags=FD/7A writes=10 steps=11
+PASS timer seed=55 flags=FE/C3 writes=10 steps=11
+PASS timer seed=55 flags=FF/0C writes=10 steps=11
+PASS timer seed=AA flags=00/AA writes=10 steps=11
+PASS timer seed=AA flags=01/F3 writes=10 steps=11
+PASS timer seed=AA flags=02/3C writes=10 steps=11
+PASS timer seed=AA flags=03/85 writes=10 steps=11
+PASS timer seed=AA flags=04/CE writes=10 steps=11
+PASS timer seed=AA flags=05/17 writes=10 steps=11
+PASS timer seed=AA flags=06/60 writes=10 steps=11
+PASS timer seed=AA flags=07/A9 writes=10 steps=11
+PASS timer seed=AA flags=08/F2 writes=10 steps=11
+PASS timer seed=AA flags=09/3B writes=10 steps=11
+PASS timer seed=AA flags=0A/84 writes=10 steps=11
+PASS timer seed=AA flags=0B/CD writes=10 steps=11
+PASS timer seed=AA flags=0C/16 writes=10 steps=11
+PASS timer seed=AA flags=0D/5F writes=10 steps=11
+PASS timer seed=AA flags=0E/A8 writes=10 steps=11
+PASS timer seed=AA flags=0F/F1 writes=10 steps=11
+PASS timer seed=AA flags=10/3A writes=10 steps=11
+PASS timer seed=AA flags=11/83 writes=10 steps=11
+PASS timer seed=AA flags=12/CC writes=10 steps=11
+PASS timer seed=AA flags=13/15 writes=10 steps=11
+PASS timer seed=AA flags=14/5E writes=10 steps=11
+PASS timer seed=AA flags=15/A7 writes=10 steps=11
+PASS timer seed=AA flags=16/F0 writes=10 steps=11
+PASS timer seed=AA flags=17/39 writes=10 steps=11
+PASS timer seed=AA flags=18/82 writes=10 steps=11
+PASS timer seed=AA flags=19/CB writes=10 steps=11
+PASS timer seed=AA flags=1A/14 writes=10 steps=11
+PASS timer seed=AA flags=1B/5D writes=10 steps=11
+PASS timer seed=AA flags=1C/A6 writes=10 steps=11
+PASS timer seed=AA flags=1D/EF writes=10 steps=11
+PASS timer seed=AA flags=1E/38 writes=10 steps=11
+PASS timer seed=AA flags=1F/81 writes=10 steps=11
+PASS timer seed=AA flags=20/CA writes=10 steps=11
+PASS timer seed=AA flags=21/13 writes=10 steps=11
+PASS timer seed=AA flags=22/5C writes=10 steps=11
+PASS timer seed=AA flags=23/A5 writes=10 steps=11
+PASS timer seed=AA flags=24/EE writes=10 steps=11
+PASS timer seed=AA flags=25/37 writes=10 steps=11
+PASS timer seed=AA flags=26/80 writes=10 steps=11
+PASS timer seed=AA flags=27/C9 writes=10 steps=11
+PASS timer seed=AA flags=28/12 writes=10 steps=11
+PASS timer seed=AA flags=29/5B writes=10 steps=11
+PASS timer seed=AA flags=2A/A4 writes=10 steps=11
+PASS timer seed=AA flags=2B/ED writes=10 steps=11
+PASS timer seed=AA flags=2C/36 writes=10 steps=11
+PASS timer seed=AA flags=2D/7F writes=10 steps=11
+PASS timer seed=AA flags=2E/C8 writes=10 steps=11
+PASS timer seed=AA flags=2F/11 writes=10 steps=11
+PASS timer seed=AA flags=30/5A writes=10 steps=11
+PASS timer seed=AA flags=31/A3 writes=10 steps=11
+PASS timer seed=AA flags=32/EC writes=10 steps=11
+PASS timer seed=AA flags=33/35 writes=10 steps=11
+PASS timer seed=AA flags=34/7E writes=10 steps=11
+PASS timer seed=AA flags=35/C7 writes=10 steps=11
+PASS timer seed=AA flags=36/10 writes=10 steps=11
+PASS timer seed=AA flags=37/59 writes=10 steps=11
+PASS timer seed=AA flags=38/A2 writes=10 steps=11
+PASS timer seed=AA flags=39/EB writes=10 steps=11
+PASS timer seed=AA flags=3A/34 writes=10 steps=11
+PASS timer seed=AA flags=3B/7D writes=10 steps=11
+PASS timer seed=AA flags=3C/C6 writes=10 steps=11
+PASS timer seed=AA flags=3D/0F writes=10 steps=11
+PASS timer seed=AA flags=3E/58 writes=10 steps=11
+PASS timer seed=AA flags=3F/A1 writes=10 steps=11
+PASS timer seed=AA flags=40/EA writes=10 steps=11
+PASS timer seed=AA flags=41/33 writes=10 steps=11
+PASS timer seed=AA flags=42/7C writes=10 steps=11
+PASS timer seed=AA flags=43/C5 writes=10 steps=11
+PASS timer seed=AA flags=44/0E writes=10 steps=11
+PASS timer seed=AA flags=45/57 writes=10 steps=11
+PASS timer seed=AA flags=46/A0 writes=10 steps=11
+PASS timer seed=AA flags=47/E9 writes=10 steps=11
+PASS timer seed=AA flags=48/32 writes=10 steps=11
+PASS timer seed=AA flags=49/7B writes=10 steps=11
+PASS timer seed=AA flags=4A/C4 writes=10 steps=11
+PASS timer seed=AA flags=4B/0D writes=10 steps=11
+PASS timer seed=AA flags=4C/56 writes=10 steps=11
+PASS timer seed=AA flags=4D/9F writes=10 steps=11
+PASS timer seed=AA flags=4E/E8 writes=10 steps=11
+PASS timer seed=AA flags=4F/31 writes=10 steps=11
+PASS timer seed=AA flags=50/7A writes=10 steps=11
+PASS timer seed=AA flags=51/C3 writes=10 steps=11
+PASS timer seed=AA flags=52/0C writes=10 steps=11
+PASS timer seed=AA flags=53/55 writes=10 steps=11
+PASS timer seed=AA flags=54/9E writes=10 steps=11
+PASS timer seed=AA flags=55/E7 writes=10 steps=11
+PASS timer seed=AA flags=56/30 writes=10 steps=11
+PASS timer seed=AA flags=57/79 writes=10 steps=11
+PASS timer seed=AA flags=58/C2 writes=10 steps=11
+PASS timer seed=AA flags=59/0B writes=10 steps=11
+PASS timer seed=AA flags=5A/54 writes=10 steps=11
+PASS timer seed=AA flags=5B/9D writes=10 steps=11
+PASS timer seed=AA flags=5C/E6 writes=10 steps=11
+PASS timer seed=AA flags=5D/2F writes=10 steps=11
+PASS timer seed=AA flags=5E/78 writes=10 steps=11
+PASS timer seed=AA flags=5F/C1 writes=10 steps=11
+PASS timer seed=AA flags=60/0A writes=10 steps=11
+PASS timer seed=AA flags=61/53 writes=10 steps=11
+PASS timer seed=AA flags=62/9C writes=10 steps=11
+PASS timer seed=AA flags=63/E5 writes=10 steps=11
+PASS timer seed=AA flags=64/2E writes=10 steps=11
+PASS timer seed=AA flags=65/77 writes=10 steps=11
+PASS timer seed=AA flags=66/C0 writes=10 steps=11
+PASS timer seed=AA flags=67/09 writes=10 steps=11
+PASS timer seed=AA flags=68/52 writes=10 steps=11
+PASS timer seed=AA flags=69/9B writes=10 steps=11
+PASS timer seed=AA flags=6A/E4 writes=10 steps=11
+PASS timer seed=AA flags=6B/2D writes=10 steps=11
+PASS timer seed=AA flags=6C/76 writes=10 steps=11
+PASS timer seed=AA flags=6D/BF writes=10 steps=11
+PASS timer seed=AA flags=6E/08 writes=10 steps=11
+PASS timer seed=AA flags=6F/51 writes=10 steps=11
+PASS timer seed=AA flags=70/9A writes=10 steps=11
+PASS timer seed=AA flags=71/E3 writes=10 steps=11
+PASS timer seed=AA flags=72/2C writes=10 steps=11
+PASS timer seed=AA flags=73/75 writes=10 steps=11
+PASS timer seed=AA flags=74/BE writes=10 steps=11
+PASS timer seed=AA flags=75/07 writes=10 steps=11
+PASS timer seed=AA flags=76/50 writes=10 steps=11
+PASS timer seed=AA flags=77/99 writes=10 steps=11
+PASS timer seed=AA flags=78/E2 writes=10 steps=11
+PASS timer seed=AA flags=79/2B writes=10 steps=11
+PASS timer seed=AA flags=7A/74 writes=10 steps=11
+PASS timer seed=AA flags=7B/BD writes=10 steps=11
+PASS timer seed=AA flags=7C/06 writes=10 steps=11
+PASS timer seed=AA flags=7D/4F writes=10 steps=11
+PASS timer seed=AA flags=7E/98 writes=10 steps=11
+PASS timer seed=AA flags=7F/E1 writes=10 steps=11
+PASS timer seed=AA flags=80/2A writes=10 steps=11
+PASS timer seed=AA flags=81/73 writes=10 steps=11
+PASS timer seed=AA flags=82/BC writes=10 steps=11
+PASS timer seed=AA flags=83/05 writes=10 steps=11
+PASS timer seed=AA flags=84/4E writes=10 steps=11
+PASS timer seed=AA flags=85/97 writes=10 steps=11
+PASS timer seed=AA flags=86/E0 writes=10 steps=11
+PASS timer seed=AA flags=87/29 writes=10 steps=11
+PASS timer seed=AA flags=88/72 writes=10 steps=11
+PASS timer seed=AA flags=89/BB writes=10 steps=11
+PASS timer seed=AA flags=8A/04 writes=10 steps=11
+PASS timer seed=AA flags=8B/4D writes=10 steps=11
+PASS timer seed=AA flags=8C/96 writes=10 steps=11
+PASS timer seed=AA flags=8D/DF writes=10 steps=11
+PASS timer seed=AA flags=8E/28 writes=10 steps=11
+PASS timer seed=AA flags=8F/71 writes=10 steps=11
+PASS timer seed=AA flags=90/BA writes=10 steps=11
+PASS timer seed=AA flags=91/03 writes=10 steps=11
+PASS timer seed=AA flags=92/4C writes=10 steps=11
+PASS timer seed=AA flags=93/95 writes=10 steps=11
+PASS timer seed=AA flags=94/DE writes=10 steps=11
+PASS timer seed=AA flags=95/27 writes=10 steps=11
+PASS timer seed=AA flags=96/70 writes=10 steps=11
+PASS timer seed=AA flags=97/B9 writes=10 steps=11
+PASS timer seed=AA flags=98/02 writes=10 steps=11
+PASS timer seed=AA flags=99/4B writes=10 steps=11
+PASS timer seed=AA flags=9A/94 writes=10 steps=11
+PASS timer seed=AA flags=9B/DD writes=10 steps=11
+PASS timer seed=AA flags=9C/26 writes=10 steps=11
+PASS timer seed=AA flags=9D/6F writes=10 steps=11
+PASS timer seed=AA flags=9E/B8 writes=10 steps=11
+PASS timer seed=AA flags=9F/01 writes=10 steps=11
+PASS timer seed=AA flags=A0/4A writes=10 steps=11
+PASS timer seed=AA flags=A1/93 writes=10 steps=11
+PASS timer seed=AA flags=A2/DC writes=10 steps=11
+PASS timer seed=AA flags=A3/25 writes=10 steps=11
+PASS timer seed=AA flags=A4/6E writes=10 steps=11
+PASS timer seed=AA flags=A5/B7 writes=10 steps=11
+PASS timer seed=AA flags=A6/00 writes=10 steps=11
+PASS timer seed=AA flags=A7/49 writes=10 steps=11
+PASS timer seed=AA flags=A8/92 writes=10 steps=11
+PASS timer seed=AA flags=A9/DB writes=10 steps=11
+PASS timer seed=AA flags=AA/24 writes=10 steps=11
+PASS timer seed=AA flags=AB/6D writes=10 steps=11
+PASS timer seed=AA flags=AC/B6 writes=10 steps=11
+PASS timer seed=AA flags=AD/FF writes=10 steps=11
+PASS timer seed=AA flags=AE/48 writes=10 steps=11
+PASS timer seed=AA flags=AF/91 writes=10 steps=11
+PASS timer seed=AA flags=B0/DA writes=10 steps=11
+PASS timer seed=AA flags=B1/23 writes=10 steps=11
+PASS timer seed=AA flags=B2/6C writes=10 steps=11
+PASS timer seed=AA flags=B3/B5 writes=10 steps=11
+PASS timer seed=AA flags=B4/FE writes=10 steps=11
+PASS timer seed=AA flags=B5/47 writes=10 steps=11
+PASS timer seed=AA flags=B6/90 writes=10 steps=11
+PASS timer seed=AA flags=B7/D9 writes=10 steps=11
+PASS timer seed=AA flags=B8/22 writes=10 steps=11
+PASS timer seed=AA flags=B9/6B writes=10 steps=11
+PASS timer seed=AA flags=BA/B4 writes=10 steps=11
+PASS timer seed=AA flags=BB/FD writes=10 steps=11
+PASS timer seed=AA flags=BC/46 writes=10 steps=11
+PASS timer seed=AA flags=BD/8F writes=10 steps=11
+PASS timer seed=AA flags=BE/D8 writes=10 steps=11
+PASS timer seed=AA flags=BF/21 writes=10 steps=11
+PASS timer seed=AA flags=C0/6A writes=10 steps=11
+PASS timer seed=AA flags=C1/B3 writes=10 steps=11
+PASS timer seed=AA flags=C2/FC writes=10 steps=11
+PASS timer seed=AA flags=C3/45 writes=10 steps=11
+PASS timer seed=AA flags=C4/8E writes=10 steps=11
+PASS timer seed=AA flags=C5/D7 writes=10 steps=11
+PASS timer seed=AA flags=C6/20 writes=10 steps=11
+PASS timer seed=AA flags=C7/69 writes=10 steps=11
+PASS timer seed=AA flags=C8/B2 writes=10 steps=11
+PASS timer seed=AA flags=C9/FB writes=10 steps=11
+PASS timer seed=AA flags=CA/44 writes=10 steps=11
+PASS timer seed=AA flags=CB/8D writes=10 steps=11
+PASS timer seed=AA flags=CC/D6 writes=10 steps=11
+PASS timer seed=AA flags=CD/1F writes=10 steps=11
+PASS timer seed=AA flags=CE/68 writes=10 steps=11
+PASS timer seed=AA flags=CF/B1 writes=10 steps=11
+PASS timer seed=AA flags=D0/FA writes=10 steps=11
+PASS timer seed=AA flags=D1/43 writes=10 steps=11
+PASS timer seed=AA flags=D2/8C writes=10 steps=11
+PASS timer seed=AA flags=D3/D5 writes=10 steps=11
+PASS timer seed=AA flags=D4/1E writes=10 steps=11
+PASS timer seed=AA flags=D5/67 writes=10 steps=11
+PASS timer seed=AA flags=D6/B0 writes=10 steps=11
+PASS timer seed=AA flags=D7/F9 writes=10 steps=11
+PASS timer seed=AA flags=D8/42 writes=10 steps=11
+PASS timer seed=AA flags=D9/8B writes=10 steps=11
+PASS timer seed=AA flags=DA/D4 writes=10 steps=11
+PASS timer seed=AA flags=DB/1D writes=10 steps=11
+PASS timer seed=AA flags=DC/66 writes=10 steps=11
+PASS timer seed=AA flags=DD/AF writes=10 steps=11
+PASS timer seed=AA flags=DE/F8 writes=10 steps=11
+PASS timer seed=AA flags=DF/41 writes=10 steps=11
+PASS timer seed=AA flags=E0/8A writes=10 steps=11
+PASS timer seed=AA flags=E1/D3 writes=10 steps=11
+PASS timer seed=AA flags=E2/1C writes=10 steps=11
+PASS timer seed=AA flags=E3/65 writes=10 steps=11
+PASS timer seed=AA flags=E4/AE writes=10 steps=11
+PASS timer seed=AA flags=E5/F7 writes=10 steps=11
+PASS timer seed=AA flags=E6/40 writes=10 steps=11
+PASS timer seed=AA flags=E7/89 writes=10 steps=11
+PASS timer seed=AA flags=E8/D2 writes=10 steps=11
+PASS timer seed=AA flags=E9/1B writes=10 steps=11
+PASS timer seed=AA flags=EA/64 writes=10 steps=11
+PASS timer seed=AA flags=EB/AD writes=10 steps=11
+PASS timer seed=AA flags=EC/F6 writes=10 steps=11
+PASS timer seed=AA flags=ED/3F writes=10 steps=11
+PASS timer seed=AA flags=EE/88 writes=10 steps=11
+PASS timer seed=AA flags=EF/D1 writes=10 steps=11
+PASS timer seed=AA flags=F0/1A writes=10 steps=11
+PASS timer seed=AA flags=F1/63 writes=10 steps=11
+PASS timer seed=AA flags=F2/AC writes=10 steps=11
+PASS timer seed=AA flags=F3/F5 writes=10 steps=11
+PASS timer seed=AA flags=F4/3E writes=10 steps=11
+PASS timer seed=AA flags=F5/87 writes=10 steps=11
+PASS timer seed=AA flags=F6/D0 writes=10 steps=11
+PASS timer seed=AA flags=F7/19 writes=10 steps=11
+PASS timer seed=AA flags=F8/62 writes=10 steps=11
+PASS timer seed=AA flags=F9/AB writes=10 steps=11
+PASS timer seed=AA flags=FA/F4 writes=10 steps=11
+PASS timer seed=AA flags=FB/3D writes=10 steps=11
+PASS timer seed=AA flags=FC/86 writes=10 steps=11
+PASS timer seed=AA flags=FD/CF writes=10 steps=11
+PASS timer seed=AA flags=FE/18 writes=10 steps=11
+PASS timer seed=AA flags=FF/61 writes=10 steps=11
+PASS timer seed=FF flags=00/FF writes=10 steps=11
+PASS timer seed=FF flags=01/48 writes=10 steps=11
+PASS timer seed=FF flags=02/91 writes=10 steps=11
+PASS timer seed=FF flags=03/DA writes=10 steps=11
+PASS timer seed=FF flags=04/23 writes=10 steps=11
+PASS timer seed=FF flags=05/6C writes=10 steps=11
+PASS timer seed=FF flags=06/B5 writes=10 steps=11
+PASS timer seed=FF flags=07/FE writes=10 steps=11
+PASS timer seed=FF flags=08/47 writes=10 steps=11
+PASS timer seed=FF flags=09/90 writes=10 steps=11
+PASS timer seed=FF flags=0A/D9 writes=10 steps=11
+PASS timer seed=FF flags=0B/22 writes=10 steps=11
+PASS timer seed=FF flags=0C/6B writes=10 steps=11
+PASS timer seed=FF flags=0D/B4 writes=10 steps=11
+PASS timer seed=FF flags=0E/FD writes=10 steps=11
+PASS timer seed=FF flags=0F/46 writes=10 steps=11
+PASS timer seed=FF flags=10/8F writes=10 steps=11
+PASS timer seed=FF flags=11/D8 writes=10 steps=11
+PASS timer seed=FF flags=12/21 writes=10 steps=11
+PASS timer seed=FF flags=13/6A writes=10 steps=11
+PASS timer seed=FF flags=14/B3 writes=10 steps=11
+PASS timer seed=FF flags=15/FC writes=10 steps=11
+PASS timer seed=FF flags=16/45 writes=10 steps=11
+PASS timer seed=FF flags=17/8E writes=10 steps=11
+PASS timer seed=FF flags=18/D7 writes=10 steps=11
+PASS timer seed=FF flags=19/20 writes=10 steps=11
+PASS timer seed=FF flags=1A/69 writes=10 steps=11
+PASS timer seed=FF flags=1B/B2 writes=10 steps=11
+PASS timer seed=FF flags=1C/FB writes=10 steps=11
+PASS timer seed=FF flags=1D/44 writes=10 steps=11
+PASS timer seed=FF flags=1E/8D writes=10 steps=11
+PASS timer seed=FF flags=1F/D6 writes=10 steps=11
+PASS timer seed=FF flags=20/1F writes=10 steps=11
+PASS timer seed=FF flags=21/68 writes=10 steps=11
+PASS timer seed=FF flags=22/B1 writes=10 steps=11
+PASS timer seed=FF flags=23/FA writes=10 steps=11
+PASS timer seed=FF flags=24/43 writes=10 steps=11
+PASS timer seed=FF flags=25/8C writes=10 steps=11
+PASS timer seed=FF flags=26/D5 writes=10 steps=11
+PASS timer seed=FF flags=27/1E writes=10 steps=11
+PASS timer seed=FF flags=28/67 writes=10 steps=11
+PASS timer seed=FF flags=29/B0 writes=10 steps=11
+PASS timer seed=FF flags=2A/F9 writes=10 steps=11
+PASS timer seed=FF flags=2B/42 writes=10 steps=11
+PASS timer seed=FF flags=2C/8B writes=10 steps=11
+PASS timer seed=FF flags=2D/D4 writes=10 steps=11
+PASS timer seed=FF flags=2E/1D writes=10 steps=11
+PASS timer seed=FF flags=2F/66 writes=10 steps=11
+PASS timer seed=FF flags=30/AF writes=10 steps=11
+PASS timer seed=FF flags=31/F8 writes=10 steps=11
+PASS timer seed=FF flags=32/41 writes=10 steps=11
+PASS timer seed=FF flags=33/8A writes=10 steps=11
+PASS timer seed=FF flags=34/D3 writes=10 steps=11
+PASS timer seed=FF flags=35/1C writes=10 steps=11
+PASS timer seed=FF flags=36/65 writes=10 steps=11
+PASS timer seed=FF flags=37/AE writes=10 steps=11
+PASS timer seed=FF flags=38/F7 writes=10 steps=11
+PASS timer seed=FF flags=39/40 writes=10 steps=11
+PASS timer seed=FF flags=3A/89 writes=10 steps=11
+PASS timer seed=FF flags=3B/D2 writes=10 steps=11
+PASS timer seed=FF flags=3C/1B writes=10 steps=11
+PASS timer seed=FF flags=3D/64 writes=10 steps=11
+PASS timer seed=FF flags=3E/AD writes=10 steps=11
+PASS timer seed=FF flags=3F/F6 writes=10 steps=11
+PASS timer seed=FF flags=40/3F writes=10 steps=11
+PASS timer seed=FF flags=41/88 writes=10 steps=11
+PASS timer seed=FF flags=42/D1 writes=10 steps=11
+PASS timer seed=FF flags=43/1A writes=10 steps=11
+PASS timer seed=FF flags=44/63 writes=10 steps=11
+PASS timer seed=FF flags=45/AC writes=10 steps=11
+PASS timer seed=FF flags=46/F5 writes=10 steps=11
+PASS timer seed=FF flags=47/3E writes=10 steps=11
+PASS timer seed=FF flags=48/87 writes=10 steps=11
+PASS timer seed=FF flags=49/D0 writes=10 steps=11
+PASS timer seed=FF flags=4A/19 writes=10 steps=11
+PASS timer seed=FF flags=4B/62 writes=10 steps=11
+PASS timer seed=FF flags=4C/AB writes=10 steps=11
+PASS timer seed=FF flags=4D/F4 writes=10 steps=11
+PASS timer seed=FF flags=4E/3D writes=10 steps=11
+PASS timer seed=FF flags=4F/86 writes=10 steps=11
+PASS timer seed=FF flags=50/CF writes=10 steps=11
+PASS timer seed=FF flags=51/18 writes=10 steps=11
+PASS timer seed=FF flags=52/61 writes=10 steps=11
+PASS timer seed=FF flags=53/AA writes=10 steps=11
+PASS timer seed=FF flags=54/F3 writes=10 steps=11
+PASS timer seed=FF flags=55/3C writes=10 steps=11
+PASS timer seed=FF flags=56/85 writes=10 steps=11
+PASS timer seed=FF flags=57/CE writes=10 steps=11
+PASS timer seed=FF flags=58/17 writes=10 steps=11
+PASS timer seed=FF flags=59/60 writes=10 steps=11
+PASS timer seed=FF flags=5A/A9 writes=10 steps=11
+PASS timer seed=FF flags=5B/F2 writes=10 steps=11
+PASS timer seed=FF flags=5C/3B writes=10 steps=11
+PASS timer seed=FF flags=5D/84 writes=10 steps=11
+PASS timer seed=FF flags=5E/CD writes=10 steps=11
+PASS timer seed=FF flags=5F/16 writes=10 steps=11
+PASS timer seed=FF flags=60/5F writes=10 steps=11
+PASS timer seed=FF flags=61/A8 writes=10 steps=11
+PASS timer seed=FF flags=62/F1 writes=10 steps=11
+PASS timer seed=FF flags=63/3A writes=10 steps=11
+PASS timer seed=FF flags=64/83 writes=10 steps=11
+PASS timer seed=FF flags=65/CC writes=10 steps=11
+PASS timer seed=FF flags=66/15 writes=10 steps=11
+PASS timer seed=FF flags=67/5E writes=10 steps=11
+PASS timer seed=FF flags=68/A7 writes=10 steps=11
+PASS timer seed=FF flags=69/F0 writes=10 steps=11
+PASS timer seed=FF flags=6A/39 writes=10 steps=11
+PASS timer seed=FF flags=6B/82 writes=10 steps=11
+PASS timer seed=FF flags=6C/CB writes=10 steps=11
+PASS timer seed=FF flags=6D/14 writes=10 steps=11
+PASS timer seed=FF flags=6E/5D writes=10 steps=11
+PASS timer seed=FF flags=6F/A6 writes=10 steps=11
+PASS timer seed=FF flags=70/EF writes=10 steps=11
+PASS timer seed=FF flags=71/38 writes=10 steps=11
+PASS timer seed=FF flags=72/81 writes=10 steps=11
+PASS timer seed=FF flags=73/CA writes=10 steps=11
+PASS timer seed=FF flags=74/13 writes=10 steps=11
+PASS timer seed=FF flags=75/5C writes=10 steps=11
+PASS timer seed=FF flags=76/A5 writes=10 steps=11
+PASS timer seed=FF flags=77/EE writes=10 steps=11
+PASS timer seed=FF flags=78/37 writes=10 steps=11
+PASS timer seed=FF flags=79/80 writes=10 steps=11
+PASS timer seed=FF flags=7A/C9 writes=10 steps=11
+PASS timer seed=FF flags=7B/12 writes=10 steps=11
+PASS timer seed=FF flags=7C/5B writes=10 steps=11
+PASS timer seed=FF flags=7D/A4 writes=10 steps=11
+PASS timer seed=FF flags=7E/ED writes=10 steps=11
+PASS timer seed=FF flags=7F/36 writes=10 steps=11
+PASS timer seed=FF flags=80/7F writes=10 steps=11
+PASS timer seed=FF flags=81/C8 writes=10 steps=11
+PASS timer seed=FF flags=82/11 writes=10 steps=11
+PASS timer seed=FF flags=83/5A writes=10 steps=11
+PASS timer seed=FF flags=84/A3 writes=10 steps=11
+PASS timer seed=FF flags=85/EC writes=10 steps=11
+PASS timer seed=FF flags=86/35 writes=10 steps=11
+PASS timer seed=FF flags=87/7E writes=10 steps=11
+PASS timer seed=FF flags=88/C7 writes=10 steps=11
+PASS timer seed=FF flags=89/10 writes=10 steps=11
+PASS timer seed=FF flags=8A/59 writes=10 steps=11
+PASS timer seed=FF flags=8B/A2 writes=10 steps=11
+PASS timer seed=FF flags=8C/EB writes=10 steps=11
+PASS timer seed=FF flags=8D/34 writes=10 steps=11
+PASS timer seed=FF flags=8E/7D writes=10 steps=11
+PASS timer seed=FF flags=8F/C6 writes=10 steps=11
+PASS timer seed=FF flags=90/0F writes=10 steps=11
+PASS timer seed=FF flags=91/58 writes=10 steps=11
+PASS timer seed=FF flags=92/A1 writes=10 steps=11
+PASS timer seed=FF flags=93/EA writes=10 steps=11
+PASS timer seed=FF flags=94/33 writes=10 steps=11
+PASS timer seed=FF flags=95/7C writes=10 steps=11
+PASS timer seed=FF flags=96/C5 writes=10 steps=11
+PASS timer seed=FF flags=97/0E writes=10 steps=11
+PASS timer seed=FF flags=98/57 writes=10 steps=11
+PASS timer seed=FF flags=99/A0 writes=10 steps=11
+PASS timer seed=FF flags=9A/E9 writes=10 steps=11
+PASS timer seed=FF flags=9B/32 writes=10 steps=11
+PASS timer seed=FF flags=9C/7B writes=10 steps=11
+PASS timer seed=FF flags=9D/C4 writes=10 steps=11
+PASS timer seed=FF flags=9E/0D writes=10 steps=11
+PASS timer seed=FF flags=9F/56 writes=10 steps=11
+PASS timer seed=FF flags=A0/9F writes=10 steps=11
+PASS timer seed=FF flags=A1/E8 writes=10 steps=11
+PASS timer seed=FF flags=A2/31 writes=10 steps=11
+PASS timer seed=FF flags=A3/7A writes=10 steps=11
+PASS timer seed=FF flags=A4/C3 writes=10 steps=11
+PASS timer seed=FF flags=A5/0C writes=10 steps=11
+PASS timer seed=FF flags=A6/55 writes=10 steps=11
+PASS timer seed=FF flags=A7/9E writes=10 steps=11
+PASS timer seed=FF flags=A8/E7 writes=10 steps=11
+PASS timer seed=FF flags=A9/30 writes=10 steps=11
+PASS timer seed=FF flags=AA/79 writes=10 steps=11
+PASS timer seed=FF flags=AB/C2 writes=10 steps=11
+PASS timer seed=FF flags=AC/0B writes=10 steps=11
+PASS timer seed=FF flags=AD/54 writes=10 steps=11
+PASS timer seed=FF flags=AE/9D writes=10 steps=11
+PASS timer seed=FF flags=AF/E6 writes=10 steps=11
+PASS timer seed=FF flags=B0/2F writes=10 steps=11
+PASS timer seed=FF flags=B1/78 writes=10 steps=11
+PASS timer seed=FF flags=B2/C1 writes=10 steps=11
+PASS timer seed=FF flags=B3/0A writes=10 steps=11
+PASS timer seed=FF flags=B4/53 writes=10 steps=11
+PASS timer seed=FF flags=B5/9C writes=10 steps=11
+PASS timer seed=FF flags=B6/E5 writes=10 steps=11
+PASS timer seed=FF flags=B7/2E writes=10 steps=11
+PASS timer seed=FF flags=B8/77 writes=10 steps=11
+PASS timer seed=FF flags=B9/C0 writes=10 steps=11
+PASS timer seed=FF flags=BA/09 writes=10 steps=11
+PASS timer seed=FF flags=BB/52 writes=10 steps=11
+PASS timer seed=FF flags=BC/9B writes=10 steps=11
+PASS timer seed=FF flags=BD/E4 writes=10 steps=11
+PASS timer seed=FF flags=BE/2D writes=10 steps=11
+PASS timer seed=FF flags=BF/76 writes=10 steps=11
+PASS timer seed=FF flags=C0/BF writes=10 steps=11
+PASS timer seed=FF flags=C1/08 writes=10 steps=11
+PASS timer seed=FF flags=C2/51 writes=10 steps=11
+PASS timer seed=FF flags=C3/9A writes=10 steps=11
+PASS timer seed=FF flags=C4/E3 writes=10 steps=11
+PASS timer seed=FF flags=C5/2C writes=10 steps=11
+PASS timer seed=FF flags=C6/75 writes=10 steps=11
+PASS timer seed=FF flags=C7/BE writes=10 steps=11
+PASS timer seed=FF flags=C8/07 writes=10 steps=11
+PASS timer seed=FF flags=C9/50 writes=10 steps=11
+PASS timer seed=FF flags=CA/99 writes=10 steps=11
+PASS timer seed=FF flags=CB/E2 writes=10 steps=11
+PASS timer seed=FF flags=CC/2B writes=10 steps=11
+PASS timer seed=FF flags=CD/74 writes=10 steps=11
+PASS timer seed=FF flags=CE/BD writes=10 steps=11
+PASS timer seed=FF flags=CF/06 writes=10 steps=11
+PASS timer seed=FF flags=D0/4F writes=10 steps=11
+PASS timer seed=FF flags=D1/98 writes=10 steps=11
+PASS timer seed=FF flags=D2/E1 writes=10 steps=11
+PASS timer seed=FF flags=D3/2A writes=10 steps=11
+PASS timer seed=FF flags=D4/73 writes=10 steps=11
+PASS timer seed=FF flags=D5/BC writes=10 steps=11
+PASS timer seed=FF flags=D6/05 writes=10 steps=11
+PASS timer seed=FF flags=D7/4E writes=10 steps=11
+PASS timer seed=FF flags=D8/97 writes=10 steps=11
+PASS timer seed=FF flags=D9/E0 writes=10 steps=11
+PASS timer seed=FF flags=DA/29 writes=10 steps=11
+PASS timer seed=FF flags=DB/72 writes=10 steps=11
+PASS timer seed=FF flags=DC/BB writes=10 steps=11
+PASS timer seed=FF flags=DD/04 writes=10 steps=11
+PASS timer seed=FF flags=DE/4D writes=10 steps=11
+PASS timer seed=FF flags=DF/96 writes=10 steps=11
+PASS timer seed=FF flags=E0/DF writes=10 steps=11
+PASS timer seed=FF flags=E1/28 writes=10 steps=11
+PASS timer seed=FF flags=E2/71 writes=10 steps=11
+PASS timer seed=FF flags=E3/BA writes=10 steps=11
+PASS timer seed=FF flags=E4/03 writes=10 steps=11
+PASS timer seed=FF flags=E5/4C writes=10 steps=11
+PASS timer seed=FF flags=E6/95 writes=10 steps=11
+PASS timer seed=FF flags=E7/DE writes=10 steps=11
+PASS timer seed=FF flags=E8/27 writes=10 steps=11
+PASS timer seed=FF flags=E9/70 writes=10 steps=11
+PASS timer seed=FF flags=EA/B9 writes=10 steps=11
+PASS timer seed=FF flags=EB/02 writes=10 steps=11
+PASS timer seed=FF flags=EC/4B writes=10 steps=11
+PASS timer seed=FF flags=ED/94 writes=10 steps=11
+PASS timer seed=FF flags=EE/DD writes=10 steps=11
+PASS timer seed=FF flags=EF/26 writes=10 steps=11
+PASS timer seed=FF flags=F0/6F writes=10 steps=11
+PASS timer seed=FF flags=F1/B8 writes=10 steps=11
+PASS timer seed=FF flags=F2/01 writes=10 steps=11
+PASS timer seed=FF flags=F3/4A writes=10 steps=11
+PASS timer seed=FF flags=F4/93 writes=10 steps=11
+PASS timer seed=FF flags=F5/DC writes=10 steps=11
+PASS timer seed=FF flags=F6/25 writes=10 steps=11
+PASS timer seed=FF flags=F7/6E writes=10 steps=11
+PASS timer seed=FF flags=F8/B7 writes=10 steps=11
+PASS timer seed=FF flags=F9/00 writes=10 steps=11
+PASS timer seed=FF flags=FA/49 writes=10 steps=11
+PASS timer seed=FF flags=FB/92 writes=10 steps=11
+PASS timer seed=FF flags=FC/DB writes=10 steps=11
+PASS timer seed=FF flags=FD/24 writes=10 steps=11
+PASS timer seed=FF flags=FE/6D writes=10 steps=11
+PASS timer seed=FF flags=FF/B6 writes=10 steps=11
+PASS TCNT seed=00 delay=1 value=0001 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=00 delay=1 value=0100 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=00 delay=1 value=7FFF polls=1 stop=0DC30 steps=3
+PASS TCNT seed=00 delay=1 value=8000 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=00 delay=1 value=FFFF polls=1 stop=0DC30 steps=3
+PASS TCNT seed=00 delay=2 value=0001 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=00 delay=2 value=0100 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=00 delay=2 value=7FFF polls=2 stop=0DC30 steps=5
+PASS TCNT seed=00 delay=2 value=8000 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=00 delay=2 value=FFFF polls=2 stop=0DC30 steps=5
+PASS TCNT seed=00 delay=17 value=0001 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=00 delay=17 value=0100 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=00 delay=17 value=7FFF polls=17 stop=0DC30 steps=35
+PASS TCNT seed=00 delay=17 value=8000 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=00 delay=17 value=FFFF polls=17 stop=0DC30 steps=35
+PASS TCNT seed=00 delay=None value=0001 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=00 delay=None value=0100 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=00 delay=None value=7FFF polls=32 stop=0DC26 steps=64
+PASS TCNT seed=00 delay=None value=8000 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=00 delay=None value=FFFF polls=32 stop=0DC26 steps=64
+PASS TCNT seed=55 delay=1 value=0001 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=55 delay=1 value=0100 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=55 delay=1 value=7FFF polls=1 stop=0DC30 steps=3
+PASS TCNT seed=55 delay=1 value=8000 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=55 delay=1 value=FFFF polls=1 stop=0DC30 steps=3
+PASS TCNT seed=55 delay=2 value=0001 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=55 delay=2 value=0100 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=55 delay=2 value=7FFF polls=2 stop=0DC30 steps=5
+PASS TCNT seed=55 delay=2 value=8000 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=55 delay=2 value=FFFF polls=2 stop=0DC30 steps=5
+PASS TCNT seed=55 delay=17 value=0001 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=55 delay=17 value=0100 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=55 delay=17 value=7FFF polls=17 stop=0DC30 steps=35
+PASS TCNT seed=55 delay=17 value=8000 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=55 delay=17 value=FFFF polls=17 stop=0DC30 steps=35
+PASS TCNT seed=55 delay=None value=0001 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=55 delay=None value=0100 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=55 delay=None value=7FFF polls=32 stop=0DC26 steps=64
+PASS TCNT seed=55 delay=None value=8000 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=55 delay=None value=FFFF polls=32 stop=0DC26 steps=64
+PASS TCNT seed=AA delay=1 value=0001 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=AA delay=1 value=0100 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=AA delay=1 value=7FFF polls=1 stop=0DC30 steps=3
+PASS TCNT seed=AA delay=1 value=8000 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=AA delay=1 value=FFFF polls=1 stop=0DC30 steps=3
+PASS TCNT seed=AA delay=2 value=0001 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=AA delay=2 value=0100 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=AA delay=2 value=7FFF polls=2 stop=0DC30 steps=5
+PASS TCNT seed=AA delay=2 value=8000 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=AA delay=2 value=FFFF polls=2 stop=0DC30 steps=5
+PASS TCNT seed=AA delay=17 value=0001 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=AA delay=17 value=0100 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=AA delay=17 value=7FFF polls=17 stop=0DC30 steps=35
+PASS TCNT seed=AA delay=17 value=8000 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=AA delay=17 value=FFFF polls=17 stop=0DC30 steps=35
+PASS TCNT seed=AA delay=None value=0001 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=AA delay=None value=0100 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=AA delay=None value=7FFF polls=32 stop=0DC26 steps=64
+PASS TCNT seed=AA delay=None value=8000 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=AA delay=None value=FFFF polls=32 stop=0DC26 steps=64
+PASS TCNT seed=FF delay=1 value=0001 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=FF delay=1 value=0100 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=FF delay=1 value=7FFF polls=1 stop=0DC30 steps=3
+PASS TCNT seed=FF delay=1 value=8000 polls=1 stop=0DC30 steps=3
+PASS TCNT seed=FF delay=1 value=FFFF polls=1 stop=0DC30 steps=3
+PASS TCNT seed=FF delay=2 value=0001 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=FF delay=2 value=0100 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=FF delay=2 value=7FFF polls=2 stop=0DC30 steps=5
+PASS TCNT seed=FF delay=2 value=8000 polls=2 stop=0DC30 steps=5
+PASS TCNT seed=FF delay=2 value=FFFF polls=2 stop=0DC30 steps=5
+PASS TCNT seed=FF delay=17 value=0001 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=FF delay=17 value=0100 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=FF delay=17 value=7FFF polls=17 stop=0DC30 steps=35
+PASS TCNT seed=FF delay=17 value=8000 polls=17 stop=0DC30 steps=35
+PASS TCNT seed=FF delay=17 value=FFFF polls=17 stop=0DC30 steps=35
+PASS TCNT seed=FF delay=None value=0001 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=FF delay=None value=0100 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=FF delay=None value=7FFF polls=32 stop=0DC26 steps=64
+PASS TCNT seed=FF delay=None value=8000 polls=32 stop=0DC26 steps=64
+PASS TCNT seed=FF delay=None value=FFFF polls=32 stop=0DC26 steps=64
+PASS SLOCK seed=00 clock=00 delay=1 polls=1 watchdog=0 stop=0DCA6 steps=1
+PASS SLOCK seed=00 clock=00 delay=2 polls=2 watchdog=1 stop=0DCA6 steps=43
+PASS SLOCK seed=00 clock=00 delay=8 polls=8 watchdog=7 stop=0DCA6 steps=295
+PASS SLOCK seed=00 clock=00 delay=None polls=16 watchdog=16 stop=0DC34 steps=672
+PASS SLOCK seed=00 clock=40 delay=1 polls=1 watchdog=0 stop=0DCA6 steps=1
+PASS SLOCK seed=00 clock=40 delay=2 polls=2 watchdog=1 stop=0DCA6 steps=70
+PASS SLOCK seed=00 clock=40 delay=8 polls=8 watchdog=7 stop=0DCA6 steps=484
+PASS SLOCK seed=00 clock=40 delay=None polls=16 watchdog=16 stop=0DC34 steps=1104
+PASS SLOCK seed=55 clock=00 delay=1 polls=1 watchdog=0 stop=0DCA6 steps=1
+PASS SLOCK seed=55 clock=00 delay=2 polls=2 watchdog=1 stop=0DCA6 steps=43
+PASS SLOCK seed=55 clock=00 delay=8 polls=8 watchdog=7 stop=0DCA6 steps=295
+PASS SLOCK seed=55 clock=00 delay=None polls=16 watchdog=16 stop=0DC34 steps=672
+PASS SLOCK seed=55 clock=40 delay=1 polls=1 watchdog=0 stop=0DCA6 steps=1
+PASS SLOCK seed=55 clock=40 delay=2 polls=2 watchdog=1 stop=0DCA6 steps=70
+PASS SLOCK seed=55 clock=40 delay=8 polls=8 watchdog=7 stop=0DCA6 steps=484
+PASS SLOCK seed=55 clock=40 delay=None polls=16 watchdog=16 stop=0DC34 steps=1104
+PASS SLOCK seed=AA clock=00 delay=1 polls=1 watchdog=0 stop=0DCA6 steps=1
+PASS SLOCK seed=AA clock=00 delay=2 polls=2 watchdog=1 stop=0DCA6 steps=43
+PASS SLOCK seed=AA clock=00 delay=8 polls=8 watchdog=7 stop=0DCA6 steps=295
+PASS SLOCK seed=AA clock=00 delay=None polls=16 watchdog=16 stop=0DC34 steps=672
+PASS SLOCK seed=AA clock=40 delay=1 polls=1 watchdog=0 stop=0DCA6 steps=1
+PASS SLOCK seed=AA clock=40 delay=2 polls=2 watchdog=1 stop=0DCA6 steps=70
+PASS SLOCK seed=AA clock=40 delay=8 polls=8 watchdog=7 stop=0DCA6 steps=484
+PASS SLOCK seed=AA clock=40 delay=None polls=16 watchdog=16 stop=0DC34 steps=1104
+PASS SLOCK seed=FF clock=00 delay=1 polls=1 watchdog=0 stop=0DCA6 steps=1
+PASS SLOCK seed=FF clock=00 delay=2 polls=2 watchdog=1 stop=0DCA6 steps=43
+PASS SLOCK seed=FF clock=00 delay=8 polls=8 watchdog=7 stop=0DCA6 steps=295
+PASS SLOCK seed=FF clock=00 delay=None polls=16 watchdog=16 stop=0DC34 steps=672
+PASS SLOCK seed=FF clock=40 delay=1 polls=1 watchdog=0 stop=0DCA6 steps=1
+PASS SLOCK seed=FF clock=40 delay=2 polls=2 watchdog=1 stop=0DCA6 steps=70
+PASS SLOCK seed=FF clock=40 delay=8 polls=8 watchdog=7 stop=0DCA6 steps=484
+PASS SLOCK seed=FF clock=40 delay=None polls=16 watchdog=16 stop=0DC34 steps=1104
+TOTAL {'timer_cases': 1024, 'timer_steps': 11264, 'timer_writes': 10240, 'tcnt_cases': 80, 'tcnt_steps': 2140, 'tcnt_polls': 1040, 'tcnt_waits': 20, 'lock_cases': 32, 'lock_steps': 10680, 'lock_polls': 216, 'watchdog_calls': 192, 'lock_waits': 8}

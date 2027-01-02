@@ -1,0 +1,57 @@
+{
+  "archive_members_crc": 5,
+  "baseline": "e9854a10dcedf1bb50c70e8fd413b0a2c6425f8e",
+  "byte_positions_matching_by_stage": {
+    "after": [
+      256,
+      256,
+      256,
+      256
+    ],
+    "before": [
+      256,
+      256,
+      256,
+      256
+    ]
+  },
+  "category_counts_per_variant": {
+    "AI": {
+      "calc": 96,
+      "early_retain": 128,
+      "early_zero": 32
+    },
+    "AJ": {
+      "calc": 96,
+      "early_retain": 128,
+      "early_zero": 32
+    },
+    "F": {
+      "calc": 96,
+      "early_retain": 128,
+      "early_zero": 32
+    },
+    "G": {
+      "calc": 96,
+      "early_retain": 128,
+      "early_zero": 32
+    }
+  },
+  "complete_fixture_keys": 256,
+  "id": "B04-METADATA-CROSS-VARIANT-20261213",
+  "independent_event_arithmetic": "OPEN: reference requires six original words and two per-event numeric inputs; observation schema does not explicitly record these inputs",
+  "input_sha256": "1483ae9942b177678199971f68fcb5eaf15dae0eac1888f823d62074391ed472",
+  "manifest_matches": 4,
+  "matching_fixture_keys_by_property": {
+    "after": 256,
+    "before": 256,
+    "kind": 256,
+    "writes": 256
+  },
+  "native_runs": 0,
+  "new_unique_trajectories": 0,
+  "python": "3.13.5",
+  "recorded_write_events": 2048,
+  "rows": 1024,
+  "status": "PASS_PAIRED_OBSERVATIONS_ONLY"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "B04-ADC-CHECKPOINT-OBSERVATION-20261213",
+  "baseline": "728fbc54215372253d3f24efbfd31446bc619eff",
+  "python": "3.13.5",
+  "exit": 0,
+  "runner_sha256": "587e6c567d0c7715faf42e9253e99b4dcec85e427fc51476898b866a02b658a5",
+  "historical_keys": 20,
+  "observed_keys": 20,
+  "exact_historical_pass_rows": 20,
+  "completed_observations": 16,
+  "bounded_wait_observations": 4,
+  "unique_completed_ram_digests": 8,
+  "retired_replay": 1391673,
+  "new_unique_trajectories": 0,
+  "scope": "Passive digest at existing ADC audit return; not E2 execution or state continuity. No raw RAM or firmware distributed."
+}
