@@ -1,0 +1,230 @@
+{
+  "scope": "Directed historical 16777216 Hz fixture comparison. Warm Main 08a complete. Warm Pass 09b early 04887051 only. No independent history credit.",
+  "baseline_fixture": "d7a0543a9dc427ccf768d5a93d2e177f3edce901",
+  "baseline_core": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+  "candidate": "3e4f3219173077ec8ed27772c277d8aa25616b8b",
+  "runner_commit": "51059a11a895d3b8178a70856a021c4315d1335d",
+  "assembly_commit": "74dc28bfd82ad1b5c20449768898f059d957b16d",
+  "method": "Separate processes, identical catalogue-pinned assembly and SHA-256 matched ROMs. Direct execute calls bypassing Git snapshot wrappers. Compare sorted JSON outputs from both environments. First six rows identical. 08a ends at first warm Main entry. 09b includes one foreground pass.",
+  "columns": [
+    "runner",
+    "rom",
+    "scenario",
+    "seed",
+    "common_result"
+  ],
+  "rows": [
+    [
+      "warm_main_08a",
+      "04887051",
+      "early",
+      null,
+      {
+        "boundary": "first MainLoop entry; no subsequent foreground pass; ideal QSPI, no EEPROM device persistence assertion",
+        "checksums": [
+          3741,
+          3737
+        ],
+        "cold_marker": "4AB6",
+        "counts": {
+          "adc": 0,
+          "entry": 8,
+          "hold": 3,
+          "keywait": 1,
+          "qualified": 1,
+          "rekey": 64
+        },
+        "faults": {},
+        "main_pc": "0D0AE",
+        "sri_at_main": 0,
+        "sri_at_reset": 0,
+        "warm_marker": "4AB5"
+      }
+    ],
+    [
+      "warm_main_08a",
+      "04887051",
+      "held",
+      null,
+      {
+        "boundary": "first MainLoop entry; no subsequent foreground pass; ideal QSPI, no EEPROM device persistence assertion",
+        "checksums": [
+          3709,
+          3705
+        ],
+        "cold_marker": "4AB6",
+        "counts": {
+          "adc": 1,
+          "entry": 8,
+          "hold": 244596,
+          "keywait": 4,
+          "qualified": 1,
+          "rekey": 64
+        },
+        "faults": {},
+        "main_pc": "0D0AE",
+        "sri_at_main": 0,
+        "sri_at_reset": 0,
+        "warm_marker": "4AB5"
+      }
+    ],
+    [
+      "warm_main_08a",
+      "05293014AC",
+      "early",
+      null,
+      {
+        "boundary": "first MainLoop entry; no subsequent foreground pass; ideal QSPI, no EEPROM device persistence assertion",
+        "checksums": [
+          3808,
+          3804
+        ],
+        "cold_marker": "4AB6",
+        "counts": {
+          "adc": 0,
+          "entry": 8,
+          "hold": 3,
+          "keywait": 1,
+          "qualified": 1,
+          "rekey": 64
+        },
+        "faults": {},
+        "main_pc": "0D1EE",
+        "sri_at_main": 0,
+        "sri_at_reset": 0,
+        "warm_marker": "4AB5"
+      }
+    ],
+    [
+      "warm_main_08a",
+      "05293014AC",
+      "held",
+      null,
+      {
+        "boundary": "first MainLoop entry; no subsequent foreground pass; ideal QSPI, no EEPROM device persistence assertion",
+        "checksums": [
+          3776,
+          3772
+        ],
+        "cold_marker": "4AB6",
+        "counts": {
+          "adc": 1,
+          "entry": 8,
+          "hold": 342529,
+          "keywait": 4,
+          "qualified": 1,
+          "rekey": 64
+        },
+        "faults": {},
+        "main_pc": "0D1EE",
+        "sri_at_main": 0,
+        "sri_at_reset": 0,
+        "warm_marker": "4AB5"
+      }
+    ],
+    [
+      "warm_pass_09b",
+      "04887051",
+      "early",
+      815,
+      {
+        "boundary": "second MainLoop entry after one complete foreground pass; synthetic RAM seed; ideal QSPI, no physical EEPROM persistence assertion",
+        "checksums": [
+          3791,
+          3787
+        ],
+        "cold_marker": "4AB6",
+        "counter_after": 1,
+        "counter_before": 0,
+        "counts": {
+          "adc": 0,
+          "entry": 8,
+          "hold": 3,
+          "keywait": 1,
+          "qualified": 1,
+          "rekey": 64
+        },
+        "faults": {
+          "P0412": 3763588,
+          "P1495": 3740324
+        },
+        "foreground_model_clocks": 160642,
+        "main_pc": "0D0AE",
+        "options0324": 50,
+        "queue_flags_after": 0,
+        "queue_flags_before": 0,
+        "reset_f09_at_main": 0,
+        "sri_at_main": 815,
+        "sri_at_reset": 815,
+        "sri_at_second_main": 815,
+        "sri_at_tail": 815,
+        "synthetic_sri_seed": 815,
+        "tail_pc": "0D312",
+        "vss_low_at_second_main": 0,
+        "vss_low_at_tail": 0,
+        "vss_word_at_second_main": 255,
+        "vss_word_at_tail": 255,
+        "warm_flex_gate_trace": [
+          {
+            "next_pc": 53116,
+            "pc": 53064,
+            "reset_f09": 0
+          }
+        ],
+        "warm_marker": "4AB5"
+      }
+    ],
+    [
+      "warm_pass_09b",
+      "04887051",
+      "early",
+      912,
+      {
+        "boundary": "second MainLoop entry after one complete foreground pass; synthetic RAM seed; ideal QSPI, no physical EEPROM persistence assertion",
+        "checksums": [
+          3888,
+          3884
+        ],
+        "cold_marker": "4AB6",
+        "counter_after": 1,
+        "counter_before": 0,
+        "counts": {
+          "adc": 0,
+          "entry": 8,
+          "hold": 3,
+          "keywait": 1,
+          "qualified": 1,
+          "rekey": 64
+        },
+        "faults": {
+          "P0412": 3763588,
+          "P1495": 3740324
+        },
+        "foreground_model_clocks": 160642,
+        "main_pc": "0D0AE",
+        "options0324": 50,
+        "queue_flags_after": 0,
+        "queue_flags_before": 0,
+        "reset_f09_at_main": 0,
+        "sri_at_main": 912,
+        "sri_at_reset": 912,
+        "sri_at_second_main": 912,
+        "sri_at_tail": 912,
+        "synthetic_sri_seed": 912,
+        "tail_pc": "0D312",
+        "vss_low_at_second_main": 0,
+        "vss_low_at_tail": 0,
+        "vss_word_at_second_main": 255,
+        "vss_word_at_tail": 255,
+        "warm_flex_gate_trace": [
+          {
+            "next_pc": 53116,
+            "pc": 53064,
+            "reset_f09": 0
+          }
+        ],
+        "warm_marker": "4AB5"
+      }
+    ]
+  ]
+}
