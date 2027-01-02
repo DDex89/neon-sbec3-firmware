@@ -32,9 +32,14 @@ def stage(root):
         for path in profile['sources']:
             put(catalog['source_commit'],path)
 
-def replay(root, images, output, gap, irq):
+def replay(root, images, output, gap, irq, fsys=16777216):
     sys.path.insert(0,str(root/'tools/qualification'))
     import run_group03_gap20 as g, run_group03_irq19 as h
+    # Hold stimulus clocks fixed. This checks model configuration sensitivity only.
+    if fsys not in (16000000,16777216):
+        raise ValueError(fsys)
+    original = g.defaults
+    g.defaults = h.defaults = lambda image: dict(original(image),fsys=fsys)
     g.Counter = collections.Counter
     refs = json.loads(zipfile.ZipFile(BytesIO(gap)).read('gap20.json'))
     prior = json.loads(irq)
@@ -58,15 +63,16 @@ def replay(root, images, output, gap, irq):
         result = json.loads(json.dumps(h.run((pn,image))[1]))
         baseline = prior['profiles'][pn]
         diff = sorted(k for k in result.keys() | baseline.keys() if result.get(k)!=baseline.get(k))
-        (output/(pn+'.json')).write_text(json.dumps(dict(gap20_equal=True,irq19_diff=diff,irq19=result)))
+        (output/(pn+'.json')).write_text(json.dumps(dict(fsys=fsys,gap20_equal=True,irq19_diff=diff,irq19=result)))
         print(pn,'IRQ19 differences',diff,flush=True)
 
 if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('images',type=Path)
     ap.add_argument('output',type=Path)
+    ap.add_argument("--fsys",type=int,choices=(16000000,16777216),default=16777216)
     args = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         stage(Path(tmp))
         replay(Path(tmp),args.images,args.output,read(OLD,EVIDENCE+'G03_GAP20.zip'),
-               read(OLD,EVIDENCE+'G03_IRQ19.json'))
+               read(OLD,EVIDENCE+'G03_IRQ19.json'),args.fsys)
