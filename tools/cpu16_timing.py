@@ -62,7 +62,7 @@ class Timing:
         """CLT of Table 6-36 for this instruction (clock periods, zero wait states)."""
         v = _TABLE[ins.key]
         if ins.mn in ("PSHM", "PULM"):
-            n = bin(dict(ins.vals)["ii"]).count("1")
+            n = bin(dict(ins.vals)["ii"] & 0x7F).count("1")
             return 4 + 2 * n if ins.mn == "PSHM" else 4 + 2 * (n + 1)
         if not re.fullmatch(r"\d+(,\s*\d+)?", v):
             raise ValueError("no cycle count for %s at $%05X" % (ins.mn, ins.addr))

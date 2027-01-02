@@ -55,7 +55,7 @@ def main():
                         got=(int.from_bytes(cpu.mem[addr:addr+width],'big'),cpu.n,cpu.z,cpu.v,cpu.c)
                         assert got==oracle(op,x,bits,carry),(cls.__name__,op,bits,x,carry,got)
                         assert cpu.pc==len(image) and cpu.pk==0
-                        assert cpu.reads==set(range(addr,addr+width))
+                        assert cpu.reads==(set() if op=="CLR" else set(range(addr,addr+width)))
                         assert cpu.writes==(set() if op=='TST' else set(range(addr,addr+width)))
                         assert cpu.mem[addr-1]==0xa5 and cpu.mem[addr+width]==0x5a
                         assert bytes(cpu.mem[:len(image)])==image
