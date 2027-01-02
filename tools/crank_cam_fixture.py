@@ -390,6 +390,13 @@ class Bench(Peripherals, RawFrameCPU):
     """The stock image in the CPU16 model with the GPT, SIM, ADC and QSM of emulator/peripherals.py:
     crank on IC1/IC2 (GPT_IC_PIN), cam on PAI (GPT_PAI_PIN), sensor inputs on the ADC."""
 
+    def _analog_profile(self, image, eq):
+        """Legacy source-backed metadata; explicit profile subclasses may override."""
+        return (adc_mux(image, eq["__pn__"], eq), thermistor_tables(image, eq["__pn__"], eq)) if eq else ({}, {})
+
+    def _fault_profile(self, image, eq):
+        return fault_rows(image, eq["__pn__"]) if eq else (None, {})
+
     def __init__(self, image, eq, init_pins, edges, timeline, start_deg, adc, fsys, cost=1.0, timing="rough"):
         super().__init__(image, 0x1000)
         self.cost = cost
@@ -414,8 +421,7 @@ class Bench(Peripherals, RawFrameCPU):
         self.adc_in = dict(ADC_DEFAULT)
         if isinstance(adc, dict):
             self.adc_in.update(adc)
-        self.adc_mux = adc_mux(image, eq["__pn__"], eq) if eq else {}
-        self.therm = thermistor_tables(image, eq["__pn__"], eq) if eq else {}
+        self.adc_mux, self.therm = self._analog_profile(image, eq)
         self.peripherals_reset()
         # GPT UM §11.6 (PORTGP reads active OC outputs): applied to 05269854 only, so that the
         # recorded results of the other images stay as they were
@@ -428,7 +434,7 @@ class Bench(Peripherals, RawFrameCPU):
         # CamCrankFaultCounter every 4th pass and clears it), so its increments are counted here.
         self.cce_addr = RAM_BASE + eq["CamCrankCount689"] if eq else None
         self.cam_err_events = 0
-        self.rf_addr, self.fault_names = fault_rows(image, eq["__pn__"]) if eq else (None, {})
+        self.rf_addr, self.fault_names = self._fault_profile(image, eq)
         self.faults = {}                  # ReportFault calls: name -> first clock
         self.div_policy = "keep"
         self.div_overflows = []
